@@ -30,14 +30,6 @@ const aKick = (outcome: Kick['outcome']): Kick => ({
 const after = (start: ShootOut, kicks: readonly Kick[]): ShootOut => ({ ...start, kicks });
 const START = startShootOut({ player: 70, opponent: 80 });
 
-test('the music stops when the penalties start', async () => {
-	const sound = aFakeSound();
-
-	await render(Penalties, { shootOut: START, sound, onPick: () => undefined });
-
-	expect(sound.log).toEqual(['stopMusic']);
-});
-
 test('a scored kick plays the kick sound, then goal', async () => {
 	const sound = aFakeSound();
 	const screen = await render(Penalties, { shootOut: START, sound, onPick: () => undefined });

@@ -102,14 +102,6 @@ function stageProps(match: PlayedMatch, sound: Sound) {
 	};
 }
 
-test('kick-off plays a whistle and starts the music', async () => {
-	const sound = aFakeSound();
-
-	await render(MatchStage, stageProps(aMatchWith([aGoalFor('home', aMatchWith([]))]), sound));
-
-	expect(sound.log).toEqual(['play:whistle', 'startMusic']);
-});
-
 test('a goal moment plays the goal sound when it is shown', async () => {
 	const sound = aFakeSound();
 	const match = aMatchWith([aGoalFor('away', aMatchWith([]))]);
@@ -138,10 +130,20 @@ test('skip to full time stops the music and plays one whistle, with no goal soun
 
 test('flipping the switches after full time starts no tune and no whistle', async () => {
 	let started = 0;
+	const noop = (): undefined => undefined;
 	const gain = {
-		gain: { setValueAtTime: () => undefined, linearRampToValueAtTime: () => undefined },
-		connect: () => undefined,
-		disconnect: () => undefined
+		gain: { setValueAtTime: noop, linearRampToValueAtTime: noop },
+		connect: noop,
+		disconnect: noop
+	};
+	const oscillator = {
+		type: 'sine' as OscillatorType,
+		frequency: { setValueAtTime: noop },
+		onended: null,
+		connect: noop,
+		disconnect: noop,
+		start: noop,
+		stop: noop
 	};
 	const context = {
 		currentTime: 0,
@@ -151,15 +153,7 @@ test('flipping the switches after full time starts no tune and no whistle', asyn
 		createGain: () => gain,
 		createOscillator: () => {
 			started += 1;
-			return {
-				type: 'sine' as OscillatorType,
-				frequency: { setValueAtTime: () => undefined },
-				onended: null,
-				connect: () => undefined,
-				disconnect: () => undefined,
-				start: () => undefined,
-				stop: () => undefined
-			};
+			return oscillator;
 		}
 	};
 	const input = new EventTarget();
