@@ -1,0 +1,151 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 1
+      },
+      "club": "clubs/inter-milan",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 0
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 15
+      },
+      "club": "clubs/ascoli-calcio-1898-fc",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 12
+      },
+      "club": "clubs/empoli-fc",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 9
+      },
+      "club": "clubs/fc-sion",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 0
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 13
+      },
+      "club": "clubs/parma-calcio-1913",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 1
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 172
+      },
+      "club": "clubs/inter-milan",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 22
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 48
+      },
+      "club": "clubs/hellas-verona-fc",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+        "value": 5
+      },
+      "startYear": 2020
+    }
+  ],
+  "club": "clubs/inter-milan",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+    "value": 28
+  },
+  "displayName": "Federico Dimarco",
+  "name": "players/federico-dimarco",
+  "nationalTeamCode": "ITA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-03-31",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20204829&oldid=2573115075",
+    "value": 3
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 85,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 86
+  },
+  "photo": {
+    "attribution": {
+      "author": "MichaelEmilio",
+      "licenseCode": "CC-BY-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_26_(cropped).jpg"
+    },
+    "heightPx": 600,
+    "mimeType": "image/webp",
+    "uri": "photos/federico-dimarco.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 84,
+    "control": 80,
+    "defence": 77,
+    "overall": 81
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

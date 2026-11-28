@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+        "value": 50
+      },
+      "club": "clubs/karlsruher-sc",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+        "value": 17
+      },
+      "startYear": 2011
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+        "value": 32
+      },
+      "club": "clubs/hamburger-sv",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+        "value": 11
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+        "value": 79
+      },
+      "club": "clubs/bayer-04-leverkusen",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+        "value": 17
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+        "value": 135
+      },
+      "club": "clubs/ac-milan",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+        "value": 22
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+        "value": 154
+      },
+      "club": "clubs/inter-milan",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+        "value": 40
+      },
+      "startYear": 2021
+    }
+  ],
+  "club": "clubs/inter-milan",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+    "value": 107
+  },
+  "displayName": "Hakan Çalhanoğlu",
+  "name": "players/hakan-calhanoglu",
+  "nationalTeamCode": "TUR",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-19",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q763465&oldid=2557045479",
+    "value": 22
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 73,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 86
+  },
+  "photo": {
+    "attribution": {
+      "author": "Steindy (talk) 10:15, 11 April 2016 (UTC)",
+      "licenseCode": "CC-BY-SA-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:AUT_vs._TUR_2016-03-29_(342).jpg"
+    },
+    "heightPx": 660,
+    "mimeType": "image/webp",
+    "uri": "photos/hakan-calhanoglu.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 81,
+    "control": 79,
+    "defence": 76,
+    "overall": 82
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

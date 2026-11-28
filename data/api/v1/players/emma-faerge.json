@@ -1,0 +1,80 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96212246&oldid=2574681491",
+        "value": 66
+      },
+      "club": "clubs/kolding-if-women",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96212246&oldid=2574681491",
+        "value": 4
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96212246&oldid=2574681491",
+        "value": 46
+      },
+      "club": "clubs/hb-koge",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96212246&oldid=2574681491",
+        "value": 2
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2025-05-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96212246&oldid=2574681491",
+        "value": 52
+      },
+      "club": "clubs/acf-fiorentina-femminile",
+      "goalCount": {
+        "retrieveDate": "2025-05-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96212246&oldid=2574681491",
+        "value": 1
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/acf-fiorentina-femminile",
+  "clubGoalCount": {
+    "retrieveDate": "2025-05-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96212246&oldid=2574681491",
+    "value": 7
+  },
+  "displayName": "Emma Færge",
+  "name": "players/emma-faerge",
+  "nationalTeamCode": "DEN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2025-07-12",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96212246&oldid=2574681491",
+    "value": 1
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 65,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 65
+  },
+  "playStats": {
+    "attack": 68,
+    "control": 71,
+    "defence": 75,
+    "overall": 75
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

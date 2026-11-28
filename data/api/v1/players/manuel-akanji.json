@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "value": 35
+      },
+      "club": "clubs/fc-winterthur",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "value": 1
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "value": 42
+      },
+      "club": "clubs/fc-basel",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "value": 5
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "value": 119
+      },
+      "club": "clubs/borussia-dortmund",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "value": 4
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "value": 85
+      },
+      "club": "clubs/manchester-city-f-c",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "value": 2
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "value": 33
+      },
+      "club": "clubs/inter-milan",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "value": 2
+      },
+      "startYear": 2025
+    },
+    {
+      "club": "clubs/inter-milan",
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/inter-milan",
+  "displayName": "Manuel Akanji",
+  "name": "players/manuel-akanji",
+  "nationalTeamCode": "SUI",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-07-07",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+    "value": 4
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 65,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "Steffen Prößdorf",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2792_(Manuel_Akanji).jpg"
+    },
+    "heightPx": 590,
+    "mimeType": "image/webp",
+    "uri": "photos/manuel-akanji.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 68,
+    "control": 71,
+    "defence": 80,
+    "overall": 79
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

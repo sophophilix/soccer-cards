@@ -1,0 +1,141 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/ud-alzira",
+      "endYear": 2015,
+      "startYear": 2003
+    },
+    {
+      "club": "clubs/fc-barcelona",
+      "endYear": 2017,
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 55
+      },
+      "club": "clubs/ud-las-palmas-atletico",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 0
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 28
+      },
+      "club": "clubs/ud-las-palmas",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 0
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 2
+      },
+      "club": "clubs/rb-leipzig",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 0
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 30
+      },
+      "club": "clubs/genoa-cfc",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 0
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 36
+      },
+      "club": "clubs/genoa-cfc",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 0
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 15
+      },
+      "club": "clubs/inter-milan",
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+        "value": 0
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/inter-milan",
+  "displayName": "Josep Martínez",
+  "goalkeeperRatings": {
+    "diving": 75,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 75,
+    "reflexes": 75,
+    "speed": 75
+  },
+  "name": "players/josep-martinez",
+  "nationalTeamCode": "ESP",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-24",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384393&oldid=2574341225",
+    "value": 0
+  },
+  "photo": {
+    "attribution": {
+      "author": "Byxelized",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Josep_Martinez_in_Wembley.jpg"
+    },
+    "heightPx": 606,
+    "mimeType": "image/webp",
+    "uri": "photos/josep-martinez.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 75,
+    "overall": 75
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

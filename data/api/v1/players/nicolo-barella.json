@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20090225&oldid=2557045574",
+        "value": 105
+      },
+      "club": "clubs/cagliari-calcio",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20090225&oldid=2557045574",
+        "value": 7
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20090225&oldid=2557045574",
+        "value": 16
+      },
+      "club": "clubs/como-1907",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20090225&oldid=2557045574",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20090225&oldid=2557045574",
+        "value": 27
+      },
+      "club": "clubs/inter-milan",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20090225&oldid=2557045574",
+        "value": 1
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20090225&oldid=2557045574",
+        "value": 216
+      },
+      "club": "clubs/inter-milan",
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20090225&oldid=2557045574",
+        "value": 21
+      },
+      "startYear": 2020
+    }
+  ],
+  "club": "clubs/inter-milan",
+  "clubGoalCount": {
+    "retrieveDate": "2026-09-19",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20090225&oldid=2557045574",
+    "value": 29
+  },
+  "displayName": "Nicolò Barella",
+  "name": "players/nicolo-barella",
+  "nationalTeamCode": "ITA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-06",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20090225&oldid=2557045574",
+    "value": 10
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 85,
+    "physical": 85,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Biser Todorov",
+      "licenseCode": "CC-BY-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Nicol%C3%B2_Barella_in_2021.jpg"
+    },
+    "heightPx": 667,
+    "mimeType": "image/webp",
+    "uri": "photos/nicolo-barella.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 80,
+    "defence": 79,
+    "overall": 82
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

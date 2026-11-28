@@ -1,0 +1,165 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 16
+      },
+      "club": "clubs/juventus-fc",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 7
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 19
+      },
+      "club": "clubs/hellas-verona-fc",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 4
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 32
+      },
+      "club": "clubs/everton-f-c",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 2
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 26
+      },
+      "club": "clubs/paris-saint-germain-fc",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 13
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 55
+      },
+      "club": "clubs/juventus-fc",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 10
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 24
+      },
+      "club": "clubs/juventus-fc",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 1
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-08-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 59
+      },
+      "club": "clubs/acf-fiorentina",
+      "goalCount": {
+        "retrieveDate": "2026-08-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 27
+      },
+      "startYear": 2024
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 0
+      },
+      "club": "clubs/como-1907",
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/como-1907",
+  "clubGoalCount": {
+    "retrieveDate": "2026-08-24",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+    "value": 64
+  },
+  "displayName": "Moise Kean",
+  "name": "players/moise-kean",
+  "nationalTeamCode": "ITA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-03-31",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27889974&oldid=2545875687",
+    "value": 13
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 84
+  },
+  "photo": {
+    "attribution": {
+      "author": "Original: Kirill Venediktov / Derivative work: Danyele / FMSky",
+      "licenseCode": "CC-BY-SA-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_Zenit_Saint_Petersburg_vs._Juventus,_20_October_2021_64_-_Moise_Kean_(cropped).jpg"
+    },
+    "heightPx": 601,
+    "mimeType": "image/webp",
+    "uri": "photos/moise-kean.webp",
+    "widthPx": 464
+  },
+  "playStats": {
+    "attack": 80,
+    "control": 75,
+    "defence": 70,
+    "overall": 79
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

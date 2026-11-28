@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+        "value": 0
+      },
+      "club": "clubs/zaglebie-lubin",
+      "endYear": 2011,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+        "value": 0
+      },
+      "startYear": 2010
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+        "value": 19
+      },
+      "club": "clubs/udinese-calcio",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+        "value": 0
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+        "value": 63
+      },
+      "club": "clubs/empoli-fc",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+        "value": 5
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+        "value": 281
+      },
+      "club": "clubs/ssc-napoli",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+        "value": 37
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+        "value": 65
+      },
+      "club": "clubs/inter-milan",
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+        "value": 9
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/inter-milan",
+  "clubGoalCount": {
+    "retrieveDate": "2026-09-19",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+    "value": 51
+  },
+  "displayName": "Piotr Zieliński",
+  "name": "players/piotr-zielinski",
+  "nationalTeamCode": "POL",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-06",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q7197034&oldid=2574521581",
+    "value": 18
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 85,
+    "pace": 73,
+    "passing": 85,
+    "physical": 85,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Екатерина Лаут",
+      "licenseCode": "CC-BY-SA-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Piotr_Zielinski_2018_(cropped).jpg"
+    },
+    "heightPx": 418,
+    "mimeType": "image/webp",
+    "uri": "photos/piotr-zielinski.webp",
+    "widthPx": 296
+  },
+  "playStats": {
+    "attack": 78,
+    "control": 84,
+    "defence": 79,
+    "overall": 84
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+        "value": 60
+      },
+      "club": "clubs/torino-cf",
+      "endYear": 2012,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+        "value": 4
+      },
+      "startYear": 2009
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+        "value": 15
+      },
+      "club": "clubs/fc-lugano-femminile",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+        "value": 1
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+        "value": 72
+      },
+      "club": "clubs/agsm-verona-calcio-femminile",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+        "value": 5
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+        "value": 28
+      },
+      "club": "clubs/acf-brescia-calcio-femminile",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+        "value": 38
+      },
+      "club": "clubs/juventus-fc-women",
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+        "value": 0
+      },
+      "startYear": 2017
+    }
+  ],
+  "club": "clubs/juventus-fc-women",
+  "clubGoalCount": {
+    "retrieveDate": "2026-11-24",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+    "value": 10
+  },
+  "displayName": "Cecilia Salvai",
+  "name": "players/cecilia-salvai",
+  "nationalTeamCode": "ITA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-24",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5056459&oldid=2574327175",
+    "value": 1
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 65,
+    "pace": 73,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Cecilia_Salvai_USWNT_vs_Italy_Nov_28_2025-165_(cropped).jpg"
+    },
+    "heightPx": 640,
+    "mimeType": "image/webp",
+    "uri": "photos/cecilia-salvai.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 68,
+    "control": 71,
+    "defence": 80,
+    "overall": 79
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

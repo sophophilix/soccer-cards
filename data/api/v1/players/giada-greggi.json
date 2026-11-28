@@ -1,0 +1,76 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21587667&oldid=2574899577",
+        "value": 69
+      },
+      "club": "clubs/res-roma",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21587667&oldid=2574899577",
+        "value": 2
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2025-03-02",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21587667&oldid=2574899577",
+        "value": 124
+      },
+      "club": "clubs/a-s-roma-women",
+      "goalCount": {
+        "retrieveDate": "2025-03-02",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21587667&oldid=2574899577",
+        "value": 11
+      },
+      "startYear": 2018
+    }
+  ],
+  "club": "clubs/a-s-roma-women",
+  "clubGoalCount": {
+    "retrieveDate": "2025-03-02",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21587667&oldid=2574899577",
+    "value": 13
+  },
+  "displayName": "Giada Greggi",
+  "name": "players/giada-greggi",
+  "nationalTeamCode": "ITA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2025-07-22",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21587667&oldid=2574899577",
+    "value": 1
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Giada_Greggi_USWNT_vs_Italy_Nov_28_2025-213_(cropped).jpg"
+    },
+    "heightPx": 640,
+    "mimeType": "image/webp",
+    "uri": "photos/giada-greggi.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 79,
+    "defence": 76,
+    "overall": 79
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

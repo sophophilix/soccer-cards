@@ -1,0 +1,136 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 19
+      },
+      "club": "clubs/f-c-copenhagen",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 0
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 18
+      },
+      "club": "clubs/sk-sturm-graz",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 9
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 32
+      },
+      "club": "clubs/atalanta-bc",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 9
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 62
+      },
+      "club": "clubs/manchester-united-f-c",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 14
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 33
+      },
+      "club": "clubs/ssc-napoli",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 12
+      },
+      "startYear": 2025
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 6
+      },
+      "club": "clubs/ssc-napoli",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+        "value": 2
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/ssc-napoli",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+    "value": 46
+  },
+  "displayName": "Rasmus Højlund",
+  "name": "players/rasmus-hojlund",
+  "nationalTeamCode": "DEN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-04",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q66467324&oldid=2567949487",
+    "value": 16
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 84
+  },
+  "photo": {
+    "attribution": {
+      "author": "VietnamJ25",
+      "licenseCode": "CC0-1.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Rasmus_H%C3%B8jlund_with_a_fan.jpg"
+    },
+    "heightPx": 413,
+    "mimeType": "image/webp",
+    "uri": "photos/rasmus-hojlund.webp",
+    "widthPx": 310
+  },
+  "playStats": {
+    "attack": 80,
+    "control": 75,
+    "defence": 70,
+    "overall": 78
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}
