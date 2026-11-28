@@ -16,6 +16,8 @@ test('importing the player touches no window', () => {
 });
 
 test('the player is made on first use and is one instance', () => {
+	vi.stubGlobal('window', new EventTarget());
+	vi.stubGlobal('document', Object.assign(new EventTarget(), { hidden: false }));
 	const first = getSoundPlayer();
 	const second = getSoundPlayer();
 
