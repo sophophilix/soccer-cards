@@ -18,7 +18,10 @@ export function makeContext(): ContextLike | undefined {
 
 let player: Sound | undefined;
 
-/** The site's one sound player. Made on first use, so prerendering never touches `window`. */
+/**
+ * The site's one sound player. Made on first use, so prerendering never touches `window`.
+ * It is not listening yet: the caller must call `listen()` once, in the browser.
+ */
 export function getSoundPlayer(): Sound {
 	player ??= createSound({
 		settings: createSoundSettings(browserStorage),

@@ -6,13 +6,24 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-test('importing the player touches no window', () => {
+test('importing the player touches no window or document', async () => {
+	const touched: string[] = [];
 	vi.stubGlobal('window', undefined);
 	vi.stubGlobal('document', undefined);
+	for (const name of ['window', 'document']) {
+		Object.defineProperty(globalThis, name, {
+			configurable: true,
+			get() {
+				touched.push(name);
+				return undefined;
+			}
+		});
+	}
+	vi.resetModules();
 
-	expect(() => {
-		resetSoundPlayer();
-	}).not.toThrow();
+	await import('./player.ts');
+
+	expect(touched).toEqual([]);
 });
 
 test('the player is made on first use and is one instance', () => {
