@@ -135,14 +135,17 @@ test('the screen listens once and shows the mute button on the pick, play and re
 	expect(sound.log.filter((entry) => entry === 'listen')).toHaveLength(1);
 });
 
-test('music starts at kick-off and stops at full time', async () => {
+test('music starts at kick-off, stops at full time and starts once more on play again', async () => {
 	const screen = await render(MatchView);
 	await screen.getByRole('button', { name: 'Kick off' }).click();
-	expect(sound.log).toEqual(['listen', 'play:whistle', 'startMusic']);
-
 	await screen.getByRole('button', { name: 'Skip to full time' }).click();
+	await screen.getByRole('button', { name: 'Play again' }).click();
+	await screen.getByRole('button', { name: 'Kick off' }).click();
 
-	expect(sound.log.slice(3)).toEqual(['stopMusic', 'play:whistle']);
+	expect(sound.log).toEqual([
+		...['listen', 'play:whistle', 'startMusic', 'stopMusic', 'play:whistle'],
+		...['stopMusic', 'play:whistle', 'startMusic']
+	]);
 });
 
 test('music stops when the child leaves the screen during a match', async () => {
@@ -153,16 +156,4 @@ test('music stops when the child leaves the screen during a match', async () => 
 	await screen.unmount();
 
 	expect(sound.log).toEqual(['stopMusic']);
-});
-
-test('play again starts one tune at the next kick-off', async () => {
-	const screen = await render(MatchView);
-	await screen.getByRole('button', { name: 'Kick off' }).click();
-	await screen.getByRole('button', { name: 'Skip to full time' }).click();
-	await screen.getByRole('button', { name: 'Play again' }).click();
-	sound.log.length = 0;
-
-	await screen.getByRole('button', { name: 'Kick off' }).click();
-
-	expect(sound.log).toEqual(['play:whistle', 'startMusic']);
 });

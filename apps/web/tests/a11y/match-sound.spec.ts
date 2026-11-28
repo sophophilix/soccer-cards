@@ -50,10 +50,8 @@ for (const size of SIZES) {
 		const music = page.getByRole('switch', { name: 'Music' });
 		await expect(music).toBeVisible();
 		const panel = await music.locator('xpath=ancestor::div[1]').boundingBox();
-		expect(panel).not.toBeNull();
-		expect((panel?.x ?? -1) >= 0 && (panel?.x ?? 0) + (panel?.width ?? 0) <= size.width).toBe(true);
-
-		await page.evaluate(async () => document.fonts.ready);
+		expect(panel?.x).toBeGreaterThanOrEqual(0);
+		expect((panel?.x ?? size.width) + (panel?.width ?? 0)).toBeLessThanOrEqual(size.width);
 		const results = await new AxeBuilder({ page }).exclude('[data-art]').analyze();
 
 		expect(results.violations).toEqual([]);
