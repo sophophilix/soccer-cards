@@ -230,4 +230,4 @@ decision record after the answers (ADR 0010 D1).
 | 2026-11-28T05:10:40Z | Drafted  | Initial version, from the prototype, ADRs 0008 to 0010, and the tech lead's note. |
 | 2026-11-28T06:22:35Z | Answered | The tech lead answered P1, P2 question 1 and P3 question 1. Briefs T-0203 to T-0209 added. |
 | 2026-11-28T20:45:00Z | Added    | P4 live match and P5 music, sound and commentary, from the tech lead's answers. Built list updated after the deploy. |
-| 2026-11-28T20:55:00Z | Added    | P6 buying several packs and selling duplicates, from a child's request passed on by the tech lead. |
+| 2026-11-28T20:45:34Z | Added    | P6 buying several packs and selling duplicates, from a child's request passed on by the tech lead. |
