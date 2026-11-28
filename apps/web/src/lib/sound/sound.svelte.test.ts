@@ -100,17 +100,7 @@ test('music asked for before the first input starts at the input', () => {
 	expect(s.context.running.length).toBeGreaterThan(0);
 });
 
-test('plays no sound while Sounds is off', () => {
-	const s = setup();
-	s.tap();
-	s.sound.setSounds(false);
-
-	s.sound.play('goal');
-
-	expect(s.context.running).toHaveLength(0);
-});
-
-test('a sound asked for while Sounds is off does not play late', () => {
+test('plays no sound while Sounds is off, and none late when it is switched on', () => {
 	const s = setup();
 	s.tap();
 	s.sound.setSounds(false);
