@@ -2,12 +2,14 @@
 <script lang="ts">
 	import { CORNERS } from '@soccer-cards/game';
 	import type { Corner, ShootOut } from '@soccer-cards/game';
+	import type { Sound } from "../../lib/sound/sound.svelte.ts";
 
 	interface Props {
 		readonly shootOut: ShootOut;
+		readonly sound: Sound;
 		readonly onPick: (corner: Corner) => void;
 	}
-	const { shootOut, onPick }: Props = $props();
+	const { shootOut, sound, onPick }: Props = $props();
 
 	const KICK_MS = 900;
 	const REDUCED_MOTION_KICK_MS = 150;
@@ -35,6 +37,22 @@
 			reducedMotion ? REDUCED_MOTION_KICK_MS : KICK_MS
 		);
 	}
+
+	// The shoot-out has its own noises, so the tune stops.
+	$effect(() => {
+		sound.stopMusic();
+	});
+
+	// Each new kick, from either side, makes a sound. A scored one cheers too.
+	let heard = 0;
+	$effect(() => {
+		const { kicks } = shootOut;
+		const latest = kicks.at(-1);
+		if (latest === undefined || kicks.length <= heard) return;
+		heard = kicks.length;
+		sound.play("kick");
+		if (latest.outcome === "goal") sound.play("goal");
+	});
 
 	$effect(() => () => {
 		clearTimeout(timer);
