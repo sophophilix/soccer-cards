@@ -1,8 +1,8 @@
 # ADR 0015: Music, sound and commentary
 
-> Status: Proposed
+> Status: Accepted
 > Created: 2026-11-28T20:40:36Z
-> Last reviewed: 2026-11-28T20:40:36Z
+> Last reviewed: 2026-11-28T20:43:37Z
 > Next review: Not scheduled
 
 ## Review guide
@@ -123,3 +123,4 @@ label and works with the keyboard. Music stays quieter than the commentary.
 | Reviewed at          | Decision | Notes                                                                     |
 | -------------------- | -------- | ------------------------------------------------------------------------- |
 | 2026-11-28T20:40:36Z | Drafted  | From the children's suggestion and the tech lead's answers of 2026-11-28. |
+| 2026-11-28T20:43:37Z | Accepted | Approved by the tech lead in the main session: "approved ADR 0014 and 0015". |
