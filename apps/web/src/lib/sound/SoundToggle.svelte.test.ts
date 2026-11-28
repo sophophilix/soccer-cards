@@ -107,3 +107,28 @@ test('every control has an accessible name and the switches reflect the sound', 
 	await expect.element(screen.getByRole('switch', { name: 'Music' })).toBeChecked();
 	await expect.element(screen.getByRole('switch', { name: 'Sounds' })).not.toBeChecked();
 });
+
+test('aria-controls names the switches only while they are open', async () => {
+	const screen = await render(SoundToggle, { sound: aSound() });
+	const button = screen.getByRole('button', { name: 'Sound on' });
+	await expect.element(button).not.toHaveAttribute('aria-controls');
+
+	await button.click();
+	const id = button.element().getAttribute('aria-controls') ?? '';
+
+	expect(id).not.toBe('');
+	expect(document.getElementById(id)).not.toBeNull();
+	await button.click();
+	await expect.element(button).not.toHaveAttribute('aria-controls');
+});
+
+test('two toggles name different switches', async () => {
+	const first = await render(SoundToggle, { sound: aSound() });
+	const second = await render(SoundToggle, { sound: aSound() });
+	const buttons = [first, second].map((screen) => screen.getByRole('button', { name: 'Sound on' }));
+	for (const button of buttons) await button.click();
+
+	const ids = buttons.map((button) => button.element().getAttribute('aria-controls'));
+
+	expect(new Set(ids).size).toBe(2);
+});
