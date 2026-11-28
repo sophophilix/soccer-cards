@@ -14,7 +14,9 @@ test('importing the player touches no window or document', async () => {
 		Object.defineProperty(globalThis, name, {
 			configurable: true,
 			get() {
-				touched.push(name);
+				// Svelte's own runtime checks `document` at import. Only our modules count.
+				const caller = (new Error().stack ?? '').split('\n')[2] ?? '';
+				if (!caller.includes('/node_modules/')) touched.push(name);
 				return undefined;
 			}
 		});
