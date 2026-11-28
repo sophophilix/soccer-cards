@@ -123,12 +123,13 @@ test('aria-controls names the switches only while they are open', async () => {
 });
 
 test('two toggles name different switches', async () => {
-	const first = await render(SoundToggle, { sound: aSound() });
-	const second = await render(SoundToggle, { sound: aSound() });
-	const buttons = [first, second].map((screen) => screen.getByRole('button', { name: 'Sound on' }));
-	for (const button of buttons) await button.click();
+	await render(SoundToggle, { sound: aSound() });
+	await render(SoundToggle, { sound: aSound() });
+	const buttons = [...document.querySelectorAll<HTMLButtonElement>('button[aria-expanded]')];
+	for (const button of buttons) button.click();
 
-	const ids = buttons.map((button) => button.element().getAttribute('aria-controls'));
+	await expect.poll(() => document.querySelectorAll('[role="switch"]').length).toBe(4);
+	const ids = buttons.map((button) => button.getAttribute('aria-controls'));
 
 	expect(new Set(ids).size).toBe(2);
 });

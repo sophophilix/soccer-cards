@@ -196,5 +196,8 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem;
+		/* The switches open towards the screen, not off its edge. */
+		--switches-start: auto;
+		--switches-end: 0;
 	}
 </style>

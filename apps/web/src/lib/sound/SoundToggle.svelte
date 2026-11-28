@@ -65,7 +65,9 @@
 	}
 	.switches {
 		position: absolute;
-		inset-inline-end: 0;
+		/* A screen that puts the button at the end of a row sets these, so the panel stays on screen. */
+		inset-inline-start: var(--switches-start, 0);
+		inset-inline-end: var(--switches-end, auto);
 		z-index: 10;
 		display: grid;
 		gap: 0.5rem;
