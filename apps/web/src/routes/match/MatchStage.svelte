@@ -1,6 +1,6 @@
 <!-- The match stage: reveals a match that is already played, one moment at a time, then its result. -->
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { STANDARD_PACK_COST_COINS, createRandom, takeKick } from '@soccer-cards/game';
 	import type { CardId, CheckedCardSet, Corner, Random, ShootOut } from '@soccer-cards/game';
 	import { resolve } from '$app/paths';
@@ -127,8 +127,11 @@
 
 	// The whistle and the tune start at kick-off. Leaving the screen stops the tune.
 	$effect(() => {
-		sound.play('whistle');
-		sound.startMusic();
+		// The sound module reads the Music and Sounds switches. This must not re-run when they flip.
+		untrack(() => {
+			sound.play('whistle');
+			sound.startMusic();
+		});
 		return () => {
 			sound.stopMusic();
 		};
@@ -139,8 +142,10 @@
 	$effect(() => {
 		if (!isOver || hasWhistled) return;
 		hasWhistled = true;
-		sound.stopMusic();
-		sound.play('whistle');
+		untrack(() => {
+			sound.stopMusic();
+			sound.play('whistle');
+		});
 	});
 
 	// The Skip button and the corner buttons go away or stop working, so focus moves on.

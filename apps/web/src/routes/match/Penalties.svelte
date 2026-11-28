@@ -1,6 +1,6 @@
 <!-- The penalty shoot-out panel: the score, whose kick it is, and a button for each corner. -->
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { CORNERS } from '@soccer-cards/game';
 	import type { Corner, ShootOut } from '@soccer-cards/game';
 	import type { Sound } from '../../lib/sound/sound.svelte.ts';
@@ -51,8 +51,11 @@
 		const latest = kicks.at(-1);
 		if (latest === undefined || kicks.length <= heard) return;
 		heard = kicks.length;
-		sound.play('kick');
-		if (latest.outcome === 'goal') sound.play('goal');
+		// The sound module reads the switches. A flip must not replay a kick.
+		untrack(() => {
+			sound.play('kick');
+			if (latest.outcome === 'goal') sound.play('goal');
+		});
 	});
 
 	$effect(() => () => {
