@@ -173,9 +173,7 @@ test('the calm tune plays during each round, stops at its end and when the child
 	await playRound(screen, 1);
 	await screen.getByRole('button', { name: 'Play again' }).click();
 	await expect.element(screen.getByText('Question 1 of 5')).toBeVisible();
-
 	await screen.unmount();
-
 	const music = sound.log.filter((entry) => entry.includes('Music'));
 	expect(sound.log.filter((entry) => entry === 'listen')).toHaveLength(1);
 	expect(music).toEqual(['startMusic:calm', 'stopMusic', 'startMusic:calm', 'stopMusic']);
@@ -186,7 +184,6 @@ test('a right pick plays the right sound', async () => {
 	const screen = await render(GuessView);
 
 	await screen.getByRole('button', { name: await hiddenClubName(screen), exact: true }).click();
-
 	expect(sound.log.filter((entry) => entry.startsWith('play:'))).toEqual(['play:right']);
 });
 
@@ -197,7 +194,6 @@ test('a second tap on a club plays nothing more', async () => {
 
 	await club.click();
 	(club.element() as HTMLElement).click();
-
 	expect(sound.log.filter((entry) => entry.startsWith('play:'))).toHaveLength(1);
 });
 
@@ -210,7 +206,6 @@ test('a wrong pick plays the wrong sound', async () => {
 	);
 
 	wrong?.click();
-
 	await expect
 		.poll(() => sound.log.filter((entry) => entry.startsWith('play:')))
 		.toEqual(['play:wrong']);

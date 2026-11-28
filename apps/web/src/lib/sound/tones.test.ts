@@ -24,7 +24,6 @@ for (const name of TUNE_NAMES) {
 
 	test(`the ${name} tune keeps every note inside its bar`, () => {
 		const ends = tune.notes.map((n) => n.atMs + n.durationMs);
-
 		expect(Math.max(...ends)).toBeLessThanOrEqual(tune.barMs);
 	});
 
@@ -32,7 +31,6 @@ for (const name of TUNE_NAMES) {
 		const loudestMusic = MUSIC_LEVEL * Math.max(...tune.notes.map((n) => n.level));
 		const quietestSound =
 			SOUND_LEVEL * Math.min(...NAMES.flatMap((s) => SOUNDS[s].map((n) => n.level)));
-
 		expect(loudestMusic).toBeLessThan(quietestSound);
 	});
 }
