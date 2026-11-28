@@ -7,6 +7,9 @@ import {
 	clearPlayerStorage,
 	createPlayerStore
 } from '../../../lib/state/player-store.ts';
+import { createSoundSettings } from '../../../lib/sound/settings.svelte.ts';
+import { createSound } from '../../../lib/sound/sound.svelte.ts';
+import type { ContextLike, Sound } from '../../../lib/sound/sound.svelte.ts';
 import PairsPlay from './PairsPlay.svelte';
 
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
@@ -26,8 +29,24 @@ function summary(id: string, tier = 'BASE'): unknown {
 	};
 }
 
+/** A sound player that only writes down what it is asked to do. */
+function fakeSound() {
+	const log: string[] = [];
+	const sound: Sound = {
+		music: true,
+		sounds: true,
+		listen: () => log.push('listen'),
+		setMusic: () => undefined,
+		setSounds: () => undefined,
+		play: (name) => log.push(`play:${name}`),
+		startMusic: (name) => log.push(`startMusic:${name ?? ''}`),
+		stopMusic: () => log.push('stopMusic')
+	};
+	return { log, sound };
+}
+
 /** Six owned cards and the rare, legend and icon a card set needs to be a set. */
-async function props(coins = 0) {
+async function props(coins = 0, sound: Sound = fakeSound().sound) {
 	const ids = Array.from({ length: 6 }, (_, i) => `p-${String(i)}`);
 	const fetchFile = (path: string): Promise<Response> => {
 		const body = path.endsWith('/clubs.json')
@@ -56,6 +75,7 @@ async function props(coins = 0) {
 		cardSet: set.value,
 		faces: set.faces,
 		store,
+		sound,
 		onOtherSize: vi.fn()
 	};
 }
@@ -200,4 +220,110 @@ test('Another board size tells the parent', async () => {
 	await screen.getByRole('button', { name: 'Another board size' }).click();
 
 	expect(given.onOtherSize).toHaveBeenCalledOnce();
+});
+
+test('the calm tune plays while the board is on and stops when it is found', async () => {
+	const { log, sound } = fakeSound();
+	const screen = await render(PairsPlay, await props(0, sound));
+	expect(log).toEqual(['startMusic:calm']);
+
+	await playPerfect(screen);
+
+	expect(log.filter((entry) => entry.includes('Music'))).toEqual(['startMusic:calm', 'stopMusic']);
+});
+
+test('Play again starts the calm tune once more', async () => {
+	const { log, sound } = fakeSound();
+	const screen = await render(PairsPlay, await props(0, sound));
+	await playPerfect(screen);
+	await screen.getByRole('button', { name: 'Play again' }).click();
+
+	expect(log.filter((entry) => entry.includes('Music'))).toEqual([
+		...['startMusic:calm', 'stopMusic', 'startMusic:calm']
+	]);
+});
+
+test('the music stops when the child leaves the board', async () => {
+	const { log, sound } = fakeSound();
+	const screen = await render(PairsPlay, await props(0, sound));
+	log.length = 0;
+
+	await screen.unmount();
+
+	expect(log).toEqual(['stopMusic']);
+});
+
+test('a found pair plays right, and the last pair plays goal', async () => {
+	const { log, sound } = fakeSound();
+	const screen = await render(PairsPlay, await props(0, sound));
+	await playPerfect(screen);
+
+	expect(log.filter((entry) => entry.startsWith('play:'))).toEqual([
+		...Array<string>(5).fill('play:right'),
+		'play:goal'
+	]);
+});
+
+test('two cards that do not match play wrong', async () => {
+	vi.useFakeTimers();
+	const { log, sound } = fakeSound();
+	const screen = await render(PairsPlay, await props(0, sound));
+	const names = layout(screen);
+	await tap(screen, 0);
+	await tap(
+		screen,
+		names.findIndex((each) => each !== names[0])
+	);
+
+	expect(log.filter((entry) => entry.startsWith('play:'))).toEqual(['play:wrong']);
+});
+
+class SilentOscillator {
+	type: OscillatorType = 'sine';
+	frequency = { setValueAtTime: () => undefined };
+	onended: (() => void) | null = null;
+	connect = () => undefined;
+	disconnect = () => undefined;
+	start = () => undefined;
+	stop = () => undefined;
+}
+
+test('flipping Music and Sounds after the board ends plays and restarts nothing', async () => {
+	const made: SilentOscillator[] = [];
+	const context: ContextLike = {
+		currentTime: 0,
+		destination: {},
+		state: 'running',
+		resume: () => Promise.resolve(),
+		createOscillator: () => {
+			const oscillator = new SilentOscillator();
+			made.push(oscillator);
+			return oscillator;
+		},
+		createGain: () => ({
+			gain: { setValueAtTime: () => undefined, linearRampToValueAtTime: () => undefined },
+			connect: () => undefined,
+			disconnect: () => undefined
+		})
+	};
+	const input = new EventTarget();
+	const real = createSound({
+		settings: createSoundSettings(() => undefined),
+		createContext: () => context,
+		input,
+		page: { isHidden: () => false, events: new EventTarget() }
+	});
+	real.listen();
+	input.dispatchEvent(new Event('pointerdown'));
+	const screen = await render(PairsPlay, await props(0, real));
+	await playPerfect(screen);
+	await expect.element(screen.getByRole('heading', { name: 'All 6 pairs found!' })).toBeVisible();
+	const before = made.length;
+
+	real.setMusic(false);
+	real.setMusic(true);
+	real.setSounds(false);
+	real.setSounds(true);
+
+	expect(made).toHaveLength(before);
 });

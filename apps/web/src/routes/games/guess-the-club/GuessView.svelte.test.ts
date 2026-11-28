@@ -7,6 +7,22 @@ import {
 } from '../../../lib/state/player-store.ts';
 import GuessView from './GuessView.svelte';
 
+const sound = vi.hoisted(() => {
+	const log: string[] = [];
+	return {
+		log,
+		music: true,
+		sounds: true,
+		listen: () => log.push('listen'),
+		setMusic: () => undefined,
+		setSounds: () => undefined,
+		play: (name: string) => log.push(`play:${name}`),
+		startMusic: (name?: string) => log.push(`startMusic:${name ?? ''}`),
+		stopMusic: () => log.push('stopMusic')
+	};
+});
+vi.mock('../../../lib/sound/player.ts', () => ({ getSoundPlayer: () => sound }));
+
 const IDS = ['p-0', 'p-1', 'p-2', 'p-3', 'p-4'];
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
 
@@ -84,6 +100,7 @@ async function playRound(screen: Screen, taps: number): Promise<void> {
 }
 
 beforeEach(() => {
+	sound.log.length = 0;
 	clearPlayerStorage(browserStorage);
 });
 afterEach(() => {
@@ -146,4 +163,74 @@ test('a second tap on a club, then on Finish, pays nothing more', async () => {
 	await playRound(screen, 2);
 
 	expect(createPlayerStore(browserStorage).load().state.coins).toBe(7);
+});
+
+test('the screen listens once and shows the mute button while playing and when finished', async () => {
+	serve(3);
+	vi.useFakeTimers();
+	const screen = await render(GuessView);
+	await expect.element(screen.getByRole('button', { name: 'Sound on' })).toBeVisible();
+
+	await playRound(screen, 1);
+
+	await expect.element(screen.getByRole('button', { name: 'Sound on' })).toBeVisible();
+	expect(sound.log.filter((entry) => entry === 'listen')).toHaveLength(1);
+});
+
+test('the calm tune plays during the round, stops at its end and starts once on play again', async () => {
+	serve(3);
+	vi.useFakeTimers();
+	const screen = await render(GuessView);
+	await playRound(screen, 1);
+	await screen.getByRole('button', { name: 'Play again' }).click();
+	await expect.element(screen.getByText('Question 1 of 5')).toBeVisible();
+
+	const music = sound.log.filter((entry) => entry.includes('Music'));
+	expect(music).toEqual(['startMusic:calm', 'stopMusic', 'startMusic:calm']);
+});
+
+test('the music stops when the child leaves during a round', async () => {
+	serve(3);
+	const screen = await render(GuessView);
+	await expect.element(screen.getByText('Question 1 of 5')).toBeVisible();
+	sound.log.length = 0;
+
+	await screen.unmount();
+
+	expect(sound.log).toEqual(['stopMusic']);
+});
+
+test('a right pick plays the right sound', async () => {
+	serve(3);
+	const screen = await render(GuessView);
+
+	await screen.getByRole('button', { name: await hiddenClubName(screen), exact: true }).click();
+
+	expect(sound.log.filter((entry) => entry.startsWith('play:'))).toEqual(['play:right']);
+});
+
+test('a wrong pick plays the wrong sound', async () => {
+	serve(3);
+	const screen = await render(GuessView);
+	const right = await hiddenClubName(screen);
+	const wrong = [...screen.container.querySelectorAll('button')].find(
+		(button) => /^Club \d+$/.test(button.textContent.trim()) && button.textContent.trim() !== right
+	);
+
+	wrong?.click();
+
+	await expect
+		.poll(() => sound.log.filter((entry) => entry.startsWith('play:')))
+		.toEqual(['play:wrong']);
+});
+
+test('a second tap on a club plays nothing more', async () => {
+	serve(3);
+	const screen = await render(GuessView);
+	const club = screen.getByRole('button', { name: await hiddenClubName(screen), exact: true });
+
+	await club.click();
+	(club.element() as HTMLElement).click();
+
+	expect(sound.log.filter((entry) => entry.startsWith('play:'))).toHaveLength(1);
 });

@@ -2,10 +2,16 @@ import { expect, test } from 'vitest';
 import { createSoundSettings } from './settings.svelte.ts';
 import { createSound } from './sound.svelte.ts';
 import type { ContextLike, OscillatorLike } from './sound.svelte.ts';
+import { TUNES } from './tones.ts';
 
 class FakeOscillator implements OscillatorLike {
 	type: OscillatorType = 'sine';
-	frequency = { setValueAtTime: () => undefined };
+	hz = 0;
+	frequency = {
+		setValueAtTime: (value: number) => {
+			this.hz = value;
+		}
+	};
 	onended: (() => void) | null = null;
 	started = false;
 	stopped = false;
@@ -307,4 +313,44 @@ test('a resume that is refused raises no error', async () => {
 	globalThis.removeEventListener('unhandledrejection', catcher);
 
 	expect(errors).toHaveLength(0);
+});
+
+test('startMusic with a name plays that tune and no other', () => {
+	const s = setup();
+	s.tap();
+
+	s.sound.startMusic('calm');
+
+	const notes = s.context.oscillators.map((o) => o.hz).filter((hz) => hz > 0);
+	expect(notes).toEqual(TUNES.calm.notes.map((n) => n.hz));
+});
+
+test('startMusic with no name plays the match tune', () => {
+	const s = setup();
+	s.tap();
+
+	s.sound.startMusic();
+
+	const notes = s.context.oscillators.map((o) => o.hz).filter((hz) => hz > 0);
+	expect(notes).toEqual(TUNES.match.notes.map((n) => n.hz));
+});
+
+test('a second startMusic of the same tune leaves one tune playing', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic('calm');
+
+	s.sound.startMusic('calm');
+
+	expect(s.context.running).toHaveLength(TUNES.calm.notes.length + 1);
+});
+
+test('a different tune takes the place of the one playing', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic('match');
+
+	s.sound.startMusic('calm');
+
+	expect(s.context.running).toHaveLength(TUNES.calm.notes.length + 1);
 });
