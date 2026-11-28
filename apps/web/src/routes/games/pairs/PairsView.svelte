@@ -90,7 +90,7 @@
 					stage = 'picking';
 				}}>Change board</button
 			>
-			<div class="ms-auto" style="--switches-start: auto; --switches-end: 0">
+			<div class="switches">
 				<SoundToggle {sound} />
 			</div>
 		</div>
@@ -109,7 +109,7 @@
 		<div class="row">
 			<a class="btn small" href={resolve('/games')}>Back to games</a>
 			{#if sound !== undefined}
-				<div class="ms-auto" style="--switches-start: auto; --switches-end: 0">
+				<div class="switches">
 					<SoundToggle {sound} />
 				</div>
 			{/if}
@@ -146,6 +146,13 @@
 </main>
 
 <style>
+	/* The mute button sits at the inline end of the row, and its switches open towards the screen. */
+	.switches {
+		margin-inline-start: auto;
+		--switches-start: auto;
+		--switches-end: 0;
+	}
+
 	.sizes {
 		display: grid;
 		gap: 12px;

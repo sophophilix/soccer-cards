@@ -179,7 +179,7 @@
 				<span class="chip legend">Right: {rightCount}</span>
 				<a class="btn small" href={resolve('/games')}>Back to games</a>
 				{#if sound !== undefined}
-					<div class="ms-auto" style="--switches-start: auto; --switches-end: 0">
+					<div class="switches">
 						<SoundToggle {sound} />
 					</div>
 				{/if}
@@ -205,3 +205,12 @@
 		{/if}
 	{/if}
 </main>
+
+<style>
+	/* The mute button sits at the inline end of the row, and its switches open towards the screen. */
+	.switches {
+		margin-inline-start: auto;
+		--switches-start: auto;
+		--switches-end: 0;
+	}
+</style>

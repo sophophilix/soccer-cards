@@ -109,6 +109,9 @@ test('a board plays with the keyboard alone, reaching each card by Tab', async (
 	await page.getByRole('button', { name: '6 pairs' }).focus();
 	await page.keyboard.press('Enter');
 	await page.getByRole('button', { name: 'Change board' }).focus();
+	// The mute button sits between Change board and the first card.
+	await page.keyboard.press('Tab');
+	await expect(page.getByRole('button', { name: 'Sound on' })).toBeFocused();
 	await page.keyboard.press('Tab');
 	await expect(cardAt(page, 1)).toBeFocused();
 
