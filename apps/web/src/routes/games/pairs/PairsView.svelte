@@ -5,6 +5,9 @@
 	import { resolve } from '$app/paths';
 	import { openCollection } from '../../../lib/collection/collection-session.ts';
 	import type { CardFace } from '../../../lib/data/card-face-from-summary.ts';
+	import { getSoundPlayer } from '../../../lib/sound/player.ts';
+	import SoundToggle from '../../../lib/sound/SoundToggle.svelte';
+	import type { Sound } from '../../../lib/sound/sound.svelte.ts';
 	import type { PlayerStore } from '../../../lib/state/player-store.ts';
 	import { CONNECTIONS_SAVE_NOTICES } from '../connections/connections-words.ts';
 	import PairsPlay from './PairsPlay.svelte';
@@ -19,6 +22,7 @@
 	let store = $state.raw<PlayerStore>();
 	let size = $state<PairsSize>(6);
 	let notice = $state('');
+	let sound = $state.raw<Sound>();
 
 	const owned = $derived(
 		player === undefined || cardSet === undefined
@@ -30,6 +34,9 @@
 	);
 
 	onMount(() => {
+		// Made here, in the browser, so prerendering never touches the audio.
+		sound = getSoundPlayer();
+		sound.listen();
 		void open();
 	});
 
@@ -62,6 +69,12 @@
 
 <main>
 	<h1 class="sr-only">Pairs</h1>
+	{#if sound !== undefined}
+		<div class="heading">
+			<h2>Pairs</h2>
+			<SoundToggle {sound} />
+		</div>
+	{/if}
 	{#if notice}<p class="banner">{notice}</p>{/if}
 	{#if stage === 'loading'}
 		<p>Getting your cards ready…</p>
@@ -74,7 +87,7 @@
 				<a class="btn" href={resolve('/games')}>Back to games</a>
 			</div>
 		</div>
-	{:else if stage === 'playing' && player !== undefined && cardSet !== undefined && store !== undefined}
+	{:else if stage === 'playing' && player !== undefined && cardSet !== undefined && store !== undefined && sound !== undefined}
 		<div class="row">
 			<button
 				type="button"
@@ -90,6 +103,7 @@
 			{cardSet}
 			{faces}
 			{store}
+			{sound}
 			onOtherSize={() => {
 				stage = 'picking';
 			}}
@@ -98,7 +112,6 @@
 		<div>
 			<a class="btn small" href={resolve('/games')}>Back to games</a>
 		</div>
-		<h2>Pairs</h2>
 		<p>
 			Cards are face down. Turn two cards. If they are the same player, they stay up. If not, they
 			turn back, so remember where they were. Pick how many pairs to find.
@@ -130,6 +143,16 @@
 </main>
 
 <style>
+	/* The mute button sits at the inline end of the heading row. */
+	.heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		/* The switches open towards the screen, not off its edge. */
+		--switches-start: auto;
+		--switches-end: 0;
+	}
 	.sizes {
 		display: grid;
 		gap: 12px;

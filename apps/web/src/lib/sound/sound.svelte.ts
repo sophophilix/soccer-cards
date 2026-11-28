@@ -1,6 +1,6 @@
 import type { SoundSettings } from './settings.svelte.ts';
-import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNE } from './tones.ts';
-import type { Note, SoundName } from './tones.ts';
+import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES } from './tones.ts';
+import type { Note, SoundName, TuneName } from './tones.ts';
 
 const MS_PER_SECOND = 1000;
 const FADE_FLOOR = 0.0001;
@@ -50,7 +50,8 @@ export interface Sound {
 	readonly setMusic: (on: boolean) => void;
 	readonly setSounds: (on: boolean) => void;
 	readonly play: (name: SoundName) => void;
-	readonly startMusic: () => void;
+	/** Starts the named tune, the match tune when none is named. */
+	readonly startMusic: (name?: TuneName) => void;
 	readonly stopMusic: () => void;
 }
 
@@ -114,7 +115,8 @@ type Voice = ReturnType<typeof createVoice>;
 /** Creates a sound module. Nothing touches the browser until `listen` is called. */
 export function createSound(deps: SoundDeps): Sound {
 	const { settings } = deps;
-	let wantsMusic = false;
+	let wantedTune: TuneName | undefined;
+	let playingTune: TuneName | undefined;
 	let context: ContextLike | undefined;
 	let tune: Voice | undefined;
 	let effects: Voice | undefined;
@@ -122,24 +124,27 @@ export function createSound(deps: SoundDeps): Sound {
 	const stopTune = (): void => {
 		tune?.stop();
 		tune = undefined;
+		playingTune = undefined;
 	};
 	const stopEffects = (): void => {
 		effects?.stop();
 		effects = undefined;
 	};
 
-	const playBar = (voice: Voice, from: number): void => {
-		for (const n of TUNE.notes) voice.note(n, from);
-		voice.clock(from, TUNE.barMs, () => {
-			if (tune === voice) playBar(voice, from + TUNE.barMs / MS_PER_SECOND);
+	const playBar = (voice: Voice, name: TuneName, from: number): void => {
+		const { barMs, notes } = TUNES[name];
+		for (const n of notes) voice.note(n, from);
+		voice.clock(from, barMs, () => {
+			if (tune === voice) playBar(voice, name, from + barMs / MS_PER_SECOND);
 		});
 	};
 
 	const beginMusic = (): void => {
-		if (context === undefined || !wantsMusic || !settings.music || tune !== undefined) return;
-		if (deps.page.isHidden()) return;
+		if (context === undefined || wantedTune === undefined || !settings.music) return;
+		if (tune !== undefined || deps.page.isHidden()) return;
 		tune = createVoice(context, MUSIC_LEVEL);
-		playBar(tune, context.currentTime);
+		playingTune = wantedTune;
+		playBar(tune, wantedTune, context.currentTime);
 	};
 
 	// Safari may leave a new context suspended. A refused resume is ignored: sound just stays off.
@@ -197,12 +202,13 @@ export function createSound(deps: SoundDeps): Sound {
 			effects ??= createVoice(context, SOUND_LEVEL);
 			for (const n of SOUNDS[name]) effects.note(n, context.currentTime);
 		},
-		startMusic() {
-			wantsMusic = true;
+		startMusic(name = 'match') {
+			wantedTune = name;
+			if (playingTune !== name) stopTune();
 			beginMusic();
 		},
 		stopMusic() {
-			wantsMusic = false;
+			wantedTune = undefined;
 			stopTune();
 		}
 	};

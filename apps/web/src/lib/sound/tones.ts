@@ -47,20 +47,34 @@ export const SOUNDS = {
 	wrong: [note(220, 0, 200, 'triangle'), note(165, 180, 360, 'triangle')]
 } as const satisfies Record<SoundName, readonly Note[]>;
 
-/** The one looping tune. */
-export const TUNE = {
-	barMs: 2000,
-	notes: [
-		note(262, 0, 220, 'square', 0.6),
-		note(330, 250, 220, 'square', 0.6),
-		note(392, 500, 220, 'square', 0.6),
-		note(330, 750, 220, 'square', 0.6),
-		note(440, 1000, 220, 'square', 0.6),
-		note(392, 1250, 220, 'square', 0.6),
-		note(330, 1500, 220, 'square', 0.6),
-		note(392, 1750, 220, 'square', 0.6)
-	]
-} as const satisfies Tune;
+/** The tunes a screen can ask for. */
+export type TuneName = 'match' | 'calm';
+
+/** The looping tunes: a brisk one for the card match and a slow, soft one for the other games. */
+export const TUNES = {
+	match: {
+		barMs: 2000,
+		notes: [
+			note(262, 0, 220, 'square', 0.6),
+			note(330, 250, 220, 'square', 0.6),
+			note(392, 500, 220, 'square', 0.6),
+			note(330, 750, 220, 'square', 0.6),
+			note(440, 1000, 220, 'square', 0.6),
+			note(392, 1250, 220, 'square', 0.6),
+			note(330, 1500, 220, 'square', 0.6),
+			note(392, 1750, 220, 'square', 0.6)
+		]
+	},
+	calm: {
+		barMs: 4000,
+		notes: [
+			note(262, 0, 900, 'sine', 0.5),
+			note(330, 1000, 900, 'sine', 0.5),
+			note(392, 2000, 900, 'sine', 0.5),
+			note(330, 3000, 900, 'sine', 0.5)
+		]
+	}
+} as const satisfies Record<TuneName, Tune>;
 
 /** How long a sound lasts, from its start to the end of its last note. */
 export function soundLengthMs(name: SoundName): number {
