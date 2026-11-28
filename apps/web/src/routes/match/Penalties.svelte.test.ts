@@ -30,20 +30,14 @@ const aKick = (outcome: Kick['outcome']): Kick => ({
 const after = (start: ShootOut, kicks: readonly Kick[]): ShootOut => ({ ...start, kicks });
 const START = startShootOut({ player: 70, opponent: 80 });
 
-test('a scored kick plays the kick sound, then goal', async () => {
+test.each([
+	['scored', 'goal', ['stopMusic', 'play:kick', 'play:goal']],
+	['saved', 'save', ['stopMusic', 'play:kick']]
+] as const)('the music stops, and a %s kick sounds %s', async (_name, outcome, heard) => {
 	const sound = aFakeSound();
 	const screen = await render(Penalties, { shootOut: START, sound, onPick: () => undefined });
 
-	await screen.rerender({ shootOut: after(START, [aKick('goal')]) });
+	await screen.rerender({ shootOut: after(START, [aKick(outcome)]) });
 
-	expect(sound.log).toEqual(['stopMusic', 'play:kick', 'play:goal']);
-});
-
-test('a saved kick plays only the kick sound', async () => {
-	const sound = aFakeSound();
-	const screen = await render(Penalties, { shootOut: START, sound, onPick: () => undefined });
-
-	await screen.rerender({ shootOut: after(START, [aKick('save')]) });
-
-	expect(sound.log).toEqual(['stopMusic', 'play:kick']);
+	expect(sound.log).toEqual(heard);
 });

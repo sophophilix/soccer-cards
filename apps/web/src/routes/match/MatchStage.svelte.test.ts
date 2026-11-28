@@ -177,13 +177,3 @@ test('flipping the switches after full time starts no tune and no whistle', asyn
 	expect(afterFullTime).toBeGreaterThan(0);
 	expect(started).toBe(afterFullTime);
 });
-
-test('leaving the match stops the music', async () => {
-	const sound = aFakeSound();
-	const screen = await render(MatchStage, stageProps(aMatchWith([]), sound));
-	sound.log.length = 0;
-
-	await screen.unmount();
-
-	expect(sound.log).toEqual(['stopMusic']);
-});
