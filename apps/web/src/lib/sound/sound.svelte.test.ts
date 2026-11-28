@@ -24,6 +24,13 @@ class FakeOscillator implements OscillatorLike {
 class FakeContext implements ContextLike {
 	currentTime = 0;
 	destination = {};
+	state: ContextLike['state'] = 'running';
+	resumes = 0;
+	rejectResume = false;
+	resume(): Promise<void> {
+		this.resumes += 1;
+		return this.rejectResume ? Promise.reject(new Error('blocked')) : Promise.resolve();
+	}
 	readonly oscillators: FakeOscillator[] = [];
 	createOscillator(): FakeOscillator {
 		const oscillator = new FakeOscillator();
@@ -42,8 +49,11 @@ class FakeContext implements ContextLike {
 	}
 }
 
-function setup(options: { noAudio?: boolean; hidden?: boolean } = {}) {
+function setup(
+	options: { noAudio?: boolean; hidden?: boolean; throws?: boolean; suspended?: boolean } = {}
+) {
 	const context = new FakeContext();
+	if (options.suspended === true) context.state = 'suspended';
 	const input = new EventTarget();
 	const page = { hidden: options.hidden ?? false, events: new EventTarget() };
 	let contexts = 0;
@@ -51,6 +61,7 @@ function setup(options: { noAudio?: boolean; hidden?: boolean } = {}) {
 		settings: createSoundSettings(() => undefined),
 		createContext: () => {
 			contexts += 1;
+			if (options.throws === true) throw new Error('no audio');
 			return options.noAudio === true ? undefined : context;
 		},
 		input,
@@ -62,6 +73,7 @@ function setup(options: { noAudio?: boolean; hidden?: boolean } = {}) {
 		input,
 		sound,
 		contexts: () => contexts,
+		key: () => input.dispatchEvent(new Event('keydown')),
 		tap: () => input.dispatchEvent(new Event('pointerdown')),
 		setHidden(hidden: boolean) {
 			page.hidden = hidden;
@@ -195,4 +207,104 @@ test('with no Web Audio every call does nothing and nothing throws', () => {
 
 	expect(calls).not.toThrow();
 	expect(s.context.oscillators).toHaveLength(0);
+});
+
+test('a throwing context factory is treated as no Web Audio', () => {
+	const s = setup({ throws: true });
+
+	const calls = () => {
+		s.tap();
+		s.sound.play('goal');
+		s.sound.startMusic();
+		s.sound.setMusic(false);
+		s.sound.setMusic(true);
+		s.sound.stopMusic();
+	};
+
+	expect(calls).not.toThrow();
+	expect(s.context.oscillators).toHaveLength(0);
+});
+
+test('a key press alone unlocks sound', () => {
+	const s = setup();
+	s.key();
+
+	s.sound.play('whistle');
+
+	expect(s.context.running.length).toBeGreaterThan(0);
+});
+
+test('stopMusic stops a playing tune', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+
+	s.sound.stopMusic();
+
+	expect(s.context.running).toHaveLength(0);
+});
+
+test('Music off stays off when the page is shown again', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	s.sound.setMusic(false);
+
+	s.setHidden(true);
+	s.setHidden(false);
+
+	expect(s.context.running).toHaveLength(0);
+});
+
+test('turning Music back on resumes the tune', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	s.sound.setMusic(false);
+
+	s.sound.setMusic(true);
+
+	expect(s.context.running.length).toBeGreaterThan(0);
+});
+
+test('resumes a suspended context at the first input', () => {
+	const s = setup({ suspended: true });
+
+	s.tap();
+
+	expect(s.context.resumes).toBe(1);
+});
+
+test('resumes a suspended context when the page is shown again', () => {
+	const s = setup();
+	s.tap();
+	s.setHidden(true);
+	s.context.state = 'suspended';
+
+	s.setHidden(false);
+
+	expect(s.context.resumes).toBe(1);
+});
+
+test('does not resume a context that is running', () => {
+	const s = setup();
+	s.tap();
+	s.setHidden(true);
+	s.setHidden(false);
+
+	expect(s.context.resumes).toBe(0);
+});
+
+test('a resume that is refused raises no error', async () => {
+	const s = setup({ suspended: true });
+	s.context.rejectResume = true;
+	const errors: unknown[] = [];
+	const catcher = (e: PromiseRejectionEvent) => errors.push(e.reason);
+	globalThis.addEventListener('unhandledrejection', catcher);
+
+	s.tap();
+	await new Promise((resolve) => setTimeout(resolve, 0));
+	globalThis.removeEventListener('unhandledrejection', catcher);
+
+	expect(errors).toHaveLength(0);
 });

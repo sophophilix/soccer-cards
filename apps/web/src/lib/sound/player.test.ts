@@ -1,0 +1,43 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import { getSoundPlayer, makeContext, resetSoundPlayer } from './player.ts';
+
+afterEach(() => {
+	resetSoundPlayer();
+	vi.unstubAllGlobals();
+});
+
+test('importing the player touches no window', () => {
+	vi.stubGlobal('window', undefined);
+	vi.stubGlobal('document', undefined);
+
+	expect(() => {
+		resetSoundPlayer();
+	}).not.toThrow();
+});
+
+test('the player is made on first use and is one instance', () => {
+	const first = getSoundPlayer();
+	const second = getSoundPlayer();
+
+	expect(second).toBe(first);
+});
+
+test('makes a context from the standard AudioContext', () => {
+	class Standard {}
+	vi.stubGlobal('window', { AudioContext: Standard });
+
+	expect(makeContext()).toBeInstanceOf(Standard);
+});
+
+test('falls back to webkitAudioContext', () => {
+	class Webkit {}
+	vi.stubGlobal('window', { webkitAudioContext: Webkit });
+
+	expect(makeContext()).toBeInstanceOf(Webkit);
+});
+
+test('makes no context where there is no Web Audio', () => {
+	vi.stubGlobal('window', {});
+
+	expect(makeContext()).toBeUndefined();
+});
