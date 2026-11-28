@@ -57,7 +57,8 @@ function createVoice(context: ContextLike, level: number) {
 	const bus = context.createGain();
 	bus.gain.setValueAtTime(level, context.currentTime);
 	bus.connect(context.destination);
-	const running = new Set<OscillatorLike>();
+	let running: OscillatorLike[] = [];
+	const forget = (o: OscillatorLike): void => void (running = running.filter((r) => r !== o));
 	const addOscillator = (hz: number, wave: Note['wave'], at: number, end: number, peak: number) => {
 		const oscillator = context.createOscillator();
 		const envelope = context.createGain();
@@ -67,8 +68,8 @@ function createVoice(context: ContextLike, level: number) {
 		envelope.gain.linearRampToValueAtTime(FADE_FLOOR, end);
 		oscillator.connect(envelope);
 		envelope.connect(bus);
-		running.add(oscillator);
-		oscillator.onended = () => void running.delete(oscillator);
+		running.push(oscillator);
+		oscillator.onended = () => void forget(oscillator);
 		oscillator.start(at);
 		oscillator.stop(end);
 		return oscillator;
@@ -82,7 +83,7 @@ function createVoice(context: ContextLike, level: number) {
 			const end = from + durationMs / MS_PER_SECOND;
 			const oscillator = addOscillator(0, 'sine', from, end, FADE_FLOOR);
 			oscillator.onended = () => {
-				running.delete(oscillator);
+				forget(oscillator);
 				onEnd();
 			};
 		},
@@ -91,7 +92,7 @@ function createVoice(context: ContextLike, level: number) {
 				oscillator.onended = null;
 				oscillator.stop(0);
 			}
-			running.clear();
+			running = [];
 			bus.disconnect();
 		}
 	};
