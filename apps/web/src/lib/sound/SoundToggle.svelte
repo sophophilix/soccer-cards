@@ -6,7 +6,8 @@
 	}
 
 	const { sound }: Props = $props();
-	const switchesId = `${$props.id()}-switches`;
+	const uid = $props.id();
+	const switchesId = `${uid}-switches`;
 	let isOpen = $state(false);
 	let button: HTMLButtonElement | undefined;
 	const label = $derived(sound.music || sound.sounds ? 'Sound on' : 'Sound off');

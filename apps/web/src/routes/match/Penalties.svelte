@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { CORNERS } from '@soccer-cards/game';
 	import type { Corner, ShootOut } from '@soccer-cards/game';
-	import type { Sound } from "../../lib/sound/sound.svelte.ts";
+	import type { Sound } from '../../lib/sound/sound.svelte.ts';
 
 	interface Props {
 		readonly shootOut: ShootOut;
@@ -50,8 +50,8 @@
 		const latest = kicks.at(-1);
 		if (latest === undefined || kicks.length <= heard) return;
 		heard = kicks.length;
-		sound.play("kick");
-		if (latest.outcome === "goal") sound.play("goal");
+		sound.play('kick');
+		if (latest.outcome === 'goal') sound.play('goal');
 	});
 
 	$effect(() => () => {
