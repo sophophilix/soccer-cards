@@ -15,6 +15,7 @@ paths:
   - apps/web/src/routes/games/pairs/PairsView.svelte.test.ts
   - apps/web/src/routes/games/pairs/PairsPlay.svelte
   - apps/web/src/routes/games/pairs/PairsPlay.svelte.test.ts
+  - apps/web/tests/pairs.spec.ts
 dependencies:
   - T-0221
 max_changed_lines: 400
@@ -53,6 +54,12 @@ does the other two.
   cards don't match. A finished board plays `goal`.
 - Flipping Music or Sounds never replays a sound or restarts the music
   after the round ends.
+
+- No inline `style` attribute: the site's Content Security Policy blocks
+  it. Position the mute button with a class in the component's stylesheet,
+  as the card match does.
+- `tests/pairs.spec.ts`: the keyboard walk tabs past the mute button, which
+  sits after "Change board", before reaching the first card.
 
 ## Edge cases
 
