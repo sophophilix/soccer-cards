@@ -32,7 +32,8 @@ Respond with one of:
 Every view and game in the approved prototype
 (`prototype/soccer-cards-prototype.html`) is on
 <https://soccercards.dsantmaj.com>. Guess the Club and Pairs were deployed on
-2026-11-28.
+2026-11-28. The 144-player set and the pack country limit were deployed the
+same day.
 
 | Area                  | What a child does                                                       | Notes                                    |
 | --------------------- | ----------------------------------------------------------------------- | ---------------------------------------- |
@@ -44,13 +45,14 @@ Every view and game in the approved prototype
 | Games: Connections    | Names a club two players both played for                                |                                          |
 | Games: Guess the Club | Picks the club hidden in a player's career                              | 1 coin per right answer, 2 for finishing |
 | Guide                 | Reads how the game works                                                |                                          |
-| Player data           | 64 players with licensed photos and credits                             | Static API, `data/api/v1/`               |
+| Player data           | 144 players with licensed photos and credits                            | Static API, `data/api/v1/`               |
+| Pack mix              | Opens packs with at most 3 cards from one country (15 in a jumbo)       | T-0208, T-0209                           |
 
 ### Fixes in progress (prototype parity)
 
-- Games menu text alignment (T-0201, merged, not yet deployed).
-- Guess the Club revealed row contrast in dark mode (T-0202).
-- An accessibility scan for every game screen (T-0197).
+- Done and deployed on 2026-11-28: Games menu text alignment (T-0201),
+  Guess the Club revealed row contrast in dark mode (T-0202), and an
+  accessibility scan for every game screen (T-0197).
 - A screen-by-screen comparison with the prototype. Known items:
   - The prototype's goalkeeper card back shows clean sheets and caps. The
     site shows goals, and the data has no clean sheets or caps yet.
@@ -151,8 +153,46 @@ Decided by the tech lead on 2026-11-28: any N players from the club or
 league complete a squad, and the challenge stays open all year, with no
 deadline. Questions 2 and 4 go into the decision record.
 
-P2 and P3 change the match rules, so each needs a decision record (ADR 0009
-D1 item 4). The lead drafts it after your answers.
+P2 and P3 change the match rules, so they need a decision record (ADR 0009
+D1 item 4). ADR 0013 (pull request #351) proposes the rest of both and waits
+for the tech lead.
+
+### P4. A live match the child plays
+
+The tech lead said on 2026-11-28 that the match "is not that interactive"
+and asked for a game where a child can "make passes, kick a goal, and be
+able to manoeuvre the players".
+
+Decided by the tech lead on 2026-11-28:
+
+- A live five-a-side match seen from above, against a computer team. The
+  child moves one player, passes, shoots, tackles and switches player.
+- It sits beside the current match, which stays as it is.
+- A match lasts 2 minutes, in two halves of 1 minute.
+
+ADR 0014 (pull request #357) proposes the rest: controls, how card ratings
+shape each player, the computer team, a penalty shoot-out for a draw, pay,
+and a Slow speed for accessibility. It waits for the tech lead. The screen
+is drawn in the prototype before it is built.
+
+### P5. Music, sound and commentary
+
+Children asked for background music "like how they have in FIFA", and for
+commentary.
+
+Decided by the tech lead on 2026-11-28:
+
+- Music and crowd sounds play during matches and games only. Menus, packs,
+  cards and the guide stay quiet.
+- Sound starts on the child's first tap, with a mute button always visible
+  and remembered on the device.
+- Commentary is recorded lines such as "GOAL!" and "What a save!", plus
+  crowd and whistle. Player names appear in on-screen text only.
+
+ADR 0015 (pull request #358) proposes the rest: licensed sources with
+credits, the list of lines, a 2 MB size limit and accessibility. It waits
+for the tech lead. Licensed chart music, as in commercial games, is not
+possible.
 
 ## Review history
 
@@ -160,3 +200,4 @@ D1 item 4). The lead drafts it after your answers.
 | -------------------- | -------- | --------------------------------------------------------------------------------- |
 | 2026-11-28T05:10:40Z | Drafted  | Initial version, from the prototype, ADRs 0008 to 0010, and the tech lead's note. |
 | 2026-11-28T06:22:35Z | Answered | The tech lead answered P1, P2 question 1 and P3 question 1. Briefs T-0203 to T-0209 added. |
+| 2026-11-28T20:45:00Z | Added    | P4 live match and P5 music, sound and commentary, from the tech lead's answers. Built list updated after the deploy. |
