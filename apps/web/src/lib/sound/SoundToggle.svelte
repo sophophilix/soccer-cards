@@ -68,7 +68,7 @@
 	}
 	.switches {
 		position: absolute;
-		inset-inline-end: 0;
+		inset-inline-start: 0;
 		z-index: 10;
 		display: grid;
 		gap: 0.5rem;
