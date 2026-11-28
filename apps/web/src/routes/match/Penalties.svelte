@@ -1,5 +1,6 @@
 <!-- The penalty shoot-out panel: the score, whose kick it is, and a button for each corner. -->
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { CORNERS } from '@soccer-cards/game';
 	import type { Corner, ShootOut } from '@soccer-cards/game';
 	import type { Sound } from '../../lib/sound/sound.svelte.ts';
@@ -39,7 +40,7 @@
 	}
 
 	// The shoot-out has its own noises, so the tune stops.
-	$effect(() => {
+	onMount(() => {
 		sound.stopMusic();
 	});
 
