@@ -2,9 +2,6 @@ import type { SoundSettings } from './settings.svelte.ts';
 import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNE } from './tones.ts';
 import type { Note, SoundName } from './tones.ts';
 
-// The one place that knows when sound may play. Screens ask; this decides. The audio context is
-// made only after the player's first tap or key press, as browsers require and ADR 0015 D2 says.
-
 const MS_PER_SECOND = 1000;
 const FADE_FLOOR = 0.0001;
 
@@ -18,7 +15,6 @@ export interface OscillatorLike {
 	start(when: number): void;
 	stop(when: number): void;
 }
-/** The part of a gain node the module uses. */
 interface GainLike {
 	readonly gain: {
 		setValueAtTime(value: number, time: number): unknown;
@@ -27,7 +23,6 @@ interface GainLike {
 	connect(destination: object): unknown;
 	disconnect(): unknown;
 }
-/** The part of an audio context the module uses. The browser's own context fits it. */
 export interface ContextLike {
 	readonly currentTime: number;
 	readonly destination: object;
@@ -49,7 +44,6 @@ export interface SoundDeps {
 export interface Sound {
 	readonly music: boolean;
 	readonly sounds: boolean;
-	/** Starts waiting for the first input. Safe to call again. */
 	readonly listen: () => void;
 	readonly setMusic: (on: boolean) => void;
 	readonly setSounds: (on: boolean) => void;
@@ -63,10 +57,7 @@ function createVoice(context: ContextLike, level: number) {
 	const bus = context.createGain();
 	bus.gain.setValueAtTime(level, context.currentTime);
 	bus.connect(context.destination);
-	let running: OscillatorLike[] = [];
-	const forget = (oscillator: OscillatorLike): void => {
-		running = running.filter((other) => other !== oscillator);
-	};
+	const running = new Set<OscillatorLike>();
 	const addOscillator = (hz: number, wave: Note['wave'], at: number, end: number, peak: number) => {
 		const oscillator = context.createOscillator();
 		const envelope = context.createGain();
@@ -76,39 +67,31 @@ function createVoice(context: ContextLike, level: number) {
 		envelope.gain.linearRampToValueAtTime(FADE_FLOOR, end);
 		oscillator.connect(envelope);
 		envelope.connect(bus);
-		running.push(oscillator);
-		oscillator.onended = () => {
-			forget(oscillator);
-		};
+		running.add(oscillator);
+		oscillator.onended = () => void running.delete(oscillator);
 		oscillator.start(at);
 		oscillator.stop(end);
 		return oscillator;
 	};
 	return {
-		/** Starts a note. */
 		note(n: Note, from: number): void {
 			const at = from + n.atMs / MS_PER_SECOND;
 			addOscillator(n.hz, n.wave, at, at + n.durationMs / MS_PER_SECOND, n.level);
 		},
-		/** Starts a silent oscillator that ends with the bar, to say when to play the next. */
 		clock(from: number, durationMs: number, onEnd: () => void): void {
 			const end = from + durationMs / MS_PER_SECOND;
 			const oscillator = addOscillator(0, 'sine', from, end, FADE_FLOOR);
 			oscillator.onended = () => {
-				forget(oscillator);
+				running.delete(oscillator);
 				onEnd();
 			};
 		},
 		stop(): void {
 			for (const oscillator of running) {
 				oscillator.onended = null;
-				try {
-					oscillator.stop(0);
-				} catch {
-					// An oscillator that already ended can't be stopped again.
-				}
+				oscillator.stop(0);
 			}
-			running = [];
+			running.clear();
 			bus.disconnect();
 		}
 	};

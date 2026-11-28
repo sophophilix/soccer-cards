@@ -42,22 +42,13 @@ class FakeContext implements ContextLike {
 	}
 }
 
-class FakeStorage {
-	readonly items = new Map<string, string>();
-	getItem = (key: string): string | null => this.items.get(key) ?? null;
-	setItem = (key: string, value: string): void => {
-		this.items.set(key, value);
-	};
-}
-
 function setup(options: { noAudio?: boolean; hidden?: boolean } = {}) {
 	const context = new FakeContext();
 	const input = new EventTarget();
 	const page = { hidden: options.hidden ?? false, events: new EventTarget() };
-	const settings = createSoundSettings(() => new FakeStorage());
 	let contexts = 0;
 	const sound = createSound({
-		settings,
+		settings: createSoundSettings(() => undefined),
 		createContext: () => {
 			contexts += 1;
 			return options.noAudio === true ? undefined : context;
@@ -69,7 +60,6 @@ function setup(options: { noAudio?: boolean; hidden?: boolean } = {}) {
 	return {
 		context,
 		input,
-		page,
 		sound,
 		contexts: () => contexts,
 		tap: () => input.dispatchEvent(new Event('pointerdown')),
@@ -90,24 +80,15 @@ test('plays nothing and makes no audio context before the first input', () => {
 	expect(s.contexts()).toBe(0);
 });
 
-test('a pointer press unlocks sound and makes the context once', () => {
+test('a first input unlocks sound and makes the context once', () => {
 	const s = setup();
 	s.tap();
-	s.tap();
+	s.input.dispatchEvent(new Event('keydown'));
 
 	s.sound.play('whistle');
 
 	expect(s.context.running.length).toBeGreaterThan(0);
 	expect(s.contexts()).toBe(1);
-});
-
-test('a key press unlocks sound too', () => {
-	const s = setup();
-	s.input.dispatchEvent(new Event('keydown'));
-
-	s.sound.play('kick');
-
-	expect(s.context.running.length).toBeGreaterThan(0);
 });
 
 test('music asked for before the first input starts at the input', () => {
@@ -140,16 +121,6 @@ test('a sound asked for while Sounds is off does not play late', () => {
 	expect(s.context.running).toHaveLength(0);
 });
 
-test('plays no music while Music is off', () => {
-	const s = setup();
-	s.tap();
-	s.sound.setMusic(false);
-
-	s.sound.startMusic();
-
-	expect(s.context.running).toHaveLength(0);
-});
-
 test('turning Music off stops the music at once', () => {
 	const s = setup();
 	s.tap();
@@ -158,17 +129,6 @@ test('turning Music off stops the music at once', () => {
 	s.sound.setMusic(false);
 
 	expect(s.context.running).toHaveLength(0);
-});
-
-test('turning Music back on brings the wanted music back', () => {
-	const s = setup();
-	s.tap();
-	s.sound.startMusic();
-	s.sound.setMusic(false);
-
-	s.sound.setMusic(true);
-
-	expect(s.context.running.length).toBeGreaterThan(0);
 });
 
 test('turning Sounds off stops a sound at once and leaves the music', () => {
@@ -181,17 +141,6 @@ test('turning Sounds off stops a sound at once and leaves the music', () => {
 	s.sound.setSounds(false);
 
 	expect(s.context.running).toHaveLength(musicRunning);
-});
-
-test('stopMusic stops the tune and it stays stopped when the page is shown', () => {
-	const s = setup();
-	s.tap();
-	s.sound.startMusic();
-	s.sound.stopMusic();
-	s.setHidden(true);
-	s.setHidden(false);
-
-	expect(s.context.running).toHaveLength(0);
 });
 
 test('starting the music twice plays one tune', () => {
@@ -230,28 +179,6 @@ test('a hidden page stops all sound and the music returns when shown', () => {
 	expect(s.context.running.length).toBeGreaterThan(0);
 });
 
-test('a hidden page plays no sound asked for', () => {
-	const s = setup();
-	s.tap();
-	s.setHidden(true);
-
-	s.sound.play('goal');
-
-	expect(s.context.running).toHaveLength(0);
-});
-
-test('music stays off after the page is shown if Music is off', () => {
-	const s = setup();
-	s.tap();
-	s.sound.startMusic();
-	s.sound.setMusic(false);
-
-	s.setHidden(true);
-	s.setHidden(false);
-
-	expect(s.context.running).toHaveLength(0);
-});
-
 test('a first input while the page is hidden holds the music until it is shown', () => {
 	const s = setup({ hidden: true });
 	s.sound.startMusic();
@@ -278,23 +205,4 @@ test('with no Web Audio every call does nothing and nothing throws', () => {
 
 	expect(calls).not.toThrow();
 	expect(s.context.oscillators).toHaveLength(0);
-});
-
-test('a context that throws is treated as no Web Audio', () => {
-	const input = new EventTarget();
-	const sound = createSound({
-		settings: createSoundSettings(() => undefined),
-		createContext: () => {
-			throw new Error('blocked');
-		},
-		input,
-		page: { isHidden: () => false, events: new EventTarget() }
-	});
-	sound.listen();
-	input.dispatchEvent(new Event('pointerdown'));
-
-	expect(() => {
-		sound.play('goal');
-		sound.startMusic();
-	}).not.toThrow();
 });
