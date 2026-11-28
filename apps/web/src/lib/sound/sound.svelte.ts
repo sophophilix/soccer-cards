@@ -26,6 +26,8 @@ interface GainLike {
 export interface ContextLike {
 	readonly currentTime: number;
 	readonly destination: object;
+	readonly state: string;
+	resume(): Promise<void>;
 	createOscillator(): OscillatorLike;
 	createGain(): GainLike;
 }
@@ -140,6 +142,12 @@ export function createSound(deps: SoundDeps): Sound {
 		playBar(tune, context.currentTime);
 	};
 
+	// Safari may leave a new context suspended. A refused resume is ignored: sound just stays off.
+	const wake = (): void => {
+		if (context?.state !== 'suspended') return;
+		context.resume().catch(() => undefined);
+	};
+
 	const unlock = (): void => {
 		deps.input.removeEventListener('pointerdown', unlock);
 		deps.input.removeEventListener('keydown', unlock);
@@ -148,6 +156,7 @@ export function createSound(deps: SoundDeps): Sound {
 		} catch {
 			context = undefined;
 		}
+		wake();
 		beginMusic();
 	};
 
@@ -156,6 +165,7 @@ export function createSound(deps: SoundDeps): Sound {
 			stopTune();
 			stopEffects();
 		} else {
+			wake();
 			beginMusic();
 		}
 	};
