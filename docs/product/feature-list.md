@@ -194,6 +194,35 @@ credits, the list of lines, a 2 MB size limit and accessibility. It waits
 for the tech lead. Licensed chart music, as in commercial games, is not
 possible.
 
+### P6. Buy several packs, and sell duplicate cards
+
+Another child asked, on 2026-11-28, to "buy multiple packs" at once, and to
+"sell cards in case of dupes".
+
+What the site does today:
+
+- A child buys one pack and opens it before buying the next. The saved
+  state holds one unopened pack at most.
+- A duplicate can be traded for a different card of the same tier. It can't
+  be sold for coins.
+
+Questions for the tech lead:
+
+1. Buying several packs: a "Buy 3" button that opens them one after
+   another, or a stack of unopened packs the child opens when they like?
+   How many at most?
+2. Selling: what does a duplicate sell for? The price must keep a bought
+   pack worth less when sold than it cost, or a child could buy and sell
+   packs for ever and never play. A standard pack is 10 cards for 5 coins,
+   and a jumbo is 50 cards for 20, so 0.4 coins a card. The lead suggests:
+   10 Base duplicates for 1 coin, 3 Rare for 1, a Legend for 1 and an Icon
+   for 3. A jumbo of duplicates then sells for about 9 coins.
+3. Can a child sell the last copy of a card, or only a duplicate? The lead
+   suggests duplicates only, and never a favourite (as trading does).
+
+Selling and buying in bulk change the economy table, so they need a
+decision record after the answers (ADR 0010 D1).
+
 ## Review history
 
 | Reviewed at          | Decision | Notes                                                                             |
@@ -201,3 +230,4 @@ possible.
 | 2026-11-28T05:10:40Z | Drafted  | Initial version, from the prototype, ADRs 0008 to 0010, and the tech lead's note. |
 | 2026-11-28T06:22:35Z | Answered | The tech lead answered P1, P2 question 1 and P3 question 1. Briefs T-0203 to T-0209 added. |
 | 2026-11-28T20:45:00Z | Added    | P4 live match and P5 music, sound and commentary, from the tech lead's answers. Built list updated after the deploy. |
+| 2026-11-28T20:55:00Z | Added    | P6 buying several packs and selling duplicates, from a child's request passed on by the tech lead. |
