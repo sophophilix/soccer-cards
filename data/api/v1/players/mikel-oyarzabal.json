@@ -13,13 +13,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21195147&oldid=2566971850",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21195147&oldid=2575780928",
         "value": 357
       },
       "club": "clubs/real-sociedad",
       "goalCount": {
         "retrieveDate": "2026-10-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21195147&oldid=2566971850",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21195147&oldid=2575780928",
         "value": 100
       },
       "startYear": 2015
@@ -31,7 +31,7 @@
   "nationalTeamCode": "ESP",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-06",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21195147&oldid=2566971850",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21195147&oldid=2575780928",
     "value": 31
   },
   "outfieldRatings": {
@@ -62,5 +62,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T08:03:04Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

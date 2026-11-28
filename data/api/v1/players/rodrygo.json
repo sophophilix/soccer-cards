@@ -2,15 +2,15 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-17",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2570856385",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2575863819",
         "value": 41
       },
       "club": "clubs/santos-f-c",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-11-17",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2570856385",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2575863819",
         "value": 9
       },
       "startYear": 2017
@@ -18,13 +18,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-03-03",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2570856385",
-        "value": 191
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2575863819",
+        "value": 67
       },
       "club": "clubs/real-madrid-club-de-futbol",
       "goalCount": {
         "retrieveDate": "2026-03-03",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2570856385",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2575863819",
         "value": 33
       },
       "startYear": 2019
@@ -33,7 +33,7 @@
   "club": "clubs/real-madrid-club-de-futbol",
   "clubGoalCount": {
     "retrieveDate": "2026-03-03",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2570856385",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2575863819",
     "value": 42
   },
   "displayName": "Rodrygo",
@@ -41,7 +41,7 @@
   "nationalTeamCode": "BRA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2025-11-18",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2570856385",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q42728914&oldid=2575863819",
     "value": 9
   },
   "outfieldRatings": {
@@ -50,7 +50,7 @@
     "pace": 75,
     "passing": 75,
     "physical": 75,
-    "shooting": 83
+    "shooting": 85
   },
   "photo": {
     "attribution": {
@@ -64,7 +64,7 @@
     "widthPx": 480
   },
   "playStats": {
-    "attack": 81,
+    "attack": 82,
     "control": 79,
     "defence": 70,
     "overall": 80
@@ -72,5 +72,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T08:03:04Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

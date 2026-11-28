@@ -2,45 +2,45 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-25",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2574795599",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2575794031",
         "value": 90
       },
       "club": "clubs/club-brugge-k-v",
       "endYear": 2022,
       "goalCount": {
-        "retrieveDate": "2026-11-25",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2574795599",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2575794031",
         "value": 19
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-25",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2574795599",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2575794031",
         "value": 32
       },
       "club": "clubs/ac-milan",
       "endYear": 2024,
       "goalCount": {
-        "retrieveDate": "2026-11-25",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2574795599",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2575794031",
         "value": 0
       },
       "startYear": 2022
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-25",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2574795599",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2575794031",
         "value": 35
       },
       "club": "clubs/atalanta-bc",
       "endYear": 2024,
       "goalCount": {
-        "retrieveDate": "2026-11-25",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2574795599",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2575794031",
         "value": 10
       },
       "startYear": 2023
@@ -48,13 +48,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-12",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2574795599",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2575794031",
         "value": 73
       },
       "club": "clubs/atalanta-bc",
       "goalCount": {
         "retrieveDate": "2026-10-12",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2574795599",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2575794031",
         "value": 10
       },
       "startYear": 2024
@@ -63,7 +63,7 @@
   "club": "clubs/atalanta-bc",
   "clubGoalCount": {
     "retrieveDate": "2026-10-12",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2574795599",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2575794031",
     "value": 39
   },
   "displayName": "Charles De Ketelaere",
@@ -71,7 +71,7 @@
   "nationalTeamCode": "BEL",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-06",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2574795599",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q68607008&oldid=2575794031",
     "value": 9
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T11:42:50Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

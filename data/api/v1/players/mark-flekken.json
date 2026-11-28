@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "value": 15
+      },
+      "club": "clubs/alemannia-aachen",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-10-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "value": 0
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "value": 25
+      },
+      "club": "clubs/spvgg-greuther-furth",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-10-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "value": 0
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "value": 68
+      },
+      "club": "clubs/msv-duisburg",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-10-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "value": 1
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "value": 80
+      },
+      "club": "clubs/sc-freiburg",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-10-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "value": 0
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "value": 67
+      },
+      "club": "clubs/brentford-f-c",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-10-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "value": 0
+      },
+      "startYear": 2023
+    },
+    {
+      "club": "clubs/bayer-04-leverkusen",
+      "startYear": 2025
+    }
+  ],
+  "club": "clubs/bayer-04-leverkusen",
+  "displayName": "Mark Flekken",
+  "goalkeeperRatings": {
+    "diving": 75,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 75,
+    "reflexes": 85,
+    "speed": 75
+  },
+  "name": "players/mark-flekken",
+  "nationalTeamCode": "NED",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-18",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+    "value": 0
+  },
+  "photo": {
+    "attribution": {
+      "author": "Northside",
+      "licenseCode": "CC-BY-SA-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Flekken,_Mark_Greuther_F%C3%BCrth_15-16_WP_(cropped).jpg"
+    },
+    "heightPx": 636,
+    "mimeType": "image/webp",
+    "uri": "photos/mark-flekken.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 78,
+    "overall": 77
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

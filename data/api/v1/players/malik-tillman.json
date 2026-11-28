@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+        "value": 4
+      },
+      "club": "clubs/fc-bayern-munich",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+        "value": 0
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+        "value": 28
+      },
+      "club": "clubs/rangers-f-c",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+        "value": 10
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+        "value": 28
+      },
+      "club": "clubs/psv-eindhoven",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+        "value": 9
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+        "value": 26
+      },
+      "club": "clubs/psv-eindhoven",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+        "value": 12
+      },
+      "startYear": 2024
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+        "value": 33
+      },
+      "club": "clubs/bayer-04-leverkusen",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+        "value": 6
+      },
+      "startYear": 2025
+    }
+  ],
+  "club": "clubs/bayer-04-leverkusen",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+    "value": 37
+  },
+  "displayName": "Malik Tillman",
+  "name": "players/malik-tillman",
+  "nationalTeamCode": "USA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-06",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96391665&oldid=2575844663",
+    "value": 7
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 85,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Malik_Tillman_Australia_v_USA_19_June_2026-143_(cropped).jpg"
+    },
+    "heightPx": 676,
+    "mimeType": "image/webp",
+    "uri": "photos/malik-tillman.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 77,
+    "control": 79,
+    "defence": 70,
+    "overall": 77
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

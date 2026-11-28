@@ -1,0 +1,166 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 1
+      },
+      "club": "clubs/villarreal-cf",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 5
+      },
+      "club": "clubs/manchester-city-f-c",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 51
+      },
+      "club": "clubs/girona-fc",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 3
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 23
+      },
+      "club": "clubs/royal-excel-mouscron",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 5
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 7
+      },
+      "club": "clubs/fc-dinamo-bucharest",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 0
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 11
+      },
+      "club": "clubs/sd-eibar",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 0
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 98
+      },
+      "club": "clubs/girona-fc",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 4
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 61
+      },
+      "club": "clubs/bayer-04-leverkusen",
+      "goalCount": {
+        "retrieveDate": "2026-05-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+        "value": 6
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/bayer-04-leverkusen",
+  "clubGoalCount": {
+    "retrieveDate": "2026-05-16",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+    "value": 18
+  },
+  "displayName": "Aleix García",
+  "name": "players/aleix-garcia",
+  "nationalTeamCode": "ESP",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2025-11-18",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19968626&oldid=2562668763",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Tam Tam from Shizuoka, JAPAN",
+      "licenseCode": "CC-BY-SA-2.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Aleix_Garcia_Serrano_SBS_Cup_2015_(cropped).jpg"
+    },
+    "heightPx": 656,
+    "mimeType": "image/webp",
+    "uri": "photos/aleix-garcia.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 79,
+    "defence": 76,
+    "overall": 79
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

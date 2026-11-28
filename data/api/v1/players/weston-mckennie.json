@@ -2,30 +2,30 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-07",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2565986888",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2575844746",
         "value": 75
       },
       "club": "clubs/schalke-04",
       "endYear": 2021,
       "goalCount": {
-        "retrieveDate": "2026-11-07",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2565986888",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2575844746",
         "value": 4
       },
       "startYear": 2017
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-07",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2565986888",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2575844746",
         "value": 21
       },
       "club": "clubs/juventus-fc",
       "endYear": 2021,
       "goalCount": {
-        "retrieveDate": "2026-11-07",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2565986888",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2575844746",
         "value": 4
       },
       "startYear": 2020
@@ -33,28 +33,28 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2565986888",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2575844746",
         "value": 154
       },
       "club": "clubs/juventus-fc",
       "goalCount": {
         "retrieveDate": "2026-10-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2565986888",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2575844746",
         "value": 12
       },
       "startYear": 2021
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-07",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2565986888",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2575844746",
         "value": 19
       },
       "club": "clubs/leeds-united-f-c",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-11-07",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2565986888",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2575844746",
         "value": 0
       },
       "startYear": 2023
@@ -63,7 +63,7 @@
   "club": "clubs/juventus-fc",
   "clubGoalCount": {
     "retrieveDate": "2026-10-11",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2565986888",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2575844746",
     "value": 20
   },
   "displayName": "Weston McKennie",
@@ -71,7 +71,7 @@
   "nationalTeamCode": "USA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-07-06",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2565986888",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29998966&oldid=2575844746",
     "value": 12
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T20:42:38Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

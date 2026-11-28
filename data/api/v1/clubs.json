@@ -26,6 +26,11 @@
       "updateTime": "2026-11-28T11:42:50Z"
     },
     {
+      "displayName": "AC Sparta Prague",
+      "name": "clubs/ac-sparta-prague",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "ACF Brescia Calcio Femminile",
       "name": "clubs/acf-brescia-calcio-femminile",
       "updateTime": "2026-11-28T11:42:50Z"
@@ -61,9 +66,19 @@
       "updateTime": "2026-11-28T11:42:50Z"
     },
     {
+      "displayName": "AFC Bournemouth",
+      "name": "clubs/afc-bournemouth",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "AGSM Verona Calcio Femminile",
       "name": "clubs/agsm-verona-calcio-femminile",
       "updateTime": "2026-11-28T11:42:50Z"
+    },
+    {
+      "displayName": "AJ Auxerre",
+      "name": "clubs/aj-auxerre",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Al-Gharafa SC",
@@ -91,6 +106,11 @@
       "updateTime": "2026-11-21T03:57:58Z"
     },
     {
+      "displayName": "Alemannia Aachen",
+      "name": "clubs/alemannia-aachen",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Alfreton Town F.C.",
       "name": "clubs/alfreton-town-f-c",
       "updateTime": "2026-11-22T17:33:08Z"
@@ -99,6 +119,11 @@
       "displayName": "América de Cali",
       "name": "clubs/america-de-cali",
       "updateTime": "2026-11-28T08:03:04Z"
+    },
+    {
+      "displayName": "Amiens SC",
+      "name": "clubs/amiens-sc",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Angers SCO",
@@ -119,6 +144,16 @@
       "displayName": "Argentinos Juniors",
       "name": "clubs/argentinos-juniors",
       "updateTime": "2026-11-28T06:44:11Z"
+    },
+    {
+      "displayName": "Arminia Bielefeld",
+      "name": "clubs/arminia-bielefeld",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
+      "displayName": "Arna-Bjørnar",
+      "name": "clubs/arna-bjornar",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Ars et Labor Ferrara Calcio",
@@ -221,6 +256,11 @@
       "updateTime": "2026-11-28T06:44:11Z"
     },
     {
+      "displayName": "Beijing Guoan F.C.",
+      "name": "clubs/beijing-guoan-f-c",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Beijing Jingtan",
       "name": "clubs/beijing-jingtan",
       "updateTime": "2026-11-28T11:42:50Z"
@@ -244,6 +284,11 @@
       "displayName": "Boca Juniors",
       "name": "clubs/boca-juniors",
       "updateTime": "2026-11-28T06:44:11Z"
+    },
+    {
+      "displayName": "Bohemians 1905",
+      "name": "clubs/bohemians-1905",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Bologna F.C. 1909",
@@ -481,6 +526,11 @@
       "updateTime": "2026-11-22T17:33:08Z"
     },
     {
+      "displayName": "Deportivo Alavés",
+      "name": "clubs/deportivo-alaves",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Deportivo Cali",
       "name": "clubs/deportivo-cali",
       "updateTime": "2026-11-28T08:03:04Z"
@@ -496,14 +546,29 @@
       "updateTime": "2026-11-22T17:33:08Z"
     },
     {
+      "displayName": "Djurgårdens IF Dam",
+      "name": "clubs/djurgardens-if-dam",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Dundee United F.C.",
       "name": "clubs/dundee-united-f-c",
       "updateTime": "2026-11-22T17:33:08Z"
     },
     {
-      "displayName": "Eintracht Frankfurt",
+      "displayName": "Dynamo Dresden",
+      "name": "clubs/dynamo-dresden",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
+      "displayName": "Eintracht Frankfurt Women",
       "name": "clubs/eintracht-frankfurt",
-      "updateTime": "2026-11-28T11:42:50Z"
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
+      "displayName": "Eintracht Frankfurt",
+      "name": "clubs/eintracht-frankfurt-2",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Emirates Club",
@@ -556,6 +621,11 @@
       "updateTime": "2026-11-28T06:44:11Z"
     },
     {
+      "displayName": "FC Augsburg",
+      "name": "clubs/fc-augsburg",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "FC Barcelona",
       "name": "clubs/fc-barcelona",
       "updateTime": "2026-11-21T03:57:58Z"
@@ -571,6 +641,11 @@
       "updateTime": "2026-11-22T17:33:08Z"
     },
     {
+      "displayName": "FC Basel 1893 Frauen",
+      "name": "clubs/fc-basel-1893-frauen",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "FC Bayern Munich",
       "name": "clubs/fc-bayern-munich",
       "updateTime": "2026-11-21T22:00:18Z"
@@ -579,6 +654,11 @@
       "displayName": "FC Bayern Munich Women",
       "name": "clubs/fc-bayern-munich-women",
       "updateTime": "2026-11-22T17:33:08Z"
+    },
+    {
+      "displayName": "FC Dinamo Bucharest",
+      "name": "clubs/fc-dinamo-bucharest",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "FC Dinamo Tbilisi",
@@ -601,6 +681,16 @@
       "updateTime": "2026-11-22T17:33:08Z"
     },
     {
+      "displayName": "1. FC Kaiserslautern",
+      "name": "clubs/fc-kaiserslautern",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
+      "displayName": "1. FC Köln",
+      "name": "clubs/fc-koln",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "FC Liefering",
       "name": "clubs/fc-liefering",
       "updateTime": "2026-11-28T06:44:11Z"
@@ -621,6 +711,11 @@
       "updateTime": "2026-11-21T22:00:18Z"
     },
     {
+      "displayName": "FC Machida Zelvia",
+      "name": "clubs/fc-machida-zelvia",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "FC Metz",
       "name": "clubs/fc-metz",
       "updateTime": "2026-11-28T06:44:11Z"
@@ -639,6 +734,11 @@
       "displayName": "FC Nordsjælland",
       "name": "clubs/fc-nordsjaelland",
       "updateTime": "2026-11-28T11:42:50Z"
+    },
+    {
+      "displayName": "1. FC Nürnberg",
+      "name": "clubs/fc-nurnberg",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "FC Red Bull Salzburg",
@@ -666,6 +766,11 @@
       "updateTime": "2026-11-28T11:42:50Z"
     },
     {
+      "displayName": "FC St. Gallen",
+      "name": "clubs/fc-st-gallen",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "FC St. Pauli",
       "name": "clubs/fc-st-pauli",
       "updateTime": "2026-11-22T17:33:08Z"
@@ -676,6 +781,11 @@
       "updateTime": "2026-11-28T08:03:04Z"
     },
     {
+      "displayName": "1. FC Union Berlin",
+      "name": "clubs/fc-union-berlin",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "FC Winterthur",
       "name": "clubs/fc-winterthur",
       "updateTime": "2026-11-28T11:42:50Z"
@@ -684,6 +794,11 @@
       "displayName": "Fenerbahçe Istanbul",
       "name": "clubs/fenerbahce-istanbul",
       "updateTime": "2026-11-28T08:08:39Z"
+    },
+    {
+      "displayName": "Ferencvárosi TC",
+      "name": "clubs/ferencvarosi-tc",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Feyenoord Rotterdam",
@@ -716,6 +831,11 @@
       "updateTime": "2026-11-22T17:33:08Z"
     },
     {
+      "displayName": "Fortuna Düsseldorf",
+      "name": "clubs/fortuna-dusseldorf",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Frankston Pines",
       "name": "clubs/frankston-pines",
       "updateTime": "2026-11-22T17:33:08Z"
@@ -726,6 +846,11 @@
       "updateTime": "2026-11-22T17:33:08Z"
     },
     {
+      "displayName": "1. FSV Mainz 05",
+      "name": "clubs/fsv-mainz-05",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Fulham F.C.",
       "name": "clubs/fulham-f-c",
       "updateTime": "2026-11-28T06:44:11Z"
@@ -734,6 +859,11 @@
       "displayName": "Galatasaray S.K.",
       "name": "clubs/galatasaray-s-k",
       "updateTime": "2026-11-22T17:33:08Z"
+    },
+    {
+      "displayName": "Gamba Osaka",
+      "name": "clubs/gamba-osaka",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Gamla Upsala SK",
@@ -796,9 +926,19 @@
       "updateTime": "2026-11-28T08:03:04Z"
     },
     {
+      "displayName": "Gyeongju Korea Hydro and Nuclear Power FC",
+      "name": "clubs/gyeongju-korea-hydro-and-nuclear-power-fc",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Hamburger SV",
       "name": "clubs/hamburger-sv",
       "updateTime": "2026-11-22T17:33:08Z"
+    },
+    {
+      "displayName": "Hammarby IF DFF",
+      "name": "clubs/hammarby-if-dff",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "HB Køge",
@@ -829,6 +969,11 @@
       "displayName": "HNK Gorica",
       "name": "clubs/hnk-gorica",
       "updateTime": "2026-11-28T08:03:04Z"
+    },
+    {
+      "displayName": "HNK Rijeka",
+      "name": "clubs/hnk-rijeka",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Hokkaido Consadole Sapporo",
@@ -881,6 +1026,11 @@
       "updateTime": "2026-11-28T06:44:11Z"
     },
     {
+      "displayName": "IL Hødd",
+      "name": "clubs/il-hodd",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Independiente del Valle",
       "name": "clubs/independiente-del-valle",
       "updateTime": "2026-11-28T06:44:11Z"
@@ -914,6 +1064,11 @@
       "displayName": "JEF United Chiba Ladies",
       "name": "clubs/jef-united-chiba-ladies",
       "updateTime": "2026-11-28T11:42:50Z"
+    },
+    {
+      "displayName": "Jeonbuk Hyundai Motors FC",
+      "name": "clubs/jeonbuk-hyundai-motors-fc",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Jitex Mölndal BK",
@@ -964,6 +1119,16 @@
       "displayName": "Karlsruher SC",
       "name": "clubs/karlsruher-sc",
       "updateTime": "2026-11-28T11:42:50Z"
+    },
+    {
+      "displayName": "Kashima Antlers",
+      "name": "clubs/kashima-antlers",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
+      "displayName": "Kaupanger IL",
+      "name": "clubs/kaupanger-il",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Kilmarnock F.C.",
@@ -1031,6 +1196,11 @@
       "updateTime": "2026-11-21T22:00:18Z"
     },
     {
+      "displayName": "Leixões S.C.",
+      "name": "clubs/leixoes-s-c",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Levante UD",
       "name": "clubs/levante-ud",
       "updateTime": "2026-11-21T22:00:18Z"
@@ -1044,6 +1214,11 @@
       "displayName": "Leyton Orient F.C.",
       "name": "clubs/leyton-orient-f-c",
       "updateTime": "2026-11-22T17:33:08Z"
+    },
+    {
+      "displayName": "Lierse S.K.",
+      "name": "clubs/lierse-s-k",
+      "updateTime": "2026-11-28T21:50:00Z"
     },
     {
       "displayName": "Lille OSC",
@@ -1141,9 +1316,29 @@
       "updateTime": "2026-11-28T06:44:11Z"
     },
     {
+      "displayName": "Montpellier Hérault Sport Club",
+      "name": "clubs/montpellier-herault-sport-club",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
+      "displayName": "MSV Duisburg",
+      "name": "clubs/msv-duisburg",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
+      "displayName": "MSV Duisburg Women",
+      "name": "clubs/msv-duisburg-women",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "N.K. Zagreb",
       "name": "clubs/n-k-zagreb",
       "updateTime": "2026-11-28T08:08:39Z"
+    },
+    {
+      "displayName": "Napoli Women",
+      "name": "clubs/napoli-women",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "New York City FC",
@@ -1221,6 +1416,11 @@
       "updateTime": "2026-11-28T06:44:11Z"
     },
     {
+      "displayName": "Odense Q",
+      "name": "clubs/odense-q",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "OGC Nice",
       "name": "clubs/ogc-nice",
       "updateTime": "2026-11-28T06:44:11Z"
@@ -1254,6 +1454,11 @@
       "displayName": "Palermo F.C.",
       "name": "clubs/palermo-f-c",
       "updateTime": "2026-11-28T11:42:50Z"
+    },
+    {
+      "displayName": "Paradou AC",
+      "name": "clubs/paradou-ac",
+      "updateTime": "2026-11-28T21:50:00Z"
     },
     {
       "displayName": "Paris Saint-Germain FC",
@@ -1336,6 +1541,11 @@
       "updateTime": "2026-11-28T08:03:04Z"
     },
     {
+      "displayName": "Rangers F.C.",
+      "name": "clubs/rangers-f-c",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Rangers W.F.C.",
       "name": "clubs/rangers-w-f-c",
       "updateTime": "2026-11-28T06:44:11Z"
@@ -1351,6 +1561,11 @@
       "updateTime": "2026-11-28T11:42:50Z"
     },
     {
+      "displayName": "RC Saint-Denis",
+      "name": "clubs/rc-saint-denis",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "RCD Espanyol de Barcelona",
       "name": "clubs/rcd-espanyol-de-barcelona",
       "updateTime": "2026-11-28T08:03:04Z"
@@ -1359,6 +1574,11 @@
       "displayName": "RCD Mallorca",
       "name": "clubs/rcd-mallorca",
       "updateTime": "2026-11-28T08:03:04Z"
+    },
+    {
+      "displayName": "Reading F.C.",
+      "name": "clubs/reading-f-c",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Real Betis Balompié",
@@ -1421,6 +1641,11 @@
       "updateTime": "2026-11-22T17:33:08Z"
     },
     {
+      "displayName": "Royal Excel Mouscron",
+      "name": "clubs/royal-excel-mouscron",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Ruch Radzionków",
       "name": "clubs/ruch-radzionkow",
       "updateTime": "2026-11-28T11:42:50Z"
@@ -1451,6 +1676,16 @@
       "updateTime": "2026-11-28T06:44:11Z"
     },
     {
+      "displayName": "SC Freiburg",
+      "name": "clubs/sc-freiburg",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
+      "displayName": "SC Freiburg Women",
+      "name": "clubs/sc-freiburg-women",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "SC Heerenveen",
       "name": "clubs/sc-heerenveen",
       "updateTime": "2026-11-22T17:33:08Z"
@@ -1479,6 +1714,11 @@
       "displayName": "Sevilla FC Women",
       "name": "clubs/sevilla-fc-women",
       "updateTime": "2026-11-28T08:03:04Z"
+    },
+    {
+      "displayName": "SGS Essen",
+      "name": "clubs/sgs-essen",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Shanghai Port F.C.",
@@ -1521,6 +1761,11 @@
       "updateTime": "2026-11-28T11:42:50Z"
     },
     {
+      "displayName": "Sogndal Fotball",
+      "name": "clubs/sogndal-fotball",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "South Coast United",
       "name": "clubs/south-coast-united",
       "updateTime": "2026-11-22T17:33:08Z"
@@ -1554,6 +1799,11 @@
       "displayName": "Sporting CP",
       "name": "clubs/sporting-cp",
       "updateTime": "2026-11-22T17:33:08Z"
+    },
+    {
+      "displayName": "SpVgg Greuther Fürth",
+      "name": "clubs/spvgg-greuther-furth",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "SSC Napoli",
@@ -1606,6 +1856,11 @@
       "updateTime": "2026-11-22T17:33:08Z"
     },
     {
+      "displayName": "SV Werder Bremen",
+      "name": "clubs/sv-werder-bremen",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Swansea City A.F.C.",
       "name": "clubs/swansea-city-a-f-c",
       "updateTime": "2026-11-28T06:44:11Z"
@@ -1629,6 +1884,11 @@
       "displayName": "Syracuse Orange women's soccer",
       "name": "clubs/syracuse-orange-women-s-soccer",
       "updateTime": "2026-11-28T06:44:11Z"
+    },
+    {
+      "displayName": "Tampa Bay Sun FC",
+      "name": "clubs/tampa-bay-sun-fc",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Tennessee Lady Volunteers soccer",
@@ -1676,9 +1936,19 @@
       "updateTime": "2026-11-28T06:44:11Z"
     },
     {
+      "displayName": "TSG 1899 Hoffenheim Women",
+      "name": "clubs/tsg-1899-hoffenheim-women",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "U.C. Sampdoria",
       "name": "clubs/u-c-sampdoria",
       "updateTime": "2026-11-28T06:44:11Z"
+    },
+    {
+      "displayName": "U.C. Sampdoria Women",
+      "name": "clubs/u-c-sampdoria-women",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "UD Alzira",
@@ -1711,6 +1981,11 @@
       "updateTime": "2026-11-28T06:44:11Z"
     },
     {
+      "displayName": "Unión Deportiva Almería",
+      "name": "clubs/union-deportiva-almeria",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Urawa Red Diamonds",
       "name": "clubs/urawa-red-diamonds",
       "updateTime": "2026-11-22T17:33:08Z"
@@ -1721,6 +1996,11 @@
       "updateTime": "2026-11-28T08:03:04Z"
     },
     {
+      "displayName": "US Ouagadougou",
+      "name": "clubs/us-ouagadougou",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
       "displayName": "Valencia CF",
       "name": "clubs/valencia-cf",
       "updateTime": "2026-11-22T17:33:08Z"
@@ -1729,6 +2009,16 @@
       "displayName": "Valencia CF Mestalla",
       "name": "clubs/valencia-cf-mestalla",
       "updateTime": "2026-11-28T08:19:52Z"
+    },
+    {
+      "displayName": "Vålerenga Fotball Damer",
+      "name": "clubs/valerenga-fotball-damer",
+      "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
+      "displayName": "Vancouver Whitecaps FC",
+      "name": "clubs/vancouver-whitecaps-fc",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "VfB Stuttgart",
@@ -1744,6 +2034,11 @@
       "displayName": "VfL Wolfsburg",
       "name": "clubs/vfl-wolfsburg",
       "updateTime": "2026-11-28T06:44:11Z"
+    },
+    {
+      "displayName": "VGA Saint-Maur",
+      "name": "clubs/vga-saint-maur",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Villarreal CF",
@@ -1769,6 +2064,11 @@
       "displayName": "Watford F.C.",
       "name": "clubs/watford-f-c",
       "updateTime": "2026-11-28T06:44:11Z"
+    },
+    {
+      "displayName": "West Bromwich Albion F.C.",
+      "name": "clubs/west-bromwich-albion-f-c",
+      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "West Ham United F.C.",

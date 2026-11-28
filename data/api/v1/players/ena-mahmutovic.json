@@ -1,0 +1,46 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/msv-duisburg-women",
+      "endYear": 2024,
+      "startYear": 2019
+    },
+    {
+      "club": "clubs/fc-bayern-munich-women",
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/fc-bayern-munich-women",
+  "displayName": "Ena Mahmutovic",
+  "goalkeeperRatings": {
+    "diving": 75,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 75,
+    "reflexes": 75,
+    "speed": 75
+  },
+  "name": "players/ena-mahmutovic",
+  "nationalTeamCode": "GER",
+  "photo": {
+    "attribution": {
+      "author": "Steffen Prößdorf",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:2023-07-03_Fussball,_Frauen,_Deutsche_Nationalmannschaft,_Media_Day_1DX_6641_by_Stepro-2.jpg"
+    },
+    "heightPx": 480,
+    "mimeType": "image/webp",
+    "uri": "photos/ena-mahmutovic.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 75,
+    "overall": 75
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

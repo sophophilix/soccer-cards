@@ -1,0 +1,41 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/tsg-1899-hoffenheim-women",
+      "startYear": 2010
+    }
+  ],
+  "club": "clubs/tsg-1899-hoffenheim-women",
+  "displayName": "Martina Tufeković",
+  "goalkeeperRatings": {
+    "diving": 75,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 75,
+    "reflexes": 75,
+    "speed": 75
+  },
+  "name": "players/martina-tufekovic",
+  "nationalTeamCode": "CRO",
+  "photo": {
+    "attribution": {
+      "author": "Steffen Prößdorf",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:2014-10-11_-_Fu%C3%9Fball_1._Bundesliga_-_FF_USV_Jena_vs._TSG_1899_Hoffenheim_IMG_4322_LR7,5.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/martina-tufekovic.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 75,
+    "overall": 75
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

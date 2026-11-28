@@ -17,30 +17,30 @@
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2573114737",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2575781831",
         "value": 26
       },
       "club": "clubs/cd-berio-ft",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-11-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2573114737",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2575781831",
         "value": 2
       },
       "startYear": 2016
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2573114737",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2575781831",
         "value": 180
       },
       "club": "clubs/real-sociedad",
       "endYear": 2025,
       "goalCount": {
-        "retrieveDate": "2026-11-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2573114737",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2575781831",
         "value": 9
       },
       "startYear": 2019
@@ -48,13 +48,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-09-19",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2573114737",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2575781831",
         "value": 43
       },
       "club": "clubs/arsenal-f-c",
       "goalCount": {
         "retrieveDate": "2026-09-19",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2573114737",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2575781831",
         "value": 5
       },
       "startYear": 2025
@@ -66,7 +66,7 @@
   "nationalTeamCode": "ESP",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-07",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2573114737",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q63384759&oldid=2575781831",
     "value": 3
   },
   "outfieldRatings": {
@@ -97,5 +97,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T06:44:11Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

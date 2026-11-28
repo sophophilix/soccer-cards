@@ -1,0 +1,71 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q13865408&oldid=2575709321",
+        "value": 53
+      },
+      "club": "clubs/rb-leipzig",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q13865408&oldid=2575709321",
+        "value": 3
+      },
+      "startYear": 2013
+    },
+    {
+      "club": "clubs/fc-bayern-munich",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q13865408&oldid=2575709321",
+        "value": 318
+      },
+      "startYear": 2015
+    }
+  ],
+  "club": "clubs/fc-bayern-munich",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q13865408&oldid=2575709321",
+    "value": 321
+  },
+  "displayName": "Joshua Kimmich",
+  "name": "players/joshua-kimmich",
+  "nationalTeamCode": "GER",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-09-27",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q13865408&oldid=2575709321",
+    "value": 10
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 95,
+    "physical": 85,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Joshua_Kimmich_Ecuador_v_Germany_25_June_2026-149.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/joshua-kimmich.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 84,
+    "defence": 85,
+    "overall": 86
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

@@ -1,0 +1,151 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 45
+      },
+      "club": "clubs/admira-wacker",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 11
+      },
+      "startYear": 2010
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 45
+      },
+      "club": "clubs/sk-rapid-wien",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 10
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 33
+      },
+      "club": "clubs/fc-red-bull-salzburg",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 19
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 177
+      },
+      "club": "clubs/rb-leipzig",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 40
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 40
+      },
+      "club": "clubs/fc-bayern-munich",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 2
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 11
+      },
+      "club": "clubs/manchester-united-f-c",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 0
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 81
+      },
+      "club": "clubs/borussia-dortmund",
+      "goalCount": {
+        "retrieveDate": "2026-10-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+        "value": 6
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/borussia-dortmund",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-09",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+    "value": 88
+  },
+  "displayName": "Marcel Sabitzer",
+  "name": "players/marcel-sabitzer",
+  "nationalTeamCode": "AUT",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-07-03",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q472300&oldid=2569748692",
+    "value": 27
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 73,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 73
+  },
+  "photo": {
+    "attribution": {
+      "author": "Steffen Prößdorf",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Marcel_Sabitzer_2020_(cropped).jpg"
+    },
+    "heightPx": 658,
+    "mimeType": "image/webp",
+    "uri": "photos/marcel-sabitzer.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 79,
+    "defence": 76,
+    "overall": 78
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

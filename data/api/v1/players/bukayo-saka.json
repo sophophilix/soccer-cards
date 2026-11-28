@@ -3,13 +3,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59306386&oldid=2556672659",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59306386&oldid=2575785673",
         "value": 232
       },
       "club": "clubs/arsenal-f-c",
       "goalCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59306386&oldid=2556672659",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59306386&oldid=2575785673",
         "value": 63
       },
       "startYear": 2018
@@ -18,7 +18,7 @@
   "club": "clubs/arsenal-f-c",
   "clubGoalCount": {
     "retrieveDate": "2026-10-10",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59306386&oldid=2556672659",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59306386&oldid=2575785673",
     "value": 63
   },
   "displayName": "Bukayo Saka",
@@ -26,7 +26,7 @@
   "nationalTeamCode": "ENG",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-03",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59306386&oldid=2556672659",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59306386&oldid=2575785673",
     "value": 19
   },
   "outfieldRatings": {
@@ -57,5 +57,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-22T17:33:08Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

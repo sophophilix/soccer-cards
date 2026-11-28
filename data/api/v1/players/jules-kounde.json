@@ -2,30 +2,30 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-17",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2557985837",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2575789331",
         "value": 55
       },
       "club": "clubs/fc-girondins-de-bordeaux",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-10-17",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2557985837",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2575789331",
         "value": 2
       },
       "startYear": 2017
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-17",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2557985837",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2575789331",
         "value": 95
       },
       "club": "clubs/sevilla-fc",
       "endYear": 2022,
       "goalCount": {
-        "retrieveDate": "2026-10-17",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2557985837",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2575789331",
         "value": 5
       },
       "startYear": 2019
@@ -33,13 +33,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2557985837",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2575789331",
         "value": 131
       },
       "club": "clubs/fc-barcelona",
       "goalCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2557985837",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2575789331",
         "value": 6
       },
       "startYear": 2022
@@ -48,7 +48,7 @@
   "club": "clubs/fc-barcelona",
   "clubGoalCount": {
     "retrieveDate": "2026-10-10",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2557985837",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2575789331",
     "value": 13
   },
   "displayName": "Jules Koundé",
@@ -56,7 +56,7 @@
   "nationalTeamCode": "FRA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-06",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2557985837",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47170176&oldid=2575789331",
     "value": 0
   },
   "outfieldRatings": {
@@ -87,5 +87,5 @@
   "position": "DEFENDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T08:03:04Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

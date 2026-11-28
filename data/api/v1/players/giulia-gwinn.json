@@ -1,0 +1,46 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/sc-freiburg-women",
+      "endYear": 2019,
+      "startYear": 2015
+    },
+    {
+      "club": "clubs/fc-bayern-munich-women",
+      "startYear": 2019
+    }
+  ],
+  "club": "clubs/fc-bayern-munich-women",
+  "displayName": "Giulia Gwinn",
+  "name": "players/giulia-gwinn",
+  "nationalTeamCode": "GER",
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Steffen Prößdorf",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:2022-06-24_Fussball,_Frauen,_L%C3%A4nderspiel,_Deutschland_-_Schweiz_1DX_0701_by_Stepro.jpg"
+    },
+    "heightPx": 480,
+    "mimeType": "image/webp",
+    "uri": "photos/giulia-gwinn.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 80,
+    "overall": 77
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

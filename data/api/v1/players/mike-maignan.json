@@ -2,15 +2,15 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575787828",
         "value": 149
       },
       "club": "clubs/lille-osc",
       "endYear": 2021,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575787828",
         "value": 0
       },
       "startYear": 2015
@@ -18,13 +18,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575787828",
         "value": 163
       },
       "club": "clubs/ac-milan",
       "goalCount": {
         "retrieveDate": "2026-10-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575787828",
         "value": 0
       },
       "startYear": 2021
@@ -33,7 +33,7 @@
   "club": "clubs/ac-milan",
   "clubGoalCount": {
     "retrieveDate": "2026-10-11",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575787828",
     "value": 0
   },
   "displayName": "Mike Maignan",
@@ -49,7 +49,7 @@
   "nationalTeamCode": "FRA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-02",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575787828",
     "value": 0
   },
   "photo": {
@@ -72,5 +72,5 @@
   "position": "GOALKEEPER",
   "state": "ACTIVE",
   "tier": "LEGEND",
-  "updateTime": "2026-11-28T11:42:50Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

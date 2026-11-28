@@ -1,0 +1,135 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 3
+      },
+      "club": "clubs/deportivo-alaves",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 1
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 16
+      },
+      "club": "clubs/fc-sochaux-montbeliard",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 4
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 13
+      },
+      "club": "clubs/union-deportiva-almeria",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 0
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 28
+      },
+      "club": "clubs/fc-st-gallen",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 14
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 61
+      },
+      "club": "clubs/sc-freiburg",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 7
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 63
+      },
+      "club": "clubs/fc-augsburg",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 23
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 59
+      },
+      "club": "clubs/vfb-stuttgart",
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+        "value": 27
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/vfb-stuttgart",
+  "displayName": "Ermedin Demirović",
+  "name": "players/ermedin-demirovic",
+  "nationalTeamCode": "BIH",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-30",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q47067481&oldid=2562710999",
+    "value": 4
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 72
+  },
+  "playStats": {
+    "attack": 74,
+    "control": 75,
+    "defence": 70,
+    "overall": 73
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

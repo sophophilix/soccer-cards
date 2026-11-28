@@ -238,6 +238,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/bayer-04-leverkusen",
+      "displayName": "Aleix García",
+      "name": "players/aleix-garcia",
+      "nationalTeamCode": "ESP",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Tam Tam from Shizuoka, JAPAN",
+          "licenseCode": "CC-BY-SA-2.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Aleix_Garcia_Serrano_SBS_Cup_2015_(cropped).jpg"
+        },
+        "heightPx": 656,
+        "mimeType": "image/webp",
+        "uri": "photos/aleix-garcia.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 79,
+        "defence": 76,
+        "overall": 79
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/inter-milan",
       "displayName": "Alessandro Bastoni",
       "name": "players/alessandro-bastoni",
@@ -442,6 +476,40 @@
       "tier": "LEGEND"
     },
     {
+      "club": "clubs/fc-bayern-munich",
+      "displayName": "Alphonso Davies",
+      "name": "players/alphonso-davies",
+      "nationalTeamCode": "CAN",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 85,
+        "pace": 95,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 76
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Alphonso_Davies_Canada_v_Qatar_18_June_2026-007_(cropped).jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/alphonso-davies.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 82,
+        "control": 81,
+        "defence": 82,
+        "overall": 85
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
       "club": "clubs/ssc-napoli",
       "displayName": "André-Frank Zambo Anguissa",
       "name": "players/andre-frank-zambo-anguissa",
@@ -539,6 +607,40 @@
         "overall": 82
       },
       "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/tsg-1899-hoffenheim",
+      "displayName": "Andrej Kramarić",
+      "name": "players/andrej-kramaric",
+      "nationalTeamCode": "CRO",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 72,
+        "passing": 75,
+        "physical": 73,
+        "shooting": 95
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Andrej_Kramaric_Croatia_v_Portugal_2_July_2026-014.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/andrej-kramaric.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 84,
+        "control": 75,
+        "defence": 69,
+        "overall": 82
+      },
+      "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -1018,6 +1120,29 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/eintracht-frankfurt-2",
+      "displayName": "Can Uzun",
+      "name": "players/can-uzun",
+      "nationalTeamCode": "TUR",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 70,
+        "overall": 74
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/inter-milan",
       "displayName": "Carlos Augusto",
       "name": "players/carlos-augusto",
@@ -1120,6 +1245,29 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/vfl-wolfsburg",
+      "displayName": "Cecilie Fløe",
+      "name": "players/cecilie-floe",
+      "nationalTeamCode": "DEN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 85,
+        "passing": 75,
+        "physical": 85,
+        "shooting": 85
+      },
+      "playStats": {
+        "attack": 82,
+        "control": 77,
+        "defence": 74,
+        "overall": 81
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/atalanta-bc",
       "displayName": "Charles De Ketelaere",
       "name": "players/charles-de-ketelaere",
@@ -1182,6 +1330,40 @@
         "control": 83,
         "defence": 71,
         "overall": 82
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/rb-leipzig",
+      "displayName": "Christoph Baumgartner",
+      "name": "players/christoph-baumgartner",
+      "nationalTeamCode": "AUT",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 77
+      },
+      "photo": {
+        "attribution": {
+          "author": "--Steindy (talk) 18:47, 13 October 2019 (UTC)",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_October_2019_(60).jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/christoph-baumgartner.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 78,
+        "control": 79,
+        "defence": 70,
+        "overall": 76
       },
       "position": "MIDFIELDER",
       "state": "ACTIVE",
@@ -1460,6 +1642,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/fc-bayern-munich",
+      "displayName": "Dayot Upamecano",
+      "name": "players/dayot-upamecano",
+      "nationalTeamCode": "FRA",
+      "outfieldRatings": {
+        "defending": 95,
+        "dribbling": 65,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Dayot_Upamecano_France_v_Senegal_16_June_2026-402_(cropped).jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/dayot-upamecano.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 85,
+        "overall": 83
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/arsenal-f-c",
       "displayName": "Declan Rice",
       "name": "players/declan-rice",
@@ -1596,6 +1812,74 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/tsg-1899-hoffenheim",
+      "displayName": "Dóra Zeller",
+      "name": "players/dora-zeller",
+      "nationalTeamCode": "HUN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Ailura",
+          "licenseCode": "CC-BY-SA-3.0-AT",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:20140913_1825_W_AUT_HUN_1303.jpg"
+        },
+        "heightPx": 719,
+        "mimeType": "image/webp",
+        "uri": "photos/dora-zeller.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 70,
+        "overall": 74
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/bayer-04-leverkusen",
+      "displayName": "Edmond Tapsoba",
+      "name": "players/edmond-tapsoba",
+      "nationalTeamCode": "BFA",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 65,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Pyaet",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Edmond_Tapsoba,_2022-07-31,_Saisoner%C3%B6ffnung_Bayer_04,_Leverkusen_(1)_(cropped).jpg"
+        },
+        "heightPx": 680,
+        "mimeType": "image/webp",
+        "uri": "photos/edmond-tapsoba.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 80,
+        "overall": 78
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/real-madrid-club-de-futbol",
       "displayName": "Eduardo Camavinga",
       "name": "players/eduardo-camavinga",
@@ -1664,6 +1948,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/fc-koln",
+      "displayName": "Ellyes Skhiri",
+      "name": "players/ellyes-skhiri",
+      "nationalTeamCode": "TUN",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 64
+      },
+      "photo": {
+        "attribution": {
+          "author": "Sandro Halank, Wikimedia Commons",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93182.jpg"
+        },
+        "heightPx": 406,
+        "mimeType": "image/webp",
+        "uri": "photos/ellyes-skhiri.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 69,
+        "control": 75,
+        "defence": 80,
+        "overall": 79
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/acf-fiorentina-femminile",
       "displayName": "Emma Færge",
       "name": "players/emma-faerge",
@@ -1683,6 +2001,40 @@
         "overall": 75
       },
       "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/fc-bayern-munich-women",
+      "displayName": "Ena Mahmutovic",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/ena-mahmutovic",
+      "nationalTeamCode": "GER",
+      "photo": {
+        "attribution": {
+          "author": "Steffen Prößdorf",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2023-07-03_Fussball,_Frauen,_Deutsche_Nationalmannschaft,_Media_Day_1DX_6641_by_Stepro-2.jpg"
+        },
+        "heightPx": 480,
+        "mimeType": "image/webp",
+        "uri": "photos/ena-mahmutovic.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "GOALKEEPER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -1753,6 +2105,29 @@
       "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "RARE"
+    },
+    {
+      "club": "clubs/vfb-stuttgart",
+      "displayName": "Ermedin Demirović",
+      "name": "players/ermedin-demirovic",
+      "nationalTeamCode": "BIH",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 72
+      },
+      "playStats": {
+        "attack": 74,
+        "control": 75,
+        "defence": 70,
+        "overall": 73
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "club": "clubs/fc-barcelona-femeni",
@@ -2262,6 +2637,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/fc-bayern-munich-women",
+      "displayName": "Giulia Gwinn",
+      "name": "players/giulia-gwinn",
+      "nationalTeamCode": "GER",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Steffen Prößdorf",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2022-06-24_Fussball,_Frauen,_L%C3%A4nderspiel,_Deutschland_-_Schweiz_1DX_0701_by_Stepro.jpg"
+        },
+        "heightPx": 480,
+        "mimeType": "image/webp",
+        "uri": "photos/giulia-gwinn.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 80,
+        "overall": 77
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/inter-milan",
       "displayName": "Hakan Çalhanoğlu",
       "name": "players/hakan-calhanoglu",
@@ -2450,6 +2859,40 @@
         "overall": 78
       },
       "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/fc-bayern-munich",
+      "displayName": "Ismael Saibari",
+      "name": "players/ismael-saibari",
+      "nationalTeamCode": "MAR",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Ismael_Saibari_Brazil_V_Morocco_13_June_2026-152.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/ismael-saibari.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 79,
+        "defence": 71,
+        "overall": 76
+      },
+      "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -2726,6 +3169,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/fc-bayern-munich",
+      "displayName": "Jonathan Tah",
+      "name": "players/jonathan-tah",
+      "nationalTeamCode": "GER",
+      "outfieldRatings": {
+        "defending": 95,
+        "dribbling": 65,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Jonathan_Tah_Ecuador_v_Germany_25_June_2026-116.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/jonathan-tah.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 85,
+        "overall": 84
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
       "club": "clubs/everton-f-c",
       "displayName": "Jordan Pickford",
       "goalkeeperRatings": {
@@ -2792,6 +3269,40 @@
       "position": "GOALKEEPER",
       "state": "ACTIVE",
       "tier": "BASE"
+    },
+    {
+      "club": "clubs/fc-bayern-munich",
+      "displayName": "Joshua Kimmich",
+      "name": "players/joshua-kimmich",
+      "nationalTeamCode": "GER",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 95,
+        "physical": 85,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Joshua_Kimmich_Ecuador_v_Germany_25_June_2026-149.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/joshua-kimmich.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 84,
+        "defence": 85,
+        "overall": 86
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "RARE"
     },
     {
       "club": "clubs/manchester-city-f-c",
@@ -3032,6 +3543,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/fsv-mainz-05",
+      "displayName": "Kaishu Sano",
+      "name": "players/kaishu-sano",
+      "nationalTeamCode": "JPN",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "RuinDig/Yuki Uchida",
+          "licenseCode": "CC-BY-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Kaishu_Sano_2024_(cropped).jpg"
+        },
+        "heightPx": 530,
+        "mimeType": "image/webp",
+        "uri": "photos/kaishu-sano.webp",
+        "widthPx": 400
+      },
+      "playStats": {
+        "attack": 70,
+        "control": 75,
+        "defence": 80,
+        "overall": 76
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "displayName": "Karim Benzema",
       "name": "players/karim-benzema",
       "nationalTeamCode": "FRA",
@@ -3186,6 +3731,108 @@
         "overall": 82
       },
       "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/fc-bayern-munich",
+      "displayName": "Kim Min-jae",
+      "name": "players/kim-min-jae",
+      "nationalTeamCode": "KOR",
+      "outfieldRatings": {
+        "defending": 95,
+        "dribbling": 65,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Werner100359",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Bayern_M%C3%BCnchen_(2025-01-06_Testspiel)_26.jpg"
+        },
+        "heightPx": 625,
+        "mimeType": "image/webp",
+        "uri": "photos/kim-min-jae.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 85,
+        "overall": 84
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
+      "club": "clubs/sc-freiburg-women",
+      "displayName": "Klara Bühl",
+      "name": "players/klara-buhl",
+      "nationalTeamCode": "GER",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Steffen Prößdorf",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2023-06-26_Fussball,_Frauen,_Deutsche_Nationalmannschaft,_Media_Day_1DX_6335_by_Stepro.jpg"
+        },
+        "heightPx": 320,
+        "mimeType": "image/webp",
+        "uri": "photos/klara-buhl.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 77,
+        "control": 79,
+        "defence": 70,
+        "overall": 76
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/fc-bayern-munich",
+      "displayName": "Konrad Laimer",
+      "name": "players/konrad-laimer",
+      "nationalTeamCode": "AUT",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Steffen Prößdorf",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2022-07-21_Fu%C3%9Fball,_M%C3%A4nner,Freundschaftsspiel,_RB_Leipzig_-_FC_Liverpool_1DX_2137_by_Stepro_(cropped).jpg"
+        },
+        "heightPx": 626,
+        "mimeType": "image/webp",
+        "uri": "photos/konrad-laimer.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 80,
+        "overall": 80
+      },
+      "position": "MIDFIELDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -3354,6 +4001,63 @@
         "control": 82,
         "defence": 73,
         "overall": 81
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/sgs-essen",
+      "displayName": "Lena Oberdorf",
+      "name": "players/lena-oberdorf",
+      "nationalTeamCode": "GER",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Steffen Prößdorf",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2023-07-03_Fussball,_Frauen,_Deutsche_Nationalmannschaft,_Media_Day_1DX_6658_by_Stepro-2.jpg"
+        },
+        "heightPx": 480,
+        "mimeType": "image/webp",
+        "uri": "photos/lena-oberdorf.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 80,
+        "overall": 77
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/fc-bayern-munich",
+      "displayName": "Lennart Karl",
+      "name": "players/lennart-karl",
+      "nationalTeamCode": "GER",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 70,
+        "overall": 73
       },
       "position": "MIDFIELDER",
       "state": "ACTIVE",
@@ -3631,6 +4335,74 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/fc-bayern-munich-women",
+      "displayName": "Magdalena Eriksson",
+      "name": "players/magdalena-eriksson",
+      "nationalTeamCode": "SWE",
+      "outfieldRatings": {
+        "defending": 95,
+        "dribbling": 65,
+        "pace": 73,
+        "passing": 75,
+        "physical": 74,
+        "shooting": 66
+      },
+      "photo": {
+        "attribution": {
+          "author": "Katie Chan",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Chelsea_FC_Women_v_Everton_FC_Women,_12_September_2021_(13)_(cropped).jpg"
+        },
+        "heightPx": 840,
+        "mimeType": "image/webp",
+        "uri": "photos/magdalena-eriksson.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 85,
+        "overall": 82
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/bayer-04-leverkusen",
+      "displayName": "Malik Tillman",
+      "name": "players/malik-tillman",
+      "nationalTeamCode": "USA",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Malik_Tillman_Australia_v_USA_19_June_2026-143_(cropped).jpg"
+        },
+        "heightPx": 676,
+        "mimeType": "image/webp",
+        "uri": "photos/malik-tillman.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 77,
+        "control": 79,
+        "defence": 70,
+        "overall": 77
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/inter-milan",
       "displayName": "Manuel Akanji",
       "name": "players/manuel-akanji",
@@ -3697,6 +4469,74 @@
       "position": "GOALKEEPER",
       "state": "ACTIVE",
       "tier": "LEGEND"
+    },
+    {
+      "club": "clubs/borussia-dortmund",
+      "displayName": "Marcel Sabitzer",
+      "name": "players/marcel-sabitzer",
+      "nationalTeamCode": "AUT",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 73,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 73
+      },
+      "photo": {
+        "attribution": {
+          "author": "Steffen Prößdorf",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Marcel_Sabitzer_2020_(cropped).jpg"
+        },
+        "heightPx": 658,
+        "mimeType": "image/webp",
+        "uri": "photos/marcel-sabitzer.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 79,
+        "defence": 76,
+        "overall": 78
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/sv-werder-bremen",
+      "displayName": "Marco Friedl",
+      "name": "players/marco-friedl",
+      "nationalTeamCode": "AUT",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 65,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Steindy (talk) 10:36, 30 June 2017 (UTC)",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_June_2017_(053).jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/marco-friedl.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "club": "clubs/manchester-united-f-c",
@@ -3835,6 +4675,40 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/bayer-04-leverkusen",
+      "displayName": "Mark Flekken",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 85,
+        "speed": 75
+      },
+      "name": "players/mark-flekken",
+      "nationalTeamCode": "NED",
+      "photo": {
+        "attribution": {
+          "author": "Northside",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Flekken,_Mark_Greuther_F%C3%BCrth_15-16_WP_(cropped).jpg"
+        },
+        "heightPx": 636,
+        "mimeType": "image/webp",
+        "uri": "photos/mark-flekken.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 78,
+        "overall": 77
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "displayName": "Mark Viduka",
       "name": "players/mark-viduka",
       "nationalTeamCode": "AUS",
@@ -3936,6 +4810,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/tsg-1899-hoffenheim-women",
+      "displayName": "Martina Tufeković",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/martina-tufekovic",
+      "nationalTeamCode": "CRO",
+      "photo": {
+        "attribution": {
+          "author": "Steffen Prößdorf",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2014-10-11_-_Fu%C3%9Fball_1._Bundesliga_-_FF_USV_Jena_vs._TSG_1899_Hoffenheim_IMG_4322_LR7,5.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/martina-tufekovic.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/melbourne-city-fc",
       "displayName": "Mathew Leckie",
       "name": "players/mathew-leckie",
@@ -4000,6 +4908,40 @@
         "overall": 80
       },
       "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/fc-bayern-munich",
+      "displayName": "Michael Olise",
+      "name": "players/michael-olise",
+      "nationalTeamCode": "FRA",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 95,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Michael_Olise_France_v_Senegal_16_June_2026-307_(cropped).jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/michael-olise.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 79,
+        "control": 87,
+        "defence": 72,
+        "overall": 78
+      },
+      "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -4309,6 +5251,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/borussia-dortmund",
+      "displayName": "Nico Schlotterbeck",
+      "name": "players/nico-schlotterbeck",
+      "nationalTeamCode": "GER",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 65,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Sandro Halank, Wikimedia Commons",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2023-08-12_TSV_Schott_Mainz_gegen_Borussia_Dortmund_(DFB-Pokal_2023-24)_by_Sandro_Halank%E2%80%93069.jpg"
+        },
+        "heightPx": 546,
+        "mimeType": "image/webp",
+        "uri": "photos/nico-schlotterbeck.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 80,
+        "overall": 79
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/athletic-club",
       "displayName": "Nico Williams",
       "name": "players/nico-williams",
@@ -4445,6 +5421,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/rb-leipzig",
+      "displayName": "Ørjan Nyland",
+      "goalkeeperRatings": {
+        "diving": 85,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 85,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/orjan-nyland",
+      "nationalTeamCode": "NOR",
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Orjan_Nyland_France_v_Norway_26_June_26-023.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/orjan-nyland.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 76,
+        "defence": 80,
+        "overall": 81
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "displayName": "Paolo Maldini",
       "name": "players/paolo-maldini",
       "nationalTeamCode": "ITA",
@@ -4508,6 +5518,40 @@
         "overall": 79
       },
       "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/bayer-04-leverkusen",
+      "displayName": "Patrik Schick",
+      "name": "players/patrik-schick",
+      "nationalTeamCode": "CZE",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 95
+      },
+      "photo": {
+        "attribution": {
+          "author": "Ailura",
+          "licenseCode": "CC-BY-SA-3.0-AT",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Patrik_Schick_20180601_AUSCZE_3910_(cropped).jpg"
+        },
+        "heightPx": 457,
+        "mimeType": "image/webp",
+        "uri": "photos/patrik-schick.webp",
+        "widthPx": 305
+      },
+      "playStats": {
+        "attack": 85,
+        "control": 75,
+        "defence": 70,
+        "overall": 83
+      },
+      "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -4771,6 +5815,40 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/borussia-dortmund",
+      "displayName": "Ramy Bensebaini",
+      "name": "players/ramy-bensebaini",
+      "nationalTeamCode": "ALG",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "S. Plaine",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Stade_rennais_vs_USM_Alger,_July_16th_2016_-_25.jpg"
+        },
+        "heightPx": 611,
+        "mimeType": "image/webp",
+        "uri": "photos/ramy-bensebaini.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 80,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-barcelona",
       "displayName": "Raphinha",
       "name": "players/raphinha",
@@ -4907,6 +5985,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/eintracht-frankfurt-2",
+      "displayName": "Ritsu Dōan",
+      "name": "players/ritsu-doan",
+      "nationalTeamCode": "JPN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 73
+      },
+      "photo": {
+        "attribution": {
+          "author": "El Loko Foto",
+          "licenseCode": "CC-BY-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Ritsu_Doan_20191301_(cropped).jpg"
+        },
+        "heightPx": 525,
+        "mimeType": "image/webp",
+        "uri": "photos/ritsu-doan.webp",
+        "widthPx": 350
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 79,
+        "defence": 70,
+        "overall": 78
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-barcelona",
       "displayName": "Rodri",
       "name": "players/rodri",
@@ -4951,7 +6063,7 @@
         "pace": 75,
         "passing": 75,
         "physical": 75,
-        "shooting": 83
+        "shooting": 85
       },
       "photo": {
         "attribution": {
@@ -4965,7 +6077,7 @@
         "widthPx": 480
       },
       "playStats": {
-        "attack": 81,
+        "attack": 82,
         "control": 79,
         "defence": 70,
         "overall": 80
@@ -5039,6 +6151,40 @@
         "overall": 76
       },
       "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/sc-freiburg-women",
+      "displayName": "Sabah Seghir",
+      "name": "players/sabah-seghir",
+      "nationalTeamCode": "MAR",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Marouane Hamousse",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:SabahSeghir.jpg"
+        },
+        "heightPx": 755,
+        "mimeType": "image/webp",
+        "uri": "photos/sabah-seghir.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -5140,6 +6286,74 @@
         "overall": 81
       },
       "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/fc-bayern-munich",
+      "displayName": "Serge Gnabry",
+      "name": "players/serge-gnabry",
+      "nationalTeamCode": "GER",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "Steffen Prößdorf",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2019-06-11_Fu%C3%9Fball,_M%C3%A4nner,_L%C3%A4nderspiel,_Deutschland-Estland_StP_2075_LR10_by_Stepro.jpg"
+        },
+        "heightPx": 480,
+        "mimeType": "image/webp",
+        "uri": "photos/serge-gnabry.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 80,
+        "control": 75,
+        "defence": 70,
+        "overall": 80
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/borussia-dortmund",
+      "displayName": "Serhou Guirassy",
+      "name": "players/serhou-guirassy",
+      "nationalTeamCode": "GUI",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 95
+      },
+      "photo": {
+        "attribution": {
+          "author": "feguifoot",
+          "licenseCode": "CC-PDM-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Serhou_Guirassy_2024_(cropped).jpg"
+        },
+        "heightPx": 674,
+        "mimeType": "image/webp",
+        "uri": "photos/serhou-guirassy.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 85,
+        "control": 75,
+        "defence": 70,
+        "overall": 82
+      },
+      "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -5407,6 +6621,40 @@
         "control": 79,
         "defence": 76,
         "overall": 80
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/vfl-wolfsburg",
+      "displayName": "Thea Bjelde",
+      "name": "players/thea-bjelde",
+      "nationalTeamCode": "NOR",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 65,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 64
+      },
+      "photo": {
+        "attribution": {
+          "author": "Premeditated",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Thea_Bjelde_at_%C3%85r%C3%A5sen_Stadion_in_2025_(82840)_(cropped).jpg"
+        },
+        "heightPx": 539,
+        "mimeType": "image/webp",
+        "uri": "photos/thea-bjelde.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 80,
+        "overall": 74
       },
       "position": "MIDFIELDER",
       "state": "ACTIVE",
@@ -5716,6 +6964,29 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/sc-freiburg",
+      "displayName": "Vincenzo Grifo",
+      "name": "players/vincenzo-grifo",
+      "nationalTeamCode": "ITA",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 73,
+        "passing": 85,
+        "physical": 74,
+        "shooting": 75
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 79,
+        "defence": 71,
+        "overall": 76
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/real-madrid-club-de-futbol",
       "displayName": "Vinícius Júnior",
       "name": "players/vinicius-junior",
@@ -5915,6 +7186,40 @@
         "overall": 78
       },
       "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/rb-leipzig",
+      "displayName": "Willi Orban",
+      "name": "players/willi-orban",
+      "nationalTeamCode": "HUN",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 65,
+        "pace": 73,
+        "passing": 75,
+        "physical": 74,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "crop by FMSky",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2022-04-20_Fu%C3%9Fball,_M%C3%A4nner,_DFB-Pokal,_RB_Leipzig_-_1._FC_Union_Berlin_1DX_8250_by_Stepro_(cropped).jpg"
+        },
+        "heightPx": 654,
+        "mimeType": "image/webp",
+        "uri": "photos/willi-orban.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 80,
+        "overall": 80
+      },
+      "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },

@@ -1,0 +1,60 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-03",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q1467012&oldid=2539799991",
+        "value": 83
+      },
+      "club": "clubs/ferencvarosi-tc",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-09-03",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q1467012&oldid=2539799991",
+        "value": 71
+      },
+      "startYear": 2010
+    },
+    {
+      "club": "clubs/tsg-1899-hoffenheim-women",
+      "startYear": 2014
+    },
+    {
+      "club": "clubs/tsg-1899-hoffenheim",
+      "startYear": 2014
+    }
+  ],
+  "club": "clubs/tsg-1899-hoffenheim",
+  "displayName": "Dóra Zeller",
+  "name": "players/dora-zeller",
+  "nationalTeamCode": "HUN",
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Ailura",
+      "licenseCode": "CC-BY-SA-3.0-AT",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:20140913_1825_W_AUT_HUN_1303.jpg"
+    },
+    "heightPx": 719,
+    "mimeType": "image/webp",
+    "uri": "photos/dora-zeller.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 70,
+    "overall": 74
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

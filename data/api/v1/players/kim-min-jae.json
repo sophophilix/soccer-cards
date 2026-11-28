@@ -1,0 +1,136 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 17
+      },
+      "club": "clubs/gyeongju-korea-hydro-and-nuclear-power-fc",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 52
+      },
+      "club": "clubs/jeonbuk-hyundai-motors-fc",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 3
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 45
+      },
+      "club": "clubs/beijing-guoan-f-c",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 0
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 31
+      },
+      "club": "clubs/fenerbahce-istanbul",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 1
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 35
+      },
+      "club": "clubs/ssc-napoli",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 2
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 84
+      },
+      "club": "clubs/fc-bayern-munich",
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+        "value": 4
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/fc-bayern-munich",
+  "clubGoalCount": {
+    "retrieveDate": "2026-11-28",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+    "value": 10
+  },
+  "displayName": "Kim Min-jae",
+  "name": "players/kim-min-jae",
+  "nationalTeamCode": "KOR",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-02",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28699707&oldid=2575821521",
+    "value": 4
+  },
+  "outfieldRatings": {
+    "defending": 95,
+    "dribbling": 65,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "Werner100359",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Bayern_M%C3%BCnchen_(2025-01-06_Testspiel)_26.jpg"
+    },
+    "heightPx": 625,
+    "mimeType": "image/webp",
+    "uri": "photos/kim-min-jae.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 68,
+    "control": 71,
+    "defence": 85,
+    "overall": 84
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

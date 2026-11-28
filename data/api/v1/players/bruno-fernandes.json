@@ -2,60 +2,60 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
         "value": 23
       },
       "club": "clubs/novara-calcio",
       "endYear": 2013,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
         "value": 4
       },
       "startYear": 2012
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
         "value": 86
       },
       "club": "clubs/udinese-calcio",
       "endYear": 2016,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
         "value": 10
       },
       "startYear": 2013
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
         "value": 33
       },
       "club": "clubs/u-c-sampdoria",
       "endYear": 2017,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
         "value": 5
       },
       "startYear": 2016
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
         "value": 83
       },
       "club": "clubs/sporting-cp",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
         "value": 39
       },
       "startYear": 2017
@@ -63,13 +63,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-09-20",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
         "value": 235
       },
       "club": "clubs/manchester-united-f-c",
       "goalCount": {
         "retrieveDate": "2026-09-20",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
         "value": 74
       },
       "startYear": 2020
@@ -78,7 +78,7 @@
   "club": "clubs/manchester-united-f-c",
   "clubGoalCount": {
     "retrieveDate": "2026-09-20",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
     "value": 132
   },
   "displayName": "Bruno Fernandes",
@@ -86,7 +86,7 @@
   "nationalTeamCode": "POR",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-04",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575576555",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q4979316&oldid=2575843266",
     "value": 29
   },
   "outfieldRatings": {
@@ -117,5 +117,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T06:44:11Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

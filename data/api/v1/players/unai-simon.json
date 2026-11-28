@@ -12,15 +12,15 @@
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-22",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23908113&oldid=2573655245",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23908113&oldid=2575780291",
         "value": 36
       },
       "club": "clubs/cd-baskonia",
       "endYear": 2016,
       "goalCount": {
-        "retrieveDate": "2026-11-22",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23908113&oldid=2573655245",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23908113&oldid=2575780291",
         "value": 0
       },
       "startYear": 2014
@@ -28,13 +28,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-09-19",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23908113&oldid=2573655245",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23908113&oldid=2575780291",
         "value": 243
       },
       "club": "clubs/athletic-club",
       "goalCount": {
         "retrieveDate": "2026-09-19",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23908113&oldid=2573655245",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23908113&oldid=2575780291",
         "value": 0
       },
       "startYear": 2018
@@ -54,7 +54,7 @@
   "nationalTeamCode": "ESP",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-06",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23908113&oldid=2573655245",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23908113&oldid=2575780291",
     "value": 0
   },
   "photo": {
@@ -77,5 +77,5 @@
   "position": "GOALKEEPER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T08:03:04Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

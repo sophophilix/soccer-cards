@@ -1,0 +1,95 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q1756602&oldid=2569013205",
+        "value": 12
+      },
+      "club": "clubs/tsg-1899-hoffenheim",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q1756602&oldid=2569013205",
+        "value": 0
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q1756602&oldid=2569013205",
+        "value": 13
+      },
+      "club": "clubs/dynamo-dresden",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-11-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q1756602&oldid=2569013205",
+        "value": 1
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q1756602&oldid=2569013205",
+        "value": 33
+      },
+      "club": "clubs/fsv-frankfurt",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q1756602&oldid=2569013205",
+        "value": 7
+      },
+      "startYear": 2014
+    },
+    {
+      "club": "clubs/sc-freiburg",
+      "endYear": 2017,
+      "startYear": 2015
+    },
+    {
+      "club": "clubs/borussia-monchengladbach",
+      "endYear": 2018,
+      "startYear": 2017
+    },
+    {
+      "club": "clubs/tsg-1899-hoffenheim",
+      "endYear": 2019,
+      "startYear": 2018
+    },
+    {
+      "club": "clubs/sc-freiburg",
+      "endYear": 2019,
+      "startYear": 2019
+    },
+    {
+      "club": "clubs/sc-freiburg",
+      "startYear": 2019
+    }
+  ],
+  "club": "clubs/sc-freiburg",
+  "displayName": "Vincenzo Grifo",
+  "name": "players/vincenzo-grifo",
+  "nationalTeamCode": "ITA",
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 73,
+    "passing": 85,
+    "physical": 74,
+    "shooting": 75
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 79,
+    "defence": 71,
+    "overall": 76
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

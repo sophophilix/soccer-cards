@@ -8,13 +8,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-11-08",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118473161&oldid=2574874829",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118473161&oldid=2575780402",
         "value": 94
       },
       "club": "clubs/fc-barcelona",
       "goalCount": {
         "retrieveDate": "2026-11-08",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118473161&oldid=2574874829",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118473161&oldid=2575780402",
         "value": 1
       },
       "startYear": 2023
@@ -26,7 +26,7 @@
   "nationalTeamCode": "ESP",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-11-15",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118473161&oldid=2574874829",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118473161&oldid=2575780402",
     "value": 0
   },
   "outfieldRatings": {
@@ -57,5 +57,5 @@
   "position": "DEFENDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T08:03:04Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

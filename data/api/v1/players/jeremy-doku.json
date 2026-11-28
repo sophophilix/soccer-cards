@@ -2,30 +2,30 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-25",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2574892950",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2575793934",
         "value": 34
       },
       "club": "clubs/r-s-c-anderlecht",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-11-25",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2574892950",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2575793934",
         "value": 5
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-25",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2574892950",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2575793934",
         "value": 75
       },
       "club": "clubs/stade-rennais-f-c",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-11-25",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2574892950",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2575793934",
         "value": 10
       },
       "startYear": 2020
@@ -33,13 +33,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-05-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2574892950",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2575793934",
         "value": 86
       },
       "club": "clubs/manchester-city-f-c",
       "goalCount": {
         "retrieveDate": "2026-05-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2574892950",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2575793934",
         "value": 11
       },
       "startYear": 2023
@@ -48,7 +48,7 @@
   "club": "clubs/manchester-city-f-c",
   "clubGoalCount": {
     "retrieveDate": "2026-05-13",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2574892950",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2575793934",
     "value": 26
   },
   "displayName": "Jérémy Doku",
@@ -56,7 +56,7 @@
   "nationalTeamCode": "BEL",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-04-01",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2574892950",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59209505&oldid=2575793934",
     "value": 7
   },
   "outfieldRatings": {
@@ -87,5 +87,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T06:44:11Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

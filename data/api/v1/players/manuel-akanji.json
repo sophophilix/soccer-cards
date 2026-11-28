@@ -2,75 +2,75 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
         "value": 35
       },
       "club": "clubs/fc-winterthur",
       "endYear": 2015,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
         "value": 1
       },
       "startYear": 2014
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
         "value": 42
       },
       "club": "clubs/fc-basel",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
         "value": 5
       },
       "startYear": 2015
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
         "value": 119
       },
       "club": "clubs/borussia-dortmund",
       "endYear": 2022,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
         "value": 4
       },
       "startYear": 2018
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
         "value": 85
       },
       "club": "clubs/manchester-city-f-c",
       "endYear": 2026,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
         "value": 2
       },
       "startYear": 2022
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
         "value": 33
       },
       "club": "clubs/inter-milan",
       "endYear": 2026,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
         "value": 2
       },
       "startYear": 2025
@@ -86,7 +86,7 @@
   "nationalTeamCode": "SUI",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-07-07",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575105061",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19938984&oldid=2575795152",
     "value": 4
   },
   "outfieldRatings": {
@@ -117,5 +117,5 @@
   "position": "DEFENDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T11:42:50Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }
