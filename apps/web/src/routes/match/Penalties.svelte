@@ -1,13 +1,16 @@
 <!-- The penalty shoot-out panel: the score, whose kick it is, and a button for each corner. -->
 <script lang="ts">
+	import { onMount, untrack } from 'svelte';
 	import { CORNERS } from '@soccer-cards/game';
 	import type { Corner, ShootOut } from '@soccer-cards/game';
+	import type { Sound } from '../../lib/sound/sound.svelte.ts';
 
 	interface Props {
 		readonly shootOut: ShootOut;
+		readonly sound: Sound;
 		readonly onPick: (corner: Corner) => void;
 	}
-	const { shootOut, onPick }: Props = $props();
+	const { shootOut, sound, onPick }: Props = $props();
 
 	const KICK_MS = 900;
 	const REDUCED_MOTION_KICK_MS = 150;
@@ -35,6 +38,25 @@
 			reducedMotion ? REDUCED_MOTION_KICK_MS : KICK_MS
 		);
 	}
+
+	// The shoot-out has its own noises, so the tune stops.
+	onMount(() => {
+		sound.stopMusic();
+	});
+
+	// Each new kick, from either side, makes a sound. A scored one cheers too.
+	let heard = 0;
+	$effect(() => {
+		const { kicks } = shootOut;
+		const latest = kicks.at(-1);
+		if (latest === undefined || kicks.length <= heard) return;
+		heard = kicks.length;
+		// The sound module reads the switches. A flip must not replay a kick.
+		untrack(() => {
+			sound.play('kick');
+			if (latest.outcome === 'goal') sound.play('goal');
+		});
+	});
 
 	$effect(() => () => {
 		clearTimeout(timer);

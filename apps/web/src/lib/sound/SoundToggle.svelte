@@ -6,14 +6,11 @@
 	}
 
 	const { sound }: Props = $props();
+	const uid = $props.id();
+	const switchesId = `${uid}-switches`;
 	let isOpen = $state(false);
 	let button: HTMLButtonElement | undefined;
 	const label = $derived(sound.music || sound.sounds ? 'Sound on' : 'Sound off');
-
-	// Reading the saved choices and waiting for the first tap both need the browser.
-	$effect(() => {
-		sound.listen();
-	});
 
 	function onkeydown(event: KeyboardEvent): void {
 		if (event.key !== 'Escape' || !isOpen) return;
@@ -28,13 +25,13 @@
 		type="button"
 		class="btn"
 		aria-expanded={isOpen}
-		aria-controls="sound-switches"
+		aria-controls={isOpen ? switchesId : undefined}
 		onclick={() => {
 			isOpen = !isOpen;
 		}}>{label}</button
 	>
 	{#if isOpen}
-		<div id="sound-switches" class="switches">
+		<div id={switchesId} class="switches">
 			<label>
 				<input
 					type="checkbox"
@@ -68,7 +65,9 @@
 	}
 	.switches {
 		position: absolute;
-		inset-inline-start: 0;
+		/* A screen that puts the button at the end of a row sets these, so the panel stays on screen. */
+		inset-inline-start: var(--switches-start, 0);
+		inset-inline-end: var(--switches-end, auto);
 		z-index: 10;
 		display: grid;
 		gap: 0.5rem;

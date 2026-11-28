@@ -15,6 +15,9 @@
 	import { finishMatchAndSave, ownedCardIds, startMatch } from '../../lib/match/play-match.ts';
 	import type { FinishedMatch, PlayedMatch } from '../../lib/match/play-match.ts';
 	import { randomSeed } from '../../lib/packs/pack-session.ts';
+	import { getSoundPlayer } from '../../lib/sound/player.ts';
+	import SoundToggle from '../../lib/sound/SoundToggle.svelte';
+	import type { Sound } from '../../lib/sound/sound.svelte.ts';
 	import { browserStorage, createPlayerStore } from '../../lib/state/player-store.ts';
 	import type { LoadOutcome } from '../../lib/state/player-store.ts';
 	import { DIVISION_NAMES, lockedText } from './match-words.ts';
@@ -48,6 +51,7 @@
 	let formation = $state<Formation>('4-4-2');
 	let tactic = $state<Tactic>('attack');
 	let team = $state.raw<readonly CardId[]>();
+	let sound = $state.raw<Sound>();
 	let match = $state.raw<PlayedMatch>();
 	let finished = $state.raw<FinishedMatch>();
 	const store = createPlayerStore(browserStorage);
@@ -62,6 +66,9 @@
 	const division = $derived(DIVISIONS.find((each) => each.id === player?.division) ?? DIVISIONS[0]);
 
 	onMount(() => {
+		// Made here, in the browser, so prerendering never touches the audio.
+		sound = getSoundPlayer();
+		sound.listen();
 		const loaded = store.load();
 		player = loaded.state;
 		notice = LOAD_NOTICES[loaded.outcome];
@@ -116,6 +123,13 @@
 	}
 </script>
 
+{#snippet heading(text: string)}
+	<div class="heading">
+		<h2>{text}</h2>
+		{#if sound !== undefined}<SoundToggle {sound} />{/if}
+	</div>
+{/snippet}
+
 <svelte:head>
 	<title>Match · Soccer Cards</title>
 </svelte:head>
@@ -138,19 +152,20 @@
 					: 'Go to packs'}</a
 			>
 		</div>
-	{:else if match !== undefined}
-		<h2>The match</h2>
+	{:else if match !== undefined && sound !== undefined}
+		{@render heading('The match')}
 		<MatchStage
 			{match}
 			cardSet={data.cardSet}
 			faces={data.faces}
 			coins={player.coins}
 			{finished}
+			{sound}
 			onFullTime={fullTime}
 			onAgain={playAgain}
 		/>
 	{:else}
-		<h2>Pick your team</h2>
+		{@render heading('Pick your team')}
 		<div class="row">
 			<span class="chip legend"
 				>{DIVISION_NAMES[division.id]} · {division.id === 'champions-league'
@@ -173,3 +188,16 @@
 		/>
 	{/if}
 </main>
+
+<style>
+	/* The mute button sits at the inline end of the heading row. */
+	.heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		/* The switches open towards the screen, not off its edge. */
+		--switches-start: auto;
+		--switches-end: 0;
+	}
+</style>

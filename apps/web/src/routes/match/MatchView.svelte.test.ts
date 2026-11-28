@@ -8,6 +8,22 @@ import {
 } from '../../lib/state/player-store.ts';
 import MatchView from './MatchView.svelte';
 
+const sound = vi.hoisted(() => {
+	const log: string[] = [];
+	return {
+		log,
+		music: true,
+		sounds: true,
+		listen: () => log.push('listen'),
+		setMusic: () => undefined,
+		setSounds: () => undefined,
+		play: (name: string) => log.push(`play:${name}`),
+		startMusic: () => log.push('startMusic'),
+		stopMusic: () => log.push('stopMusic')
+	};
+});
+vi.mock('../../lib/sound/player.ts', () => ({ getSoundPlayer: () => sound }));
+
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
 // The player's 11, then one card of each lucky tier so the computer's side can be fielded.
 const SQUAD = [
@@ -28,6 +44,7 @@ let seedCalls = 0;
 
 beforeEach(() => {
 	seedCalls = 0;
+	sound.log.length = 0;
 	const players = SQUAD.flatMap(([position, code, count, tier]) =>
 		cardIds(code, count).map((id) => ({
 			name: `players/${id}`,
@@ -103,3 +120,40 @@ test.each([
 		await expect.element(screen.getByText(words)).toBeVisible();
 	}
 );
+
+test('the screen listens once and shows the mute button on the pick, play and result views', async () => {
+	const screen = await render(MatchView);
+	const mute = screen.getByRole('button', { name: 'Sound on' });
+	await expect.element(mute).toBeVisible();
+
+	await screen.getByRole('button', { name: 'Kick off' }).click();
+	await expect.element(mute).toBeVisible();
+	await screen.getByRole('button', { name: 'Skip to full time' }).click();
+
+	await expect.element(screen.getByRole('heading', { name: 'You win!' })).toBeVisible();
+	await expect.element(mute).toBeVisible();
+	expect(sound.log.filter((entry) => entry === 'listen')).toHaveLength(1);
+});
+
+test('music starts at kick-off, stops at full time and starts once more on play again', async () => {
+	const screen = await render(MatchView);
+	await screen.getByRole('button', { name: 'Kick off' }).click();
+	await screen.getByRole('button', { name: 'Skip to full time' }).click();
+	await screen.getByRole('button', { name: 'Play again' }).click();
+	await screen.getByRole('button', { name: 'Kick off' }).click();
+
+	expect(sound.log).toEqual([
+		...['listen', 'play:whistle', 'startMusic', 'stopMusic', 'play:whistle'],
+		...['stopMusic', 'play:whistle', 'startMusic']
+	]);
+});
+
+test('music stops when the child leaves the screen during a match', async () => {
+	const screen = await render(MatchView);
+	await screen.getByRole('button', { name: 'Kick off' }).click();
+	sound.log.length = 0;
+
+	await screen.unmount();
+
+	expect(sound.log).toEqual(['stopMusic']);
+});

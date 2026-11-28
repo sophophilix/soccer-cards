@@ -1,6 +1,6 @@
 <!-- The match stage: reveals a match that is already played, one moment at a time, then its result. -->
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { STANDARD_PACK_COST_COINS, createRandom, takeKick } from '@soccer-cards/game';
 	import type { CardId, CheckedCardSet, Corner, Random, ShootOut } from '@soccer-cards/game';
 	import { resolve } from '$app/paths';
@@ -9,6 +9,7 @@
 	import { startPenalties } from '../../lib/match/play-match.ts';
 	import type { FinishedMatch, PlayedMatch } from '../../lib/match/play-match.ts';
 	import { randomSeed } from '../../lib/packs/pack-session.ts';
+	import type { Sound } from '../../lib/sound/sound.svelte.ts';
 	import { cardPropsOf } from '../packs/card-props.ts';
 	import { edgeBanner, kickLine, momentLine } from './commentary.ts';
 	import { DIVISION_NAMES, LINES, LINE_NAMES, TACTIC_WORDS } from './match-words.ts';
@@ -23,10 +24,11 @@
 		readonly faces: ReadonlyMap<CardId, CardFace>;
 		readonly coins: number;
 		readonly finished: FinishedMatch | undefined;
+		readonly sound: Sound;
 		readonly onFullTime: (won: boolean) => void;
 		readonly onAgain: () => void;
 	}
-	const { match, cardSet, faces, coins, finished, onFullTime, onAgain }: Props = $props();
+	const { match, cardSet, faces, coins, finished, sound, onFullTime, onAgain }: Props = $props();
 
 	// Long enough for the goal scene to play a shot and the scorer to celebrate.
 	const MOMENT_MS = 2200;
@@ -94,6 +96,7 @@
 		if (shown >= moments.length || replaying) return;
 		const timer = setTimeout(
 			() => {
+				if (moments[shown]?.outcome === 'goal') sound.play('goal');
 				shown += 1;
 			},
 			reducedMotion ? REDUCED_MOTION_MOMENT_MS : MOMENT_MS
@@ -120,6 +123,29 @@
 		if (!isOver || (isLevel && penaltyWinner === undefined) || hasReported) return;
 		hasReported = true;
 		onFullTime(won);
+	});
+
+	// The whistle and the tune start at kick-off. Leaving the screen stops the tune.
+	$effect(() => {
+		// The sound module reads the Music and Sounds switches. This must not re-run when they flip.
+		untrack(() => {
+			sound.play('whistle');
+			sound.startMusic();
+		});
+		return () => {
+			sound.stopMusic();
+		};
+	});
+
+	// Full time, reached by the clock or by Skip, whistles once.
+	let hasWhistled = false;
+	$effect(() => {
+		if (!isOver || hasWhistled) return;
+		hasWhistled = true;
+		untrack(() => {
+			sound.stopMusic();
+			sound.play('whistle');
+		});
 	});
 
 	// The Skip button and the corner buttons go away or stop working, so focus moves on.
@@ -182,7 +208,7 @@
 	</div>
 {/if}
 {#if shootOut !== undefined}<div bind:this={penalties}>
-		<Penalties {shootOut} onPick={pickCorner} />
+		<Penalties {shootOut} {sound} onPick={pickCorner} />
 	</div>{/if}
 {#if finished !== undefined}
 	<div class="result" role="status" {@attach pop}>
