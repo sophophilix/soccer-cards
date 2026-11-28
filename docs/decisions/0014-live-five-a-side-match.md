@@ -1,8 +1,8 @@
 # ADR 0014: A live five-a-side match
 
-> Status: Proposed
+> Status: Accepted
 > Created: 2026-11-28T20:38:26Z
-> Last reviewed: 2026-11-28T20:38:26Z
+> Last reviewed: 2026-11-28T20:43:37Z
 > Next review: Not scheduled
 
 ## Review guide
@@ -160,3 +160,4 @@ match".
 | Reviewed at          | Decision | Notes                                       |
 | -------------------- | -------- | ------------------------------------------- |
 | 2026-11-28T20:38:26Z | Drafted  | From the tech lead's answers of 2026-11-28. |
+| 2026-11-28T20:43:37Z | Accepted | Approved by the tech lead in the main session: "approved ADR 0014 and 0015". |
