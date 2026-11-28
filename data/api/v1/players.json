@@ -5890,7 +5890,7 @@
       "name": "players/weston-mckennie",
       "nationalTeamCode": "USA",
       "outfieldRatings": {
-        "defending": 85,
+        "defending": 75,
         "dribbling": 75,
         "pace": 75,
         "passing": 75,
@@ -5911,8 +5911,8 @@
       "playStats": {
         "attack": 75,
         "control": 75,
-        "defence": 80,
-        "overall": 80
+        "defence": 75,
+        "overall": 78
       },
       "position": "MIDFIELDER",
       "state": "ACTIVE",

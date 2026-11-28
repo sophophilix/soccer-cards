@@ -1013,7 +1013,7 @@ shooting = [5, "Finished as the Serie A top scorer in the seasons that ended in 
 passing = [3, "No standout public record for passing"]
 dribbling = [3, "No standout public record for dribbling"]
 defending = [2, "Plays as a striker, a role that defends less"]
-physical = [4, "Known for his work rate as the lone striker of Inter"]
+physical = [4, "Known for his work rate in attack"]
 [outfield.Q20090225] # Nicolo Barella
 pace = [3, "No standout public record for pace"]
 shooting = [3, "No standout public record for shooting"]
@@ -1194,7 +1194,7 @@ pace = [3, "No standout public record for pace"]
 shooting = [3, "No standout public record for shooting"]
 passing = [3, "No standout public record for passing"]
 dribbling = [3, "No standout public record for dribbling"]
-defending = [4, "Widely described as a Swiss Army knife who can play any outfield position"]
+defending = [3, "No standout public record for defending"]
 physical = [3, "No standout public record for strength"]
 [outfield.Q18616995] # Ruben Loftus-Cheek
 pace = [3, "No standout public record for pace"]
