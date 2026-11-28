@@ -112,7 +112,12 @@ test('a goal moment plays the goal sound when it is shown', async () => {
 	const match = aMatchWith([aGoalFor('away', aMatchWith([]))]);
 	await render(MatchStage, stageProps(match, sound));
 
-	await vi.waitFor(() => expect(sound.log).toContain('play:goal'), { timeout: 5000 });
+	await vi.waitFor(
+		() => {
+			expect(sound.log).toContain('play:goal');
+		},
+		{ timeout: 5000 }
+	);
 
 	expect(sound.log.slice(0, 3)).toEqual(['play:whistle', 'startMusic', 'play:goal']);
 });
