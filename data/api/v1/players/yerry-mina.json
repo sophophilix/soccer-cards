@@ -1,0 +1,151 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 19
+      },
+      "club": "clubs/deportivo-pasto",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 1
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 67
+      },
+      "club": "clubs/independiente-santa-fe",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 7
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 28
+      },
+      "club": "clubs/sociedade-esportiva-palmeiras-2",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 6
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 5
+      },
+      "club": "clubs/fc-barcelona",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 0
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 86
+      },
+      "club": "clubs/everton-f-c",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 7
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 4
+      },
+      "club": "clubs/acf-fiorentina",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 0
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 71
+      },
+      "club": "clubs/cagliari-calcio",
+      "goalCount": {
+        "retrieveDate": "2026-05-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+        "value": 5
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/cagliari-calcio",
+  "clubGoalCount": {
+    "retrieveDate": "2026-05-25",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+    "value": 26
+  },
+  "displayName": "Yerry Mina",
+  "name": "players/yerry-mina",
+  "nationalTeamCode": "COL",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-07-07",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648816&oldid=2557045783",
+    "value": 8
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 65,
+    "pace": 73,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 66
+  },
+  "photo": {
+    "attribution": {
+      "author": "Fotografía oficial de la Presidencia de Colombia",
+      "licenseCode": "CC-PDM-1.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Yerry_Mina,_Colombia_NT_presidential_send-off,_Jun_2026.jpg"
+    },
+    "heightPx": 655,
+    "mimeType": "image/webp",
+    "uri": "photos/yerry-mina.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 68,
+    "control": 71,
+    "defence": 80,
+    "overall": 79
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

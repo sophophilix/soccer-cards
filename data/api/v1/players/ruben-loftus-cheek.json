@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18616995&oldid=2546453667",
+        "value": 103
+      },
+      "club": "clubs/chelsea-f-c",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-09-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18616995&oldid=2546453667",
+        "value": 7
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18616995&oldid=2546453667",
+        "value": 24
+      },
+      "club": "clubs/crystal-palace-f-c",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-09-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18616995&oldid=2546453667",
+        "value": 2
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18616995&oldid=2546453667",
+        "value": 30
+      },
+      "club": "clubs/fulham-f-c",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-09-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18616995&oldid=2546453667",
+        "value": 1
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18616995&oldid=2546453667",
+        "value": 26
+      },
+      "club": "clubs/ac-milan",
+      "goalCount": {
+        "retrieveDate": "2026-09-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18616995&oldid=2546453667",
+        "value": 6
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/ac-milan",
+  "clubGoalCount": {
+    "retrieveDate": "2026-09-16",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18616995&oldid=2546453667",
+    "value": 16
+  },
+  "displayName": "Ruben Loftus-Cheek",
+  "name": "players/ruben-loftus-cheek",
+  "nationalTeamCode": "ENG",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-09-16",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18616995&oldid=2546453667",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Кирилл Венедиктов",
+      "licenseCode": "CC-BY-SA-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Ruben_Loftus-Cheek_2018-06-13_1.jpg"
+    },
+    "heightPx": 565,
+    "mimeType": "image/webp",
+    "uri": "photos/ruben-loftus-cheek.webp",
+    "widthPx": 467
+  },
+  "playStats": {
+    "attack": 74,
+    "control": 75,
+    "defence": 75,
+    "overall": 76
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

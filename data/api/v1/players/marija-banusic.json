@@ -1,0 +1,156 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/gamla-upsala-sk",
+      "endYear": 2011,
+      "startYear": 2011
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 16
+      },
+      "club": "clubs/ik-sirius-fk",
+      "endYear": 2012,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 16
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 33
+      },
+      "club": "clubs/kristianstads-dff",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 7
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 8
+      },
+      "club": "clubs/chelsea-f-c-women",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 16
+      },
+      "club": "clubs/eskilstuna-united-dff",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 6
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 26
+      },
+      "club": "clubs/linkopings-fc",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 13
+      },
+      "startYear": 2017
+    },
+    {
+      "club": "clubs/beijing-jingtan",
+      "endYear": 2019,
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 3
+      },
+      "club": "clubs/montpellier-fc",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+        "value": 0
+      },
+      "startYear": 2019
+    },
+    {
+      "club": "clubs/a-s-roma-women",
+      "endYear": 2021,
+      "startYear": 2021
+    },
+    {
+      "club": "clubs/calcio-pomigliano-femminile",
+      "endYear": 2022,
+      "startYear": 2021
+    },
+    {
+      "club": "clubs/parma-calcio-1913-women",
+      "startYear": 2022
+    }
+  ],
+  "club": "clubs/parma-calcio-1913-women",
+  "displayName": "Marija Banušić",
+  "name": "players/marija-banusic",
+  "nationalTeamCode": "SWE",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-25",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18581042&oldid=2574641671",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Anders Henrikson",
+      "licenseCode": "CC-BY-2.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Marija_Banusic.jpg"
+    },
+    "heightPx": 319,
+    "mimeType": "image/webp",
+    "uri": "photos/marija-banusic.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 75,
+    "overall": 75
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

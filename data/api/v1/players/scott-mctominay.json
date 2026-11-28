@@ -1,0 +1,76 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+        "value": 178
+      },
+      "club": "clubs/manchester-united-f-c",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+        "value": 19
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+        "value": 70
+      },
+      "club": "clubs/ssc-napoli",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+        "value": 22
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/ssc-napoli",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+    "value": 41
+  },
+  "displayName": "Scott McTominay",
+  "name": "players/scott-mctominay",
+  "nationalTeamCode": "SCO",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-25",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+    "value": 15
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 85
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Scott_McTominay_Scotland_v_Bolivia_6_June_2026-41.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/scott-mctominay.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 81,
+    "control": 79,
+    "defence": 76,
+    "overall": 82
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

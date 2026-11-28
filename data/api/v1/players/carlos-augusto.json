@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56223006&oldid=2557045622",
+        "value": 32
+      },
+      "club": "clubs/s-c-corinthians-paulista",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56223006&oldid=2557045622",
+        "value": 1
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56223006&oldid=2557045622",
+        "value": 97
+      },
+      "club": "clubs/ac-monza",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56223006&oldid=2557045622",
+        "value": 11
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56223006&oldid=2557045622",
+        "value": 37
+      },
+      "club": "clubs/inter-milan",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56223006&oldid=2557045622",
+        "value": 0
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56223006&oldid=2557045622",
+        "value": 67
+      },
+      "club": "clubs/inter-milan",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56223006&oldid=2557045622",
+        "value": 5
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/inter-milan",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56223006&oldid=2557045622",
+    "value": 17
+  },
+  "displayName": "Carlos Augusto",
+  "name": "players/carlos-augusto",
+  "nationalTeamCode": "BRA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2025-10-14",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56223006&oldid=2557045622",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "Werner100359",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_Inter_Mailand_(UEFA_Championsleague_2023-11-08)_15.jpg"
+    },
+    "heightPx": 916,
+    "mimeType": "image/webp",
+    "uri": "photos/carlos-augusto.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 71,
+    "control": 79,
+    "defence": 76,
+    "overall": 78
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

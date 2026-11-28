@@ -136,6 +136,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/ac-milan",
+      "displayName": "Adrien Rabiot",
+      "name": "players/adrien-rabiot",
+      "nationalTeamCode": "FRA",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Adrien_Rabiot_France_v_Senegal_16_June_2026-253.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/adrien-rabiot.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 78
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-barcelona-femeni",
       "displayName": "Aitana Bonmatí",
       "name": "players/aitana-bonmati",
@@ -204,6 +238,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/inter-milan",
+      "displayName": "Alessandro Bastoni",
+      "name": "players/alessandro-bastoni",
+      "nationalTeamCode": "ITA",
+      "outfieldRatings": {
+        "defending": 95,
+        "dribbling": 75,
+        "pace": 85,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "MichaelEmilio",
+          "licenseCode": "CC-BY-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_36_(cropped).jpg"
+        },
+        "heightPx": 600,
+        "mimeType": "image/webp",
+        "uri": "photos/alessandro-bastoni.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 73,
+        "control": 80,
+        "defence": 87,
+        "overall": 88
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "LEGEND"
+    },
+    {
       "club": "clubs/fulham-f-c",
       "displayName": "Alex Iwobi",
       "name": "players/alex-iwobi",
@@ -234,6 +302,40 @@
         "overall": 83
       },
       "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/ssc-napoli",
+      "displayName": "Alex Meret",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 85,
+        "speed": 75
+      },
+      "name": "players/alex-meret",
+      "nationalTeamCode": "ITA",
+      "photo": {
+        "attribution": {
+          "author": "Rapallo80",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Alex_Meret_(cropped).jpg"
+        },
+        "heightPx": 787,
+        "mimeType": "image/webp",
+        "uri": "photos/alex-meret.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 78,
+        "overall": 78
+      },
+      "position": "GOALKEEPER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -338,6 +440,40 @@
       "position": "GOALKEEPER",
       "state": "ACTIVE",
       "tier": "LEGEND"
+    },
+    {
+      "club": "clubs/ssc-napoli",
+      "displayName": "André-Frank Zambo Anguissa",
+      "name": "players/andre-frank-zambo-anguissa",
+      "nationalTeamCode": "CMR",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 85,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Дмитрий Садовник",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9-Frank_Zambo_Anguissa.jpg"
+        },
+        "heightPx": 860,
+        "mimeType": "image/webp",
+        "uri": "photos/andre-frank-zambo-anguissa.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 74,
+        "control": 76,
+        "defence": 78,
+        "overall": 79
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "displayName": "Andrea Pirlo",
@@ -576,6 +712,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/juventus-fc-women",
+      "displayName": "Barbara Bonansea",
+      "name": "players/barbara-bonansea",
+      "nationalTeamCode": "ITA",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 72,
+        "passing": 85,
+        "physical": 73,
+        "shooting": 88
+      },
+      "photo": {
+        "attribution": {
+          "author": "Threecharlie",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:FIFA_Women%27s_World_Cup_Qualification_Italy_-_Belgium,_2018-04-10_9977-001.jpg"
+        },
+        "heightPx": 642,
+        "mimeType": "image/webp",
+        "uri": "photos/barbara-bonansea.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 82,
+        "control": 79,
+        "defence": 70,
+        "overall": 79
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/arsenal-f-c",
       "displayName": "Ben White",
       "name": "players/ben-white",
@@ -674,6 +844,40 @@
         "overall": 78
       },
       "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/juventus-fc",
+      "displayName": "Bremer",
+      "name": "players/bremer",
+      "nationalTeamCode": "BRA",
+      "outfieldRatings": {
+        "defending": 95,
+        "dribbling": 65,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 66
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Bremer_Brazil_V_Morocco_13_June_2026-143_(cropped).jpg"
+        },
+        "heightPx": 719,
+        "mimeType": "image/webp",
+        "uri": "photos/bremer.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 69,
+        "control": 71,
+        "defence": 85,
+        "overall": 82
+      },
+      "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -814,6 +1018,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/inter-milan",
+      "displayName": "Carlos Augusto",
+      "name": "players/carlos-augusto",
+      "nationalTeamCode": "BRA",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Werner100359",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_Inter_Mailand_(UEFA_Championsleague_2023-11-08)_15.jpg"
+        },
+        "heightPx": 916,
+        "mimeType": "image/webp",
+        "uri": "photos/carlos-augusto.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 71,
+        "control": 79,
+        "defence": 76,
+        "overall": 78
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-barcelona-femeni",
       "displayName": "Cata Coll",
       "goalkeeperRatings": {
@@ -844,6 +1082,108 @@
         "overall": 75
       },
       "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/juventus-fc-women",
+      "displayName": "Cecilia Salvai",
+      "name": "players/cecilia-salvai",
+      "nationalTeamCode": "ITA",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 65,
+        "pace": 73,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Cecilia_Salvai_USWNT_vs_Italy_Nov_28_2025-165_(cropped).jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/cecilia-salvai.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 80,
+        "overall": 79
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/atalanta-bc",
+      "displayName": "Charles De Ketelaere",
+      "name": "players/charles-de-ketelaere",
+      "nationalTeamCode": "BEL",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 73
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Charles_De_Ketelaere_USMNT_v_Belgium_Mar_28_2026-76_(cropped).jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/charles-de-ketelaere.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 79,
+        "defence": 70,
+        "overall": 77
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/ac-milan",
+      "displayName": "Christian Pulisic",
+      "name": "players/christian-pulisic",
+      "nationalTeamCode": "USA",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 86
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_(cropped).jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/christian-pulisic.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 84,
+        "control": 83,
+        "defence": 71,
+        "overall": 82
+      },
+      "position": "MIDFIELDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -1018,6 +1358,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/acf-fiorentina",
+      "displayName": "David de Gea",
+      "goalkeeperRatings": {
+        "diving": 85,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 85,
+        "reflexes": 95,
+        "speed": 75
+      },
+      "name": "players/david-de-gea",
+      "nationalTeamCode": "ESP",
+      "photo": {
+        "attribution": {
+          "author": "Кирилл Венедиктов",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:David_de_Gea_2017.jpg"
+        },
+        "heightPx": 721,
+        "mimeType": "image/webp",
+        "uri": "photos/david-de-gea.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 76,
+        "defence": 86,
+        "overall": 87
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
       "club": "clubs/arsenal-f-c",
       "displayName": "David Raya",
       "goalkeeperRatings": {
@@ -1050,6 +1424,40 @@
       "position": "GOALKEEPER",
       "state": "ACTIVE",
       "tier": "RARE"
+    },
+    {
+      "club": "clubs/acf-fiorentina-femminile",
+      "displayName": "Davina Philtjens",
+      "name": "players/davina-philtjens",
+      "nationalTeamCode": "BEL",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 72,
+        "passing": 75,
+        "physical": 82,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Edoderoo",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Davina_Ph_20180518_212950764.jpg"
+        },
+        "heightPx": 570,
+        "mimeType": "image/webp",
+        "uri": "photos/davina-philtjens.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 69,
+        "control": 75,
+        "defence": 82,
+        "overall": 79
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "club": "clubs/arsenal-f-c",
@@ -1256,6 +1664,29 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/acf-fiorentina-femminile",
+      "displayName": "Emma Færge",
+      "name": "players/emma-faerge",
+      "nationalTeamCode": "DEN",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 65,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/chelsea-f-c-women",
       "displayName": "Erin Cuthbert",
       "name": "players/erin-cuthbert",
@@ -1356,6 +1787,40 @@
       "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "RARE"
+    },
+    {
+      "club": "clubs/inter-milan",
+      "displayName": "Federico Dimarco",
+      "name": "players/federico-dimarco",
+      "nationalTeamCode": "ITA",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 85,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 86
+      },
+      "photo": {
+        "attribution": {
+          "author": "MichaelEmilio",
+          "licenseCode": "CC-BY-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_26_(cropped).jpg"
+        },
+        "heightPx": 600,
+        "mimeType": "image/webp",
+        "uri": "photos/federico-dimarco.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 84,
+        "control": 80,
+        "defence": 77,
+        "overall": 81
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "club": "clubs/real-madrid-club-de-futbol",
@@ -1662,6 +2127,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/a-s-roma-women",
+      "displayName": "Giada Greggi",
+      "name": "players/giada-greggi",
+      "nationalTeamCode": "ITA",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Giada_Greggi_USWNT_vs_Italy_Nov_28_2025-213_(cropped).jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/giada-greggi.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 79,
+        "defence": 76,
+        "overall": 79
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "displayName": "Gianluigi Buffon",
       "goalkeeperRatings": {
         "diving": 95,
@@ -1759,6 +2258,40 @@
         "overall": 82
       },
       "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/inter-milan",
+      "displayName": "Hakan Çalhanoğlu",
+      "name": "players/hakan-calhanoglu",
+      "nationalTeamCode": "TUR",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 73,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 86
+      },
+      "photo": {
+        "attribution": {
+          "author": "Steindy (talk) 10:15, 11 April 2016 (UTC)",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:AUT_vs._TUR_2016-03-29_(342).jpg"
+        },
+        "heightPx": 660,
+        "mimeType": "image/webp",
+        "uri": "photos/hakan-calhanoglu.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 81,
+        "control": 79,
+        "defence": 76,
+        "overall": 82
+      },
+      "position": "MIDFIELDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -2227,6 +2760,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/inter-milan",
+      "displayName": "Josep Martínez",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/josep-martinez",
+      "nationalTeamCode": "ESP",
+      "photo": {
+        "attribution": {
+          "author": "Byxelized",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Josep_Martinez_in_Wembley.jpg"
+        },
+        "heightPx": 606,
+        "mimeType": "image/webp",
+        "uri": "photos/josep-martinez.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/manchester-city-f-c",
       "displayName": "Joško Gvardiol",
       "name": "players/josko-gvardiol",
@@ -2532,6 +3099,29 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/juventus-fc",
+      "displayName": "Kenan Yıldız",
+      "name": "players/kenan-yildiz",
+      "nationalTeamCode": "TUR",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 83
+      },
+      "playStats": {
+        "attack": 81,
+        "control": 79,
+        "defence": 70,
+        "overall": 79
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-barcelona-femeni",
       "displayName": "Kerolin",
       "name": "players/kerolin",
@@ -2695,6 +3285,40 @@
         "attack": 87,
         "control": 88,
         "defence": 67,
+        "overall": 84
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
+      "club": "clubs/inter-milan",
+      "displayName": "Lautaro Martínez",
+      "name": "players/lautaro-martinez",
+      "nationalTeamCode": "ARG",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 85,
+        "shooting": 96
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_(cropped).jpg"
+        },
+        "heightPx": 607,
+        "mimeType": "image/webp",
+        "uri": "photos/lautaro-martinez.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 86,
+        "control": 76,
+        "defence": 73,
         "overall": 84
       },
       "position": "FORWARD",
@@ -2871,6 +3495,40 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/bologna-f-c-1909",
+      "displayName": "Łukasz Skorupski",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/lukasz-skorupski",
+      "nationalTeamCode": "POL",
+      "photo": {
+        "attribution": {
+          "author": "romazone",
+          "licenseCode": "CC-BY-2.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Lukaszskorupski.jpg"
+        },
+        "heightPx": 519,
+        "mimeType": "image/webp",
+        "uri": "photos/lukasz-skorupski.webp",
+        "widthPx": 387
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/arsenal-w-f-c",
       "displayName": "Lydia Williams",
       "goalkeeperRatings": {
@@ -2973,6 +3631,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/inter-milan",
+      "displayName": "Manuel Akanji",
+      "name": "players/manuel-akanji",
+      "nationalTeamCode": "SUI",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 65,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Steffen Prößdorf",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2792_(Manuel_Akanji).jpg"
+        },
+        "heightPx": 590,
+        "mimeType": "image/webp",
+        "uri": "photos/manuel-akanji.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 80,
+        "overall": 79
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-bayern-munich",
       "displayName": "Manuel Neuer",
       "goalkeeperRatings": {
@@ -3035,6 +3727,74 @@
         "control": 80,
         "defence": 71,
         "overall": 81
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/inter-milan",
+      "displayName": "Marcus Thuram",
+      "name": "players/marcus-thuram",
+      "nationalTeamCode": "FRA",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 84
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Marcus_Thuram_France_v_Senegal_16_June_2026-261_(cropped).jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/marcus-thuram.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 80,
+        "control": 75,
+        "defence": 70,
+        "overall": 79
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/parma-calcio-1913-women",
+      "displayName": "Marija Banušić",
+      "name": "players/marija-banusic",
+      "nationalTeamCode": "SWE",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Anders Henrikson",
+          "licenseCode": "CC-BY-2.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Marija_Banusic.jpg"
+        },
+        "heightPx": 319,
+        "mimeType": "image/webp",
+        "uri": "photos/marija-banusic.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
       },
       "position": "FORWARD",
       "state": "ACTIVE",
@@ -3244,6 +4004,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/ac-milan",
+      "displayName": "Mike Maignan",
+      "goalkeeperRatings": {
+        "diving": 85,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 95,
+        "reflexes": 95,
+        "speed": 75
+      },
+      "name": "players/mike-maignan",
+      "nationalTeamCode": "FRA",
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Mike_Maignan_France_v_Norway_26_June_26-132_(cropped).jpg"
+        },
+        "heightPx": 690,
+        "mimeType": "image/webp",
+        "uri": "photos/mike-maignan.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 78,
+        "defence": 88,
+        "overall": 90
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "LEGEND"
+    },
+    {
       "club": "clubs/arsenal-f-c",
       "displayName": "Mikel Merino",
       "name": "players/mikel-merino",
@@ -3379,6 +4173,40 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/como-1907",
+      "displayName": "Moise Kean",
+      "name": "players/moise-kean",
+      "nationalTeamCode": "ITA",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 84
+      },
+      "photo": {
+        "attribution": {
+          "author": "Original: Kirill Venediktov / Derivative work: Danyele / FMSky",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_Zenit_Saint_Petersburg_vs._Juventus,_20_October_2021_64_-_Moise_Kean_(cropped).jpg"
+        },
+        "heightPx": 601,
+        "mimeType": "image/webp",
+        "uri": "photos/moise-kean.webp",
+        "widthPx": 464
+      },
+      "playStats": {
+        "attack": 80,
+        "control": 75,
+        "defence": 70,
+        "overall": 79
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/chelsea-f-c",
       "displayName": "Moisés Caicedo",
       "name": "players/moises-caicedo",
@@ -3447,6 +4275,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/como-1907",
+      "displayName": "Nico Paz",
+      "name": "players/nico-paz",
+      "nationalTeamCode": "ARG",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 76
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Nico_Paz_Argentina_v_Spain_19_July_2026-057.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/nico-paz.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 77,
+        "control": 79,
+        "defence": 71,
+        "overall": 77
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/athletic-club",
       "displayName": "Nico Williams",
       "name": "players/nico-williams",
@@ -3477,6 +4339,40 @@
         "overall": 82
       },
       "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/inter-milan",
+      "displayName": "Nicolò Barella",
+      "name": "players/nicolo-barella",
+      "nationalTeamCode": "ITA",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 85,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Biser Todorov",
+          "licenseCode": "CC-BY-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Nicol%C3%B2_Barella_in_2021.jpg"
+        },
+        "heightPx": 667,
+        "mimeType": "image/webp",
+        "uri": "photos/nicolo-barella.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 80,
+        "defence": 79,
+        "overall": 82
+      },
+      "position": "MIDFIELDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -3650,6 +4546,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/as-roma",
+      "displayName": "Paulo Dybala",
+      "name": "players/paulo-dybala",
+      "nationalTeamCode": "ARG",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 73,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 84
+      },
+      "photo": {
+        "attribution": {
+          "author": "Olga Shcherbytska",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_-_%C2%AB%D0%AE%D0%B2%D0%B5%D0%BD%D1%82%D1%83%D1%81%C2%BB_0-2._20_%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8F_2020_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_1153905_(cropped).jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/paulo-dybala.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 80,
+        "control": 79,
+        "defence": 71,
+        "overall": 80
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-barcelona",
       "displayName": "Pedri",
       "name": "players/pedri",
@@ -3807,6 +4737,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/inter-milan",
+      "displayName": "Piotr Zieliński",
+      "name": "players/piotr-zielinski",
+      "nationalTeamCode": "POL",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 85,
+        "pace": 73,
+        "passing": 85,
+        "physical": 85,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Екатерина Лаут",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Piotr_Zielinski_2018_(cropped).jpg"
+        },
+        "heightPx": 418,
+        "mimeType": "image/webp",
+        "uri": "photos/piotr-zielinski.webp",
+        "widthPx": 296
+      },
+      "playStats": {
+        "attack": 78,
+        "control": 84,
+        "defence": 79,
+        "overall": 84
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
       "club": "clubs/fc-barcelona",
       "displayName": "Raphinha",
       "name": "players/raphinha",
@@ -3835,6 +4799,74 @@
         "control": 80,
         "defence": 71,
         "overall": 81
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/ssc-napoli",
+      "displayName": "Rasmus Højlund",
+      "name": "players/rasmus-hojlund",
+      "nationalTeamCode": "DEN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 84
+      },
+      "photo": {
+        "attribution": {
+          "author": "VietnamJ25",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Rasmus_H%C3%B8jlund_with_a_fan.jpg"
+        },
+        "heightPx": 413,
+        "mimeType": "image/webp",
+        "uri": "photos/rasmus-hojlund.webp",
+        "widthPx": 310
+      },
+      "playStats": {
+        "attack": 80,
+        "control": 75,
+        "defence": 70,
+        "overall": 78
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/juventus-fc-women",
+      "displayName": "Remina Chiba",
+      "name": "players/remina-chiba",
+      "nationalTeamCode": "JPN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 84
+      },
+      "photo": {
+        "attribution": {
+          "author": "Shark1989z",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Remina_Chiba,_19_October_2024_(cropped).jpg"
+        },
+        "heightPx": 619,
+        "mimeType": "image/webp",
+        "uri": "photos/remina-chiba.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 80,
+        "control": 75,
+        "defence": 70,
+        "overall": 78
       },
       "position": "FORWARD",
       "state": "ACTIVE",
@@ -3977,6 +5009,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/ac-milan",
+      "displayName": "Ruben Loftus-Cheek",
+      "name": "players/ruben-loftus-cheek",
+      "nationalTeamCode": "ENG",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Кирилл Венедиктов",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Ruben_Loftus-Cheek_2018-06-13_1.jpg"
+        },
+        "heightPx": 565,
+        "mimeType": "image/webp",
+        "uri": "photos/ruben-loftus-cheek.webp",
+        "widthPx": 467
+      },
+      "playStats": {
+        "attack": 74,
+        "control": 75,
+        "defence": 75,
+        "overall": 76
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "displayName": "Sam Kerr",
       "name": "players/sam-kerr",
       "nationalTeamCode": "AUS",
@@ -4010,6 +5076,74 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/ssc-napoli",
+      "displayName": "Scott McTominay",
+      "name": "players/scott-mctominay",
+      "nationalTeamCode": "SCO",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Scott_McTominay_Scotland_v_Bolivia_6_June_2026-41.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/scott-mctominay.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 81,
+        "control": 79,
+        "defence": 76,
+        "overall": 82
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/atalanta-bc",
+      "displayName": "Sead Kolašinac",
+      "name": "players/sead-kolasinac",
+      "nationalTeamCode": "BIH",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 73,
+        "passing": 75,
+        "physical": 74,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Chensiyuan",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:1_Sead_Kola%C5%A1inac_2018_(cropped2).jpg"
+        },
+        "heightPx": 676,
+        "mimeType": "image/webp",
+        "uri": "photos/sead-kolasinac.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 70,
+        "control": 75,
+        "defence": 80,
+        "overall": 81
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "displayName": "Shinji Ono",
       "name": "players/shinji-ono",
       "nationalTeamCode": "JPN",
@@ -4040,6 +5174,40 @@
       },
       "position": "MIDFIELDER",
       "state": "RETIRED",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/ssc-napoli",
+      "displayName": "Stanislav Lobotka",
+      "name": "players/stanislav-lobotka",
+      "nationalTeamCode": "SVK",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 64
+      },
+      "photo": {
+        "attribution": {
+          "author": "Антон Зайцев",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Stanislav_Lobotka_2021.jpg"
+        },
+        "heightPx": 566,
+        "mimeType": "image/webp",
+        "uri": "photos/stanislav-lobotka.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 70,
+        "control": 79,
+        "defence": 81,
+        "overall": 82
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
       "tier": "BASE"
     },
     {
@@ -4143,6 +5311,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/ac-milan",
+      "displayName": "Strahinja Pavlović",
+      "name": "players/strahinja-pavlovic",
+      "nationalTeamCode": "SRB",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 65,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Werner100359",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_Olympiakos_Pir%C3%A4us_(Testspiel,_2022-07-02)_39.jpg"
+        },
+        "heightPx": 424,
+        "mimeType": "image/webp",
+        "uri": "photos/strahinja-pavlovic.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 75,
+        "overall": 76
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/real-sociedad",
       "displayName": "Takefusa Kubo",
       "name": "players/takefusa-kubo",
@@ -4171,6 +5373,40 @@
         "control": 78,
         "defence": 72,
         "overall": 78
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/juventus-fc",
+      "displayName": "Teun Koopmeiners",
+      "name": "players/teun-koopmeiners",
+      "nationalTeamCode": "NED",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 76
+      },
+      "photo": {
+        "attribution": {
+          "author": "Ardfern",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Teun_Koopmeiners_Manchester_United_v_Atalanta_BC,_20_October_2021_(12)_(cropped).jpg"
+        },
+        "heightPx": 813,
+        "mimeType": "image/webp",
+        "uri": "photos/teun-koopmeiners.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 77,
+        "control": 79,
+        "defence": 76,
+        "overall": 80
       },
       "position": "MIDFIELDER",
       "state": "ACTIVE",
@@ -4412,6 +5648,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/a-c-milan",
+      "displayName": "Valentina Bergamaschi",
+      "name": "players/valentina-bergamaschi",
+      "nationalTeamCode": "ITA",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Valentina_Bergamaschi_USWNT_vs_Italy_Nov_28_2025-160_(cropped).jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/valentina-bergamaschi.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 76
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/arsenal-f-c",
       "displayName": "Viktor Gyökeres",
       "name": "players/viktor-gyokeres",
@@ -4615,6 +5885,40 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/juventus-fc",
+      "displayName": "Weston McKennie",
+      "name": "players/weston-mckennie",
+      "nationalTeamCode": "USA",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Weston_McKennie_USMNT_v_Belgium_Mar_28_2026-68_(cropped).jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/weston-mckennie.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 80,
+        "overall": 80
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/arsenal-f-c",
       "displayName": "William Saliba",
       "name": "players/william-saliba",
@@ -4713,6 +6017,40 @@
         "overall": 79
       },
       "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/cagliari-calcio",
+      "displayName": "Yerry Mina",
+      "name": "players/yerry-mina",
+      "nationalTeamCode": "COL",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 65,
+        "pace": 73,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 66
+      },
+      "photo": {
+        "attribution": {
+          "author": "Fotografía oficial de la Presidencia de Colombia",
+          "licenseCode": "CC-PDM-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Yerry_Mina,_Colombia_NT_presidential_send-off,_Jun_2026.jpg"
+        },
+        "heightPx": 655,
+        "mimeType": "image/webp",
+        "uri": "photos/yerry-mina.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 68,
+        "control": 71,
+        "defence": 80,
+        "overall": 79
+      },
+      "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },

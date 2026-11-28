@@ -1,0 +1,76 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+        "value": 149
+      },
+      "club": "clubs/lille-osc",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+        "value": 163
+      },
+      "club": "clubs/ac-milan",
+      "goalCount": {
+        "retrieveDate": "2026-10-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+        "value": 0
+      },
+      "startYear": 2021
+    }
+  ],
+  "club": "clubs/ac-milan",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-11",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+    "value": 0
+  },
+  "displayName": "Mike Maignan",
+  "goalkeeperRatings": {
+    "diving": 85,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 95,
+    "reflexes": 95,
+    "speed": 75
+  },
+  "name": "players/mike-maignan",
+  "nationalTeamCode": "FRA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-02",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17274709&oldid=2575104559",
+    "value": 0
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Mike_Maignan_France_v_Norway_26_June_26-132_(cropped).jpg"
+    },
+    "heightPx": 690,
+    "mimeType": "image/webp",
+    "uri": "photos/mike-maignan.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 78,
+    "defence": 88,
+    "overall": 90
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "LEGEND",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

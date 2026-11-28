@@ -1,0 +1,91 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3634595&oldid=2574666134",
+        "value": 108
+      },
+      "club": "clubs/torino-cf",
+      "endYear": 2012,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3634595&oldid=2574666134",
+        "value": 27
+      },
+      "startYear": 2006
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3634595&oldid=2574666134",
+        "value": 117
+      },
+      "club": "clubs/acf-brescia-calcio-femminile",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3634595&oldid=2574666134",
+        "value": 61
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3634595&oldid=2574666134",
+        "value": 41
+      },
+      "club": "clubs/juventus-fc-women",
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3634595&oldid=2574666134",
+        "value": 32
+      },
+      "startYear": 2017
+    }
+  ],
+  "club": "clubs/juventus-fc-women",
+  "clubGoalCount": {
+    "retrieveDate": "2026-11-25",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3634595&oldid=2574666134",
+    "value": 120
+  },
+  "displayName": "Barbara Bonansea",
+  "name": "players/barbara-bonansea",
+  "nationalTeamCode": "ITA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-25",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3634595&oldid=2574666134",
+    "value": 24
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 72,
+    "passing": 85,
+    "physical": 73,
+    "shooting": 88
+  },
+  "photo": {
+    "attribution": {
+      "author": "Threecharlie",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:FIFA_Women%27s_World_Cup_Qualification_Italy_-_Belgium,_2018-04-10_9977-001.jpg"
+    },
+    "heightPx": 642,
+    "mimeType": "image/webp",
+    "uri": "photos/barbara-bonansea.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 82,
+    "control": 79,
+    "defence": 70,
+    "overall": 79
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

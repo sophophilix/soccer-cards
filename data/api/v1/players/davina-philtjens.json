@@ -1,0 +1,50 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/standard-femina-de-liege",
+      "startYear": 2008
+    },
+    {
+      "club": "clubs/afc-ajax-vrouwen",
+      "endYear": 2018,
+      "startYear": 2016
+    },
+    {
+      "club": "clubs/acf-fiorentina-femminile",
+      "startYear": 2018
+    }
+  ],
+  "club": "clubs/acf-fiorentina-femminile",
+  "displayName": "Davina Philtjens",
+  "name": "players/davina-philtjens",
+  "nationalTeamCode": "BEL",
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 72,
+    "passing": 75,
+    "physical": 82,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "Edoderoo",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Davina_Ph_20180518_212950764.jpg"
+    },
+    "heightPx": 570,
+    "mimeType": "image/webp",
+    "uri": "photos/davina-philtjens.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 69,
+    "control": 75,
+    "defence": 82,
+    "overall": 79
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

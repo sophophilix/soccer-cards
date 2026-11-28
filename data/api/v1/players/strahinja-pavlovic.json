@@ -1,0 +1,136 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 37
+      },
+      "club": "clubs/fk-partizan",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 1
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 8
+      },
+      "club": "clubs/as-monaco-fc",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 0
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 11
+      },
+      "club": "clubs/cercle-brugge-k-s-v",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 1
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 10
+      },
+      "club": "clubs/fc-basel",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 0
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 49
+      },
+      "club": "clubs/fc-red-bull-salzburg",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 2
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 64
+      },
+      "club": "clubs/ac-milan",
+      "goalCount": {
+        "retrieveDate": "2026-10-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+        "value": 7
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/ac-milan",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-11",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+    "value": 11
+  },
+  "displayName": "Strahinja Pavlović",
+  "name": "players/strahinja-pavlovic",
+  "nationalTeamCode": "SRB",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-04",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q61899299&oldid=2575126548",
+    "value": 5
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 65,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "Werner100359",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_Olympiakos_Pir%C3%A4us_(Testspiel,_2022-07-02)_39.jpg"
+    },
+    "heightPx": 424,
+    "mimeType": "image/webp",
+    "uri": "photos/strahinja-pavlovic.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 68,
+    "control": 71,
+    "defence": 75,
+    "overall": 76
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
+        "value": 67
+      },
+      "club": "clubs/fc-lugano-femminile",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
+        "value": 17
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
+        "value": 38
+      },
+      "club": "clubs/fc-neunkirch",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
+        "value": 24
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
+        "value": 14
+      },
+      "club": "clubs/acf-brescia-calcio-femminile",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
+        "value": 7
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
+        "value": 15
+      },
+      "club": "clubs/a-c-milan",
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
+        "value": 2
+      },
+      "startYear": 2018
+    }
+  ],
+  "club": "clubs/a-c-milan",
+  "clubGoalCount": {
+    "retrieveDate": "2026-11-15",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
+    "value": 50
+  },
+  "displayName": "Valentina Bergamaschi",
+  "name": "players/valentina-bergamaschi",
+  "nationalTeamCode": "ITA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-15",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
+    "value": 4
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Valentina_Bergamaschi_USWNT_vs_Italy_Nov_28_2025-160_(cropped).jpg"
+    },
+    "heightPx": 640,
+    "mimeType": "image/webp",
+    "uri": "photos/valentina-bergamaschi.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 75,
+    "overall": 76
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

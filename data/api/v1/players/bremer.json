@@ -1,0 +1,91 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q38693097&oldid=2557048032",
+        "value": 25
+      },
+      "club": "clubs/clube-atletico-mineiro",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q38693097&oldid=2557048032",
+        "value": 1
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q38693097&oldid=2557048032",
+        "value": 98
+      },
+      "club": "clubs/torino-fc",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-10-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q38693097&oldid=2557048032",
+        "value": 11
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q38693097&oldid=2557048032",
+        "value": 104
+      },
+      "club": "clubs/juventus-fc",
+      "goalCount": {
+        "retrieveDate": "2026-10-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q38693097&oldid=2557048032",
+        "value": 13
+      },
+      "startYear": 2022
+    }
+  ],
+  "club": "clubs/juventus-fc",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-11",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q38693097&oldid=2557048032",
+    "value": 25
+  },
+  "displayName": "Bremer",
+  "name": "players/bremer",
+  "nationalTeamCode": "BRA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-07",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q38693097&oldid=2557048032",
+    "value": 1
+  },
+  "outfieldRatings": {
+    "defending": 95,
+    "dribbling": 65,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 66
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Bremer_Brazil_V_Morocco_13_June_2026-143_(cropped).jpg"
+    },
+    "heightPx": 719,
+    "mimeType": "image/webp",
+    "uri": "photos/bremer.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 69,
+    "control": 71,
+    "defence": 85,
+    "overall": 82
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T11:42:50Z"
+}

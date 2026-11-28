@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28561068&oldid=2573114980",
+        "value": 3
+      },
+      "club": "clubs/atalanta-bc",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28561068&oldid=2573114980",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28561068&oldid=2573114980",
+        "value": 4
+      },
+      "club": "clubs/atalanta-bc",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28561068&oldid=2573114980",
+        "value": 0
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28561068&oldid=2573114980",
+        "value": 212
+      },
+      "club": "clubs/inter-milan",
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28561068&oldid=2573114980",
+        "value": 6
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28561068&oldid=2573114980",
+        "value": 24
+      },
+      "club": "clubs/parma-calcio-1913",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28561068&oldid=2573114980",
+        "value": 1
+      },
+      "startYear": 2018
+    }
+  ],
+  "club": "clubs/inter-milan",
+  "clubGoalCount": {
+    "retrieveDate": "2026-09-19",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28561068&oldid=2573114980",
+    "value": 7
+  },
+  "displayName": "Alessandro Bastoni",
+  "name": "players/alessandro-bastoni",
+  "nationalTeamCode": "ITA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-06",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28561068&oldid=2573114980",
+    "value": 5
+  },
+  "outfieldRatings": {
+    "defending": 95,
+    "dribbling": 75,
+    "pace": 85,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "MichaelEmilio",
+      "licenseCode": "CC-BY-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_36_(cropped).jpg"
+    },
+    "heightPx": 600,
+    "mimeType": "image/webp",
+    "uri": "photos/alessandro-bastoni.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 73,
+    "control": 80,
+    "defence": 87,
+    "overall": 88
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "LEGEND",
+  "updateTime": "2026-11-28T11:42:50Z"
+}
