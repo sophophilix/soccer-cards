@@ -148,15 +148,6 @@
 
 <main>
 	<h1 class="sr-only">Guess the Club</h1>
-	{#if sound !== undefined}
-		<div
-			class="flex items-center justify-between gap-3"
-			style="--switches-start: auto; --switches-end: 0"
-		>
-			<h2>Guess the Club</h2>
-			<SoundToggle {sound} />
-		</div>
-	{/if}
 	{#if notice}<p class="banner">{notice}</p>{/if}
 	{#if stage.status === 'loading'}
 		<p>Getting the players ready…</p>
@@ -187,6 +178,11 @@
 				<span class="chip">Question {index + 1} of {paid.round.questions.length}</span>
 				<span class="chip legend">Right: {rightCount}</span>
 				<a class="btn small" href={resolve('/games')}>Back to games</a>
+				{#if sound !== undefined}
+					<div class="ms-auto" style="--switches-start: auto; --switches-end: 0">
+						<SoundToggle {sound} />
+					</div>
+				{/if}
 			</div>
 			{#key index}
 				<GuessBoard

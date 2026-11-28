@@ -69,15 +69,6 @@
 
 <main>
 	<h1 class="sr-only">Pairs</h1>
-	{#if sound !== undefined}
-		<div
-			class="flex items-center justify-between gap-3"
-			style="--switches-start: auto; --switches-end: 0"
-		>
-			<h2>Pairs</h2>
-			<SoundToggle {sound} />
-		</div>
-	{/if}
 	{#if notice}<p class="banner">{notice}</p>{/if}
 	{#if stage === 'loading'}
 		<p>Getting your cards ready…</p>
@@ -99,6 +90,9 @@
 					stage = 'picking';
 				}}>Change board</button
 			>
+			<div class="ms-auto" style="--switches-start: auto; --switches-end: 0">
+				<SoundToggle {sound} />
+			</div>
 		</div>
 		<PairsPlay
 			{size}
@@ -112,9 +106,15 @@
 			}}
 		/>
 	{:else}
-		<div>
+		<div class="row">
 			<a class="btn small" href={resolve('/games')}>Back to games</a>
+			{#if sound !== undefined}
+				<div class="ms-auto" style="--switches-start: auto; --switches-end: 0">
+					<SoundToggle {sound} />
+				</div>
+			{/if}
 		</div>
+		<h2>Pairs</h2>
 		<p>
 			Cards are face down. Turn two cards. If they are the same player, they stay up. If not, they
 			turn back, so remember where they were. Pick how many pairs to find.

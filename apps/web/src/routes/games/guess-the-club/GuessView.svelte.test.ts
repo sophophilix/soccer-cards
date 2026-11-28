@@ -190,6 +190,17 @@ test('a right pick plays the right sound', async () => {
 	expect(sound.log.filter((entry) => entry.startsWith('play:'))).toEqual(['play:right']);
 });
 
+test('a second tap on a club plays nothing more', async () => {
+	serve(3);
+	const screen = await render(GuessView);
+	const club = screen.getByRole('button', { name: await hiddenClubName(screen), exact: true });
+
+	await club.click();
+	(club.element() as HTMLElement).click();
+
+	expect(sound.log.filter((entry) => entry.startsWith('play:'))).toHaveLength(1);
+});
+
 test('a wrong pick plays the wrong sound', async () => {
 	serve(3);
 	const screen = await render(GuessView);
