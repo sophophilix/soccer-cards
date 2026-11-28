@@ -58,7 +58,9 @@ function createVoice(context: ContextLike, level: number) {
 	bus.gain.setValueAtTime(level, context.currentTime);
 	bus.connect(context.destination);
 	let running: OscillatorLike[] = [];
-	const forget = (o: OscillatorLike): void => void (running = running.filter((r) => r !== o));
+	const forget = (o: OscillatorLike): void => {
+		running = running.filter((r) => r !== o);
+	};
 	const addOscillator = (hz: number, wave: Note['wave'], at: number, end: number, peak: number) => {
 		const oscillator = context.createOscillator();
 		const envelope = context.createGain();
@@ -69,7 +71,9 @@ function createVoice(context: ContextLike, level: number) {
 		oscillator.connect(envelope);
 		envelope.connect(bus);
 		running.push(oscillator);
-		oscillator.onended = () => void forget(oscillator);
+		oscillator.onended = () => {
+			forget(oscillator);
+		};
 		oscillator.start(at);
 		oscillator.stop(end);
 		return oscillator;
@@ -80,8 +84,13 @@ function createVoice(context: ContextLike, level: number) {
 			addOscillator(n.hz, n.wave, at, at + n.durationMs / MS_PER_SECOND, n.level);
 		},
 		clock(from: number, durationMs: number, onEnd: () => void): void {
-			const end = from + durationMs / MS_PER_SECOND;
-			const oscillator = addOscillator(0, 'sine', from, end, FADE_FLOOR);
+			const oscillator = addOscillator(
+				0,
+				'sine',
+				from,
+				from + durationMs / MS_PER_SECOND,
+				FADE_FLOOR
+			);
 			oscillator.onended = () => {
 				forget(oscillator);
 				onEnd();
@@ -103,9 +112,8 @@ type Voice = ReturnType<typeof createVoice>;
 /** Creates a sound module. Nothing touches the browser until `listen` is called. */
 export function createSound(deps: SoundDeps): Sound {
 	const { settings } = deps;
-	let listening = false;
-	let context: ContextLike | undefined;
 	let wantsMusic = false;
+	let context: ContextLike | undefined;
 	let tune: Voice | undefined;
 	let effects: Voice | undefined;
 
@@ -161,8 +169,6 @@ export function createSound(deps: SoundDeps): Sound {
 		},
 		listen() {
 			settings.load();
-			if (listening) return;
-			listening = true;
 			deps.input.addEventListener('pointerdown', unlock);
 			deps.input.addEventListener('keydown', unlock);
 			deps.page.events.addEventListener('visibilitychange', onVisibility);
