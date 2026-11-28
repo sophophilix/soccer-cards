@@ -1,5 +1,3 @@
-import { browserStorage } from '../state/player-store.ts';
-import { createSoundSettings } from './settings.svelte.ts';
 import type { SoundSettings } from './settings.svelte.ts';
 import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNE } from './tones.ts';
 import type { Note, SoundName } from './tones.ts';
@@ -209,14 +207,3 @@ export function createSound(deps: SoundDeps): Sound {
 		}
 	};
 }
-
-/** The sound module the site uses. It reads the browser only when a screen calls `listen`. */
-export const sound: Sound = createSound({
-	settings: createSoundSettings(browserStorage),
-	createContext: () => (typeof AudioContext === 'undefined' ? undefined : new AudioContext()),
-	input: typeof window === 'undefined' ? new EventTarget() : window,
-	page: {
-		isHidden: () => typeof document !== 'undefined' && document.hidden,
-		events: typeof document === 'undefined' ? new EventTarget() : document
-	}
-});
