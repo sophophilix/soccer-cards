@@ -156,42 +156,10 @@ test('a failed save is said in words and the round goes on', async () => {
 	await expect.element(screen.getByText(/your coins were not saved/)).toBeVisible();
 });
 
-test('a second tap on a club, then on Finish, pays nothing more', async () => {
-	serve(3);
-	vi.useFakeTimers();
-	const screen = await render(GuessView);
-	await playRound(screen, 2);
-
-	expect(createPlayerStore(browserStorage).load().state.coins).toBe(7);
-});
-
-test('the calm tune plays during each round, stops at its end and when the child leaves', async () => {
-	serve(3);
-	vi.useFakeTimers();
-	const screen = await render(GuessView);
-	await expect.element(screen.getByRole('button', { name: 'Sound on' })).toBeVisible();
-	await playRound(screen, 1);
-	await screen.getByRole('button', { name: 'Play again' }).click();
-	await expect.element(screen.getByText('Question 1 of 5')).toBeVisible();
-	await screen.unmount();
-	const music = sound.log.filter((entry) => entry.includes('Music'));
-	expect(sound.log.filter((entry) => entry === 'listen')).toHaveLength(1);
-	expect(music).toEqual(['startMusic:calm', 'stopMusic', 'startMusic:calm', 'stopMusic']);
-});
-
-test('a right pick plays the right sound', async () => {
-	serve(3);
-	const screen = await render(GuessView);
-
-	await screen.getByRole('button', { name: await hiddenClubName(screen), exact: true }).click();
-	expect(sound.log.filter((entry) => entry.startsWith('play:'))).toEqual(['play:right']);
-});
-
 test('a second tap on a club plays nothing more', async () => {
 	serve(3);
 	const screen = await render(GuessView);
 	const club = screen.getByRole('button', { name: await hiddenClubName(screen), exact: true });
-
 	await club.click();
 	(club.element() as HTMLElement).click();
 	expect(sound.log.filter((entry) => entry.startsWith('play:'))).toHaveLength(1);

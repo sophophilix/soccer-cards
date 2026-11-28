@@ -146,7 +146,6 @@
 </main>
 
 <style>
-	/* The mute button sits at the inline end of the row, and its switches open towards the screen. */
 	.switches {
 		margin-inline-start: auto;
 		--switches-start: auto;
