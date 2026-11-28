@@ -2,24 +2,24 @@
   "collections": [
     {
       "collectionId": "clubs",
-      "itemCount": 423,
+      "itemCount": 482,
       "schemaId": "clubs.schema.json",
       "uri": "clubs.json"
     },
     {
       "collectionId": "credits",
-      "itemCount": 215,
+      "itemCount": 241,
       "schemaId": "credits.schema.json",
       "uri": "credits.json"
     },
     {
       "collectionId": "players",
-      "itemCount": 224,
+      "itemCount": 253,
       "schemaId": "players.schema.json",
       "uri": "players.json"
     }
   ],
-  "dataVersion": 17,
+  "dataVersion": 18,
   "formulaVersion": 1,
-  "generateTime": "2026-11-28T21:50:00Z"
+  "generateTime": "2026-11-28T22:30:15Z"
 }

@@ -1,0 +1,71 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/tottenham-hotspur-f-c",
+      "endYear": 2017,
+      "startYear": 2013
+    },
+    {
+      "club": "clubs/schalke-04",
+      "endYear": 2017,
+      "startYear": 2016
+    },
+    {
+      "club": "clubs/schalke-04",
+      "endYear": 2020,
+      "startYear": 2017
+    },
+    {
+      "club": "clubs/newcastle-united-f-c",
+      "endYear": 2020,
+      "startYear": 2020
+    },
+    {
+      "club": "clubs/schalke-04",
+      "endYear": 2021,
+      "startYear": 2020
+    },
+    {
+      "club": "clubs/angers-sco",
+      "endYear": 2023,
+      "startYear": 2022
+    },
+    {
+      "club": "clubs/lille-osc",
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/lille-osc",
+  "displayName": "Nabil Bentaleb",
+  "name": "players/nabil-bentaleb",
+  "nationalTeamCode": "ALG",
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 85
+  },
+  "photo": {
+    "attribution": {
+      "author": "Елена Рыбакова",
+      "licenseCode": "CC-BY-SA-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Nabil_Bentaleb.jpg"
+    },
+    "heightPx": 905,
+    "mimeType": "image/webp",
+    "uri": "photos/nabil-bentaleb.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 80,
+    "control": 75,
+    "defence": 75,
+    "overall": 76
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

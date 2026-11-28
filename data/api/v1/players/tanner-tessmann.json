@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "value": 14
+      },
+      "club": "clubs/north-texas-sc",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "value": 1
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "value": 26
+      },
+      "club": "clubs/fc-dallas",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "value": 0
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "value": 94
+      },
+      "club": "clubs/venezia-f-c",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "value": 10
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "value": 54
+      },
+      "club": "clubs/olympique-lyonnais",
+      "goalCount": {
+        "retrieveDate": "2026-05-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "value": 2
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/olympique-lyonnais",
+  "clubGoalCount": {
+    "retrieveDate": "2026-05-17",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+    "value": 13
+  },
+  "displayName": "Tanner Tessmann",
+  "name": "players/tanner-tessmann",
+  "nationalTeamCode": "USA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-04-01",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+    "value": 1
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Tanner_Tessmann_USMNT_v_Belgium_Mar_28_2026-82_(cropped).jpg"
+    },
+    "heightPx": 640,
+    "mimeType": "image/webp",
+    "uri": "photos/tanner-tessmann.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 75,
+    "overall": 76
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

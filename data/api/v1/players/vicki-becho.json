@@ -1,0 +1,65 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2023-07-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q77418799&oldid=2574980736",
+        "value": 24
+      },
+      "club": "clubs/ol-lyonnes",
+      "goalCount": {
+        "retrieveDate": "2023-07-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q77418799&oldid=2574980736",
+        "value": 2
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q77418799&oldid=2574980736",
+        "value": 13
+      },
+      "club": "clubs/stade-de-reims-women",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q77418799&oldid=2574980736",
+        "value": 1
+      },
+      "startYear": 2021
+    }
+  ],
+  "club": "clubs/ol-lyonnes",
+  "clubGoalCount": {
+    "retrieveDate": "2023-07-26",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q77418799&oldid=2574980736",
+    "value": 3
+  },
+  "displayName": "Vicki Becho",
+  "name": "players/vicki-becho",
+  "nationalTeamCode": "FRA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2023-07-26",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q77418799&oldid=2574980736",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 85,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 72
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 79,
+    "defence": 70,
+    "overall": 75
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

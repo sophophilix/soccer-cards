@@ -1,0 +1,166 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 1
+      },
+      "club": "clubs/vfb-lubeck",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 17
+      },
+      "club": "clubs/vfr-neumunster",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 2
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 28
+      },
+      "club": "clubs/fk-javor-ivanjica",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 0
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 35
+      },
+      "club": "clubs/vancouver-whitecaps-fc",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 1
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 42
+      },
+      "club": "clubs/panetolikos-f-c",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 2
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 37
+      },
+      "club": "clubs/malmo-ff",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 5
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 23
+      },
+      "club": "clubs/olympique-de-marseille",
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 0
+      },
+      "startYear": 2024
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-06-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 7
+      },
+      "club": "clubs/rangers-f-c",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-06-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+        "value": 1
+      },
+      "startYear": 2025
+    }
+  ],
+  "club": "clubs/olympique-de-marseille",
+  "clubGoalCount": {
+    "retrieveDate": "2026-06-13",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+    "value": 11
+  },
+  "displayName": "Derek Cornelius",
+  "name": "players/derek-cornelius",
+  "nationalTeamCode": "CAN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29901014&oldid=2575835613",
+    "value": 1
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 72
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Derek_Cornelius_Canada_v_Qatar_18_June_2026-111_(cropped).jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/derek-cornelius.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 74,
+    "control": 75,
+    "defence": 80,
+    "overall": 77
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

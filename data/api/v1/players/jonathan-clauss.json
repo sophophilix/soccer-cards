@@ -1,0 +1,56 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/arminia-bielefeld",
+      "endYear": 2020,
+      "startYear": 2018
+    },
+    {
+      "club": "clubs/r-c-lens",
+      "endYear": 2022,
+      "startYear": 2020
+    },
+    {
+      "club": "clubs/olympique-de-marseille",
+      "endYear": 2024,
+      "startYear": 2022
+    },
+    {
+      "club": "clubs/ogc-nice",
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/ogc-nice",
+  "displayName": "Jonathan Clauss",
+  "name": "players/jonathan-clauss",
+  "nationalTeamCode": "FRA",
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 72,
+    "passing": 75,
+    "physical": 74,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "Paté kroute",
+      "licenseCode": "CC0-1.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Clauss_asse_ogcn_2425.png"
+    },
+    "heightPx": 603,
+    "mimeType": "image/webp",
+    "uri": "photos/jonathan-clauss.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 69,
+    "control": 75,
+    "defence": 79,
+    "overall": 78
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

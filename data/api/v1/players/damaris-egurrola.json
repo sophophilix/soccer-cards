@@ -1,0 +1,71 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q37180819&oldid=2570195888",
+        "value": 104
+      },
+      "club": "clubs/athletic-club-femenino",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q37180819&oldid=2570195888",
+        "value": 4
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q37180819&oldid=2570195888",
+        "value": 4
+      },
+      "club": "clubs/everton-f-c-women",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q37180819&oldid=2570195888",
+        "value": 0
+      },
+      "startYear": 2020
+    },
+    {
+      "club": "clubs/ol-lyonnes",
+      "startYear": 2021
+    }
+  ],
+  "club": "clubs/ol-lyonnes",
+  "displayName": "Damaris Egurrola",
+  "name": "players/damaris-egurrola",
+  "nationalTeamCode": "NED",
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Giovanni Batista Rodriguez from San Sebastian-Donostia, España",
+      "licenseCode": "CC-BY-SA-2.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Real_Sociedad_vs_Athletic_Club_CSC_0575_(34319025826)_(cropped).jpg"
+    },
+    "heightPx": 542,
+    "mimeType": "image/webp",
+    "uri": "photos/damaris-egurrola.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 79,
+    "defence": 76,
+    "overall": 78
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

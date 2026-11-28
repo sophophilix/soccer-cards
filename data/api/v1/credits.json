@@ -74,6 +74,15 @@
     },
     {
       "attribution": {
+        "author": "Кирилл Венедиктов",
+        "licenseCode": "CC-BY-SA-3.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Aleksandr_Golovin.jpg"
+      },
+      "player": "players/aleksandr-golovin",
+      "uri": "photos/aleksandr-golovin.webp"
+    },
+    {
+      "attribution": {
         "author": "MichaelEmilio",
         "licenseCode": "CC-BY-4.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_36_(cropped).jpg"
@@ -116,6 +125,15 @@
       },
       "player": "players/alexis-mac-allister",
       "uri": "photos/alexis-mac-allister.webp"
+    },
+    {
+      "attribution": {
+        "author": "Paté kroute",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Abdi_asse_ogcn_2425.png"
+      },
+      "player": "players/ali-abdi",
+      "uri": "photos/ali-abdi.webp"
     },
     {
       "attribution": {
@@ -182,6 +200,15 @@
     },
     {
       "attribution": {
+        "author": "Supporterhéninois",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_Lille_OSC_(17-09-2021)_40_(cropped).jpg"
+      },
+      "player": "players/angel-gomes",
+      "uri": "photos/angel-gomes.webp"
+    },
+    {
+      "attribution": {
         "author": "Bryan Berlin",
         "licenseCode": "CC-BY-SA-4.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Ante_Budimir_Croatia_v_Portugal_2_July_2026-034.jpg"
@@ -242,6 +269,15 @@
       },
       "player": "players/bernd-leno",
       "uri": "photos/bernd-leno.webp"
+    },
+    {
+      "attribution": {
+        "author": "Bigmatbasket",
+        "licenseCode": "CC-BY-SA-4.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Boulaye_Dia_Reims.jpg"
+      },
+      "player": "players/boulaye-dia",
+      "uri": "photos/boulaye-dia.webp"
     },
     {
       "attribution": {
@@ -371,6 +407,15 @@
     },
     {
       "attribution": {
+        "author": "Paté kroute",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Tolisso_asse_ol_2425.png"
+      },
+      "player": "players/corentin-tolisso",
+      "uri": "photos/corentin-tolisso.webp"
+    },
+    {
+      "attribution": {
         "author": "Ryan Asman",
         "licenseCode": "CC-BY-SA-4.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Courtney-Brosnan.jpg"
@@ -386,6 +431,15 @@
       },
       "player": "players/cristiano-ronaldo",
       "uri": "photos/cristiano-ronaldo.webp"
+    },
+    {
+      "attribution": {
+        "author": "Giovanni Batista Rodriguez from San Sebastian-Donostia, España",
+        "licenseCode": "CC-BY-SA-2.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Real_Sociedad_vs_Athletic_Club_CSC_0575_(34319025826)_(cropped).jpg"
+      },
+      "player": "players/damaris-egurrola",
+      "uri": "photos/damaris-egurrola.webp"
     },
     {
       "attribution": {
@@ -449,6 +503,24 @@
       },
       "player": "players/denzel-dumfries",
       "uri": "photos/denzel-dumfries.webp"
+    },
+    {
+      "attribution": {
+        "author": "Bryan Berlin",
+        "licenseCode": "CC-BY-SA-4.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Derek_Cornelius_Canada_v_Qatar_18_June_2026-111_(cropped).jpg"
+      },
+      "player": "players/derek-cornelius",
+      "uri": "photos/derek-cornelius.webp"
+    },
+    {
+      "attribution": {
+        "author": "Вячеслав Евдокимов",
+        "licenseCode": "CC-BY-SA-3.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Zen-Slovan_(1;_cropped).jpg"
+      },
+      "player": "players/dominik-greif",
+      "uri": "photos/dominik-greif.webp"
     },
     {
       "attribution": {
@@ -634,6 +706,15 @@
       "attribution": {
         "author": "Paté kroute",
         "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Kondogbia_asse_om_2425.png"
+      },
+      "player": "players/geoffrey-kondogbia",
+      "uri": "photos/geoffrey-kondogbia.webp"
+    },
+    {
+      "attribution": {
+        "author": "Paté kroute",
+        "licenseCode": "CC0-1.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Mikautadze_asse_ol_2425.png"
       },
       "player": "players/georges-mikautadze",
@@ -749,6 +830,15 @@
     },
     {
       "attribution": {
+        "author": "Stbann",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Jacen_Russell-Rowe.png"
+      },
+      "player": "players/jacen-russell-rowe",
+      "uri": "photos/jacen-russell-rowe.webp"
+    },
+    {
+      "attribution": {
         "author": "Hameltion",
         "licenseCode": "CC-BY-SA-4.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:ManCity20240722-017_(cropped).jpg"
@@ -809,6 +899,15 @@
       },
       "player": "players/joelinton",
       "uri": "photos/joelinton.webp"
+    },
+    {
+      "attribution": {
+        "author": "Paté kroute",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Clauss_asse_ogcn_2425.png"
+      },
+      "player": "players/jonathan-clauss",
+      "uri": "photos/jonathan-clauss.webp"
     },
     {
       "attribution": {
@@ -929,12 +1028,30 @@
     },
     {
       "attribution": {
+        "author": "Roger Gor",
+        "licenseCode": "CC-BY-3.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Katarzyna_Kiedrzynek.jpg"
+      },
+      "player": "players/katarzyna-kiedrzynek",
+      "uri": "photos/katarzyna-kiedrzynek.webp"
+    },
+    {
+      "attribution": {
         "author": "MichaelEmilio",
         "licenseCode": "CC-BY-4.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Valerenga_v_Real_Madrid,_2023_-_A_13_(face).jpg"
       },
       "player": "players/kathellen-sousa",
       "uri": "photos/kathellen-sousa.webp"
+    },
+    {
+      "attribution": {
+        "author": "Werner100359",
+        "licenseCode": "CC-BY-SA-4.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Linzer_ASK_(2022-10-01)a_02.jpg"
+      },
+      "player": "players/keito-nakamura",
+      "uri": "photos/keito-nakamura.webp"
     },
     {
       "attribution": {
@@ -1055,12 +1172,30 @@
     },
     {
       "attribution": {
+        "author": "Bryan Berlin",
+        "licenseCode": "CC-BY-SA-4.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Lo%C3%AFs_Openda_USMNT_v_Belgium_Mar_28_2026-19_(cropped).jpg"
+      },
+      "player": "players/lois-openda",
+      "uri": "photos/lois-openda.webp"
+    },
+    {
+      "attribution": {
         "author": "James Boyes from UK",
         "licenseCode": "CC-BY-2.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Lucy_Bronze_(2019)_(cropped).jpg"
       },
       "player": "players/lucy-bronze",
       "uri": "photos/lucy-bronze.webp"
+    },
+    {
+      "attribution": {
+        "author": "Paté kroute",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Blas_asse_srfc_2425.png"
+      },
+      "player": "players/ludovic-blas",
+      "uri": "photos/ludovic-blas.webp"
     },
     {
       "attribution": {
@@ -1271,6 +1406,15 @@
     },
     {
       "attribution": {
+        "author": "Klapi",
+        "licenseCode": "CC-BY-SA-4.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Lech_Pozna%C5%84_football_team_2022-07-21_Micha%C5%82_Sk%C3%B3ra%C5%9B.jpg"
+      },
+      "player": "players/michal-skoras",
+      "uri": "photos/michal-skoras.webp"
+    },
+    {
+      "attribution": {
         "author": "Bryan Berlin",
         "licenseCode": "CC-BY-SA-4.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Mike_Maignan_France_v_Norway_26_June_26-132_(cropped).jpg"
@@ -1316,6 +1460,15 @@
     },
     {
       "attribution": {
+        "author": "Bryan Berlin",
+        "licenseCode": "CC-BY-SA-4.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Moise_Bombito_Canada_v_Qatar_18_June_2026-156_(cropped).jpg"
+      },
+      "player": "players/moise-bombito",
+      "uri": "photos/moise-bombito.webp"
+    },
+    {
+      "attribution": {
         "author": "Original: Kirill Venediktov / Derivative work: Danyele / FMSky",
         "licenseCode": "CC-BY-SA-3.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_Zenit_Saint_Petersburg_vs._Juventus,_20_October_2021_64_-_Moise_Kean_(cropped).jpg"
@@ -1343,6 +1496,33 @@
     },
     {
       "attribution": {
+        "author": "Станислав Ведмидь",
+        "licenseCode": "CC-BY-SA-3.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Gent-Schahter16_(4).jpg"
+      },
+      "player": "players/moses-simon",
+      "uri": "photos/moses-simon.webp"
+    },
+    {
+      "attribution": {
+        "author": "Paté kroute",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Al_taamari_asse_mhsc_2425.png"
+      },
+      "player": "players/musa-al-taamari",
+      "uri": "photos/musa-al-taamari.webp"
+    },
+    {
+      "attribution": {
+        "author": "Елена Рыбакова",
+        "licenseCode": "CC-BY-SA-3.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Nabil_Bentaleb.jpg"
+      },
+      "player": "players/nabil-bentaleb",
+      "uri": "photos/nabil-bentaleb.webp"
+    },
+    {
+      "attribution": {
         "author": "Bryan Berlin",
         "licenseCode": "CC-BY-SA-4.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Nico_Paz_Argentina_v_Spain_19_July_2026-057.jpg"
@@ -1367,6 +1547,15 @@
       },
       "player": "players/nico-williams",
       "uri": "photos/nico-williams.webp"
+    },
+    {
+      "attribution": {
+        "author": "Bryan Berlin",
+        "licenseCode": "CC-BY-SA-4.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Nicolas_Tagliafico_Argentina_v_Spain_19_July_2026-165.jpg"
+      },
+      "player": "players/nicolas-tagliafico",
+      "uri": "photos/nicolas-tagliafico.webp"
     },
     {
       "attribution": {
@@ -1451,6 +1640,15 @@
     },
     {
       "attribution": {
+        "author": "Patourek",
+        "licenseCode": "CC-BY-SA-4.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Pavel_%C5%A0ulc_(cropped).jpg"
+      },
+      "player": "players/pavel-sulc",
+      "uri": "photos/pavel-sulc.webp"
+    },
+    {
+      "attribution": {
         "author": "Bryan Berlin",
         "licenseCode": "CC-BY-SA-4.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Pedri_France_v_Spain_7.24.26-245.jpg"
@@ -1493,6 +1691,15 @@
       },
       "player": "players/piotr-zielinski",
       "uri": "photos/piotr-zielinski.webp"
+    },
+    {
+      "attribution": {
+        "author": "Paté kroute",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Przemys%C5%82aw_Frankowski_ASSE_rcl_2425_(cropped).jpg"
+      },
+      "player": "players/przemyslaw-frankowski",
+      "uri": "photos/przemyslaw-frankowski.webp"
     },
     {
       "attribution": {
@@ -1595,6 +1802,15 @@
     },
     {
       "attribution": {
+        "author": "Coeurs De Foot",
+        "licenseCode": "CC-BY-3.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:T%C3%AAte_%C3%A0_t%C3%AAte_avec_une_Bleue_-_Sakina_Karchaoui_5-42_screenshot.png"
+      },
+      "player": "players/sakina-karchaoui",
+      "uri": "photos/sakina-karchaoui.webp"
+    },
+    {
+      "attribution": {
         "author": "Katie Chan",
         "licenseCode": "CC-BY-SA-4.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Chelsea_FC_Women_v_Everton_FC_Women,_12_September_2021_(10)_(cropped).jpg"
@@ -1619,6 +1835,15 @@
       },
       "player": "players/sead-kolasinac",
       "uri": "photos/sead-kolasinac.webp"
+    },
+    {
+      "attribution": {
+        "author": "ФК \"Динамо\" Москва",
+        "licenseCode": "CC-BY-SA-3.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Sebastian_Szyma%C5%84ski_2021.jpg"
+      },
+      "player": "players/sebastian-szymanski",
+      "uri": "photos/sebastian-szymanski.webp"
     },
     {
       "attribution": {
@@ -1700,6 +1925,15 @@
       },
       "player": "players/takefusa-kubo",
       "uri": "photos/takefusa-kubo.webp"
+    },
+    {
+      "attribution": {
+        "author": "Bryan Berlin",
+        "licenseCode": "CC-BY-SA-4.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Tanner_Tessmann_USMNT_v_Belgium_Mar_28_2026-82_(cropped).jpg"
+      },
+      "player": "players/tanner-tessmann",
+      "uri": "photos/tanner-tessmann.webp"
     },
     {
       "attribution": {

@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+        "value": 90
+      },
+      "club": "clubs/club-atletico-banfield",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+        "value": 2
+      },
+      "startYear": 2010
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+        "value": 27
+      },
+      "club": "clubs/real-murcia",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+        "value": 0
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+        "value": 85
+      },
+      "club": "clubs/club-atletico-independiente",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+        "value": 2
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+        "value": 115
+      },
+      "club": "clubs/afc-ajax",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+        "value": 9
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-08-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+        "value": 104
+      },
+      "club": "clubs/olympique-lyonnais",
+      "goalCount": {
+        "retrieveDate": "2026-08-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+        "value": 7
+      },
+      "startYear": 2022
+    }
+  ],
+  "club": "clubs/olympique-lyonnais",
+  "clubGoalCount": {
+    "retrieveDate": "2026-08-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+    "value": 20
+  },
+  "displayName": "Nicolás Tagliafico",
+  "name": "players/nicolas-tagliafico",
+  "nationalTeamCode": "ARG",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-07-19",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3876530&oldid=2575782656",
+    "value": 1
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 65,
+    "pace": 72,
+    "passing": 75,
+    "physical": 74,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Nicolas_Tagliafico_Argentina_v_Spain_19_July_2026-165.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/nicolas-tagliafico.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 67,
+    "control": 71,
+    "defence": 79,
+    "overall": 80
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}
