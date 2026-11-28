@@ -1,0 +1,76 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15065431&oldid=2560809754",
+        "value": 81
+      },
+      "club": "clubs/pfc-cska-moscow",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-10-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15065431&oldid=2560809754",
+        "value": 9
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15065431&oldid=2560809754",
+        "value": 212
+      },
+      "club": "clubs/as-monaco-fc",
+      "goalCount": {
+        "retrieveDate": "2026-10-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15065431&oldid=2560809754",
+        "value": 36
+      },
+      "startYear": 2018
+    }
+  ],
+  "club": "clubs/as-monaco-fc",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-11",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15065431&oldid=2560809754",
+    "value": 45
+  },
+  "displayName": "Aleksandr Golovin",
+  "name": "players/aleksandr-golovin",
+  "nationalTeamCode": "RUS",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-09-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15065431&oldid=2560809754",
+    "value": 11
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 85
+  },
+  "photo": {
+    "attribution": {
+      "author": "Кирилл Венедиктов",
+      "licenseCode": "CC-BY-SA-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Aleksandr_Golovin.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/aleksandr-golovin.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 81,
+    "control": 79,
+    "defence": 76,
+    "overall": 82
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

@@ -1,0 +1,136 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 92
+      },
+      "club": "clubs/lech-poznan",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-10-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 13
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 27
+      },
+      "club": "clubs/lks-nieciecza",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 1
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 15
+      },
+      "club": "clubs/rakow-czestochowa",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 1
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 62
+      },
+      "club": "clubs/club-brugge-k-v",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-10-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 2
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 31
+      },
+      "club": "clubs/kaa-gent",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-10-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 2
+      },
+      "startYear": 2025
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-20",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 5
+      },
+      "club": "clubs/r-c-lens",
+      "goalCount": {
+        "retrieveDate": "2026-09-20",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/r-c-lens",
+  "clubGoalCount": {
+    "retrieveDate": "2026-09-20",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+    "value": 19
+  },
+  "displayName": "Michał Skóraś",
+  "name": "players/michal-skoras",
+  "nationalTeamCode": "POL",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-09-28",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64167368&oldid=2560877251",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Klapi",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Lech_Pozna%C5%84_football_team_2022-07-21_Micha%C5%82_Sk%C3%B3ra%C5%9B.jpg"
+    },
+    "heightPx": 695,
+    "mimeType": "image/webp",
+    "uri": "photos/michal-skoras.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 75,
+    "overall": 76
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

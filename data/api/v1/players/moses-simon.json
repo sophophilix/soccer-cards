@@ -1,0 +1,111 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/afc-ajax",
+      "endYear": 2013,
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15900645&oldid=2570976444",
+        "value": 39
+      },
+      "club": "clubs/fk-as-trencin",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15900645&oldid=2570976444",
+        "value": 17
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15900645&oldid=2570976444",
+        "value": 136
+      },
+      "club": "clubs/kaa-gent",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15900645&oldid=2570976444",
+        "value": 21
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15900645&oldid=2570976444",
+        "value": 23
+      },
+      "club": "clubs/levante-ud",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15900645&oldid=2570976444",
+        "value": 1
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15900645&oldid=2570976444",
+        "value": 30
+      },
+      "club": "clubs/fc-nantes",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15900645&oldid=2570976444",
+        "value": 9
+      },
+      "startYear": 2019
+    },
+    {
+      "club": "clubs/fc-nantes",
+      "endYear": 2025,
+      "startYear": 2020
+    },
+    {
+      "club": "clubs/paris-fc",
+      "startYear": 2025
+    }
+  ],
+  "club": "clubs/paris-fc",
+  "displayName": "Moses Simon",
+  "name": "players/moses-simon",
+  "nationalTeamCode": "NGA",
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 85
+  },
+  "photo": {
+    "attribution": {
+      "author": "Станислав Ведмидь",
+      "licenseCode": "CC-BY-SA-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Gent-Schahter16_(4).jpg"
+    },
+    "heightPx": 585,
+    "mimeType": "image/webp",
+    "uri": "photos/moses-simon.webp",
+    "widthPx": 373
+  },
+  "playStats": {
+    "attack": 81,
+    "control": 79,
+    "defence": 71,
+    "overall": 78
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

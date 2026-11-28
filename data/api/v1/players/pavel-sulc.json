@@ -1,0 +1,136 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 115
+      },
+      "club": "clubs/fc-viktoria-plzen",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-10-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 36
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 16
+      },
+      "club": "clubs/fc-vysocina-jihlava",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 3
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 15
+      },
+      "club": "clubs/sfc-opava",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 0
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 15
+      },
+      "club": "clubs/sk-dynamo-ceske-budejovice",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-10-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 3
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 32
+      },
+      "club": "clubs/fk-jablonec",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-10-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 5
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 33
+      },
+      "club": "clubs/olympique-lyonnais",
+      "goalCount": {
+        "retrieveDate": "2026-10-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "value": 11
+      },
+      "startYear": 2025
+    }
+  ],
+  "club": "clubs/olympique-lyonnais",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-09",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+    "value": 58
+  },
+  "displayName": "Pavel Sulc",
+  "name": "players/pavel-sulc",
+  "nationalTeamCode": "CZE",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-08",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+    "value": 5
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 86
+  },
+  "photo": {
+    "attribution": {
+      "author": "Patourek",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Pavel_%C5%A0ulc_(cropped).jpg"
+    },
+    "heightPx": 878,
+    "mimeType": "image/webp",
+    "uri": "photos/pavel-sulc.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 81,
+    "control": 75,
+    "defence": 75,
+    "overall": 78
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

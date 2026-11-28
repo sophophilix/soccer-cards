@@ -1,0 +1,86 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q116146104&oldid=2575834942",
+        "value": 4
+      },
+      "club": "clubs/colorado-rapids-2",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q116146104&oldid=2575834942",
+        "value": 0
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2024-11-20",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q116146104&oldid=2575834942",
+        "value": 29
+      },
+      "club": "clubs/colorado-rapids",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2024-11-20",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q116146104&oldid=2575834942",
+        "value": 2
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q116146104&oldid=2575834942",
+        "value": 29
+      },
+      "club": "clubs/ogc-nice",
+      "goalCount": {
+        "retrieveDate": "2026-05-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q116146104&oldid=2575834942",
+        "value": 0
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/ogc-nice",
+  "displayName": "Moïse Bombito",
+  "name": "players/moise-bombito",
+  "nationalTeamCode": "CAN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-07-04",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q116146104&oldid=2575834942",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Moise_Bombito_Canada_v_Qatar_18_June_2026-156_(cropped).jpg"
+    },
+    "heightPx": 823,
+    "mimeType": "image/webp",
+    "uri": "photos/moise-bombito.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 80,
+    "overall": 79
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

@@ -272,6 +272,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/as-monaco-fc",
+      "displayName": "Aleksandr Golovin",
+      "name": "players/aleksandr-golovin",
+      "nationalTeamCode": "RUS",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "Кирилл Венедиктов",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Aleksandr_Golovin.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/aleksandr-golovin.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 81,
+        "control": 79,
+        "defence": 76,
+        "overall": 82
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/inter-milan",
       "displayName": "Alessandro Bastoni",
       "name": "players/alessandro-bastoni",
@@ -438,6 +472,40 @@
         "overall": 81
       },
       "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/ogc-nice",
+      "displayName": "Ali Abdi",
+      "name": "players/ali-abdi",
+      "nationalTeamCode": "TUN",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 73,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 66
+      },
+      "photo": {
+        "attribution": {
+          "author": "Paté kroute",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Abdi_asse_ogcn_2425.png"
+        },
+        "heightPx": 748,
+        "mimeType": "image/webp",
+        "uri": "photos/ali-abdi.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 70,
+        "control": 75,
+        "defence": 80,
+        "overall": 78
+      },
+      "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -678,6 +746,40 @@
       "tier": "LEGEND"
     },
     {
+      "club": "clubs/olympique-de-marseille",
+      "displayName": "Angel Gomes",
+      "name": "players/angel-gomes",
+      "nationalTeamCode": "ENG",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Supporterhéninois",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_Lille_OSC_(17-09-2021)_40_(cropped).jpg"
+        },
+        "heightPx": 611,
+        "mimeType": "image/webp",
+        "uri": "photos/angel-gomes.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 79,
+        "defence": 76,
+        "overall": 78
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/club-atletico-osasuna",
       "displayName": "Ante Budimir",
       "name": "players/ante-budimir",
@@ -912,6 +1014,40 @@
         "overall": 77
       },
       "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/stade-rennais-f-c",
+      "displayName": "Boulaye Dia",
+      "name": "players/boulaye-dia",
+      "nationalTeamCode": "SEN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 83
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bigmatbasket",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Boulaye_Dia_Reims.jpg"
+        },
+        "heightPx": 1346,
+        "mimeType": "image/webp",
+        "uri": "photos/boulaye-dia.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 79,
+        "control": 75,
+        "defence": 70,
+        "overall": 76
+      },
+      "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -1336,6 +1472,29 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/ol-lyonnes",
+      "displayName": "Christiane Endler",
+      "goalkeeperRatings": {
+        "diving": 85,
+        "handling": 95,
+        "kicking": 75,
+        "positioning": 95,
+        "reflexes": 85,
+        "speed": 75
+      },
+      "name": "players/christiane-endler",
+      "nationalTeamCode": "CHI",
+      "playStats": {
+        "attack": 75,
+        "control": 85,
+        "defence": 89,
+        "overall": 89
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "LEGEND"
+    },
+    {
       "club": "clubs/rb-leipzig",
       "displayName": "Christoph Baumgartner",
       "name": "players/christoph-baumgartner",
@@ -1438,6 +1597,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/olympique-lyonnais",
+      "displayName": "Corentin Tolisso",
+      "name": "players/corentin-tolisso",
+      "nationalTeamCode": "FRA",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 73,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "Paté kroute",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Tolisso_asse_ol_2425.png"
+        },
+        "heightPx": 676,
+        "mimeType": "image/webp",
+        "uri": "photos/corentin-tolisso.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 81,
+        "control": 79,
+        "defence": 76,
+        "overall": 81
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/everton-f-c-women",
       "displayName": "Courtney Brosnan",
       "goalkeeperRatings": {
@@ -1504,6 +1697,40 @@
       "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "ICON"
+    },
+    {
+      "club": "clubs/ol-lyonnes",
+      "displayName": "Damaris Egurrola",
+      "name": "players/damaris-egurrola",
+      "nationalTeamCode": "NED",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Giovanni Batista Rodriguez from San Sebastian-Donostia, España",
+          "licenseCode": "CC-BY-SA-2.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Real_Sociedad_vs_Athletic_Club_CSC_0575_(34319025826)_(cropped).jpg"
+        },
+        "heightPx": 542,
+        "mimeType": "image/webp",
+        "uri": "photos/damaris-egurrola.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 79,
+        "defence": 76,
+        "overall": 78
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "club": "clubs/fc-barcelona",
@@ -1740,6 +1967,74 @@
         "overall": 81
       },
       "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/olympique-de-marseille",
+      "displayName": "Derek Cornelius",
+      "name": "players/derek-cornelius",
+      "nationalTeamCode": "CAN",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 72
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Derek_Cornelius_Canada_v_Qatar_18_June_2026-111_(cropped).jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/derek-cornelius.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 74,
+        "control": 75,
+        "defence": 80,
+        "overall": 77
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/olympique-lyonnais",
+      "displayName": "Dominik Greif",
+      "goalkeeperRatings": {
+        "diving": 85,
+        "handling": 85,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/dominik-greif",
+      "nationalTeamCode": "SVK",
+      "photo": {
+        "attribution": {
+          "author": "Вячеслав Евдокимов",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Zen-Slovan_(1;_cropped).jpg"
+        },
+        "heightPx": 560,
+        "mimeType": "image/webp",
+        "uri": "photos/dominik-greif.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 79,
+        "defence": 80,
+        "overall": 80
+      },
+      "position": "GOALKEEPER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -2468,6 +2763,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/olympique-de-marseille",
+      "displayName": "Geoffrey Kondogbia",
+      "name": "players/geoffrey-kondogbia",
+      "nationalTeamCode": "CTA",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 73,
+        "passing": 75,
+        "physical": 74,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Paté kroute",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Kondogbia_asse_om_2425.png"
+        },
+        "heightPx": 621,
+        "mimeType": "image/webp",
+        "uri": "photos/geoffrey-kondogbia.webp",
+        "widthPx": 444
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 80,
+        "overall": 77
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/villarreal-cf",
       "displayName": "Georges Mikautadze",
       "name": "players/georges-mikautadze",
@@ -2931,6 +3260,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/toulouse-fc",
+      "displayName": "Jacen Russell-Rowe",
+      "name": "players/jacen-russell-rowe",
+      "nationalTeamCode": "CAN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "Stbann",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Jacen_Russell-Rowe.png"
+        },
+        "heightPx": 533,
+        "mimeType": "image/webp",
+        "uri": "photos/jacen-russell-rowe.webp",
+        "widthPx": 354
+      },
+      "playStats": {
+        "attack": 80,
+        "control": 75,
+        "defence": 70,
+        "overall": 77
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/everton-f-c",
       "displayName": "Jack Grealish",
       "name": "players/jack-grealish",
@@ -3165,6 +3528,40 @@
         "overall": 79
       },
       "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/ogc-nice",
+      "displayName": "Jonathan Clauss",
+      "name": "players/jonathan-clauss",
+      "nationalTeamCode": "FRA",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 72,
+        "passing": 75,
+        "physical": 74,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Paté kroute",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Clauss_asse_ogcn_2425.png"
+        },
+        "heightPx": 603,
+        "mimeType": "image/webp",
+        "uri": "photos/jonathan-clauss.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 69,
+        "control": 75,
+        "defence": 79,
+        "overall": 78
+      },
+      "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -3610,6 +4007,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/paris-saint-germain-fc",
+      "displayName": "Katarzyna Kiedrzynek",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 85,
+        "kicking": 85,
+        "positioning": 85,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/katarzyna-kiedrzynek",
+      "nationalTeamCode": "POL",
+      "photo": {
+        "attribution": {
+          "author": "Roger Gor",
+          "licenseCode": "CC-BY-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Katarzyna_Kiedrzynek.jpg"
+        },
+        "heightPx": 530,
+        "mimeType": "image/webp",
+        "uri": "photos/katarzyna-kiedrzynek.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 83,
+        "control": 84,
+        "defence": 79,
+        "overall": 80
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/real-madrid-femenino",
       "displayName": "Kathellen Sousa",
       "name": "players/kathellen-sousa",
@@ -3640,6 +4071,40 @@
         "overall": 78
       },
       "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/olympique-lyonnais",
+      "displayName": "Keito Nakamura",
+      "name": "players/keito-nakamura",
+      "nationalTeamCode": "JPN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 85,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Werner100359",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Linzer_ASK_(2022-10-01)a_02.jpg"
+        },
+        "heightPx": 541,
+        "mimeType": "image/webp",
+        "uri": "photos/keito-nakamura.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 77,
+        "control": 76,
+        "defence": 71,
+        "overall": 77
+      },
+      "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -4132,6 +4597,40 @@
       "tier": "ICON"
     },
     {
+      "club": "clubs/olympique-lyonnais",
+      "displayName": "Loïs Openda",
+      "name": "players/lois-openda",
+      "nationalTeamCode": "BEL",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 95,
+        "passing": 75,
+        "physical": 85,
+        "shooting": 84
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Lo%C3%AFs_Openda_USMNT_v_Belgium_Mar_28_2026-19_(cropped).jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/lois-openda.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 84,
+        "control": 78,
+        "defence": 75,
+        "overall": 84
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
       "displayName": "Lucy Bronze",
       "name": "players/lucy-bronze",
       "nationalTeamCode": "ENG",
@@ -4163,6 +4662,40 @@
       "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "RARE"
+    },
+    {
+      "club": "clubs/stade-rennais-f-c",
+      "displayName": "Ludovic Blas",
+      "name": "players/ludovic-blas",
+      "nationalTeamCode": "MTQ",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "Paté kroute",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Blas_asse_srfc_2425.png"
+        },
+        "heightPx": 769,
+        "mimeType": "image/webp",
+        "uri": "photos/ludovic-blas.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 82,
+        "control": 79,
+        "defence": 70,
+        "overall": 78
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "club": "clubs/ac-milan",
@@ -4946,6 +5479,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/r-c-lens",
+      "displayName": "Michał Skóraś",
+      "name": "players/michal-skoras",
+      "nationalTeamCode": "POL",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Klapi",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Lech_Pozna%C5%84_football_team_2022-07-21_Micha%C5%82_Sk%C3%B3ra%C5%9B.jpg"
+        },
+        "heightPx": 695,
+        "mimeType": "image/webp",
+        "uri": "photos/michal-skoras.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 76
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/ac-milan",
       "displayName": "Mike Maignan",
       "goalkeeperRatings": {
@@ -5115,6 +5682,40 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/ogc-nice",
+      "displayName": "Moïse Bombito",
+      "name": "players/moise-bombito",
+      "nationalTeamCode": "CAN",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Moise_Bombito_Canada_v_Qatar_18_June_2026-156_(cropped).jpg"
+        },
+        "heightPx": 823,
+        "mimeType": "image/webp",
+        "uri": "photos/moise-bombito.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 80,
+        "overall": 79
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/como-1907",
       "displayName": "Moise Kean",
       "name": "players/moise-kean",
@@ -5211,6 +5812,108 @@
         "control": 75,
         "defence": 80,
         "overall": 78
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/paris-fc",
+      "displayName": "Moses Simon",
+      "name": "players/moses-simon",
+      "nationalTeamCode": "NGA",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "Станислав Ведмидь",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Gent-Schahter16_(4).jpg"
+        },
+        "heightPx": 585,
+        "mimeType": "image/webp",
+        "uri": "photos/moses-simon.webp",
+        "widthPx": 373
+      },
+      "playStats": {
+        "attack": 81,
+        "control": 79,
+        "defence": 71,
+        "overall": 78
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/stade-rennais-f-c",
+      "displayName": "Musa Al-Taamari",
+      "name": "players/musa-al-taamari",
+      "nationalTeamCode": "JOR",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 95,
+        "pace": 85,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Paté kroute",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Al_taamari_asse_mhsc_2425.png"
+        },
+        "heightPx": 550,
+        "mimeType": "image/webp",
+        "uri": "photos/musa-al-taamari.webp",
+        "widthPx": 423
+      },
+      "playStats": {
+        "attack": 82,
+        "control": 88,
+        "defence": 72,
+        "overall": 84
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
+      "club": "clubs/lille-osc",
+      "displayName": "Nabil Bentaleb",
+      "name": "players/nabil-bentaleb",
+      "nationalTeamCode": "ALG",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "Елена Рыбакова",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Nabil_Bentaleb.jpg"
+        },
+        "heightPx": 905,
+        "mimeType": "image/webp",
+        "uri": "photos/nabil-bentaleb.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 80,
+        "control": 75,
+        "defence": 75,
+        "overall": 76
       },
       "position": "MIDFIELDER",
       "state": "ACTIVE",
@@ -5315,6 +6018,40 @@
         "overall": 82
       },
       "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/olympique-lyonnais",
+      "displayName": "Nicolás Tagliafico",
+      "name": "players/nicolas-tagliafico",
+      "nationalTeamCode": "ARG",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 65,
+        "pace": 72,
+        "passing": 75,
+        "physical": 74,
+        "shooting": 65
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Nicolas_Tagliafico_Argentina_v_Spain_19_July_2026-165.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/nicolas-tagliafico.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 67,
+        "control": 71,
+        "defence": 79,
+        "overall": 80
+      },
+      "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -5624,6 +6361,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/olympique-lyonnais",
+      "displayName": "Pavel Sulc",
+      "name": "players/pavel-sulc",
+      "nationalTeamCode": "CZE",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 86
+      },
+      "photo": {
+        "attribution": {
+          "author": "Patourek",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Pavel_%C5%A0ulc_(cropped).jpg"
+        },
+        "heightPx": 878,
+        "mimeType": "image/webp",
+        "uri": "photos/pavel-sulc.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 81,
+        "control": 75,
+        "defence": 75,
+        "overall": 78
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-barcelona",
       "displayName": "Pedri",
       "name": "players/pedri",
@@ -5813,6 +6584,40 @@
       "position": "MIDFIELDER",
       "state": "ACTIVE",
       "tier": "RARE"
+    },
+    {
+      "club": "clubs/stade-rennais-f-c",
+      "displayName": "Przemysław Frankowski",
+      "name": "players/przemyslaw-frankowski",
+      "nationalTeamCode": "POL",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Paté kroute",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Przemys%C5%82aw_Frankowski_ASSE_rcl_2425_(cropped).jpg"
+        },
+        "heightPx": 602,
+        "mimeType": "image/webp",
+        "uri": "photos/przemyslaw-frankowski.webp",
+        "widthPx": 426
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 78
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "club": "clubs/borussia-dortmund",
@@ -6189,6 +6994,63 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/paris-saint-germain-feminine",
+      "displayName": "Sakina Karchaoui",
+      "name": "players/sakina-karchaoui",
+      "nationalTeamCode": "FRA",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Coeurs De Foot",
+          "licenseCode": "CC-BY-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:T%C3%AAte_%C3%A0_t%C3%AAte_avec_une_Bleue_-_Sakina_Karchaoui_5-42_screenshot.png"
+        },
+        "heightPx": 610,
+        "mimeType": "image/webp",
+        "uri": "photos/sakina-karchaoui.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 80,
+        "overall": 78
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/ol-lyonnes",
+      "displayName": "Salma Paralluelo",
+      "name": "players/salma-paralluelo",
+      "nationalTeamCode": "ESP",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 85,
+        "pace": 95,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 95
+      },
+      "playStats": {
+        "attack": 91,
+        "control": 81,
+        "defence": 77,
+        "overall": 81
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "displayName": "Sam Kerr",
       "name": "players/sam-kerr",
       "nationalTeamCode": "AUS",
@@ -6286,6 +7148,40 @@
         "overall": 81
       },
       "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/stade-rennais-f-c",
+      "displayName": "Sebastian Szymański",
+      "name": "players/sebastian-szymanski",
+      "nationalTeamCode": "POL",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "ФК \"Динамо\" Москва",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Sebastian_Szyma%C5%84ski_2021.jpg"
+        },
+        "heightPx": 665,
+        "mimeType": "image/webp",
+        "uri": "photos/sebastian-szymanski.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 81,
+        "control": 79,
+        "defence": 76,
+        "overall": 79
+      },
+      "position": "MIDFIELDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -6587,6 +7483,40 @@
         "control": 78,
         "defence": 72,
         "overall": 78
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/olympique-lyonnais",
+      "displayName": "Tanner Tessmann",
+      "name": "players/tanner-tessmann",
+      "nationalTeamCode": "USA",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 74
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Tanner_Tessmann_USMNT_v_Belgium_Mar_28_2026-82_(cropped).jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/tanner-tessmann.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 76
       },
       "position": "MIDFIELDER",
       "state": "ACTIVE",
@@ -6924,6 +7854,29 @@
         "control": 75,
         "defence": 75,
         "overall": 76
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/ol-lyonnes",
+      "displayName": "Vicki Becho",
+      "name": "players/vicki-becho",
+      "nationalTeamCode": "FRA",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 72
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 79,
+        "defence": 70,
+        "overall": 75
       },
       "position": "FORWARD",
       "state": "ACTIVE",

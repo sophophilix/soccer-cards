@@ -1,0 +1,91 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15406583&oldid=2567189807",
+        "value": 116
+      },
+      "club": "clubs/olympique-lyonnais",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15406583&oldid=2567189807",
+        "value": 21
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15406583&oldid=2567189807",
+        "value": 72
+      },
+      "club": "clubs/fc-bayern-munich",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15406583&oldid=2567189807",
+        "value": 11
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15406583&oldid=2567189807",
+        "value": 123
+      },
+      "club": "clubs/olympique-lyonnais",
+      "goalCount": {
+        "retrieveDate": "2026-10-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15406583&oldid=2567189807",
+        "value": 22
+      },
+      "startYear": 2022
+    }
+  ],
+  "club": "clubs/olympique-lyonnais",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-09",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15406583&oldid=2567189807",
+    "value": 54
+  },
+  "displayName": "Corentin Tolisso",
+  "name": "players/corentin-tolisso",
+  "nationalTeamCode": "FRA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-09",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15406583&oldid=2567189807",
+    "value": 2
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 73,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 85
+  },
+  "photo": {
+    "attribution": {
+      "author": "Paté kroute",
+      "licenseCode": "CC0-1.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Tolisso_asse_ol_2425.png"
+    },
+    "heightPx": 676,
+    "mimeType": "image/webp",
+    "uri": "photos/corentin-tolisso.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 81,
+    "control": 79,
+    "defence": 76,
+    "overall": 81
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

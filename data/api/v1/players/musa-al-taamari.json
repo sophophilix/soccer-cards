@@ -1,0 +1,136 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 19
+      },
+      "club": "clubs/shabab-al-ordon-club",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 5
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 17
+      },
+      "club": "clubs/al-jazeera",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 3
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 48
+      },
+      "club": "clubs/apoel-f-c",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 12
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 86
+      },
+      "club": "clubs/oud-heverlee-leuven",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 10
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 42
+      },
+      "club": "clubs/montpellier-herault-sport-club",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 7
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 44
+      },
+      "club": "clubs/stade-rennais-f-c",
+      "goalCount": {
+        "retrieveDate": "2026-05-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+        "value": 7
+      },
+      "startYear": 2025
+    }
+  ],
+  "club": "clubs/stade-rennais-f-c",
+  "clubGoalCount": {
+    "retrieveDate": "2026-05-17",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+    "value": 44
+  },
+  "displayName": "Musa Al-Taamari",
+  "name": "players/musa-al-taamari",
+  "nationalTeamCode": "JOR",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-28",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27909473&oldid=2574769024",
+    "value": 25
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 95,
+    "pace": 85,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Paté kroute",
+      "licenseCode": "CC0-1.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Al_taamari_asse_mhsc_2425.png"
+    },
+    "heightPx": 550,
+    "mimeType": "image/webp",
+    "uri": "photos/musa-al-taamari.webp",
+    "widthPx": 423
+  },
+  "playStats": {
+    "attack": 82,
+    "control": 88,
+    "defence": 72,
+    "overall": 84
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}
