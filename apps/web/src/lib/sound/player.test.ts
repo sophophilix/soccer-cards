@@ -23,14 +23,14 @@ test('the player is made on first use and is one instance', () => {
 });
 
 test('makes a context from the standard AudioContext', () => {
-	class Standard {}
+	const Standard = vi.fn();
 	vi.stubGlobal('window', { AudioContext: Standard });
 
 	expect(makeContext()).toBeInstanceOf(Standard);
 });
 
 test('falls back to webkitAudioContext', () => {
-	class Webkit {}
+	const Webkit = vi.fn();
 	vi.stubGlobal('window', { webkitAudioContext: Webkit });
 
 	expect(makeContext()).toBeInstanceOf(Webkit);
