@@ -1,0 +1,86 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29988852&oldid=2568922837",
+        "value": 5
+      },
+      "club": "clubs/manchester-united-f-c",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29988852&oldid=2568922837",
+        "value": 0
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29988852&oldid=2568922837",
+        "value": 30
+      },
+      "club": "clubs/boavista-f-c",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29988852&oldid=2568922837",
+        "value": 6
+      },
+      "startYear": 2020
+    },
+    {
+      "club": "clubs/lille-osc",
+      "endYear": 2025,
+      "startYear": 2020
+    },
+    {
+      "club": "clubs/olympique-de-marseille",
+      "endYear": 2026,
+      "startYear": 2025
+    },
+    {
+      "club": "clubs/wolverhampton-wanderers-f-c",
+      "endYear": 2026,
+      "startYear": 2026
+    },
+    {
+      "club": "clubs/olympique-de-marseille",
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/olympique-de-marseille",
+  "displayName": "Angel Gomes",
+  "name": "players/angel-gomes",
+  "nationalTeamCode": "ENG",
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Supporterhéninois",
+      "licenseCode": "CC0-1.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_Lille_OSC_(17-09-2021)_40_(cropped).jpg"
+    },
+    "heightPx": 611,
+    "mimeType": "image/webp",
+    "uri": "photos/angel-gomes.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 79,
+    "defence": 76,
+    "overall": 78
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

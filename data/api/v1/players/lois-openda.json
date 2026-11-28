@@ -1,0 +1,150 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 35
+      },
+      "club": "clubs/club-brugge-k-v",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 4
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 66
+      },
+      "club": "clubs/sbv-vitesse",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 28
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 38
+      },
+      "club": "clubs/r-c-lens",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 21
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 69
+      },
+      "club": "clubs/rb-leipzig",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 23
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 24
+      },
+      "club": "clubs/juventus-fc",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 1
+      },
+      "startYear": 2025
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 0
+      },
+      "club": "clubs/juventus-fc",
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 0
+      },
+      "startYear": 2026
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 0
+      },
+      "club": "clubs/olympique-lyonnais",
+      "goalCount": {
+        "retrieveDate": "2026-09-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/olympique-lyonnais",
+  "clubGoalCount": {
+    "retrieveDate": "2026-09-14",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+    "value": 77
+  },
+  "displayName": "Loïs Openda",
+  "name": "players/lois-openda",
+  "nationalTeamCode": "BEL",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-04-01",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56183407&oldid=2545875585",
+    "value": 3
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 95,
+    "passing": 75,
+    "physical": 85,
+    "shooting": 84
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Lo%C3%AFs_Openda_USMNT_v_Belgium_Mar_28_2026-19_(cropped).jpg"
+    },
+    "heightPx": 640,
+    "mimeType": "image/webp",
+    "uri": "photos/lois-openda.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 84,
+    "control": 78,
+    "defence": 75,
+    "overall": 84
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

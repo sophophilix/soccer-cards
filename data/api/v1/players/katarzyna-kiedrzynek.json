@@ -1,0 +1,65 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/gornik-leczna-women",
+      "endYear": 2013,
+      "startYear": 2007
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648117&oldid=2571502078",
+        "value": 39
+      },
+      "club": "clubs/gornik-leczna",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-11-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16648117&oldid=2571502078",
+        "value": 0
+      },
+      "startYear": 2010
+    },
+    {
+      "club": "clubs/paris-saint-germain-feminine",
+      "startYear": 2013
+    },
+    {
+      "club": "clubs/paris-saint-germain-fc",
+      "startYear": 2013
+    }
+  ],
+  "club": "clubs/paris-saint-germain-fc",
+  "displayName": "Katarzyna Kiedrzynek",
+  "goalkeeperRatings": {
+    "diving": 75,
+    "handling": 85,
+    "kicking": 85,
+    "positioning": 85,
+    "reflexes": 75,
+    "speed": 75
+  },
+  "name": "players/katarzyna-kiedrzynek",
+  "nationalTeamCode": "POL",
+  "photo": {
+    "attribution": {
+      "author": "Roger Gor",
+      "licenseCode": "CC-BY-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Katarzyna_Kiedrzynek.jpg"
+    },
+    "heightPx": 530,
+    "mimeType": "image/webp",
+    "uri": "photos/katarzyna-kiedrzynek.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 83,
+    "control": 84,
+    "defence": 79,
+    "overall": 80
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

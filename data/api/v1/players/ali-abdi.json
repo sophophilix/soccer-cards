@@ -1,0 +1,146 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 15
+      },
+      "club": "clubs/js-kairouan",
+      "endYear": 2012,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 2
+      },
+      "startYear": 2011
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 12
+      },
+      "club": "clubs/esperance-sportive-de-tunis",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 0
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 17
+      },
+      "club": "clubs/stade-tunisien",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 4
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 56
+      },
+      "club": "clubs/club-africain",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 7
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 47
+      },
+      "club": "clubs/paris-fc",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 9
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2024-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 98
+      },
+      "club": "clubs/stade-malherbe-caen",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2024-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 14
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-20",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 50
+      },
+      "club": "clubs/ogc-nice",
+      "goalCount": {
+        "retrieveDate": "2026-09-20",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+        "value": 8
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/ogc-nice",
+  "displayName": "Ali Abdi",
+  "name": "players/ali-abdi",
+  "nationalTeamCode": "TUN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-26",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17350507&oldid=2574504970",
+    "value": 7
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 73,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 66
+  },
+  "photo": {
+    "attribution": {
+      "author": "Paté kroute",
+      "licenseCode": "CC0-1.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Abdi_asse_ogcn_2425.png"
+    },
+    "heightPx": 748,
+    "mimeType": "image/webp",
+    "uri": "photos/ali-abdi.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 70,
+    "control": 75,
+    "defence": 80,
+    "overall": 78
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

@@ -1,0 +1,90 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/colo-colo-women-s",
+      "endYear": 2012,
+      "startYear": 2011
+    },
+    {
+      "club": "clubs/club-deportivo-universidad-catolica",
+      "endYear": 2012,
+      "startYear": 2012
+    },
+    {
+      "club": "clubs/south-florida-bulls",
+      "endYear": 2014,
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5110442&oldid=2574497781",
+        "value": 3
+      },
+      "club": "clubs/chelsea-f-c-women",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5110442&oldid=2574497781",
+        "value": 0
+      },
+      "startYear": 2014
+    },
+    {
+      "club": "clubs/club-universidad-de-chile",
+      "endYear": 2016,
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5110442&oldid=2574497781",
+        "value": 23
+      },
+      "club": "clubs/valencia-feminas-cf",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5110442&oldid=2574497781",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "club": "clubs/paris-saint-germain-feminine",
+      "endYear": 2021,
+      "startYear": 2017
+    },
+    {
+      "club": "clubs/ol-lyonnes",
+      "startYear": 2021
+    }
+  ],
+  "club": "clubs/ol-lyonnes",
+  "displayName": "Christiane Endler",
+  "goalkeeperRatings": {
+    "diving": 85,
+    "handling": 95,
+    "kicking": 75,
+    "positioning": 95,
+    "reflexes": 85,
+    "speed": 75
+  },
+  "name": "players/christiane-endler",
+  "nationalTeamCode": "CHI",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-24",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5110442&oldid=2574497781",
+    "value": 0
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 85,
+    "defence": 89,
+    "overall": 89
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "LEGEND",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

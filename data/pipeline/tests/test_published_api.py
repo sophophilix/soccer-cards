@@ -9,7 +9,7 @@ from soccer_cards_data.normalise import is_youth_side
 from soccer_cards_data.validate import validate
 
 API = Path(__file__).resolve().parents[2] / "api/v1"
-PLAYER_COUNT = 224
+PLAYER_COUNT = 253
 
 
 def _json(rel: str) -> Any:
@@ -41,12 +41,15 @@ def test_it_holds_a_photo_for_every_player_but_the_avatars() -> None:
     assert avatars == [
         "Can Uzun",
         "Cecilie Fløe",
+        "Christiane Endler",
         "Emma Færge",
         "Ermedin Demirovi\u0107",
         "Irene Paredes",
         "Kenan Y\u0131ld\u0131z",
         "Lennart Karl",
         "Peter Schmeichel",
+        "Salma Paralluelo",
+        "Vicki Becho",
         "Vincenzo Grifo",
     ]
     assert len(list((API / "photos").glob("*.webp"))) == PLAYER_COUNT - len(avatars)

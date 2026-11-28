@@ -1,0 +1,60 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/legia-warsaw",
+      "endYear": 2019,
+      "startYear": 2016
+    },
+    {
+      "club": "clubs/fc-dinamo-moscow",
+      "startYear": 2019
+    },
+    {
+      "club": "clubs/feyenoord-rotterdam",
+      "endYear": 2023,
+      "startYear": 2022
+    },
+    {
+      "club": "clubs/fenerbahce-istanbul",
+      "endYear": 2026,
+      "startYear": 2023
+    },
+    {
+      "club": "clubs/stade-rennais-f-c",
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/stade-rennais-f-c",
+  "displayName": "Sebastian Szymański",
+  "name": "players/sebastian-szymanski",
+  "nationalTeamCode": "POL",
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 85
+  },
+  "photo": {
+    "attribution": {
+      "author": "ФК \"Динамо\" Москва",
+      "licenseCode": "CC-BY-SA-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Sebastian_Szyma%C5%84ski_2021.jpg"
+    },
+    "heightPx": 665,
+    "mimeType": "image/webp",
+    "uri": "photos/sebastian-szymanski.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 81,
+    "control": 79,
+    "defence": 76,
+    "overall": 79
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

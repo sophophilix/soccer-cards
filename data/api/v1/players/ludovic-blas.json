@@ -1,0 +1,91 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22003400&oldid=2575556413",
+        "value": 109
+      },
+      "club": "clubs/en-avant-de-guingamp",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22003400&oldid=2575556413",
+        "value": 6
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22003400&oldid=2575556413",
+        "value": 134
+      },
+      "club": "clubs/fc-nantes",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22003400&oldid=2575556413",
+        "value": 33
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22003400&oldid=2575556413",
+        "value": 90
+      },
+      "club": "clubs/stade-rennais-f-c",
+      "goalCount": {
+        "retrieveDate": "2026-05-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22003400&oldid=2575556413",
+        "value": 15
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/stade-rennais-f-c",
+  "clubGoalCount": {
+    "retrieveDate": "2026-05-19",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22003400&oldid=2575556413",
+    "value": 54
+  },
+  "displayName": "Ludovic Blas",
+  "name": "players/ludovic-blas",
+  "nationalTeamCode": "MTQ",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-05",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22003400&oldid=2575556413",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 85,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 85
+  },
+  "photo": {
+    "attribution": {
+      "author": "Paté kroute",
+      "licenseCode": "CC0-1.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Blas_asse_srfc_2425.png"
+    },
+    "heightPx": 769,
+    "mimeType": "image/webp",
+    "uri": "photos/ludovic-blas.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 82,
+    "control": 79,
+    "defence": 70,
+    "overall": 78
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

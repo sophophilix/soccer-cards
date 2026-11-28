@@ -1,0 +1,51 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/montpellier-fc",
+      "endYear": 2020,
+      "startYear": 2012
+    },
+    {
+      "club": "clubs/ol-lyonnes",
+      "endYear": 2021,
+      "startYear": 2020
+    },
+    {
+      "club": "clubs/paris-saint-germain-feminine",
+      "startYear": 2021
+    }
+  ],
+  "club": "clubs/paris-saint-germain-feminine",
+  "displayName": "Sakina Karchaoui",
+  "name": "players/sakina-karchaoui",
+  "nationalTeamCode": "FRA",
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Coeurs De Foot",
+      "licenseCode": "CC-BY-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:T%C3%AAte_%C3%A0_t%C3%AAte_avec_une_Bleue_-_Sakina_Karchaoui_5-42_screenshot.png"
+    },
+    "heightPx": 610,
+    "mimeType": "image/webp",
+    "uri": "photos/sakina-karchaoui.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 80,
+    "overall": 78
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}

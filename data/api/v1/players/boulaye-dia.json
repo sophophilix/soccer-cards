@@ -1,0 +1,165 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/p-v-f-c-oyonnax",
+      "endYear": 2017,
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 21
+      },
+      "club": "clubs/jura-sud-foot",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 15
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 78
+      },
+      "club": "clubs/stade-de-reims",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 24
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 25
+      },
+      "club": "clubs/villarreal-cf",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 5
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 33
+      },
+      "club": "clubs/u-s-salernitana-1919",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 16
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 17
+      },
+      "club": "clubs/u-s-salernitana-1919",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 4
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 62
+      },
+      "club": "clubs/ss-lazio",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 10
+      },
+      "startYear": 2024
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 0
+      },
+      "club": "clubs/stade-rennais-f-c",
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 0
+      },
+      "startYear": 2026
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 0
+      },
+      "club": "clubs/ss-lazio",
+      "goalCount": {
+        "retrieveDate": "2026-11-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/stade-rennais-f-c",
+  "displayName": "Boulaye Dia",
+  "name": "players/boulaye-dia",
+  "nationalTeamCode": "SEN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-21",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q57603663&oldid=2573054683",
+    "value": 7
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 83
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bigmatbasket",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Boulaye_Dia_Reims.jpg"
+    },
+    "heightPx": 1346,
+    "mimeType": "image/webp",
+    "uri": "photos/boulaye-dia.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 79,
+    "control": 75,
+    "defence": 70,
+    "overall": 76
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T22:30:15Z"
+}
