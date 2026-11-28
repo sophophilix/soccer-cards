@@ -1,0 +1,126 @@
+# ADR 0015: Music, sound and commentary
+
+> Status: Accepted
+> Created: 2026-11-28T20:40:36Z
+> Last reviewed: 2026-11-28T20:43:37Z
+> Next review: Not scheduled
+
+## Review guide
+
+Decision requested: add background music, match sounds and recorded
+commentary to matches and games, with the rules below.
+
+Check these points:
+
+- [ ] D2: sound starts after the first tap, with a mute button on every
+      screen that has sound.
+- [ ] D4: where the music and recordings come from, and their licences.
+- [ ] D5: the recorded commentary lines, which never say a player's name.
+- [ ] D6: the size limit and how sound loads.
+
+Respond with `approve`, `approve with follow-up: <action>` or
+`request changes: <specific issue>`.
+
+## Summary
+
+Children playing the site asked for background music "like how they have
+in FIFA", and for commentary. The tech lead chose, on 2026-11-28:
+
+- music and crowd sounds during matches and games only, with menus, cards
+  and the guide quiet
+- sound on from the child's first tap, with a mute button always visible
+  and remembered on the device
+- recorded commentary lines such as "GOAL!" and "What a save!", plus crowd
+  and whistle, with player names in the on-screen text only
+
+This record sets the rest: controls, sources, licences, size and
+accessibility.
+
+## Context
+
+- AGENTS.md rule 7: no request to another host from the running site.
+  Rule 8: licensed content only, with credits.
+- ADR 0003 sets the licence check and credits for photos. Sound needs the
+  same.
+- ADR 0014 (proposed) adds a live match with an on-screen text commentary.
+- Browsers block sound until the person taps or presses a key on the page.
+- WCAG 2.2 success criterion 1.4.2: sound that plays for more than 3
+  seconds needs a control to stop it.
+- Commercial game music is licensed chart music. This project can't use it.
+
+## Decisions
+
+**D1. Where sound plays.** Background music and sounds play on the Match
+screens (the card match and the live match) and on each game screen. Menus,
+packs, cards, the shop and the guide stay silent.
+
+**D2. Turning it on and off.** Sound starts after the child's first tap or
+key press on a screen with sound. A mute button sits in the same place on
+every screen with sound. It has two switches, Music and Sounds, where Sounds
+covers crowd, whistle, commentary and game effects. The choices are kept on
+the device, like the coins. Sound stops when the page is hidden.
+
+**D3. What plays.**
+
+| Where      | Music                    | Sounds                                      |
+| ---------- | ------------------------ | ------------------------------------------- |
+| Card match | One upbeat loop          | Crowd, whistle, goal roar, recorded lines   |
+| Live match | One upbeat loop, quieter | Crowd, whistle, kicks, recorded lines       |
+| Games      | One calm loop            | A soft chime for right, a low one for wrong |
+| Penalties  | Music fades out          | Crowd hush, whistle, roar or groan          |
+
+**D4. Sources and licences.** Every music track and sound comes through a
+licence check in the data pipeline, as photos do. It must be public domain
+(CC0) or CC BY, and each file's credit shows on the credits page. The
+pipeline fetches the files when it builds. The site serves them from its
+own domain. No recording of a child's voice is used.
+
+**D5. Commentary lines.** A fixed list of about 20 short recorded lines,
+such as "Kick-off!", "GOAL!", "What a save!", "So close!", "Half time" and
+"Full time". A line plays on its event, and never twice in a row. No line
+says a player's name. The on-screen text commentary (ADR 0014 D8) names the
+players.
+
+**D6. Size and loading.** All sound together is at most 2 MB, in a format
+every current browser plays. It loads only after the first tap on a screen
+with sound, so a child who never plays a match never downloads it. Once
+loaded, it works offline.
+
+**D7. Accessibility.** Every recorded line has the same words in the text
+commentary, so a deaf child misses nothing. The mute button has a visible
+label and works with the keyboard. Music stays quieter than the commentary.
+
+## Consequences
+
+- The data pipeline gains a sound source with a licence check and credits,
+  much like its photo source.
+- The web app gains one sound module that every screen with sound uses, so
+  the mute rules live in one place.
+- A test checks that nothing plays before the first input and nothing plays
+  when muted.
+- Build order, each a small brief:
+  1. The sound module and the mute button, with sounds the browser
+     generates, so it works before any file is chosen.
+  2. The pipeline's sound source, licence check and credits.
+  3. Music and sounds on the card match and the penalties.
+  4. Music and chimes on the games.
+  5. Sounds and lines on the live match, after ADR 0014.
+
+## Alternatives considered
+
+- **Spoken player names with the browser's voice.** Sounds robotic, and
+  some browsers send the text to another company's servers to speak it,
+  which breaks rule 7. The tech lead chose recorded lines.
+- **Sound off until the child turns it on.** Quieter in a classroom, but
+  many children wouldn't find it. The tech lead chose on after the first
+  tap.
+- **Music on every screen.** The tech lead chose matches and games only.
+- **Music the browser generates.** No licence to check and no files, but it
+  sounds thin. It stays as the fallback in the first brief.
+
+## Review history
+
+| Reviewed at          | Decision | Notes                                                                     |
+| -------------------- | -------- | ------------------------------------------------------------------------- |
+| 2026-11-28T20:40:36Z | Drafted  | From the children's suggestion and the tech lead's answers of 2026-11-28. |
+| 2026-11-28T20:43:37Z | Accepted | Approved by the tech lead in the main session: "approved ADR 0014 and 0015". |
