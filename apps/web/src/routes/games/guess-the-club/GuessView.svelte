@@ -92,8 +92,7 @@
 		stage = { status: 'playing' };
 	}
 
-	// The calm tune plays while a round is on. The sound module reads the Music and Sounds
-	// switches, so this must not re-run when they flip.
+	// The calm tune plays while a round is on. The switches are not tracked.
 	$effect(() => {
 		if (!isPlaying || sound === undefined) return;
 		const player = sound;
@@ -150,7 +149,10 @@
 <main>
 	<h1 class="sr-only">Guess the Club</h1>
 	{#if sound !== undefined}
-		<div class="heading">
+		<div
+			class="flex items-center justify-between gap-3"
+			style="--switches-start: auto; --switches-end: 0"
+		>
 			<h2>Guess the Club</h2>
 			<SoundToggle {sound} />
 		</div>
@@ -207,16 +209,3 @@
 		{/if}
 	{/if}
 </main>
-
-<style>
-	/* The mute button sits at the inline end of the heading row. */
-	.heading {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		/* The switches open towards the screen, not off its edge. */
-		--switches-start: auto;
-		--switches-end: 0;
-	}
-</style>

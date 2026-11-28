@@ -50,7 +50,6 @@ export interface Sound {
 	readonly setMusic: (on: boolean) => void;
 	readonly setSounds: (on: boolean) => void;
 	readonly play: (name: SoundName) => void;
-	/** Starts the named tune, the match tune when none is named. */
 	readonly startMusic: (name?: TuneName) => void;
 	readonly stopMusic: () => void;
 }

@@ -70,7 +70,10 @@
 <main>
 	<h1 class="sr-only">Pairs</h1>
 	{#if sound !== undefined}
-		<div class="heading">
+		<div
+			class="flex items-center justify-between gap-3"
+			style="--switches-start: auto; --switches-end: 0"
+		>
 			<h2>Pairs</h2>
 			<SoundToggle {sound} />
 		</div>
@@ -143,16 +146,6 @@
 </main>
 
 <style>
-	/* The mute button sits at the inline end of the heading row. */
-	.heading {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		/* The switches open towards the screen, not off its edge. */
-		--switches-start: auto;
-		--switches-end: 0;
-	}
 	.sizes {
 		display: grid;
 		gap: 12px;

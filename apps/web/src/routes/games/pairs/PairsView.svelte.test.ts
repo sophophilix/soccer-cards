@@ -179,23 +179,15 @@ test('Try again loads the sizes once the cards can load', async () => {
 	await expect.element(screen.getByRole('button', { name: '8 pairs' })).toBeEnabled();
 });
 
-test('the screen listens once and keeps the mute button on the picker and the board', async () => {
+test('the screen listens once, and the calm tune plays on a board and stops on the picker', async () => {
 	own(8);
 	const screen = await render(PairsView);
 	await expect.element(screen.getByRole('button', { name: 'Sound on' })).toBeVisible();
-
 	await screen.getByRole('button', { name: '6 pairs' }).click();
-
 	await expect.element(screen.getByRole('button', { name: 'Sound on' })).toBeVisible();
-	expect(sound.log.filter((entry) => entry === 'listen')).toHaveLength(1);
-});
-
-test('the calm tune plays on a board and stops when the child goes back to the picker', async () => {
-	own(8);
-	const screen = await render(PairsView);
-	await screen.getByRole('button', { name: '6 pairs' }).click();
 	await screen.getByRole('button', { name: 'Change board' }).click();
 
+	expect(sound.log.filter((entry) => entry === 'listen')).toHaveLength(1);
 	expect(sound.log.filter((entry) => entry.includes('Music'))).toEqual([
 		...['startMusic:calm', 'stopMusic']
 	]);

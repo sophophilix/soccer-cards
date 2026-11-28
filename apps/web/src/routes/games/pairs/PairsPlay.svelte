@@ -53,8 +53,7 @@
 
 	const isOn = $derived(board !== undefined && !board.isComplete);
 
-	// The calm tune plays while the board is on. The sound module reads the Music and Sounds
-	// switches, so this must not re-run when they flip.
+	// The calm tune plays while the board is on. The switches are not tracked.
 	$effect(() => {
 		if (!isOn) return;
 		untrack(() => {

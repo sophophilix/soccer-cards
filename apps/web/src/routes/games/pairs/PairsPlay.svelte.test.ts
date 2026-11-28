@@ -222,46 +222,21 @@ test('Another board size tells the parent', async () => {
 	expect(given.onOtherSize).toHaveBeenCalledOnce();
 });
 
-test('the calm tune plays while the board is on and stops when it is found', async () => {
+test('the calm tune plays while the board is on and stops at its end or when the child leaves', async () => {
 	const { log, sound } = fakeSound();
 	const screen = await render(PairsPlay, await props(0, sound));
 	expect(log).toEqual(['startMusic:calm']);
 
 	await playPerfect(screen);
-
-	expect(log.filter((entry) => entry.includes('Music'))).toEqual(['startMusic:calm', 'stopMusic']);
-});
-
-test('Play again starts the calm tune once more', async () => {
-	const { log, sound } = fakeSound();
-	const screen = await render(PairsPlay, await props(0, sound));
-	await playPerfect(screen);
+	const board = [...log];
 	await screen.getByRole('button', { name: 'Play again' }).click();
-
-	expect(log.filter((entry) => entry.includes('Music'))).toEqual([
-		...['startMusic:calm', 'stopMusic', 'startMusic:calm']
-	]);
-});
-
-test('the music stops when the child leaves the board', async () => {
-	const { log, sound } = fakeSound();
-	const screen = await render(PairsPlay, await props(0, sound));
-	log.length = 0;
-
 	await screen.unmount();
 
-	expect(log).toEqual(['stopMusic']);
-});
-
-test('a found pair plays right, and the last pair plays goal', async () => {
-	const { log, sound } = fakeSound();
-	const screen = await render(PairsPlay, await props(0, sound));
-	await playPerfect(screen);
-
-	expect(log.filter((entry) => entry.startsWith('play:'))).toEqual([
-		...Array<string>(5).fill('play:right'),
-		'play:goal'
+	// Five pairs sound right, the last one sounds the goal, and the music stops after it.
+	expect(board).toEqual([
+		...['startMusic:calm', ...Array<string>(5).fill('play:right'), 'play:goal', 'stopMusic']
 	]);
+	expect(log.slice(board.length)).toEqual(['startMusic:calm', 'stopMusic']);
 });
 
 test('two cards that do not match play wrong', async () => {
@@ -278,33 +253,29 @@ test('two cards that do not match play wrong', async () => {
 	expect(log.filter((entry) => entry.startsWith('play:'))).toEqual(['play:wrong']);
 });
 
-class SilentOscillator {
-	type: OscillatorType = 'sine';
-	frequency = { setValueAtTime: () => undefined };
-	onended: (() => void) | null = null;
-	connect = () => undefined;
-	disconnect = () => undefined;
-	start = () => undefined;
-	stop = () => undefined;
-}
-
 test('flipping Music and Sounds after the board ends plays and restarts nothing', async () => {
-	const made: SilentOscillator[] = [];
+	let made = 0;
+	// One object stands in for an oscillator and a gain node alike.
+	const node = {
+		type: 'sine' as const,
+		gain: { setValueAtTime: () => undefined, linearRampToValueAtTime: () => undefined },
+		frequency: { setValueAtTime: () => undefined },
+		onended: null,
+		connect: () => undefined,
+		disconnect: () => undefined,
+		start: () => undefined,
+		stop: () => undefined
+	};
 	const context: ContextLike = {
 		currentTime: 0,
 		destination: {},
 		state: 'running',
 		resume: () => Promise.resolve(),
 		createOscillator: () => {
-			const oscillator = new SilentOscillator();
-			made.push(oscillator);
-			return oscillator;
+			made += 1;
+			return { ...node };
 		},
-		createGain: () => ({
-			gain: { setValueAtTime: () => undefined, linearRampToValueAtTime: () => undefined },
-			connect: () => undefined,
-			disconnect: () => undefined
-		})
+		createGain: () => node
 	};
 	const input = new EventTarget();
 	const real = createSound({
@@ -318,12 +289,12 @@ test('flipping Music and Sounds after the board ends plays and restarts nothing'
 	const screen = await render(PairsPlay, await props(0, real));
 	await playPerfect(screen);
 	await expect.element(screen.getByRole('heading', { name: 'All 6 pairs found!' })).toBeVisible();
-	const before = made.length;
+	const before = made;
 
 	real.setMusic(false);
 	real.setMusic(true);
 	real.setSounds(false);
 	real.setSounds(true);
 
-	expect(made).toHaveLength(before);
+	expect(made).toBe(before);
 });
