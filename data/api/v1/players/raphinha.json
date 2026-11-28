@@ -7,60 +7,60 @@
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-01",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
         "value": 65
       },
       "club": "clubs/vitoria-s-c",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-11-01",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
         "value": 19
       },
       "startYear": 2016
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-01",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
         "value": 28
       },
       "club": "clubs/sporting-cp",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-11-01",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
         "value": 6
       },
       "startYear": 2018
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-01",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
         "value": 28
       },
       "club": "clubs/stade-rennais-f-c",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-11-01",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
         "value": 6
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-01",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
         "value": 65
       },
       "club": "clubs/leeds-united-f-c",
       "endYear": 2022,
       "goalCount": {
-        "retrieveDate": "2026-11-01",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
         "value": 17
       },
       "startYear": 2020
@@ -68,13 +68,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-09-19",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
         "value": 129
       },
       "club": "clubs/fc-barcelona",
       "goalCount": {
         "retrieveDate": "2026-09-19",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
         "value": 56
       },
       "startYear": 2022
@@ -86,7 +86,7 @@
   "nationalTeamCode": "BRA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-09-29",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2563303785",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28861547&oldid=2575841039",
     "value": 12
   },
   "outfieldRatings": {
@@ -117,5 +117,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T08:03:04Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

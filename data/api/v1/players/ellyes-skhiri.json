@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20641500&oldid=2562669199",
+        "value": 123
+      },
+      "club": "clubs/montpellier-herault-sport-club",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20641500&oldid=2562669199",
+        "value": 10
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20641500&oldid=2562669199",
+        "value": 118
+      },
+      "club": "clubs/fc-koln",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20641500&oldid=2562669199",
+        "value": 17
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20641500&oldid=2562669199",
+        "value": 82
+      },
+      "club": "clubs/eintracht-frankfurt-2",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20641500&oldid=2562669199",
+        "value": 3
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20641500&oldid=2562669199",
+        "value": 4
+      },
+      "club": "clubs/fc-koln",
+      "goalCount": {
+        "retrieveDate": "2026-10-11",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20641500&oldid=2562669199",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/fc-koln",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-11",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20641500&oldid=2562669199",
+    "value": 30
+  },
+  "displayName": "Ellyes Skhiri",
+  "name": "players/ellyes-skhiri",
+  "nationalTeamCode": "TUN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-26",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20641500&oldid=2562669199",
+    "value": 4
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 64
+  },
+  "photo": {
+    "attribution": {
+      "author": "Sandro Halank, Wikimedia Commons",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93182.jpg"
+    },
+    "heightPx": 406,
+    "mimeType": "image/webp",
+    "uri": "photos/ellyes-skhiri.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 69,
+    "control": 75,
+    "defence": 80,
+    "overall": 79
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

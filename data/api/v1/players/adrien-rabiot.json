@@ -2,60 +2,60 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
         "value": 150
       },
       "club": "clubs/paris-saint-germain-fc",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
         "value": 13
       },
       "startYear": 2012
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
         "value": 13
       },
       "club": "clubs/toulouse-fc",
       "endYear": 2013,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
         "value": 1
       },
       "startYear": 2013
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
         "value": 157
       },
       "club": "clubs/juventus-fc",
       "endYear": 2024,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
         "value": 18
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
         "value": 30
       },
       "club": "clubs/olympique-de-marseille",
       "endYear": 2025,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
         "value": 9
       },
       "startYear": 2024
@@ -63,13 +63,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
         "value": 35
       },
       "club": "clubs/ac-milan",
       "goalCount": {
         "retrieveDate": "2026-10-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
         "value": 9
       },
       "startYear": 2025
@@ -78,7 +78,7 @@
   "club": "clubs/ac-milan",
   "clubGoalCount": {
     "retrieveDate": "2026-10-11",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
     "value": 50
   },
   "displayName": "Adrien Rabiot",
@@ -86,7 +86,7 @@
   "nationalTeamCode": "FRA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-06",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575572430",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18962&oldid=2575788379",
     "value": 7
   },
   "outfieldRatings": {
@@ -117,5 +117,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T11:42:50Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

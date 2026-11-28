@@ -1,0 +1,50 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q130776450&oldid=2575104309",
+        "value": 26
+      },
+      "club": "clubs/fc-bayern-munich",
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q130776450&oldid=2575104309",
+        "value": 5
+      },
+      "startYear": 2025
+    }
+  ],
+  "club": "clubs/fc-bayern-munich",
+  "clubGoalCount": {
+    "retrieveDate": "2026-11-26",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q130776450&oldid=2575104309",
+    "value": 5
+  },
+  "displayName": "Lennart Karl",
+  "name": "players/lennart-karl",
+  "nationalTeamCode": "GER",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-26",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q130776450&oldid=2575104309",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 75
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 70,
+    "overall": 73
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

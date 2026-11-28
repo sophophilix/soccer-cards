@@ -1,0 +1,181 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 59
+      },
+      "club": "clubs/il-hodd",
+      "endYear": 2012,
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 0
+      },
+      "startYear": 2007
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 61
+      },
+      "club": "clubs/molde-fk",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 0
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 48
+      },
+      "club": "clubs/fc-ingolstadt-04",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 30
+      },
+      "club": "clubs/aston-villa-f-c",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 0
+      },
+      "startYear": 2018
+    },
+    {
+      "club": "clubs/norwich-city-f-c",
+      "endYear": 2021,
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 1
+      },
+      "club": "clubs/afc-bournemouth",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 0
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 10
+      },
+      "club": "clubs/reading-f-c",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 0
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 2
+      },
+      "club": "clubs/rb-leipzig",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 0
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 59
+      },
+      "club": "clubs/sevilla-fc",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 0
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 0
+      },
+      "club": "clubs/rb-leipzig",
+      "goalCount": {
+        "retrieveDate": "2026-11-27",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/rb-leipzig",
+  "displayName": "Ørjan Nyland",
+  "goalkeeperRatings": {
+    "diving": 85,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 85,
+    "reflexes": 75,
+    "speed": 75
+  },
+  "name": "players/orjan-nyland",
+  "nationalTeamCode": "NOR",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-27",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q869214&oldid=2575404164",
+    "value": 0
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Orjan_Nyland_France_v_Norway_26_June_26-023.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/orjan-nyland.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 76,
+    "defence": 80,
+    "overall": 81
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

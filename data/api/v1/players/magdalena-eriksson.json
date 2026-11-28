@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17296474&oldid=2574805856",
+        "value": 19
+      },
+      "club": "clubs/hammarby-if-dff",
+      "endYear": 2011,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17296474&oldid=2574805856",
+        "value": 0
+      },
+      "startYear": 2011
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17296474&oldid=2574805856",
+        "value": 19
+      },
+      "club": "clubs/djurgardens-if-dam",
+      "endYear": 2012,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17296474&oldid=2574805856",
+        "value": 1
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17296474&oldid=2574805856",
+        "value": 77
+      },
+      "club": "clubs/linkopings-fc",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17296474&oldid=2574805856",
+        "value": 5
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17296474&oldid=2574805856",
+        "value": 45
+      },
+      "club": "clubs/chelsea-f-c-women",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17296474&oldid=2574805856",
+        "value": 6
+      },
+      "startYear": 2017
+    },
+    {
+      "club": "clubs/fc-bayern-munich-women",
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/fc-bayern-munich-women",
+  "displayName": "Magdalena Eriksson",
+  "name": "players/magdalena-eriksson",
+  "nationalTeamCode": "SWE",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-25",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17296474&oldid=2574805856",
+    "value": 8
+  },
+  "outfieldRatings": {
+    "defending": 95,
+    "dribbling": 65,
+    "pace": 73,
+    "passing": 75,
+    "physical": 74,
+    "shooting": 66
+  },
+  "photo": {
+    "attribution": {
+      "author": "Katie Chan",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Chelsea_FC_Women_v_Everton_FC_Women,_12_September_2021_(13)_(cropped).jpg"
+    },
+    "heightPx": 840,
+    "mimeType": "image/webp",
+    "uri": "photos/magdalena-eriksson.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 68,
+    "control": 71,
+    "defence": 85,
+    "overall": 82
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

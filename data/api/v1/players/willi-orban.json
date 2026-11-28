@@ -1,0 +1,76 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q2577379&oldid=2562671781",
+        "value": 68
+      },
+      "club": "clubs/fc-kaiserslautern",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q2577379&oldid=2562671781",
+        "value": 7
+      },
+      "startYear": 2011
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q2577379&oldid=2562671781",
+        "value": 296
+      },
+      "club": "clubs/rb-leipzig",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q2577379&oldid=2562671781",
+        "value": 30
+      },
+      "startYear": 2015
+    }
+  ],
+  "club": "clubs/rb-leipzig",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q2577379&oldid=2562671781",
+    "value": 37
+  },
+  "displayName": "Willi Orban",
+  "name": "players/willi-orban",
+  "nationalTeamCode": "HUN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-05",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q2577379&oldid=2562671781",
+    "value": 6
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 65,
+    "pace": 73,
+    "passing": 75,
+    "physical": 74,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "crop by FMSky",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:2022-04-20_Fu%C3%9Fball,_M%C3%A4nner,_DFB-Pokal,_RB_Leipzig_-_1._FC_Union_Berlin_1DX_8250_by_Stepro_(cropped).jpg"
+    },
+    "heightPx": 654,
+    "mimeType": "image/webp",
+    "uri": "photos/willi-orban.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 68,
+    "control": 71,
+    "defence": 80,
+    "overall": 80
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+        "value": 10
+      },
+      "club": "clubs/arsenal-f-c",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+        "value": 1
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+        "value": 1
+      },
+      "club": "clubs/west-bromwich-albion-f-c",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+        "value": 27
+      },
+      "club": "clubs/sv-werder-bremen",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+        "value": 11
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+        "value": 22
+      },
+      "club": "clubs/tsg-1899-hoffenheim",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+        "value": 10
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+        "value": 216
+      },
+      "club": "clubs/fc-bayern-munich",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+        "value": 78
+      },
+      "startYear": 2017
+    }
+  ],
+  "club": "clubs/fc-bayern-munich",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+    "value": 100
+  },
+  "displayName": "Serge Gnabry",
+  "name": "players/serge-gnabry",
+  "nationalTeamCode": "GER",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-01",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q59490&oldid=2569459620",
+    "value": 26
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 85
+  },
+  "photo": {
+    "attribution": {
+      "author": "Steffen Prößdorf",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:2019-06-11_Fu%C3%9Fball,_M%C3%A4nner,_L%C3%A4nderspiel,_Deutschland-Estland_StP_2075_LR10_by_Stepro.jpg"
+    },
+    "heightPx": 480,
+    "mimeType": "image/webp",
+    "uri": "photos/serge-gnabry.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 80,
+    "control": 75,
+    "defence": 70,
+    "overall": 80
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

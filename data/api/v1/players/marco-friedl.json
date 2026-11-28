@@ -1,0 +1,91 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28692516&oldid=2562672825",
+        "value": 1
+      },
+      "club": "clubs/fc-bayern-munich",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28692516&oldid=2562672825",
+        "value": 0
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28692516&oldid=2562672825",
+        "value": 16
+      },
+      "club": "clubs/sv-werder-bremen",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28692516&oldid=2562672825",
+        "value": 0
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28692516&oldid=2562672825",
+        "value": 202
+      },
+      "club": "clubs/sv-werder-bremen",
+      "goalCount": {
+        "retrieveDate": "2026-10-09",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28692516&oldid=2562672825",
+        "value": 7
+      },
+      "startYear": 2019
+    }
+  ],
+  "club": "clubs/sv-werder-bremen",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-09",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28692516&oldid=2562672825",
+    "value": 7
+  },
+  "displayName": "Marco Friedl",
+  "name": "players/marco-friedl",
+  "nationalTeamCode": "AUT",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-09-27",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28692516&oldid=2562672825",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 65,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "Steindy (talk) 10:36, 30 June 2017 (UTC)",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_June_2017_(053).jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/marco-friedl.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 68,
+    "control": 71,
+    "defence": 75,
+    "overall": 75
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

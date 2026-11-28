@@ -1,0 +1,181 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 33
+      },
+      "club": "clubs/stade-lavallois",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 6
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 8
+      },
+      "club": "clubs/lille-osc",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 16
+      },
+      "club": "clubs/aj-auxerre",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 8
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 37
+      },
+      "club": "clubs/fc-koln",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 6
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 37
+      },
+      "club": "clubs/amiens-sc",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 13
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 65
+      },
+      "club": "clubs/stade-rennais-f-c",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 19
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 22
+      },
+      "club": "clubs/vfb-stuttgart",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 11
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 28
+      },
+      "club": "clubs/vfb-stuttgart",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 28
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-03",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 61
+      },
+      "club": "clubs/borussia-dortmund",
+      "goalCount": {
+        "retrieveDate": "2026-05-03",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+        "value": 36
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/borussia-dortmund",
+  "clubGoalCount": {
+    "retrieveDate": "2026-05-03",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+    "value": 127
+  },
+  "displayName": "Serhou Guirassy",
+  "name": "players/serhou-guirassy",
+  "nationalTeamCode": "GUI",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-03-31",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18637429&oldid=2575124913",
+    "value": 11
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 95
+  },
+  "photo": {
+    "attribution": {
+      "author": "feguifoot",
+      "licenseCode": "CC-PDM-1.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Serhou_Guirassy_2024_(cropped).jpg"
+    },
+    "heightPx": 674,
+    "mimeType": "image/webp",
+    "uri": "photos/serhou-guirassy.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 85,
+    "control": 75,
+    "defence": 70,
+    "overall": 82
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

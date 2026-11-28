@@ -1,0 +1,111 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/rc-saint-denis",
+      "endYear": 2019,
+      "startYear": 2018
+    },
+    {
+      "club": "clubs/vga-saint-maur",
+      "endYear": 2021,
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q107268874&oldid=2574962521",
+        "value": 27
+      },
+      "club": "clubs/u-c-sampdoria-women",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q107268874&oldid=2574962521",
+        "value": 1
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2023-07-23",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q107268874&oldid=2574962521",
+        "value": 13
+      },
+      "club": "clubs/napoli-women",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2023-07-23",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q107268874&oldid=2574962521",
+        "value": 1
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-07-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q107268874&oldid=2574962521",
+        "value": 48
+      },
+      "club": "clubs/fc-basel-1893-frauen",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-07-14",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q107268874&oldid=2574962521",
+        "value": 2
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q107268874&oldid=2574962521",
+        "value": 0
+      },
+      "club": "clubs/sc-freiburg-women",
+      "goalCount": {
+        "retrieveDate": "2026-11-25",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q107268874&oldid=2574962521",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/sc-freiburg-women",
+  "displayName": "Sabah Seghir",
+  "name": "players/sabah-seghir",
+  "nationalTeamCode": "MAR",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2023-07-23",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q107268874&oldid=2574962521",
+    "value": 1
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Marouane Hamousse",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:SabahSeghir.jpg"
+    },
+    "heightPx": 755,
+    "mimeType": "image/webp",
+    "uri": "photos/sabah-seghir.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 75,
+    "overall": 75
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

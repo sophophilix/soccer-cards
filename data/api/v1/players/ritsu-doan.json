@@ -1,0 +1,151 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 15
+      },
+      "club": "clubs/gamba-osaka",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 3
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 29
+      },
+      "club": "clubs/fc-groningen",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 9
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 34
+      },
+      "club": "clubs/fc-groningen",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 6
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 43
+      },
+      "club": "clubs/psv-eindhoven",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 10
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 34
+      },
+      "club": "clubs/arminia-bielefeld",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 5
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 97
+      },
+      "club": "clubs/sc-freiburg",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 22
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 35
+      },
+      "club": "clubs/eintracht-frankfurt-2",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+        "value": 5
+      },
+      "startYear": 2025
+    }
+  ],
+  "club": "clubs/eintracht-frankfurt-2",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+    "value": 60
+  },
+  "displayName": "Ritsu Dōan",
+  "name": "players/ritsu-doan",
+  "nationalTeamCode": "JPN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-05",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20630956&oldid=2574302980",
+    "value": 12
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 85,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 73
+  },
+  "photo": {
+    "attribution": {
+      "author": "El Loko Foto",
+      "licenseCode": "CC-BY-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Ritsu_Doan_20191301_(cropped).jpg"
+    },
+    "heightPx": 525,
+    "mimeType": "image/webp",
+    "uri": "photos/ritsu-doan.webp",
+    "widthPx": 350
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 79,
+    "defence": 70,
+    "overall": 78
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

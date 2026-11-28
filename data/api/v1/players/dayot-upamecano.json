@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20723878&oldid=2575789470",
+        "value": 16
+      },
+      "club": "clubs/fc-liefering",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20723878&oldid=2575789470",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20723878&oldid=2575789470",
+        "value": 17
+      },
+      "club": "clubs/fc-red-bull-salzburg",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20723878&oldid=2575789470",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20723878&oldid=2575789470",
+        "value": 112
+      },
+      "club": "clubs/rb-leipzig",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20723878&oldid=2575789470",
+        "value": 4
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20723878&oldid=2575789470",
+        "value": 126
+      },
+      "club": "clubs/fc-bayern-munich",
+      "goalCount": {
+        "retrieveDate": "2026-05-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20723878&oldid=2575789470",
+        "value": 5
+      },
+      "startYear": 2021
+    }
+  ],
+  "club": "clubs/fc-bayern-munich",
+  "clubGoalCount": {
+    "retrieveDate": "2026-05-16",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20723878&oldid=2575789470",
+    "value": 9
+  },
+  "displayName": "Dayot Upamecano",
+  "name": "players/dayot-upamecano",
+  "nationalTeamCode": "FRA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-07-04",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20723878&oldid=2575789470",
+    "value": 2
+  },
+  "outfieldRatings": {
+    "defending": 95,
+    "dribbling": 65,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Dayot_Upamecano_France_v_Senegal_16_June_2026-402_(cropped).jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/dayot-upamecano.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 68,
+    "control": 71,
+    "defence": 85,
+    "overall": 83
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

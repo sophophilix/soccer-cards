@@ -1,0 +1,65 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+        "value": 33
+      },
+      "club": "clubs/fc-nurnberg",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+        "value": 16
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2025-10-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+        "value": 27
+      },
+      "club": "clubs/eintracht-frankfurt-2",
+      "goalCount": {
+        "retrieveDate": "2025-10-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+        "value": 9
+      },
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/eintracht-frankfurt-2",
+  "clubGoalCount": {
+    "retrieveDate": "2025-10-19",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+    "value": 25
+  },
+  "displayName": "Can Uzun",
+  "name": "players/can-uzun",
+  "nationalTeamCode": "TUR",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2025-10-14",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 75
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 70,
+    "overall": 74
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

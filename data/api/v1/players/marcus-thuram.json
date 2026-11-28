@@ -2,45 +2,45 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575104903",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575790144",
         "value": 37
       },
       "club": "clubs/fc-sochaux-montbeliard",
       "endYear": 2017,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575104903",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575790144",
         "value": 1
       },
       "startYear": 2015
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575104903",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575790144",
         "value": 64
       },
       "club": "clubs/en-avant-de-guingamp",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575104903",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575790144",
         "value": 12
       },
       "startYear": 2017
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575104903",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575790144",
         "value": 111
       },
       "club": "clubs/borussia-monchengladbach",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575104903",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575790144",
         "value": 34
       },
       "startYear": 2019
@@ -48,13 +48,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575104903",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575790144",
         "value": 101
       },
       "club": "clubs/inter-milan",
       "goalCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575104903",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575790144",
         "value": 43
       },
       "startYear": 2023
@@ -63,7 +63,7 @@
   "club": "clubs/inter-milan",
   "clubGoalCount": {
     "retrieveDate": "2026-10-10",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575104903",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575790144",
     "value": 90
   },
   "displayName": "Marcus Thuram",
@@ -71,7 +71,7 @@
   "nationalTeamCode": "FRA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-06-23",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575104903",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19903718&oldid=2575790144",
     "value": 3
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T11:42:50Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

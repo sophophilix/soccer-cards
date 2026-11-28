@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "value": 19
+      },
+      "club": "clubs/fc-liefering",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "value": 0
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "value": 77
+      },
+      "club": "clubs/fc-red-bull-salzburg",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "value": 8
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "value": 130
+      },
+      "club": "clubs/rb-leipzig",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-26",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "value": 10
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-05",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "value": 89
+      },
+      "club": "clubs/fc-bayern-munich",
+      "goalCount": {
+        "retrieveDate": "2026-09-05",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "value": 5
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/fc-bayern-munich",
+  "clubGoalCount": {
+    "retrieveDate": "2026-09-05",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+    "value": 23
+  },
+  "displayName": "Konrad Laimer",
+  "name": "players/konrad-laimer",
+  "nationalTeamCode": "AUT",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-04",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+    "value": 7
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Steffen Prößdorf",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:2022-07-21_Fu%C3%9Fball,_M%C3%A4nner,Freundschaftsspiel,_RB_Leipzig_-_FC_Liverpool_1DX_2137_by_Stepro_(cropped).jpg"
+    },
+    "heightPx": 626,
+    "mimeType": "image/webp",
+    "uri": "photos/konrad-laimer.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 80,
+    "overall": 80
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

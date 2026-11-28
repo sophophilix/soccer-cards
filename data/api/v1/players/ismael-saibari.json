@@ -1,0 +1,91 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q98784065&oldid=2575792305",
+        "value": 55
+      },
+      "club": "clubs/jong-psv",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q98784065&oldid=2575792305",
+        "value": 9
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q98784065&oldid=2575792305",
+        "value": 92
+      },
+      "club": "clubs/psv-eindhoven",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q98784065&oldid=2575792305",
+        "value": 31
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-08-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q98784065&oldid=2575792305",
+        "value": 1
+      },
+      "club": "clubs/fc-bayern-munich",
+      "goalCount": {
+        "retrieveDate": "2026-08-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q98784065&oldid=2575792305",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/fc-bayern-munich",
+  "clubGoalCount": {
+    "retrieveDate": "2026-08-28",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q98784065&oldid=2575792305",
+    "value": 40
+  },
+  "displayName": "Ismael Saibari",
+  "name": "players/ismael-saibari",
+  "nationalTeamCode": "MAR",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-07-04",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q98784065&oldid=2575792305",
+    "value": 12
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 74
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Ismael_Saibari_Brazil_V_Morocco_13_June_2026-152.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/ismael-saibari.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 79,
+    "defence": 71,
+    "overall": 76
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

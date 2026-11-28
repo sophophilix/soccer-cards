@@ -1,0 +1,35 @@
+{
+  "club": "clubs/sc-freiburg-women",
+  "displayName": "Klara Bühl",
+  "name": "players/klara-buhl",
+  "nationalTeamCode": "GER",
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 85,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Steffen Prößdorf",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:2023-06-26_Fussball,_Frauen,_Deutsche_Nationalmannschaft,_Media_Day_1DX_6335_by_Stepro.jpg"
+    },
+    "heightPx": 320,
+    "mimeType": "image/webp",
+    "uri": "photos/klara-buhl.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 77,
+    "control": 79,
+    "defence": 70,
+    "overall": 76
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

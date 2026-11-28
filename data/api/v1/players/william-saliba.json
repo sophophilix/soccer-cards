@@ -2,30 +2,30 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
         "value": 16
       },
       "club": "clubs/as-saint-etienne",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
         "value": 0
       },
       "startYear": 2018
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
         "value": 12
       },
       "club": "clubs/as-saint-etienne",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
         "value": 0
       },
       "startYear": 2019
@@ -33,43 +33,43 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-05-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
         "value": 131
       },
       "club": "clubs/arsenal-f-c",
       "goalCount": {
         "retrieveDate": "2026-05-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
         "value": 7
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
         "value": 20
       },
       "club": "clubs/ogc-nice",
       "endYear": 2021,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
         "value": 1
       },
       "startYear": 2021
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
         "value": 36
       },
       "club": "clubs/olympique-de-marseille",
       "endYear": 2022,
       "goalCount": {
-        "retrieveDate": "2026-11-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
         "value": 0
       },
       "startYear": 2021
@@ -78,7 +78,7 @@
   "club": "clubs/arsenal-f-c",
   "clubGoalCount": {
     "retrieveDate": "2026-05-18",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
     "value": 8
   },
   "displayName": "William Saliba",
@@ -86,7 +86,7 @@
   "nationalTeamCode": "FRA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-07-15",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575572573",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q56868118&oldid=2575789393",
     "value": 0
   },
   "outfieldRatings": {
@@ -117,5 +117,5 @@
   "position": "DEFENDER",
   "state": "ACTIVE",
   "tier": "RARE",
-  "updateTime": "2026-11-28T06:44:11Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

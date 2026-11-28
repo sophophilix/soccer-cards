@@ -2,45 +2,45 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-08",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2566343596",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2575844791",
         "value": 81
       },
       "club": "clubs/borussia-dortmund",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-11-08",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2566343596",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2575844791",
         "value": 10
       },
       "startYear": 2016
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-08",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2566343596",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2575844791",
         "value": 9
       },
       "club": "clubs/borussia-dortmund",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-11-08",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2566343596",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2575844791",
         "value": 3
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-08",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2566343596",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2575844791",
         "value": 98
       },
       "club": "clubs/chelsea-f-c",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-11-08",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2566343596",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2575844791",
         "value": 20
       },
       "startYear": 2019
@@ -48,13 +48,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-12",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2566343596",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2575844791",
         "value": 103
       },
       "club": "clubs/ac-milan",
       "goalCount": {
         "retrieveDate": "2026-10-12",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2566343596",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2575844791",
         "value": 32
       },
       "startYear": 2023
@@ -63,7 +63,7 @@
   "club": "clubs/ac-milan",
   "clubGoalCount": {
     "retrieveDate": "2026-10-12",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2566343596",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2575844791",
     "value": 65
   },
   "displayName": "Christian Pulisic",
@@ -71,7 +71,7 @@
   "nationalTeamCode": "USA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-07-06",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2566343596",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q22279773&oldid=2575844791",
     "value": 33
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T11:42:50Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

@@ -1,0 +1,71 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q55999670&oldid=2562677198",
+        "value": 121
+      },
+      "club": "clubs/tsg-1899-hoffenheim",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-10-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q55999670&oldid=2562677198",
+        "value": 27
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q55999670&oldid=2562677198",
+        "value": 96
+      },
+      "club": "clubs/rb-leipzig",
+      "goalCount": {
+        "retrieveDate": "2026-05-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q55999670&oldid=2562677198",
+        "value": 20
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/rb-leipzig",
+  "displayName": "Christoph Baumgartner",
+  "name": "players/christoph-baumgartner",
+  "nationalTeamCode": "AUT",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-03-31",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q55999670&oldid=2562677198",
+    "value": 19
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 85,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 77
+  },
+  "photo": {
+    "attribution": {
+      "author": "--Steindy (talk) 18:47, 13 October 2019 (UTC)",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_October_2019_(60).jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/christoph-baumgartner.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 78,
+    "control": 79,
+    "defence": 70,
+    "overall": 76
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

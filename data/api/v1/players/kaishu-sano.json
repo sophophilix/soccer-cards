@@ -1,0 +1,51 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/fc-machida-zelvia",
+      "endYear": 2022,
+      "startYear": 2019
+    },
+    {
+      "club": "clubs/kashima-antlers",
+      "endYear": 2024,
+      "startYear": 2023
+    },
+    {
+      "club": "clubs/fsv-mainz-05",
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/fsv-mainz-05",
+  "displayName": "Kaishu Sano",
+  "name": "players/kaishu-sano",
+  "nationalTeamCode": "JPN",
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 65
+  },
+  "photo": {
+    "attribution": {
+      "author": "RuinDig/Yuki Uchida",
+      "licenseCode": "CC-BY-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Kaishu_Sano_2024_(cropped).jpg"
+    },
+    "heightPx": 530,
+    "mimeType": "image/webp",
+    "uri": "photos/kaishu-sano.webp",
+    "widthPx": 400
+  },
+  "playStats": {
+    "attack": 70,
+    "control": 75,
+    "defence": 80,
+    "overall": 76
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

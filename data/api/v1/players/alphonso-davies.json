@@ -1,0 +1,76 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23540953&oldid=2575835708",
+        "value": 65
+      },
+      "club": "clubs/vancouver-whitecaps-fc",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23540953&oldid=2575835708",
+        "value": 8
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23540953&oldid=2575835708",
+        "value": 172
+      },
+      "club": "clubs/fc-bayern-munich",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23540953&oldid=2575835708",
+        "value": 10
+      },
+      "startYear": 2019
+    }
+  ],
+  "club": "clubs/fc-bayern-munich",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23540953&oldid=2575835708",
+    "value": 18
+  },
+  "displayName": "Alphonso Davies",
+  "name": "players/alphonso-davies",
+  "nationalTeamCode": "CAN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-28",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q23540953&oldid=2575835708",
+    "value": 15
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 85,
+    "pace": 95,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 76
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Alphonso_Davies_Canada_v_Qatar_18_June_2026-007_(cropped).jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/alphonso-davies.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 82,
+    "control": 81,
+    "defence": 82,
+    "overall": 85
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

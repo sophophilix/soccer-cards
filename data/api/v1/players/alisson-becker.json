@@ -2,30 +2,30 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2559543711",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2575839191",
         "value": 44
       },
       "club": "clubs/s-c-internacional",
       "endYear": 2016,
       "goalCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2559543711",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2575839191",
         "value": 0
       },
       "startYear": 2013
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2559543711",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2575839191",
         "value": 37
       },
       "club": "clubs/as-roma",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2559543711",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2575839191",
         "value": 0
       },
       "startYear": 2016
@@ -33,13 +33,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2559543711",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2575839191",
         "value": 261
       },
       "club": "clubs/liverpool-f-c",
       "goalCount": {
         "retrieveDate": "2026-10-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2559543711",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2575839191",
         "value": 1
       },
       "startYear": 2018
@@ -48,7 +48,7 @@
   "club": "clubs/liverpool-f-c",
   "clubGoalCount": {
     "retrieveDate": "2026-10-11",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2559543711",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2575839191",
     "value": 1
   },
   "displayName": "Alisson Becker",
@@ -64,7 +64,7 @@
   "nationalTeamCode": "BRA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-07-05",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2559543711",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18237361&oldid=2575839191",
     "value": 0
   },
   "photo": {
@@ -87,5 +87,5 @@
   "position": "GOALKEEPER",
   "state": "ACTIVE",
   "tier": "LEGEND",
-  "updateTime": "2026-11-22T17:33:08Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

@@ -1,0 +1,136 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 42
+      },
+      "club": "clubs/gnk-dinamo-zagreb",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 10
+      },
+      "startYear": 2009
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 44
+      },
+      "club": "clubs/nk-lokomotiva",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 20
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 42
+      },
+      "club": "clubs/hnk-rijeka",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 37
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 15
+      },
+      "club": "clubs/leicester-city-f-c",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 2
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 15
+      },
+      "club": "clubs/tsg-1899-hoffenheim",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 5
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 309
+      },
+      "club": "clubs/tsg-1899-hoffenheim",
+      "goalCount": {
+        "retrieveDate": "2026-10-10",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+        "value": 135
+      },
+      "startYear": 2016
+    }
+  ],
+  "club": "clubs/tsg-1899-hoffenheim",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-10",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+    "value": 209
+  },
+  "displayName": "Andrej Kramarić",
+  "name": "players/andrej-kramaric",
+  "nationalTeamCode": "CRO",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-07-03",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q502898&oldid=2569781907",
+    "value": 36
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 72,
+    "passing": 75,
+    "physical": 73,
+    "shooting": 95
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Andrej_Kramaric_Croatia_v_Portugal_2_July_2026-014.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/andrej-kramaric.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 84,
+    "control": 75,
+    "defence": 69,
+    "overall": 82
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

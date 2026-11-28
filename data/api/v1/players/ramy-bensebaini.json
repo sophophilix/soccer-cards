@@ -1,0 +1,76 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/paradou-ac",
+      "endYear": 2016,
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17484446&oldid=2568859046",
+        "value": 23
+      },
+      "club": "clubs/lierse-s-k",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17484446&oldid=2568859046",
+        "value": 1
+      },
+      "startYear": 2014
+    },
+    {
+      "club": "clubs/montpellier-herault-sport-club",
+      "endYear": 2016,
+      "startYear": 2015
+    },
+    {
+      "club": "clubs/stade-rennais-f-c",
+      "endYear": 2019,
+      "startYear": 2016
+    },
+    {
+      "club": "clubs/borussia-monchengladbach",
+      "endYear": 2023,
+      "startYear": 2019
+    },
+    {
+      "club": "clubs/borussia-dortmund",
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/borussia-dortmund",
+  "displayName": "Ramy Bensebaini",
+  "name": "players/ramy-bensebaini",
+  "nationalTeamCode": "ALG",
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 85
+  },
+  "photo": {
+    "attribution": {
+      "author": "S. Plaine",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Stade_rennais_vs_USM_Alger,_July_16th_2016_-_25.jpg"
+    },
+    "heightPx": 611,
+    "mimeType": "image/webp",
+    "uri": "photos/ramy-bensebaini.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 80,
+    "control": 75,
+    "defence": 75,
+    "overall": 75
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:50:00Z"
+}

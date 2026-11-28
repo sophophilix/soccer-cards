@@ -1,0 +1,125 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 16
+      },
+      "club": "clubs/odense-q",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-11-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 7
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 28
+      },
+      "club": "clubs/kolding-if-women",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 10
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 72
+      },
+      "club": "clubs/hb-koge",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 32
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 22
+      },
+      "club": "clubs/tampa-bay-sun-fc",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-11-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 11
+      },
+      "startYear": 2024
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2025-10-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 22
+      },
+      "club": "clubs/napoli-women",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2025-10-17",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 11
+      },
+      "startYear": 2025
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 4
+      },
+      "club": "clubs/vfl-wolfsburg",
+      "goalCount": {
+        "retrieveDate": "2026-11-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+        "value": 2
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/vfl-wolfsburg",
+  "clubGoalCount": {
+    "retrieveDate": "2025-10-17",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+    "value": 73
+  },
+  "displayName": "Cecilie Fløe",
+  "name": "players/cecilie-floe",
+  "nationalTeamCode": "DEN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2023-08-08",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96242544&oldid=2573849967",
+    "value": 0
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 85,
+    "passing": 75,
+    "physical": 85,
+    "shooting": 85
+  },
+  "playStats": {
+    "attack": 82,
+    "control": 77,
+    "defence": 74,
+    "overall": 81
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-28T21:28:33Z"
+}

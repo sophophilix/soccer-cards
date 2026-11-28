@@ -2,60 +2,60 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
         "value": 16
       },
       "club": "clubs/southport-f-c",
       "endYear": 2015,
       "goalCount": {
-        "retrieveDate": "2026-10-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
         "value": 0
       },
       "startYear": 2014
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
         "value": 98
       },
       "club": "clubs/blackburn-rovers-f-c",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-10-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
         "value": 0
       },
       "startYear": 2014
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
         "value": 150
       },
       "club": "clubs/brentford-f-c",
       "endYear": 2024,
       "goalCount": {
-        "retrieveDate": "2026-10-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
         "value": 0
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
         "value": 32
       },
       "club": "clubs/arsenal-f-c",
       "endYear": 2024,
       "goalCount": {
-        "retrieveDate": "2026-10-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
         "value": 0
       },
       "startYear": 2023
@@ -63,13 +63,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
         "value": 81
       },
       "club": "clubs/arsenal-f-c",
       "goalCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
         "value": 0
       },
       "startYear": 2024
@@ -78,7 +78,7 @@
   "club": "clubs/arsenal-f-c",
   "clubGoalCount": {
     "retrieveDate": "2026-10-10",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
     "value": 0
   },
   "displayName": "David Raya",
@@ -94,7 +94,7 @@
   "nationalTeamCode": "ESP",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-03",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2556672307",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19665907&oldid=2575781105",
     "value": 0
   },
   "photo": {
@@ -117,5 +117,5 @@
   "position": "GOALKEEPER",
   "state": "ACTIVE",
   "tier": "RARE",
-  "updateTime": "2026-11-28T06:44:11Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }
