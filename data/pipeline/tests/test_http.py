@@ -233,6 +233,56 @@ def test_a_download_over_the_size_limit_fails(tmp_path: Path) -> None:
     assert len(seen) == 1
 
 
+def test_head_returns_the_size_with_the_same_user_agent_and_caches_nothing(
+    tmp_path: Path,
+) -> None:
+    handler, seen = _replies(httpx.Response(200, headers={"Content-Length": "4242"}))
+    with _client(tmp_path, handler, FakeTime()) as client:
+        assert client.head(IMAGE) == 4242
+        assert client.requests == 1
+    assert seen[0].method == "HEAD"
+    assert seen[0].headers["User-Agent"] == USER_AGENT
+    assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        httpx.Response(200),
+        httpx.Response(200, headers={"Content-Length": "many"}),
+        httpx.Response(404),
+    ],
+)
+def test_head_without_a_size_or_a_file_returns_none(
+    tmp_path: Path, response: httpx.Response
+) -> None:
+    handler, _ = _replies(response)
+    with _client(tmp_path, handler, FakeTime()) as client:
+        assert client.head(IMAGE) is None
+
+
+def test_head_keeps_the_gap_and_backs_off_like_a_get(tmp_path: Path) -> None:
+    size = httpx.Response(200, headers={"Content-Length": "7"})
+    handler, seen = _replies(size, httpx.Response(503), httpx.Response(429), size)
+    fake = FakeTime()
+    with _client(tmp_path, handler, fake) as client:
+        assert client.head(IMAGE) == 7
+        assert client.head(IMAGE) == 7
+    assert len(seen) == 4
+    assert fake.sleeps[0] >= MIN_GAP_SECONDS
+    assert fake.sleeps[2] > fake.sleeps[1] >= MIN_GAP_SECONDS
+
+
+def test_head_off_the_allow_list_fails_unsent(tmp_path: Path) -> None:
+    handler, seen = _replies(httpx.Response(200))
+    with (
+        _client(tmp_path, handler, FakeTime()) as client,
+        pytest.raises(FetchError, match="is not an allowed source"),
+    ):
+        client.head("https://example.org/a.mp3")
+    assert seen == []
+
+
 def test_a_download_off_the_allow_list_fails_unsent(tmp_path: Path) -> None:
     handler, seen = _replies(httpx.Response(200, content=b"img"))
     with (

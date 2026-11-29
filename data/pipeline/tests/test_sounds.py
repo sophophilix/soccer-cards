@@ -137,3 +137,84 @@ def test_kept_files_over_the_budget_fail_but_exactly_at_it_pass(
         assert len(check_sounds(client, choices[:4]).kept) == 4
         with pytest.raises(SoundBudgetError, match=r"S0\.mp3.*S4\.mp3.*2000000"):
             check_sounds(client, choices)
+
+
+COPY = (
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/"
+    "Crowd_clapping.wav/Crowd_clapping.wav.mp3"
+)
+
+
+def _saved(name: str) -> Any:
+    return json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def _wav(tmp_path: Path, copy: str, size: str | None) -> Kept | Refused:
+    """Check a `.wav` whose copy list is a saved reply.
+
+    The copy answers a `HEAD` with `size` as its Content-Length, if any.
+    """
+    original = _reply("cc0", mime="audio/wav", size=5_381_232)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "HEAD":
+            headers = {} if size is None else {"Content-Length": size}
+            return httpx.Response(200, headers=headers)
+        if request.url.params["prop"] == "videoinfo":
+            return httpx.Response(200, json=_saved(copy))
+        return httpx.Response(200, json=original)
+
+    transport = httpx.MockTransport(handler)
+    with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
+        return check_sound(client, _choice("Crowd clapping.wav"))
+
+
+def test_wav_is_kept_through_its_mp3_copy_with_the_copys_size(tmp_path: Path) -> None:
+    kept = _wav(tmp_path, "copy-mp3", "59139")
+    assert kept == Kept(
+        role="crowd",
+        file="Crowd clapping.wav",
+        source_uri=PAGE + "Crowd_clapping.mp3",
+        author="Example Recorder",
+        license_code="CC0-1.0",
+        audio_url=COPY,
+        size=59139,
+    )
+
+
+def test_original_over_the_limit_is_kept_when_its_copy_is_under_it(
+    tmp_path: Path,
+) -> None:
+    kept = _wav(tmp_path, "copy-mp3", str(MAX_SOUND_BYTES))
+    assert isinstance(kept, Kept)
+    assert kept.size == MAX_SOUND_BYTES
+
+
+@pytest.mark.parametrize(
+    ("copy", "size", "reason"),
+    [
+        ("copy-none", "100", "has no MP3 copy"),
+        ("copy-other-host", "100", "MP3 copy is not on upload.wikimedia.org"),
+        ("copy-mp3", None, "MP3 copy is not ready: it has no size"),
+        ("copy-mp3", "0", "size is not 1 to 600000 bytes"),
+        ("copy-mp3", str(MAX_SOUND_BYTES + 1), "size is not 1 to 600000 bytes"),
+    ],
+)
+def test_wav_without_a_usable_copy_is_refused(
+    tmp_path: Path, copy: str, size: str | None, reason: str
+) -> None:
+    assert _wav(tmp_path, copy, size) == Refused("Crowd clapping.wav", reason)
+
+
+def test_share_alike_wav_is_refused_whatever_its_copy_says(tmp_path: Path) -> None:
+    reply = _reply("cc-by-sa", mime="audio/wav")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "GET"  # No copy is looked up or measured.
+        assert request.url.params["prop"] == "imageinfo"
+        return httpx.Response(200, json=reply)
+
+    transport = httpx.MockTransport(handler)
+    with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
+        result = check_sound(client, _choice("Crowd clapping.wav"))
+    assert result == Refused("Crowd clapping.wav", "share-alike licence CC-BY-SA-3.0")

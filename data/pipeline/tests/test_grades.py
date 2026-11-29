@@ -158,7 +158,8 @@ def test_sound_entries_load_in_file_order(tmp_path: Path) -> None:
     [
         (_sound(role="applause"), "Crowd clapping.mp3: role must be a job"),
         (_sound(role="line-Kick"), "Crowd clapping.mp3: role must be a job"),
-        (_sound(file="Crowd.ogg"), "Crowd.ogg: file must be an .mp3 file name"),
+        (_sound(file="Crowd.flac"), "Crowd.flac: file must be an .mp3, .ogg"),
+        (_sound(file="Crowd"), "Crowd: file must be an .mp3, .ogg"),
         (_sound(checked="2026-02-30"), "Crowd clapping.mp3: checked must be a date"),
         (_sound(reason="<none>"), "Crowd clapping.mp3: must have just"),
         (_sound() + _sound(role="kick"), "Crowd clapping.mp3: is listed twice"),
@@ -169,6 +170,12 @@ def test_sound_entries_load_in_file_order(tmp_path: Path) -> None:
 def test_a_bad_sound_entry_is_refused(tmp_path: Path, text: str, error: str) -> None:
     with pytest.raises(GradeFileError, match=re.escape(error)):
         load_sound_choices(write(tmp_path, "s.toml", text))
+
+
+@pytest.mark.parametrize("name", ["Crowd.ogg", "Crowd.oga", "Whistle.WAV", "A.wav"])
+def test_ogg_oga_and_wav_sound_names_are_accepted(tmp_path: Path, name: str) -> None:
+    sounds = load_sound_choices(write(tmp_path, "s.toml", _sound(file=name)))
+    assert [s.file for s in sounds] == [name]
 
 
 def test_sound_roles_match_the_schema() -> None:
