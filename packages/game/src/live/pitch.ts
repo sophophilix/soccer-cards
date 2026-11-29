@@ -82,11 +82,6 @@ const OTHER_SIDE: Readonly<Record<Side, Side>> = { home: 'away', away: 'home' };
 const clamp = (value: number, min: number, max: number): number =>
 	Math.min(max, Math.max(min, value));
 
-const clampTo = (pos: Vec, margin: number): Vec => ({
-	x: clamp(pos.x, margin, PITCH_LENGTH - margin),
-	y: clamp(pos.y, margin, PITCH_WIDTH - margin)
-});
-
 function kickOffPlayers(side: Side, players: readonly PlayerState[]): PlayerState[] {
 	const spots: Vec[] = [
 		...FORMATION.map(({ along, across }) => ({
