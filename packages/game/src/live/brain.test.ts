@@ -83,6 +83,15 @@ describe('chooseInput', () => {
 		expect(far.direction.x).toBeGreaterThan(0);
 	});
 
+	it('runs on from the goal point itself', () => {
+		expect(choose(carrying(p(PITCH_LENGTH))).direction.x).toBe(1);
+	});
+
+	it('sends a chaser the wrong way on a mistake', () => {
+		const state = scene([p(1), p(5, 5), p(5, 55), p(40, 30)], [], p(45, 30));
+		expect(choose(state, always).direction.y).toBeGreaterThan(0);
+	});
+
 	it('drops the kick but keeps running on a mistake', () => {
 		const input = choose(carrying(p(PITCH_LENGTH - 5)), always);
 		expect(input.action ?? 'none').toBe('none');
@@ -131,6 +140,11 @@ describe('teammateMoves', () => {
 		);
 		expect(moves[3]?.x).toBeGreaterThan(0.99);
 		expect(moves[2]?.x).toBeLessThan(0.99);
+	});
+
+	it('stands a player who is already in shape', () => {
+		const state = scene([p(1), p(50), p(32, 45)], [], p(50), true);
+		expect(teammateMoves(state, 'home', 1)[2]).toEqual({ x: 0, y: 0 });
 	});
 
 	it('moves a player who is out of shape back towards their spot', () => {
