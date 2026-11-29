@@ -12,7 +12,7 @@ const GOAL_TOP = MIDDLE - GOAL_WIDTH / 2;
 export type PitchCanvas = CanvasRenderingContext2D;
 
 /** The colours the pitch is drawn in, read from the site's tokens. */
-export type PitchPalette = Readonly<
+type PitchPalette = Readonly<
 	Record<'ink' | 'home' | 'away' | 'keeper' | 'paper' | 'grass', string>
 >;
 
