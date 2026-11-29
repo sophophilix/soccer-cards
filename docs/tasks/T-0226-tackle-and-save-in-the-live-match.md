@@ -10,6 +10,7 @@ paths:
   - packages/game/src/live/defend.property.test.ts
   - packages/game/src/live/pitch.ts
   - packages/game/src/live/pitch.test.ts
+  - packages/game/src/live/kick.test.ts
   - packages/game/src/index.ts
 dependencies:
   - T-0225
@@ -60,6 +61,9 @@ goalkeeper's `overall` sets how far they reach.
 - property: `defend.property.test.ts`: for any `defence` and `overall`
   from 1 to 99, the tackle chance and the reach stay inside the bounds,
   and the same seed and inputs give equal states.
+
+- `kick.test.ts`: T-0225's scoring shot is placed so the goalkeeper can't
+  reach it, since keepers now save.
 
 ## Out of scope
 
