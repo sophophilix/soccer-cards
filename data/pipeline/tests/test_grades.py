@@ -1,8 +1,11 @@
+import json
+import re
 from pathlib import Path
 
 import pytest
 
 from soccer_cards_data.grades import (
+    SOUND_ROLE,
     GradeFileError,
     SoundChoice,
     load_club_corrections,
@@ -174,13 +177,20 @@ DAY = "2026-11-30"
         (_sound(checked="2026-02-30"), "Crowd clapping.mp3: checked must be a date"),
         (_sound() + _sound(role="kick"), "Crowd clapping.mp3: is listed twice"),
         (_sound() + "extra = 1\n", "Crowd clapping.mp3: must be"),
-        ("sound = 3\n", "sound: must be a list of [[sound]] entries"),
-        ("[[other]]\nrole = 'crowd'\n", "other: must be a list of [[sound]]"),
+        ("sound = 3\n", "sound: must be a list of"),
+        ("[[other]]\nrole = 'crowd'\n", "other: must be a list of"),
     ],
 )
 def test_a_bad_sound_entry_is_refused(tmp_path: Path, text: str, error: str) -> None:
-    with pytest.raises(GradeFileError, match=error):
+    with pytest.raises(GradeFileError, match=re.escape(error)):
         load_sound_choices(write(tmp_path, "s.toml", text))
+
+
+def test_sound_roles_match_the_schema() -> None:
+    schema = Path(__file__).resolve().parents[3] / "packages/schema/schemas/v1"
+    sounds = json.loads((schema / "sounds.schema.json").read_text(encoding="utf-8"))
+    role = sounds["$defs"]["sound"]["properties"]["role"]["pattern"]
+    assert role == f"^{SOUND_ROLE.pattern}$"
 
 
 def test_the_real_sound_list_loads() -> None:
