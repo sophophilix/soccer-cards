@@ -228,7 +228,7 @@ describe('step', () => {
 	it('ignores an input for a player the side does not have', () => {
 		const state = aPitch();
 		const next = step(state, moving(1, 0, 9));
-		expect(next.players).toEqual(state.players);
+		expect(next.players).toEqual(step(state, moving(0, 0, 9)).players);
 	});
 
 	it('keeps a ball stopped part-way over the goal line in play and lets a player take it', () => {

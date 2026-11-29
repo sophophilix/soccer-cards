@@ -1,6 +1,6 @@
 import type { Division } from '../divisions.ts';
 import type { Random } from '../random.ts';
-import { PITCH_LENGTH, PITCH_WIDTH } from './pitch.ts';
+import { PITCH_LENGTH, PITCH_WIDTH } from './ball.ts';
 import type { PitchState, PlayerState, Side, SideInput, Vec } from './pitch.ts';
 
 type DivisionId = Division['id'];

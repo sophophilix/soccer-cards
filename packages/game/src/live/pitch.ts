@@ -13,6 +13,7 @@ import {
 	rollBall,
 	takerOf
 } from './ball.ts';
+import { teammateMoves } from './brain.ts';
 import { KEEPER_BOX_DEPTH, saved, towardsBall, tryTackle } from './defend.ts';
 import type { KickAction } from './kick.ts';
 import { atKickOff } from './kickoff.ts';
@@ -173,12 +174,16 @@ function movedBy(
 	index: number,
 	side: Side,
 	state: PitchState,
-	inputs: PitchInputs
+	inputs: PitchInputs,
+	teammates: readonly Vec[]
 ) {
 	const driven = index === inputs[side].player;
-	const direction = driven ? inputs[side].direction : towardsBall(player.pos, state.ball.pos);
+	const direction = driven
+		? inputs[side].direction
+		: index === 0
+			? towardsBall(player.pos, state.ball.pos)
+			: (teammates[index] ?? STILL);
 	const cooled = { ...player, tackleWait: Math.max(0, player.tackleWait - 1) };
-	if (!driven && index !== 0) return cooled;
 	const moved = movePlayer(cooled, direction);
 	if (index !== 0) return moved;
 	const { minX, maxX } = keeperBox(side);
@@ -189,8 +194,12 @@ function movedBy(
 }
 
 function movePlayers(state: PitchState, inputs: PitchInputs): PitchState['players'] {
-	const side = (key: Side): PlayerState[] =>
-		state.players[key].map((player, index) => movedBy(player, index, key, state, inputs));
+	const side = (key: Side): PlayerState[] => {
+		const teammates = teammateMoves(state, key, inputs[key].player);
+		return state.players[key].map((player, index) =>
+			movedBy(player, index, key, state, inputs, teammates)
+		);
+	};
 	return { home: side('home'), away: side('away') };
 }
 

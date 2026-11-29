@@ -5,8 +5,8 @@ import { createRandom } from '../random.ts';
 import type { Random } from '../random.ts';
 import { aCard } from '../testing/cards.ts';
 import { REACTION_STEPS_BY_DIVISION } from './brain.ts';
-import { NEW_COMPUTER_SIDE, playComputer } from './computer.ts';
-import type { ComputerSide } from './computer.ts';
+import { NEW_COMPUTER_DRIVER, playComputer } from './computer.ts';
+import type { ComputerDriver } from './computer.ts';
 import { PITCH_LENGTH, createPitch, step } from './pitch.ts';
 import type { PitchState, Side } from './pitch.ts';
 
@@ -32,8 +32,8 @@ const looseBallAt = (x: number, y: number): PitchState => {
 
 /** How many calls pass before the side picks a new input, with the ball moved each call. */
 function callsUntilNewChoice(division: DivisionId): number {
-	const first = playComputer(NEW_COMPUTER_SIDE, looseBallAt(70, 5), 'away', division, never);
-	let driver: ComputerSide = first.driver;
+	const first = playComputer(NEW_COMPUTER_DRIVER, looseBallAt(70, 5), 'away', division, never);
+	let driver: ComputerDriver = first.driver;
 	for (let call = 1; call < 100; call += 1) {
 		const next = playComputer(driver, looseBallAt(70, 55), 'away', division, never);
 		if (next.input.direction.y !== first.input.direction.y) return call;
@@ -44,7 +44,7 @@ function callsUntilNewChoice(division: DivisionId): number {
 
 describe('playComputer', () => {
 	it('chooses on the first step', () => {
-		const { input } = playComputer(NEW_COMPUTER_SIDE, aPitch(), 'away', 'division-4', never);
+		const { input } = playComputer(NEW_COMPUTER_DRIVER, aPitch(), 'away', 'division-4', never);
 		expect(input.direction.x).not.toBe(0);
 	});
 
@@ -69,7 +69,7 @@ describe('playComputer', () => {
 			},
 			ball: { ...state.ball, carrier: { side: 'away', index: 4 } }
 		};
-		const first = playComputer(NEW_COMPUTER_SIDE, near, 'away', 'division-4', never);
+		const first = playComputer(NEW_COMPUTER_DRIVER, near, 'away', 'division-4', never);
 		const held = playComputer(first.driver, near, 'away', 'division-4', never);
 		expect(first.input.action).toBe('shoot');
 		expect(held.input.action).toBeUndefined();
@@ -77,8 +77,14 @@ describe('playComputer', () => {
 	});
 
 	it('starts fresh from a new driver, as at the kick-off after half time', () => {
-		const used = playComputer(NEW_COMPUTER_SIDE, looseBallAt(70, 5), 'away', 'division-4', never);
-		const fresh = playComputer(NEW_COMPUTER_SIDE, looseBallAt(70, 55), 'away', 'division-4', never);
+		const used = playComputer(NEW_COMPUTER_DRIVER, looseBallAt(70, 5), 'away', 'division-4', never);
+		const fresh = playComputer(
+			NEW_COMPUTER_DRIVER,
+			looseBallAt(70, 55),
+			'away',
+			'division-4',
+			never
+		);
 		const held = playComputer(used.driver, looseBallAt(70, 55), 'away', 'division-4', never);
 		expect(fresh.input.direction.y).not.toBe(held.input.direction.y);
 	});
@@ -87,7 +93,10 @@ describe('playComputer', () => {
 describe('computer against computer', () => {
 	const play = (seed: number): PitchState => {
 		const random = createRandom(seed);
-		let drivers: Record<Side, ComputerSide> = { home: NEW_COMPUTER_SIDE, away: NEW_COMPUTER_SIDE };
+		let drivers: Record<Side, ComputerDriver> = {
+			home: NEW_COMPUTER_DRIVER,
+			away: NEW_COMPUTER_DRIVER
+		};
 		let state = aPitch();
 		for (let i = 0; i < 600; i += 1) {
 			const home = playComputer(drivers.home, state, 'home', 'division-2', random);

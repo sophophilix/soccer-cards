@@ -130,6 +130,8 @@ export {
 	switchPlayer,
 	teammateMoves
 } from './live/brain.ts';
+export { NEW_COMPUTER_DRIVER, playComputer } from './live/computer.ts';
+export type { ComputerDriver } from './live/computer.ts';
 export { KICK_COOLDOWN_STEPS, PASS_SPEED, SHOT_SPEED_MAX, SHOT_SPEED_MIN } from './live/kick.ts';
 export type { KickAction } from './live/kick.ts';
 export {
