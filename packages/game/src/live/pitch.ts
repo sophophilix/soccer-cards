@@ -12,20 +12,11 @@ const BALL_FRICTION = 0.98;
 const BALL_STOP_SPEED = 0.2;
 /** One step of the simulation, in seconds. */
 export const STEP_SECONDS = 1 / 60;
-/** Running speed in units per second, before a card's `overall` scales it. */
-export const BASE_SPEED = 20;
-const PLAYER_RADIUS = 1.5;
 const BALL_RADIUS = 1;
-/** A player this close to a loose ball takes it. */
-const TOUCH_RANGE = 3;
 /** How far in front of a player a carried ball sits. */
 const CARRY_OFFSET = 2;
 const PLAYERS_PER_SIDE = 5;
 const KICKER_INDEX = 4;
-const SPEED_FACTOR_AT_MIN = 0.9;
-const SPEED_FACTOR_SPREAD = 0.2;
-const MIN_OVERALL = 1;
-const OVERALL_SPAN = 98;
 // Where each player stands for a kick-off, as shares of the length and width
 // from the side's own goal. The kicker's spot is set apart from this table.
 const FORMATION = [
@@ -95,12 +86,6 @@ const MID_Y = PITCH_WIDTH / 2;
 const GOAL_TOP = MID_Y - GOAL_WIDTH / 2;
 const GOAL_BOTTOM = MID_Y + GOAL_WIDTH / 2;
 const OTHER_SIDE: Readonly<Record<Side, Side>> = { home: 'away', away: 'home' };
-
-/** The fastest a player with this `overall` runs, in units per second. */
-export function topSpeed(overall: number): number {
-	const share = (overall - MIN_OVERALL) / OVERALL_SPAN;
-	return BASE_SPEED * (SPEED_FACTOR_AT_MIN + SPEED_FACTOR_SPREAD * share);
-}
 
 const clamp = (value: number, min: number, max: number): number =>
 	Math.min(max, Math.max(min, value));
@@ -182,32 +167,6 @@ export function createPitch(home: readonly Card[], away: readonly Card[]): Pitch
 	return { ok: true, value: atKickOff(empty, 'home') };
 }
 
-function movePlayer(player: PlayerState, direction: Vec): PlayerState {
-	const x = Number.isFinite(direction.x) ? direction.x : 0;
-	const y = Number.isFinite(direction.y) ? direction.y : 0;
-	const length = Math.hypot(x, y);
-	if (length === 0) return player;
-	// A direction longer than 1 is cut to 1, so a diagonal is no faster.
-	const strength = Math.min(1, length);
-	const reach = topSpeed(player.overall) * STEP_SECONDS * strength;
-	return {
-		...player,
-		pos: clampTo(
-			{ x: player.pos.x + (x / length) * reach, y: player.pos.y + (y / length) * reach },
-			PLAYER_RADIUS
-		),
-		facing: { x: x / length, y: y / length }
-	};
-}
-
-function movePlayers(state: PitchState, inputs: PitchInputs): PitchState['players'] {
-	const side = (key: Side): PlayerState[] =>
-		state.players[key].map((player, index) =>
-			index === inputs[key].player ? movePlayer(player, inputs[key].direction) : player
-		);
-	return { home: side('home'), away: side('away') };
-}
-
 /** Folds one axis back inside its walls. A fast ball still bounces once. */
 function bounceAxis(pos: number, vel: number, max: number): { pos: number; vel: number } {
 	if (pos < BALL_RADIUS) {
@@ -244,40 +203,15 @@ function rollBall(ball: BallState): { ball: BallState; scorer: Side | null } {
 	return { ball: { ...ball, pos: { x: x.pos, y: y.pos }, vel }, scorer: null };
 }
 
-/** The player who takes a loose ball. The nearest wins, and a tie goes to home, then the lower index. */
-function takerOf(players: PitchState['players'], ball: Vec): PlayerRef | null {
-	const sides: readonly Side[] = ['home', 'away'];
-	const candidates = sides.flatMap((side) =>
-		players[side].map((player, index) => ({
-			ref: { side, index },
-			distance: Math.hypot(player.pos.x - ball.x, player.pos.y - ball.y)
-		}))
-	);
-	const winner = candidates.reduce<(typeof candidates)[number] | null>(
-		(best, one) =>
-			one.distance <= TOUCH_RANGE && (best === null || one.distance < best.distance) ? one : best,
-		null
-	);
-	return winner?.ref ?? null;
-}
-
-/** Advances the match by one fixed step and returns the new state. */
-export function step(state: PitchState, inputs: PitchInputs): PitchState {
-	const players = movePlayers(state, inputs);
+/** Advances the match by one fixed step and returns the new state. Players do not move yet. */
+export function step(state: PitchState, _inputs: PitchInputs): PitchState {
 	const { carrier } = state.ball;
-	const carrying = carrier === null ? undefined : players[carrier.side][carrier.index];
+	const carrying = carrier === null ? undefined : state.players[carrier.side][carrier.index];
 	if (carrier !== null && carrying !== undefined) {
-		const ball = { pos: feetOf(carrying), vel: STILL, carrier };
-		return { ...state, players, ball };
+		return { ...state, ball: { pos: feetOf(carrying), vel: STILL, carrier } };
 	}
 	const rolled = rollBall(state.ball);
-	if (rolled.scorer !== null) {
-		const score = { ...state.score, [rolled.scorer]: state.score[rolled.scorer] + 1 };
-		const afterGoal = { ...state, players, score, lastScorer: rolled.scorer };
-		return atKickOff(afterGoal, OTHER_SIDE[rolled.scorer]);
-	}
-	const taker = takerOf(players, rolled.ball.pos);
-	const takerState = taker === null ? undefined : players[taker.side][taker.index];
-	if (taker === null || takerState === undefined) return { ...state, players, ball: rolled.ball };
-	return { ...state, players, ball: { pos: feetOf(takerState), vel: STILL, carrier: taker } };
+	if (rolled.scorer === null) return { ...state, ball: rolled.ball };
+	const score = { ...state.score, [rolled.scorer]: state.score[rolled.scorer] + 1 };
+	return atKickOff({ ...state, score, lastScorer: rolled.scorer }, OTHER_SIDE[rolled.scorer]);
 }
