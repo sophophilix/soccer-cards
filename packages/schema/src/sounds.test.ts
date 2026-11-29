@@ -15,7 +15,7 @@ const OUTSIDE = 'https://a.example/crowd.mp3';
 /** A list of one copy of the invented sound, changed by the overrides. */
 const sounds = (overrides: object, attribution: object = {}): readonly [string, object] => [
 	'sounds.schema.json',
-	{ sounds: [{ ...SOUND, ...overrides, attribution: { ...SOUND?.attribution, ...attribution } }] }
+	{ sounds: [{ ...SOUND, attribution: { ...SOUND?.attribution, ...attribution }, ...overrides }] }
 ];
 
 it.each([

@@ -22,13 +22,13 @@
 					"description": "The job of the sound: a fixed name, or line- and a lowercase slug for a recorded line.",
 					"type": "string",
 					"maxLength": 64,
-					"pattern": "^(crowd|goal-roar|whistle|kick|music-match|music-games|line-[a-z0-9]+(-[a-z0-9]+)*)$"
+					"pattern": "^(crowd|goal-roar|whistle|kick|music-match|music-games|line-[a-z0-9][a-z0-9-]{0,57})$"
 				},
 				"uri": {
 					"description": "The sound file, as a path inside the API with no host.",
 					"type": "string",
 					"maxLength": 2048,
-					"pattern": "^sounds/[a-z0-9]+(-[a-z0-9]+)*\\.mp3$"
+					"pattern": "^sounds/[a-z0-9][a-z0-9-]{0,62}\\.mp3$"
 				},
 				"bytes": {
 					"description": "The size of the file in bytes.",
