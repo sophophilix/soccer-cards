@@ -15,6 +15,7 @@ PLAYERS_FILE = GRADES_DIR / "players.toml"
 OVERRIDES_FILE = GRADES_DIR / "overrides.toml"
 PHOTOS_FILE = GRADES_DIR / "photos.toml"
 CLUBS_FILE = GRADES_DIR / "clubs.toml"
+SOUNDS_FILE = GRADES_DIR / "sounds.toml"
 AVATAR = "avatar"
 
 GROUPS = {
@@ -24,6 +25,11 @@ GROUPS = {
 OVERRIDE_TIERS = ("BASE", "RARE", "LEGEND", "ICON")
 GRADE_RANGE = range(ratings.MIN_GRADE, ratings.MAX_GRADE + 1)
 MAX_REASON_LENGTH = 160
+
+# Copies `$defs/sound/properties/role` in `packages/schema`; a test keeps them equal.
+SOUND_ROLE = re.compile(
+    r"(crowd|goal-roar|whistle|kick|music-match|music-games|line-[a-z0-9][a-z0-9-]{0,57})"
+)
 
 _QID = re.compile(r"Q[1-9][0-9]*")
 # The page that shows a move: an English Wikipedia article, as a plain address.
@@ -87,6 +93,16 @@ class ClubCorrection:
     source: str
     checked: str
     reason: str
+
+
+@dataclass(frozen=True)
+class SoundChoice:
+    """A Commons sound file listed for one job (ADR 0015 D4)."""
+
+    role: str
+    file: str
+    reason: str
+    checked: str
 
 
 def load_grades(path: Path = PLAYERS_FILE) -> dict[str, GradeEntry]:
@@ -180,6 +196,48 @@ def load_club_corrections(
         reason = _check_reason(qid, reason)
         found[qid] = ClubCorrection(qid, club, source, checked, reason)
     return found
+
+
+def load_sound_choices(path: Path = SOUNDS_FILE) -> list[SoundChoice]:
+    """Return the listed sounds in file order. Any broken rule raises.
+
+    Raises:
+        GradeFileError: An entry is malformed, or two entries share a file.
+    """
+    sounds: list[SoundChoice] = []
+    seen: set[str] = set()
+    for key, entries in _read(path).items():
+        if key != "sound" or not isinstance(entries, list):
+            raise GradeFileError(f"{key}: must be a list of [[sound]] entries")
+        for number, line in enumerate(entries, start=1):
+            sound = _sound(f"sound {number}", line)
+            if sound.file in seen:
+                raise GradeFileError(f"{sound.file}: is listed twice")
+            seen.add(sound.file)
+            sounds.append(sound)
+    return sounds
+
+
+def _sound(place: str, line: Any) -> SoundChoice:
+    match line:
+        case {
+            "role": str() as role,
+            "file": str() as file,
+            "reason": str() as reason,
+            "checked": str() as checked,
+        } if len(line) == 4:
+            pass
+        case _:
+            name = line.get("file") if isinstance(line, dict) else ""
+            fields = "role, file, reason and checked"
+            raise GradeFileError(f"{name or place}: must have just {fields}")
+    if not SOUND_ROLE.fullmatch(role):
+        raise GradeFileError(f"{file}: role must be a job such as crowd or kick")
+    if not _file_name(file) or not file.endswith(".mp3"):
+        raise GradeFileError(f"{file}: file must be an .mp3 file name")
+    if not _is_day(checked):
+        raise GradeFileError(f"{file}: checked must be a date such as 2026-11-29")
+    return SoundChoice(role, file, _check_reason(file, reason), checked)
 
 
 def _is_day(text: str) -> bool:

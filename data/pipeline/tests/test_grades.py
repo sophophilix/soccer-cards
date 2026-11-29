@@ -1,13 +1,17 @@
+import json
+import re
 from pathlib import Path
 
 import pytest
 
 from soccer_cards_data.grades import (
+    SOUND_ROLE,
     GradeFileError,
     load_club_corrections,
     load_grades,
     load_overrides,
     load_photo_choices,
+    load_sound_choices,
 )
 from soccer_cards_data.ratings import (
     GOALKEEPER_RATINGS,
@@ -125,6 +129,57 @@ def test_a_bad_photo_entry_is_refused(tmp_path: Path, text: str, error: str) -> 
 def test_the_real_photo_file_removes_schmeichels_photo() -> None:
     choices = load_photo_choices(load_grades())
     assert choices["Q182314"].file is None
+
+
+def _sound(**changes: str) -> str:
+    fields = {
+        "role": "crowd",
+        "file": "Crowd clapping.mp3",
+        "reason": "Warm clapping for the match",
+        "checked": "2026-11-30",
+    }
+    fields |= changes
+    body = [f'{key} = "{value}"' for key, value in fields.items() if value != "<none>"]
+    return "\n".join(["[[sound]]", *body, ""])
+
+
+def test_sound_entries_load_in_file_order(tmp_path: Path) -> None:
+    text = _sound() + _sound(role="line-kick-off", file="Kick off.mp3")
+    sounds = load_sound_choices(write(tmp_path, "s.toml", text))
+    assert [(s.role, s.file) for s in sounds] == [
+        ("crowd", "Crowd clapping.mp3"),
+        ("line-kick-off", "Kick off.mp3"),
+    ]
+    assert sounds[0].checked == "2026-11-30"
+
+
+@pytest.mark.parametrize(
+    ("text", "error"),
+    [
+        (_sound(role="applause"), "Crowd clapping.mp3: role must be a job"),
+        (_sound(role="line-Kick"), "Crowd clapping.mp3: role must be a job"),
+        (_sound(file="Crowd.ogg"), "Crowd.ogg: file must be an .mp3 file name"),
+        (_sound(checked="2026-02-30"), "Crowd clapping.mp3: checked must be a date"),
+        (_sound(reason="<none>"), "Crowd clapping.mp3: must have just"),
+        (_sound() + _sound(role="kick"), "Crowd clapping.mp3: is listed twice"),
+        (_sound() + "extra = 1\n", "Crowd clapping.mp3: must have just"),
+        ("sound = 3\n", "sound: must be a list of"),
+    ],
+)
+def test_a_bad_sound_entry_is_refused(tmp_path: Path, text: str, error: str) -> None:
+    with pytest.raises(GradeFileError, match=re.escape(error)):
+        load_sound_choices(write(tmp_path, "s.toml", text))
+
+
+def test_sound_roles_match_the_schema() -> None:
+    schema = Path(__file__).resolve().parents[3] / "packages/schema/schemas/v1"
+    sounds = json.loads((schema / "sounds.schema.json").read_text(encoding="utf-8"))
+    role = sounds["$defs"]["sound"]["properties"]["role"]["pattern"]
+    assert role == f"^{SOUND_ROLE.pattern}$"
+
+
+def test_the_real_sound_list_loads() -> None:
+    assert load_sound_choices()
 
 
 WIKI = "https://en.wikipedia.org/wiki/Invented_Player"

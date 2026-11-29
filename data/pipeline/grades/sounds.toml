@@ -1,0 +1,22 @@
+# One [[sound]] per Commons .mp3: role, reason, and the day its page was read.
+# Each file still goes through the licence check. A shortlist to listen to.
+[[sound]]
+role = "crowd"
+file = "619016 mrrap4food clapping-then-leaving.mp3"
+reason = "A crowd clapping and leaving, public domain, small enough to loop"
+checked = "2026-11-30"
+[[sound]]
+role = "kick"
+file = "Hit (Gravity Sound).mp3"
+reason = "A short thud that stands in for a ball kick; listen before use"
+checked = "2026-11-30"
+[[sound]]
+role = "music-match"
+file = "Audionautix-com-ccby-dobromash.mp3"
+reason = "Fast, bright and bouncy banjo tune for a match; not a game soundtrack"
+checked = "2026-11-30"
+[[sound]]
+role = "music-games"
+file = "Audionautix-com-ccby-allgoodinthewood.mp3"
+reason = "Bouncy, bright dance tune for the mini games; not a game soundtrack"
+checked = "2026-11-30"
