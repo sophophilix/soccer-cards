@@ -48,6 +48,7 @@ function aContext() {
 		fillStyle: '',
 		strokeStyle: '',
 		lineWidth: 0,
+		globalAlpha: 1,
 		font: '',
 		textAlign: '',
 		lineJoin: ''
@@ -60,7 +61,7 @@ const names = { 'h-1': 'Alvarez' };
 test('the canvas has the pitch label', async () => {
 	const { g } = aContext();
 	const screen = await render(LivePitch, {
-		state: aPitch(),
+		pitch: aPitch(),
 		names,
 		controlled: 1,
 		contextOf: () => g
@@ -75,7 +76,7 @@ test('the canvas has the pitch label', async () => {
 
 test('draws the state it is given on an animation frame', async () => {
 	const { g, texts } = aContext();
-	await render(LivePitch, { state: aPitch(), names, controlled: 1, contextOf: () => g });
+	await render(LivePitch, { pitch: aPitch(), names, controlled: 1, contextOf: () => g });
 
 	await expect.poll(() => texts).toContain('Alvarez');
 });
@@ -83,7 +84,7 @@ test('draws the state it is given on an animation frame', async () => {
 test('draws again when the state changes', async () => {
 	const { g, texts } = aContext();
 	const screen = await render(LivePitch, {
-		state: aPitch(),
+		pitch: aPitch(),
 		names,
 		controlled: 1,
 		contextOf: () => g
@@ -91,14 +92,14 @@ test('draws again when the state changes', async () => {
 	await expect.poll(() => texts.length).toBeGreaterThan(0);
 	const before = texts.length;
 
-	await screen.rerender({ state: aPitch(), names, controlled: 1, contextOf: () => g });
+	await screen.rerender({ pitch: aPitch(), names, controlled: 1, contextOf: () => g });
 
 	await expect.poll(() => texts.length).toBeGreaterThan(before);
 });
 
 test('shows a short message and draws nothing without a 2D context', async () => {
 	const screen = await render(LivePitch, {
-		state: aPitch(),
+		pitch: aPitch(),
 		names,
 		controlled: 1,
 		contextOf: () => null

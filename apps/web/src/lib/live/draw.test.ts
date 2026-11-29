@@ -15,7 +15,7 @@ interface Call {
 /** A context that records each call with the styles in force when it was made. */
 function aRecorder() {
 	const calls: Call[] = [];
-	const style = { fillStyle: '', strokeStyle: '', lineWidth: 0 };
+	const style = { fillStyle: '', strokeStyle: '', lineWidth: 0, globalAlpha: 1 };
 	const record =
 		(op: string) =>
 		(...args: (number | string)[]): void => {
@@ -52,7 +52,8 @@ const palette: PitchPalette = {
 	home: '#home',
 	away: '#away',
 	keeper: '#keeper',
-	paper: '#paper'
+	paper: '#paper',
+	grass: '#grass'
 };
 
 const aCard = (id: string, position: Position): Card => ({
