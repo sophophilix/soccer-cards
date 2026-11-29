@@ -29,7 +29,7 @@ line that says what happens.
 - `docs/decisions/0014-live-five-a-side-match.md`, D1, D6 and D8.
 - `prototype/soccer-cards-prototype.html`: `#livegame`, `#liveboard`,
   `#livepause`, `#livesay`.
-- `packages/game/src/live/play.ts` (T-0237), `LivePitch.svelte`
+- `packages/game/src/live/play.ts` (T-0242), `LivePitch.svelte`
   (T-0238), `controls.ts`, `TouchControls.svelte` and `speed.svelte.ts`
   (T-0239).
 
