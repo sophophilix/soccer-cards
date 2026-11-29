@@ -12,6 +12,7 @@ paths:
   - packages/game/src/live/brain.test.ts
   - packages/game/src/live/computer.ts
   - packages/game/src/live/computer.test.ts
+  - packages/game/src/live/defend.test.ts
   - packages/game/src/index.ts
 max_changed_lines: 400
 dependencies:
@@ -65,6 +66,8 @@ computer's choice for its reaction time.
   and champions-league reacts sooner than division-4.
 - property: `pitch.property.test.ts`: with teammates moving, every player
   stays on the pitch and under top speed.
+- `defend.test.ts`: the same-step tackle tie is set up so the second
+  rival can't run nearer, since teammates now move.
 
 ## Out of scope
 
