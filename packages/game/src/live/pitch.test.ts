@@ -133,7 +133,7 @@ describe('step', () => {
 	});
 
 	it('bounces a ball that would pass a wall in one step', () => {
-		const state = withBall(aPitch(), { pos: { x: 50, y: 30 }, vel: { x: 0, y: 1500 } });
+		const state = withBall(aPitch(), { pos: { x: 50, y: 30 }, vel: { x: 0, y: 3000 } });
 		const next = step(state, IDLE_INPUTS);
 		expect(next.ball.pos.y).toBeLessThanOrEqual(PITCH_WIDTH);
 		expect(next.ball.pos.y).toBeGreaterThanOrEqual(0);
@@ -141,7 +141,7 @@ describe('step', () => {
 	});
 
 	it('bounces the ball off an end wall beside the goal', () => {
-		const state = withBall(aPitch(), { pos: { x: 2, y: 5 }, vel: { x: -60, y: 0 } });
+		const state = withBall(aPitch(), { pos: { x: 1.5, y: 5 }, vel: { x: -60, y: 0 } });
 		const next = step(state, IDLE_INPUTS);
 		expect(next.ball.vel.x).toBeGreaterThan(0);
 		expect(next.score).toEqual({ home: 0, away: 0 });
