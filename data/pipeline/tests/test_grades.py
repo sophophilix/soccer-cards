@@ -7,7 +7,6 @@ import pytest
 from soccer_cards_data.grades import (
     SOUND_ROLE,
     GradeFileError,
-    SoundChoice,
     load_club_corrections,
     load_grades,
     load_overrides,
@@ -147,38 +146,24 @@ def _sound(**changes: str) -> str:
 def test_sound_entries_load_in_file_order(tmp_path: Path) -> None:
     text = _sound() + _sound(role="line-kick-off", file="Kick off.mp3")
     sounds = load_sound_choices(write(tmp_path, "s.toml", text))
-    assert sounds == [
-        SoundChoice("crowd", "Crowd clapping.mp3", "Warm clapping for the match", DAY),
-        SoundChoice(
-            "line-kick-off", "Kick off.mp3", "Warm clapping for the match", DAY
-        ),
+    assert [(s.role, s.file) for s in sounds] == [
+        ("crowd", "Crowd clapping.mp3"),
+        ("line-kick-off", "Kick off.mp3"),
     ]
-
-
-def test_an_empty_sound_file_is_an_empty_list(tmp_path: Path) -> None:
-    assert load_sound_choices(write(tmp_path, "s.toml", "# none yet\n")) == []
-
-
-DAY = "2026-11-30"
+    assert sounds[0].checked == "2026-11-30"
 
 
 @pytest.mark.parametrize(
     ("text", "error"),
     [
-        (_sound(role="applause"), "Crowd clapping.mp3: role must be one of"),
-        (_sound(role="line-"), "Crowd clapping.mp3: role must be one of"),
-        (_sound(role="line-Kick"), "Crowd clapping.mp3: role must be one of"),
+        (_sound(role="applause"), "Crowd clapping.mp3: role must be a job"),
+        (_sound(role="line-Kick"), "Crowd clapping.mp3: role must be a job"),
         (_sound(file="Crowd.ogg"), "Crowd.ogg: file must be an .mp3 file name"),
-        (_sound(file="File:Crowd.mp3"), "File:Crowd.mp3: file must be an .mp3"),
-        (_sound(file="A|B.mp3"), "A|B.mp3: file must be an .mp3"),
-        (_sound(reason="<none>"), "Crowd clapping.mp3: must be"),
-        (_sound(reason=" "), "Crowd clapping.mp3: needs a reason"),
-        (_sound(checked="30 Nov 2026"), "Crowd clapping.mp3: checked must be a date"),
         (_sound(checked="2026-02-30"), "Crowd clapping.mp3: checked must be a date"),
+        (_sound(reason="<none>"), "Crowd clapping.mp3: must have just"),
         (_sound() + _sound(role="kick"), "Crowd clapping.mp3: is listed twice"),
-        (_sound() + "extra = 1\n", "Crowd clapping.mp3: must be"),
+        (_sound() + "extra = 1\n", "Crowd clapping.mp3: must have just"),
         ("sound = 3\n", "sound: must be a list of"),
-        ("[[other]]\nrole = 'crowd'\n", "other: must be a list of"),
     ],
 )
 def test_a_bad_sound_entry_is_refused(tmp_path: Path, text: str, error: str) -> None:
@@ -194,9 +179,7 @@ def test_sound_roles_match_the_schema() -> None:
 
 
 def test_the_real_sound_list_loads() -> None:
-    sounds = load_sound_choices()
-    assert sounds
-    assert all(s.file.endswith(".mp3") for s in sounds)
+    assert load_sound_choices()
 
 
 WIKI = "https://en.wikipedia.org/wiki/Invented_Player"

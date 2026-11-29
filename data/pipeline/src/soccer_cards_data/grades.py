@@ -97,10 +97,7 @@ class ClubCorrection:
 
 @dataclass(frozen=True)
 class SoundChoice:
-    """A Commons sound file the lead lists for one job (ADR 0015 D4).
-
-    `checked` is the day a person read the file's page.
-    """
+    """A Commons sound file listed for one job (ADR 0015 D4)."""
 
     role: str
     file: str
@@ -204,9 +201,6 @@ def load_club_corrections(
 def load_sound_choices(path: Path = SOUNDS_FILE) -> list[SoundChoice]:
     """Return the listed sounds in file order. Any broken rule raises.
 
-    Each message starts with the entry's file name, or its place in the file
-    when it has none.
-
     Raises:
         GradeFileError: An entry is malformed, or two entries share a file.
     """
@@ -224,7 +218,7 @@ def load_sound_choices(path: Path = SOUNDS_FILE) -> list[SoundChoice]:
     return sounds
 
 
-def _sound(place: str, line: object) -> SoundChoice:
+def _sound(place: str, line: Any) -> SoundChoice:
     match line:
         case {
             "role": str() as role,
@@ -234,16 +228,11 @@ def _sound(place: str, line: object) -> SoundChoice:
         } if len(line) == 4:
             pass
         case _:
-            name = line.get("file") if isinstance(line, dict) else None
-            raise GradeFileError(
-                f"{name if isinstance(name, str) else place}: must be "
-                "{ role = ..., file = ..., reason = ..., checked = ... }"
-            )
+            name = line.get("file") if isinstance(line, dict) else ""
+            fields = "role, file, reason and checked"
+            raise GradeFileError(f"{name or place}: must have just {fields}")
     if not SOUND_ROLE.fullmatch(role):
-        raise GradeFileError(
-            f"{file}: role must be one of crowd, goal-roar, whistle, kick, "
-            "music-match, music-games or line-<name>"
-        )
+        raise GradeFileError(f"{file}: role must be a job such as crowd or kick")
     if not _file_name(file) or not file.endswith(".mp3"):
         raise GradeFileError(f"{file}: file must be an .mp3 file name")
     if not _is_day(checked):
