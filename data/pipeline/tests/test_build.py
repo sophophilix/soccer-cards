@@ -36,6 +36,7 @@ class FakeWikimedia:
         self.closed_teams = list[str]()  # Teams whose spells get an end date.
         self.labels = dict[str, str]()  # Replaces an item's English label.
         self.not_a_footballer = False  # Drops every occupation.
+        self.clubs = dict[str, dict[str, Any]]()  # Club items a correction names.
         teams = [FIXTURES / f"wikidata/{q}-teams.json" for q in ("Q615", "Q107365")]
         self.teams = [_json(path) for path in teams]
 
@@ -88,6 +89,10 @@ class FakeWikimedia:
                 label = {"language": "en", "value": self.labels[params["ids"]]}
                 reply["entities"][params["ids"]]["labels"] = {"en": label}
             return httpx.Response(200, json=reply)
+        if ids <= set(self.clubs):
+            return httpx.Response(
+                200, json={"entities": {q: self.clubs[q] for q in ids}}
+            )
         teams = next(t for t in self.teams if ids <= set(t["entities"]))
         for team_id, entity in teams["entities"].items():
             if team_id in self.labels:
@@ -114,11 +119,13 @@ def _run(
     now: str = FIRST,
     net: FakeWikimedia | None = None,
     photos: str = "",
+    clubs: str = "",
 ) -> tuple[str, ...]:
     if not (tmp / "players.toml").exists():
         _grades(tmp / "players.toml")
     (tmp / "overrides.toml").touch()
     (tmp / "photos.toml").write_text(photos, encoding="utf-8")
+    (tmp / "clubs.toml").write_text(clubs, encoding="utf-8")
     fake = httpx.MockTransport(net or FakeWikimedia())
     with PoliteClient(tmp / "cache", transport=fake, sleep=lambda _: None) as client:
         return build.build(
@@ -128,6 +135,7 @@ def _run(
             grades_file=tmp / "players.toml",
             overrides_file=tmp / "overrides.toml",
             photos_file=tmp / "photos.toml",
+            clubs_file=tmp / "clubs.toml",
             ids_file=tmp / "ids.toml",
         )
 
@@ -592,3 +600,102 @@ def test_a_check_echoes_a_malformed_id_escaped(tmp_path: Path) -> None:
     [result] = _check(tmp_path, ["Q1\x1b[2J"], FakeWikimedia())
 
     assert "\x1b" not in result.line
+
+
+WIKI = "https://en.wikipedia.org/wiki/Invented_Player"
+
+
+def _club_item(
+    label: str = "Invented Town FC",
+    kinds: tuple[str, ...] = ("Q476028",),
+    classes: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    def claim(item: str) -> dict[str, Any]:
+        value = {"type": "wikibase-entityid", "value": {"id": item}}
+        return {"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": value}}
+
+    claims = {"P31": [claim(k) for k in kinds], "P2094": [claim(c) for c in classes]}
+    return {"labels": {"en": {"language": "en", "value": label}}, "claims": claims}
+
+
+def _correction(club: str = "Q555", player: str = "Q615") -> str:
+    return (
+        f'{player} = {{ club = "{club}", source = "{WIKI}", '
+        'checked = "2026-11-29", reason = "Moved in the summer" }\n'
+    )
+
+
+def test_a_correction_publishes_the_listed_club_and_leaves_the_spells(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    _run(tmp_path / "a")
+    net = FakeWikimedia()
+    net.clubs["Q555"] = _club_item()
+
+    _run(tmp_path / "b", net=net, clubs=_correction())
+
+    plain, fixed = tmp_path / "a/api/v1", tmp_path / "b/api/v1"
+    before = _json(plain / "players/lionel-messi.json")
+    after = _json(fixed / "players/lionel-messi.json")
+    assert after["club"] == "clubs/invented-town-fc"
+    assert after["careerSpells"] == before["careerSpells"]
+    names = {c["name"]: c["displayName"] for c in _json(fixed / "clubs.json")["clubs"]}
+    assert names["clubs/invented-town-fc"] == "Invented Town FC"
+    listed = _json(fixed / "players.json")["players"]
+    summary = next(p for p in listed if p["name"] == "players/lionel-messi")
+    assert summary["club"] == "clubs/invented-town-fc"
+
+
+def test_a_correction_that_wikidata_already_shows_is_reported_and_builds(
+    tmp_path: Path,
+) -> None:
+    net = FakeWikimedia()
+    net.clubs["Q16844931"] = _club_item("Inter Miami CF")
+
+    problems = _run(tmp_path, net=net, clubs=_correction("Q16844931"))
+
+    assert any(
+        p.startswith("Q615:") and "Q16844931" in p and "can be removed" in p
+        for p in problems
+    )
+    assert (tmp_path / "api/v1/index.json").is_file()
+
+
+@pytest.mark.parametrize(
+    ("item", "message"),
+    [
+        (_club_item(kinds=("Q6256",)), "Q615: Q555 is not a football club"),
+        (_club_item(kinds=()), "Q615: Q555 is not a football club"),
+        (_club_item(classes=("Q606060",)), "Q615: .*Q555.*women's side"),
+        (_club_item(label="x" * 100), "Q615: .*Q555"),
+    ],
+)
+def test_a_bad_correction_club_stops_the_build_and_names_the_line(
+    tmp_path: Path, item: dict[str, Any], message: str
+) -> None:
+    net = FakeWikimedia()
+    net.clubs["Q555"] = item
+
+    with pytest.raises(BuildError, match=message):
+        _run(tmp_path, net=net, clubs=_correction())
+
+    assert not (tmp_path / "api/v1").exists()
+
+
+def test_a_correction_for_a_player_outside_the_set_stops_the_build(
+    tmp_path: Path,
+) -> None:
+    with pytest.raises(ValueError, match="Q2: is not in the grade file"):
+        _run(tmp_path, clubs=_correction(player="Q2"))
+
+
+def test_a_correction_naming_a_missing_club_item_stops_the_build(
+    tmp_path: Path,
+) -> None:
+    net = FakeWikimedia()
+    net.clubs["Q555"] = {"missing": ""}
+
+    with pytest.raises(BuildError, match=r"Q615: .*Q555"):
+        _run(tmp_path, net=net, clubs=_correction())
