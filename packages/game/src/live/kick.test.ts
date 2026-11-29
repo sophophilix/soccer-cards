@@ -3,8 +3,15 @@ import { toCardId } from '../cards.ts';
 import type { Card } from '../cards.ts';
 import { createRandom } from '../random.ts';
 import { aCard } from '../testing/cards.ts';
-import { KICK_COOLDOWN_STEPS, PASS_SPEED, SHOT_SPEED_MAX, SHOT_SPEED_MIN } from './kick.ts';
-import type { KickAction } from './kick.ts';
+import {
+	KICK_COOLDOWN_STEPS,
+	PASS_SPEED,
+	SHOT_SPEED_MAX,
+	SHOT_SPEED_MIN,
+	passVelocity,
+	shotVelocity
+} from './kick.ts';
+import type { GoalMouth, KickAction, Kicker } from './kick.ts';
 import { IDLE_INPUTS, createPitch, step } from './pitch.ts';
 import type { PitchInputs, PitchState, Side, Vec } from './pitch.ts';
 
@@ -125,5 +132,46 @@ describe('the kicker after a kick', () => {
 			by: { side: 'home', index: 1 },
 			stepsLeft: KICK_COOLDOWN_STEPS
 		});
+	});
+});
+
+const GOAL: GoalMouth = { x: 100, centreY: 30, halfWidth: 5 };
+const aKicker = (rating: number): Kicker => ({
+	pos: { x: 50, y: 30 },
+	facing: { x: 1, y: 0 },
+	control: rating,
+	attack: rating
+});
+const SEEDS = Array.from({ length: 50 }, (_, n) => n + 1);
+const widestStray = (strays: readonly (() => { x: number; y: number })[]): number =>
+	Math.max(...strays.map((velocity) => Math.abs(Math.atan2(velocity().y, velocity().x))));
+
+describe('a pass with two teammates in front', () => {
+	it('goes to the one nearer the way the carrier faces', () => {
+		const nearer = { x: 80, y: 32 };
+		const further = { x: 80, y: 50 };
+		const velocity = passVelocity(aKicker(50), [further, nearer], GOAL, undefined);
+		const length = Math.hypot(nearer.x - 50, nearer.y - 30);
+		expect(velocity.x).toBeCloseTo((PASS_SPEED * (nearer.x - 50)) / length);
+		expect(velocity.y).toBeCloseTo((PASS_SPEED * (nearer.y - 30)) / length);
+	});
+});
+
+describe('the spread of a kick', () => {
+	it('is wider for a pass at control 1 than at control 99', () => {
+		const at = (rating: number): number =>
+			widestStray(SEEDS.map((s) => () => passVelocity(aKicker(rating), [], GOAL, createRandom(s))));
+		expect(at(1)).toBeGreaterThan(at(99));
+	});
+
+	it('is wider for a shot at attack 1 than at attack 99', () => {
+		const at = (rating: number): number =>
+			widestStray(SEEDS.map((s) => () => shotVelocity(aKicker(rating), GOAL, createRandom(s))));
+		expect(at(1)).toBeGreaterThan(at(99));
+	});
+
+	it('is zero for a pass and a shot with no generator', () => {
+		expect(passVelocity(aKicker(1), [], GOAL, undefined).y).toBe(0);
+		expect(shotVelocity(aKicker(1), GOAL, undefined).y).toBe(0);
 	});
 });
