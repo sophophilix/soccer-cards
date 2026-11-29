@@ -130,7 +130,7 @@ class PoliteClient:
                 raise FetchError(f"{request.url} did not return JSON") from exc
             return check(data) if check else None
 
-        body = self._send(request, refuse)
+        _, body = self._send(request, refuse)
         if cache:
             self._cache_dir.mkdir(parents=True, exist_ok=True)
             partial = cached.with_suffix(".part")
@@ -145,10 +145,30 @@ class PoliteClient:
             FetchError: The URL isn't an allowed HTTPS host, the request
                 failed for good, or the file is larger than `max_bytes`.
         """
-        return self._send(self._request(url, {}), max_bytes=max_bytes)
+        return self._send(self._request(url, {}), max_bytes=max_bytes)[1]
 
-    def _request(self, url: str, params: Mapping[str, str]) -> httpx.Request:
-        request = self._http.build_request("GET", url, params=params)
+    def head(self, url: str) -> int | None:
+        """Return a file's size in bytes from a HEAD request, never cached.
+
+        Returns:
+            The `Content-Length`, or None when the file is not there (HTTP 404)
+            or the reply gives no whole-number size.
+
+        Raises:
+            FetchError: The URL isn't an allowed HTTPS host, or the request
+                failed for good.
+        """
+        request = self._request(url, {}, method="HEAD")
+        response, _ = self._send(request, missing_ok=True)
+        length = response.headers.get("Content-Length", "")
+        if response.status_code == httpx.codes.OK and length.isascii():
+            return int(length) if length.isdigit() else None
+        return None
+
+    def _request(
+        self, url: str, params: Mapping[str, str], method: str = "GET"
+    ) -> httpx.Request:
+        request = self._http.build_request(method, url, params=params)
         if request.url.scheme != "https" or request.url.host not in ALLOWED_HOSTS:
             raise FetchError(f"{request.url} is not an allowed source")
         return request
@@ -158,7 +178,9 @@ class PoliteClient:
         request: httpx.Request,
         refuse: Callable[[bytes], Refusal | None] = lambda _: None,
         max_bytes: int | None = None,
-    ) -> bytes:
+        *,
+        missing_ok: bool = False,
+    ) -> tuple[httpx.Response, bytes]:
         host = request.url.host
         wait = 0.0
         cause: Exception | None = None
@@ -183,10 +205,12 @@ class PoliteClient:
             if status == httpx.codes.OK:
                 refusal = refuse(body)
                 if refusal is None:
-                    return body
+                    return response, body
                 cause = FetchError(f"{request.url} {refusal.reason}")
                 if not refusal.retry:
                     raise cause
+            elif missing_ok and status == httpx.codes.NOT_FOUND:
+                return response, body
             elif status != httpx.codes.TOO_MANY_REQUESTS and status < 500:
                 raise FetchError(f"{request.url} answered HTTP {status}")
             else:

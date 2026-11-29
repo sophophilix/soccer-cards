@@ -1,4 +1,5 @@
-# One [[sound]] per Commons .mp3: role, reason, and the day its page was read.
+# One [[sound]] per Commons .mp3, .ogg, .oga or .wav: role, reason, and the day
+# its page was read. The site serves Commons' MP3 copy of a non-MP3 file.
 # Each file still goes through the licence check. A shortlist to listen to.
 [[sound]]
 role = "crowd"
@@ -19,4 +20,24 @@ checked = "2026-11-30"
 role = "music-games"
 file = "Audionautix-com-ccby-allgoodinthewood.mp3"
 reason = "Bouncy, bright dance tune for the mini games; not a game soundtrack"
+checked = "2026-11-30"
+[[sound]]
+role = "crowd"
+file = "Applause i.ogg"
+reason = "A bigger crowd applauding for 17 seconds, public domain; listen first"
+checked = "2026-11-30"
+[[sound]]
+role = "goal-roar"
+file = "Hurray.ogg"
+reason = "A short cheer of hurray, public domain; stands in for a goal roar"
+checked = "2026-11-30"
+[[sound]]
+role = "whistle"
+file = "218318 splicesound referee-whistle-blow-gymnasium.wav"
+reason = "A referee's whistle blown once, CC0; a short real whistle"
+checked = "2026-11-30"
+[[sound]]
+role = "kick"
+file = "Dull thud.ogg"
+reason = "A very short dull thud, public domain; a second stand-in for a kick"
 checked = "2026-11-30"

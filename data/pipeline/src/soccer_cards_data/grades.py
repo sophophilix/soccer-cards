@@ -31,6 +31,9 @@ SOUND_ROLE = re.compile(
     r"(crowd|goal-roar|whistle|kick|music-match|music-games|line-[a-z0-9][a-z0-9-]{0,57})"
 )
 
+# Commons keeps its own MP3 copy of an .ogg, .oga or .wav file (T-0236).
+SOUND_ENDINGS = (".mp3", ".ogg", ".oga", ".wav")
+
 _QID = re.compile(r"Q[1-9][0-9]*")
 # The page that shows a move: an English Wikipedia article, as a plain address.
 _WIKIPEDIA = re.compile(r"https://en\.wikipedia\.org/wiki/[A-Za-z0-9_%().,'-]+")
@@ -233,8 +236,8 @@ def _sound(place: str, line: Any) -> SoundChoice:
             raise GradeFileError(f"{name or place}: must have just {fields}")
     if not SOUND_ROLE.fullmatch(role):
         raise GradeFileError(f"{file}: role must be a job such as crowd or kick")
-    if not _file_name(file) or not file.endswith(".mp3"):
-        raise GradeFileError(f"{file}: file must be an .mp3 file name")
+    if not _file_name(file) or not file.lower().endswith(SOUND_ENDINGS):
+        raise GradeFileError(f"{file}: file must be an .mp3, .ogg, .oga or .wav name")
     if not _is_day(checked):
         raise GradeFileError(f"{file}: checked must be a date such as 2026-11-29")
     return SoundChoice(role, file, _check_reason(file, reason), checked)
