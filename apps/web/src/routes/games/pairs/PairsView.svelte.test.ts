@@ -8,6 +8,22 @@ import {
 } from '../../../lib/state/player-store.ts';
 import PairsView from './PairsView.svelte';
 
+const sound = vi.hoisted(() => {
+	const log: string[] = [];
+	return {
+		log,
+		music: true,
+		sounds: true,
+		listen: () => log.push('listen'),
+		setMusic: () => undefined,
+		setSounds: () => undefined,
+		play: (name: string) => log.push(`play:${name}`),
+		startMusic: (name?: string) => log.push(`startMusic:${name ?? ''}`),
+		stopMusic: () => log.push('stopMusic')
+	};
+});
+vi.mock('../../../lib/sound/player.ts', () => ({ getSoundPlayer: () => sound }));
+
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
 
 function summary(id: string, tier = 'BASE'): unknown {
@@ -78,6 +94,7 @@ async function playPerfect(screen: Screen): Promise<void> {
 }
 
 beforeEach(() => {
+	sound.log.length = 0;
 	clearPlayerStorage(browserStorage);
 });
 afterEach(() => {
@@ -160,4 +177,18 @@ test('Try again loads the sizes once the cards can load', async () => {
 	await screen.getByRole('button', { name: 'Try again' }).click();
 
 	await expect.element(screen.getByRole('button', { name: '8 pairs' })).toBeEnabled();
+});
+
+test('the screen listens once, and the calm tune plays on a board and stops on the picker', async () => {
+	own(8);
+	const screen = await render(PairsView);
+	await expect.element(screen.getByRole('button', { name: 'Sound on' })).toBeVisible();
+	await screen.getByRole('button', { name: '6 pairs' }).click();
+	await expect.element(screen.getByRole('button', { name: 'Sound on' })).toBeVisible();
+	await screen.getByRole('button', { name: 'Change board' }).click();
+
+	expect(sound.log.filter((entry) => entry === 'listen')).toHaveLength(1);
+	expect(sound.log.filter((entry) => entry.includes('Music'))).toEqual([
+		...['startMusic:calm', 'stopMusic']
+	]);
 });

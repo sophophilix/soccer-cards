@@ -7,6 +7,9 @@ import {
 	clearPlayerStorage,
 	createPlayerStore
 } from '../../../lib/state/player-store.ts';
+import { createSoundSettings } from '../../../lib/sound/settings.svelte.ts';
+import { createSound } from '../../../lib/sound/sound.svelte.ts';
+import type { ContextLike, Sound } from '../../../lib/sound/sound.svelte.ts';
 import PairsPlay from './PairsPlay.svelte';
 
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
@@ -26,8 +29,24 @@ function summary(id: string, tier = 'BASE'): unknown {
 	};
 }
 
+/** A sound player that only writes down what it is asked to do. */
+function fakeSound() {
+	const log: string[] = [];
+	const sound: Sound = {
+		music: true,
+		sounds: true,
+		listen: () => log.push('listen'),
+		setMusic: () => undefined,
+		setSounds: () => undefined,
+		play: (name) => log.push(`play:${name}`),
+		startMusic: (name) => log.push(`startMusic:${name ?? ''}`),
+		stopMusic: () => log.push('stopMusic')
+	};
+	return { log, sound };
+}
+
 /** Six owned cards and the rare, legend and icon a card set needs to be a set. */
-async function props(coins = 0) {
+async function props(coins = 0, sound: Sound = fakeSound().sound) {
 	const ids = Array.from({ length: 6 }, (_, i) => `p-${String(i)}`);
 	const fetchFile = (path: string): Promise<Response> => {
 		const body = path.endsWith('/clubs.json')
@@ -56,6 +75,7 @@ async function props(coins = 0) {
 		cardSet: set.value,
 		faces: set.faces,
 		store,
+		sound,
 		onOtherSize: vi.fn()
 	};
 }
@@ -200,4 +220,81 @@ test('Another board size tells the parent', async () => {
 	await screen.getByRole('button', { name: 'Another board size' }).click();
 
 	expect(given.onOtherSize).toHaveBeenCalledOnce();
+});
+
+test('the calm tune plays while the board is on and stops at its end or when the child leaves', async () => {
+	const { log, sound } = fakeSound();
+	const screen = await render(PairsPlay, await props(0, sound));
+	expect(log).toEqual(['startMusic:calm']);
+
+	await playPerfect(screen);
+	const board = [...log];
+	await screen.getByRole('button', { name: 'Play again' }).click();
+	await screen.unmount();
+
+	// Five pairs sound right, the last one sounds the goal, and the music stops after it.
+	expect(board).toEqual([
+		...['startMusic:calm', ...Array<string>(5).fill('play:right'), 'play:goal', 'stopMusic']
+	]);
+	expect(log.slice(board.length)).toEqual(['startMusic:calm', 'stopMusic']);
+});
+
+test('two cards that do not match play wrong', async () => {
+	vi.useFakeTimers();
+	const { log, sound } = fakeSound();
+	const screen = await render(PairsPlay, await props(0, sound));
+	const names = layout(screen);
+	await tap(screen, 0);
+	await tap(
+		screen,
+		names.findIndex((each) => each !== names[0])
+	);
+
+	expect(log.filter((entry) => entry.startsWith('play:'))).toEqual(['play:wrong']);
+});
+
+test('flipping Music and Sounds after the board ends plays and restarts nothing', async () => {
+	let made = 0;
+	// One object stands in for an oscillator and a gain node alike.
+	const node = {
+		type: 'sine' as const,
+		gain: { setValueAtTime: () => undefined, linearRampToValueAtTime: () => undefined },
+		frequency: { setValueAtTime: () => undefined },
+		onended: null,
+		connect: () => undefined,
+		disconnect: () => undefined,
+		start: () => undefined,
+		stop: () => undefined
+	};
+	const context: ContextLike = {
+		currentTime: 0,
+		destination: {},
+		state: 'running',
+		resume: () => Promise.resolve(),
+		createOscillator: () => {
+			made += 1;
+			return { ...node };
+		},
+		createGain: () => node
+	};
+	const input = new EventTarget();
+	const real = createSound({
+		settings: createSoundSettings(() => undefined),
+		createContext: () => context,
+		input,
+		page: { isHidden: () => false, events: new EventTarget() }
+	});
+	real.listen();
+	input.dispatchEvent(new Event('pointerdown'));
+	const screen = await render(PairsPlay, await props(0, real));
+	await playPerfect(screen);
+	await expect.element(screen.getByRole('heading', { name: 'All 6 pairs found!' })).toBeVisible();
+	const before = made;
+
+	real.setMusic(false);
+	real.setMusic(true);
+	real.setSounds(false);
+	real.setSounds(true);
+
+	expect(made).toBe(before);
 });

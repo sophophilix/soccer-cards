@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { createRandom, dealPairs, payPairsBoard, settleTurn, turnCard } from '@soccer-cards/game';
 	import type {
 		CardId,
@@ -10,6 +10,7 @@
 	} from '@soccer-cards/game';
 	import type { CardFace } from '../../../lib/data/card-face-from-summary.ts';
 	import { randomSeed } from '../../../lib/packs/pack-session.ts';
+	import type { Sound } from '../../../lib/sound/sound.svelte.ts';
 	import type { PlayerStore } from '../../../lib/state/player-store.ts';
 	import { cardPropsOf } from '../../packs/card-props.ts';
 	import { CONNECTIONS_SAVE_NOTICES } from '../connections/connections-words.ts';
@@ -24,9 +25,10 @@
 		readonly cardSet: CheckedCardSet;
 		readonly faces: ReadonlyMap<CardId, CardFace>;
 		readonly store: PlayerStore;
+		readonly sound: Sound;
 		readonly onOtherSize: () => void;
 	}
-	const { size, player: given, cardSet, faces, store, onOtherSize }: Props = $props();
+	const { size, player: given, cardSet, faces, store, sound, onOtherSize }: Props = $props();
 
 	let paidState = $state.raw<PlayerState>();
 	const player = $derived(paidState ?? given);
@@ -48,6 +50,19 @@
 				: [{ id: String(i), state: entry.state, front: cardPropsOf(card, face).front }];
 		})
 	);
+
+	const isOn = $derived(board !== undefined && !board.isComplete);
+
+	// The calm tune plays while the board is on. The switches are not tracked.
+	$effect(() => {
+		if (!isOn) return;
+		untrack(() => {
+			sound.startMusic('calm');
+		});
+		return () => {
+			sound.stopMusic();
+		};
+	});
 
 	onMount(() => {
 		deal();
@@ -88,18 +103,22 @@
 		if (next === board) return;
 		board = next;
 		if (next.isComplete) {
+			sound.play('goal');
 			status = { kind: 'match', name: nameAt(index) };
 			void pay(next);
 		} else if (next.mismatch !== null) {
+			sound.play('wrong');
 			status = { kind: 'miss' };
 			settleTimer = setTimeout(() => {
 				if (board === undefined) return;
 				board = settleTurn(board);
 				status = { kind: 'first' };
 			}, MISMATCH_SHOWN_MS);
+		} else if (next.firstIndex === null) {
+			sound.play('right');
+			status = { kind: 'match', name: nameAt(index) };
 		} else {
-			status =
-				next.firstIndex === null ? { kind: 'match', name: nameAt(index) } : { kind: 'second' };
+			status = { kind: 'second' };
 		}
 	}
 </script>

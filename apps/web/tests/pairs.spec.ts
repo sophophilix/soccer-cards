@@ -110,6 +110,7 @@ test('a board plays with the keyboard alone, reaching each card by Tab', async (
 	await page.keyboard.press('Enter');
 	await page.getByRole('button', { name: 'Change board' }).focus();
 	await page.keyboard.press('Tab');
+	await page.keyboard.press('Tab');
 	await expect(cardAt(page, 1)).toBeFocused();
 
 	let at = 1;

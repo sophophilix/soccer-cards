@@ -5,6 +5,9 @@
 	import { resolve } from '$app/paths';
 	import { openCollection } from '../../../lib/collection/collection-session.ts';
 	import type { CardFace } from '../../../lib/data/card-face-from-summary.ts';
+	import { getSoundPlayer } from '../../../lib/sound/player.ts';
+	import SoundToggle from '../../../lib/sound/SoundToggle.svelte';
+	import type { Sound } from '../../../lib/sound/sound.svelte.ts';
 	import type { PlayerStore } from '../../../lib/state/player-store.ts';
 	import { CONNECTIONS_SAVE_NOTICES } from '../connections/connections-words.ts';
 	import PairsPlay from './PairsPlay.svelte';
@@ -19,6 +22,7 @@
 	let store = $state.raw<PlayerStore>();
 	let size = $state<PairsSize>(6);
 	let notice = $state('');
+	let sound = $state.raw<Sound>();
 
 	const owned = $derived(
 		player === undefined || cardSet === undefined
@@ -30,6 +34,9 @@
 	);
 
 	onMount(() => {
+		// Made here, in the browser, so prerendering never touches the audio.
+		sound = getSoundPlayer();
+		sound.listen();
 		void open();
 	});
 
@@ -74,7 +81,7 @@
 				<a class="btn" href={resolve('/games')}>Back to games</a>
 			</div>
 		</div>
-	{:else if stage === 'playing' && player !== undefined && cardSet !== undefined && store !== undefined}
+	{:else if stage === 'playing' && player !== undefined && cardSet !== undefined && store !== undefined && sound !== undefined}
 		<div class="row">
 			<button
 				type="button"
@@ -83,6 +90,9 @@
 					stage = 'picking';
 				}}>Change board</button
 			>
+			<div class="switches">
+				<SoundToggle {sound} />
+			</div>
 		</div>
 		<PairsPlay
 			{size}
@@ -90,13 +100,19 @@
 			{cardSet}
 			{faces}
 			{store}
+			{sound}
 			onOtherSize={() => {
 				stage = 'picking';
 			}}
 		/>
 	{:else}
-		<div>
+		<div class="row">
 			<a class="btn small" href={resolve('/games')}>Back to games</a>
+			{#if sound !== undefined}
+				<div class="switches">
+					<SoundToggle {sound} />
+				</div>
+			{/if}
 		</div>
 		<h2>Pairs</h2>
 		<p>
@@ -130,6 +146,12 @@
 </main>
 
 <style>
+	.switches {
+		margin-inline-start: auto;
+		--switches-start: auto;
+		--switches-end: 0;
+	}
+
 	.sizes {
 		display: grid;
 		gap: 12px;

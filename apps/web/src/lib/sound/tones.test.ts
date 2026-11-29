@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { MAX_SOUND_MS, MUSIC_LEVEL, SOUND_LEVEL, SOUNDS, TUNE, soundLengthMs } from './tones.ts';
-import type { SoundName } from './tones.ts';
+import { MAX_SOUND_MS, MUSIC_LEVEL, SOUND_LEVEL, SOUNDS, TUNES, soundLengthMs } from './tones.ts';
+import type { SoundName, TuneName } from './tones.ts';
 
 const NAMES = Object.keys(SOUNDS) as SoundName[];
 
@@ -17,15 +17,23 @@ for (const name of NAMES) {
 	});
 }
 
-test('the tune keeps every note inside its bar', () => {
-	const ends = TUNE.notes.map((n) => n.atMs + n.durationMs);
+const TUNE_NAMES: readonly TuneName[] = ['match', 'calm'];
 
-	expect(Math.max(...ends)).toBeLessThanOrEqual(TUNE.barMs);
-});
+for (const name of TUNE_NAMES) {
+	const tune = TUNES[name];
 
-test('the tune starts every note inside its bar', () => {
-	expect(Math.min(...TUNE.notes.map((n) => n.atMs))).toBeGreaterThanOrEqual(0);
-});
+	test(`the ${name} tune keeps every note inside its bar`, () => {
+		const ends = tune.notes.map((n) => n.atMs + n.durationMs);
+		expect(Math.max(...ends)).toBeLessThanOrEqual(tune.barMs);
+	});
+
+	test(`the ${name} tune is quieter than every sound`, () => {
+		const loudestMusic = MUSIC_LEVEL * Math.max(...tune.notes.map((n) => n.level));
+		const quietestSound =
+			SOUND_LEVEL * Math.min(...NAMES.flatMap((s) => SOUNDS[s].map((n) => n.level)));
+		expect(loudestMusic).toBeLessThan(quietestSound);
+	});
+}
 
 test('music is quieter than sounds', () => {
 	expect(MUSIC_LEVEL).toBeLessThan(SOUND_LEVEL);
