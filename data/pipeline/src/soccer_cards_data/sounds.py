@@ -105,10 +105,10 @@ def check_sound(client: PoliteClient, choice: SoundChoice) -> Kept | Refused:
         url, size = decision.image_url, info.get("size")
     else:
         # The site serves Commons' MP3 copy, so the copy's size is what counts.
-        url = _mp3_copy(client, choice.file)
-        if isinstance(url, Refused):
-            return url
-        size = client.head(url)
+        copy = _mp3_copy(client, choice.file)
+        if isinstance(copy, Refused):
+            return copy
+        url, size = copy, client.head(copy)
         if size is None:
             return Refused(choice.file, "MP3 copy is not ready: it has no size")
     if not isinstance(size, int) or not 0 < size <= MAX_SOUND_BYTES:
