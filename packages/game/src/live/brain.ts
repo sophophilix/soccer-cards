@@ -17,7 +17,6 @@ export const REACTION_STEPS_BY_DIVISION: Readonly<Record<DivisionId, number>> = 
 	'division-1': 12,
 	'champions-league': 6
 };
-/** The chance, from 0 to 1, that a choice goes wrong, by division. */
 export const MISTAKE_CHANCE_BY_DIVISION: Readonly<Record<DivisionId, number>> = {
 	'division-4': 0.3,
 	'division-3': 0.22,
@@ -29,14 +28,12 @@ export const MISTAKE_CHANCE_BY_DIVISION: Readonly<Record<DivisionId, number>> = 
 const FORWARD_GAIN = 1;
 const ARRIVED_DISTANCE = 1;
 const SHAPE_MARGIN = 3;
-// A teammate is in front when this much nearer the goal. A player this close to a spot
-// stands. Players in shape keep this far from a wall, and a spot follows the ball by
-// this share of the way.
+// In front: this much nearer the goal. Arrived: this close to a spot. Shape keeps this far
+// from a wall and follows the ball by this share of the way.
 const SHAPE_BALL_PULL = 0.4;
 const MIN_DISTANCE = 1e-6;
 const STILL: Vec = { x: 0, y: 0 };
-// Where each outfield player keeps shape, as shares of the length and width from the
-// side's own goal. Index 0 is the goalkeeper, who has no spot.
+// Each outfield player's spot, as shares of the length and width from the side's goal.
 const SHAPE = [
 	null,
 	{ along: 0.2, across: 0.25 },
