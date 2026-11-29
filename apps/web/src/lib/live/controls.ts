@@ -3,23 +3,27 @@ import type { ChildInput, Vec } from '@soccer-cards/game';
 type Action = 'pass' | 'shoot' | 'switch';
 type Keys = Pick<EventTarget, 'addEventListener' | 'removeEventListener'>;
 
-const MOVES: Readonly<Record<string, Vec>> = {
-	arrowup: { x: 0, y: -1 },
-	w: { x: 0, y: -1 },
-	arrowdown: { x: 0, y: 1 },
-	s: { x: 0, y: 1 },
-	arrowleft: { x: -1, y: 0 },
-	a: { x: -1, y: 0 },
-	arrowright: { x: 1, y: 0 },
-	d: { x: 1, y: 0 }
-};
-const ACTIONS: Readonly<Record<string, Action>> = {
-	' ': 'pass',
-	enter: 'shoot',
-	x: 'shoot',
-	shift: 'switch',
-	q: 'switch'
-};
+const UP = { x: 0, y: -1 };
+const DOWN = { x: 0, y: 1 };
+const LEFT = { x: -1, y: 0 };
+const RIGHT = { x: 1, y: 0 };
+const MOVES: ReadonlyMap<string, Vec> = new Map([
+	['arrowup', UP],
+	['w', UP],
+	['arrowdown', DOWN],
+	['s', DOWN],
+	['arrowleft', LEFT],
+	['a', LEFT],
+	['arrowright', RIGHT],
+	['d', RIGHT]
+]);
+const ACTIONS: ReadonlyMap<string, Action> = new Map([
+	[' ', 'pass'],
+	['enter', 'shoot'],
+	['x', 'shoot'],
+	['shift', 'switch'],
+	['q', 'switch']
+]);
 const PAUSE_KEYS: readonly string[] = ['escape', 'p'];
 
 /** What the child asked for in one step. */
@@ -58,10 +62,9 @@ export function createControls(target: Keys): Controls {
 	const onKeyDown = (event: Event): void => {
 		const { key, repeat } = event as Event & { key: string; repeat: boolean };
 		const name = key.toLowerCase();
-		const move = name in MOVES;
-		const kick = ACTIONS[name];
+		const kick = ACTIONS.get(name);
 		const stop = PAUSE_KEYS.includes(name);
-		if (!move && kick === undefined && !stop) return;
+		if (!MOVES.has(name) && kick === undefined && !stop) return;
 		event.preventDefault();
 		if (repeat || held.has(name)) return;
 		held.add(name);
@@ -82,7 +85,7 @@ export function createControls(target: Keys): Controls {
 
 	return {
 		take() {
-			const keys = [...held].flatMap((name) => MOVES[name] ?? []);
+			const keys = [...held].flatMap((name) => MOVES.get(name) ?? []);
 			const x = keys.reduce((sum, move) => sum + move.x, 0);
 			const y = keys.reduce((sum, move) => sum + move.y, 0);
 			const direction = x === 0 && y === 0 ? capped(stick) : unit(x, y);

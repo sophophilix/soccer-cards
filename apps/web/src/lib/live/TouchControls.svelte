@@ -9,6 +9,11 @@
 
 	const { onMove, onAction, onPause }: Props = $props();
 
+	const ACTIONS = [
+		['Pass', 'pass'],
+		['Shoot', 'shoot'],
+		['Switch', 'switch']
+	] as const;
 	// A touch this close to the middle of the stick is a rest, not a push.
 	const DEAD_ZONE = 0.2;
 	let knob = $state<Vec>({ x: 0, y: 0 });
@@ -55,9 +60,15 @@
 		<i style:transform="translate({knob.x * 36}px, {knob.y * 36}px)"></i>
 	</div>
 	<div class="buttons">
-		<button class="btn" type="button" onclick={() => onAction('pass')}>Pass</button>
-		<button class="btn primary" type="button" onclick={() => onAction('shoot')}>Shoot</button>
-		<button class="btn" type="button" onclick={() => onAction('switch')}>Switch</button>
+		{#each ACTIONS as [label, action] (action)}
+			<button
+				class={['btn', action === 'shoot' && 'primary']}
+				type="button"
+				onclick={() => {
+					onAction(action);
+				}}>{label}</button
+			>
+		{/each}
 		<button class="btn" type="button" onclick={onPause}>Pause</button>
 	</div>
 </div>
