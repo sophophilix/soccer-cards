@@ -121,6 +121,8 @@ export { GUESS_OPTIONS, GUESS_QUESTIONS, startGuessRound } from './guess-the-clu
 export type { GuessQuestion, GuessRound } from './guess-the-club.ts';
 export { answerGuess, finishGuessRound, openGuessRound } from './guess-the-club-round.ts';
 export type { GuessRefusal, GuessResult, PaidGuessRound } from './guess-the-club-round.ts';
+export { KICK_COOLDOWN_STEPS, PASS_SPEED, SHOT_SPEED_MAX, SHOT_SPEED_MIN } from './live/kick.ts';
+export type { KickAction } from './live/kick.ts';
 export {
 	BASE_SPEED,
 	GOAL_WIDTH,
