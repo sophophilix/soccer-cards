@@ -425,6 +425,20 @@ p { margin: 0; max-width: 60ch; }
 .gcspells li.hit { border: 2px solid var(--ctrl); background: color-mix(in srgb, var(--ctrl) 18%, var(--surface)); }
 @media (max-width: 480px) { .cnpair { grid-template-columns: minmax(0, 1fr); max-width: 150px; } .cnopts { grid-template-columns: minmax(0, 1fr); } .ttplay { grid-template-columns: minmax(0, 1fr); } .ttcard { max-width: 150px; } }
 
+/* ---------- Live match (ADR 0014 prototype) ---------- */
+.pitchwrap { position: relative; width: min(100%, calc((100svh - 300px) * 1.6667)); min-width: min(100%, 300px); justify-self: center; }
+.pitchwrap canvas { display: block; width: 100%; aspect-ratio: 5 / 3; border-radius: 12px; border: 3px solid var(--fg); background: #2A9A5E; }
+.pitchwrap canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.livepause { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 10px; background: var(--scrim); color: var(--card-paper); border-radius: 12px; text-align: center; padding: 12px; }
+.livepause h2 { color: var(--card-paper); }
+.livesay { margin: 0; min-height: 3em; font-weight: 700; text-align: center; }
+.livectl { display: none; justify-content: space-between; align-items: center; gap: 16px; max-width: 520px; width: 100%; justify-self: center; user-select: none; -webkit-user-select: none; }
+@media (max-width: 760px), (pointer: coarse) { .livectl { display: flex; } }
+.stick { position: relative; flex: none; width: 128px; height: 128px; border-radius: 50%; border: 3px solid var(--fg); background: color-mix(in srgb, var(--surface) 70%, transparent); touch-action: none; }
+.stick i { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--fg); }
+.livebtns { display: grid; grid-template-columns: repeat(2, minmax(64px, 1fr)); gap: 10px; }
+.livebtns .btn { min-height: 56px; min-width: 64px; padding-inline: 10px; touch-action: manipulation; }
+
 @media (prefers-reduced-motion: reduce) {
   .inner, .slot { transition: none; }
   .card.big.idle, .spot .card.big.idle, .pack.tearing, .pack.tearing::before, .grid.trading .slot, .spot.legend::before, .spot.icon::before { animation: none; }
@@ -488,6 +502,52 @@ p { margin: 0; max-width: 60ch; }
 
   <!-- Battle -->
   <section class="view" id="view-battle" hidden>
+    <div class="row" id="modebar" role="group" aria-label="Match type">
+      <button class="btn" type="button" id="mode-card" aria-pressed="true">Card match</button>
+      <button class="btn" type="button" id="mode-live" aria-pressed="false">Live match</button>
+    </div>
+    <div class="view" id="livematch" hidden>
+      <div class="view" id="liveintro">
+        <h2>Live match</h2>
+        <p>Five a side, 2 minutes, two halves. You are the ringed player. The pitch has walls, so the ball never goes out. This is a rough try-out, so no coins change.</p>
+        <ul>
+          <li>Move: arrow keys or WASD</li>
+          <li>Pass: Space. Shoot: Enter or X</li>
+          <li>Switch player: Shift or Q. Pause: Escape or P</li>
+          <li>On a phone, use the stick and the buttons.</li>
+        </ul>
+        <div class="row"><button class="btn primary" type="button" id="livego">Kick off</button></div>
+      </div>
+      <div class="view" id="livegame" hidden>
+        <div class="board" id="liveboard">
+          <div class="side" id="lside-you"><span class="who">You</span><span class="pts" id="lpts-you">0</span></div>
+          <span class="vs" id="liveclock">0:00</span>
+          <div class="side" id="lside-ai"><span class="who">Them</span><span class="pts" id="lpts-ai">0</span></div>
+        </div>
+        <div class="pitchwrap">
+          <canvas id="livecanvas" width="800" height="480" tabindex="0" aria-label="Pitch. You attack the right goal. The text below says what happens."></canvas>
+          <div class="livepause" id="livepause" hidden>
+            <h2>Paused</h2>
+            <button class="btn primary" type="button" id="liveresume">Resume</button>
+          </div>
+        </div>
+        <p class="livesay" id="livesay" aria-live="polite"></p>
+        <div class="livectl" aria-label="Touch controls">
+          <div class="stick" id="livestick" role="group" aria-label="Move stick"><i id="liveknob"></i></div>
+          <div class="livebtns">
+            <button class="btn" type="button" id="lb-pass">Pass</button>
+            <button class="btn primary" type="button" id="lb-shoot">Shoot</button>
+            <button class="btn" type="button" id="lb-switch">Switch</button>
+            <button class="btn" type="button" id="lb-pause">Pause</button>
+          </div>
+        </div>
+        <div class="row center" role="group" aria-label="Speed">
+          <button class="btn small" type="button" id="speed-slow" aria-pressed="true">Slow</button>
+          <button class="btn small" type="button" id="speed-normal" aria-pressed="false">Normal</button>
+        </div>
+        <div class="result" id="liveresult" hidden></div>
+      </div>
+    </div>
     <div class="empty" id="battlelocked" hidden>
       <h2>Battle is locked</h2>
       <p id="lockedtext"></p>
@@ -975,6 +1035,7 @@ p { margin: 0; max-width: 60ch; }
   function go(v) {
     if (battle && !battle.done && v !== 'battle') finishBattle();
     if (v !== 'games') gamesStop();
+    if (v !== 'battle') liveStop();
     view = VIEWS.indexOf(v) < 0 ? 'packs' : v;
     VIEWS.forEach(function (name) { $('view-' + name).hidden = name !== view; });
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
@@ -1175,6 +1236,10 @@ p { margin: 0; max-width: 60ch; }
     });
   }
   function renderBattle() {
+    $('modebar').hidden = !!battle || (!!live && live.state !== 'over');
+    $('mode-card').setAttribute('aria-pressed', String(liveMode === 'card')); $('mode-live').setAttribute('aria-pressed', String(liveMode === 'live'));
+    $('livematch').hidden = liveMode !== 'live';
+    if (liveMode === 'live') { $('battlelocked').hidden = true; $('battlepick').hidden = true; $('battlestage').hidden = true; liveFit(); return; }
     var ids = ownedIds(), locked = ids.length < TEAM;
     $('battlelocked').hidden = !locked || !!battle;
     $('battlepick').hidden = locked || !!battle;
@@ -1241,7 +1306,7 @@ p { margin: 0; max-width: 60ch; }
       me: strength(lu, tac, myEdge ? EDGE : 1),
       op: strength(ai.lu, ai.tactic, (aiEdge ? EDGE : 1) * (1 + division().form / 100))
     };
-    $('battlelocked').hidden = true; $('battlepick').hidden = true; $('battlestage').hidden = false;
+    $('battlelocked').hidden = true; $('battlepick').hidden = true; $('battlestage').hidden = false; $('modebar').hidden = true;
     $('result').hidden = true; $('pens').hidden = true; $('skiprow').hidden = false;
     $('pts-you').textContent = '0'; $('pts-ai').textContent = '0'; $('clock').textContent = "0'";
     $('side-you').classList.remove('lead'); $('side-ai').classList.remove('lead');
@@ -1813,6 +1878,282 @@ p { margin: 0; max-width: 60ch; }
     S = fresh(); save(); packStage = 'sealed'; trading = false; favOnly = false;
     render(); toast('Collection cleared. You have 2 free packs again.');
   });
+
+  // ---------- Live match (ADR 0014 prototype: rough, no coins, no shoot-out) ----------
+  var LW = 100, LH = 60, G_TOP = 25, G_BOT = 35, RUN = 22, HALF_S = 60, FULL_S = 120;
+  var live = null, liveMode = 'card', liveRaf = 0, liveKeys = {}, liveStick = { x: 0, y: 0 };
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+  function unit(x, y) { var m = Math.hypot(x, y); return m ? { x: x / m, y: y / m } : { x: 0, y: 0 }; }
+  function liveSpeed() { return S.liveSpeed === 'normal' ? 1 : 0.6; }
+  function pickFive(list, fallback) {
+    var used = {}, out = [];
+    list.concat(fallback).forEach(function (p) { if (!used[p.id]) { used[p.id] = 1; out.push(p); } });
+    out.sort(function (a, b) { return b.s.ovr - a.s.ovr; });
+    var gk = out.filter(function (p) { return p.pos === 'GK'; })[0] || out.filter(function (p) { return p.pos === 'DF'; })[0] || out[0];
+    var rest = out.filter(function (p) { return p !== gk && p.pos !== 'GK'; }).slice(0, 4);
+    rest.sort(function (a, b) { return LINES.indexOf(b.pos) - LINES.indexOf(a.pos); });
+    return [gk].concat(rest);
+  }
+  var HOME = [[5, 30], [24, 17], [24, 43], [44, 21], [44, 39]];
+  function liveTeam(side, cards) {
+    return cards.map(function (c, i) {
+      var hx = side === 0 ? HOME[i][0] : LW - HOME[i][0];
+      return { side: side, gk: i === 0, name: c.last, hx: hx, hy: HOME[i][1], x: hx, y: HOME[i][1], face: { x: side === 0 ? 1 : -1, y: 0 }, tk: 0, think: rnd(0, .4), sp: clamp(.9 + .2 * (c.s.ovr - 60) / 40, .9, 1.1) };
+    });
+  }
+  function liveStart() {
+    var mine = ownedIds().map(function (id) { return BY_ID[id]; }), mineIds = {};
+    mine.forEach(function (p) { mineIds[p.id] = 1; });
+    var pool = PLAYERS.filter(function (p) { return !mineIds[p.id]; }).sort(function (a, b) { return b.s.ovr - a.s.ovr; }).slice(0, 40);
+    var themCards = pickFive(pool.sort(function () { return Math.random() - .5; }).slice(0, 14), []);
+    var youCards = pickFive(mine, PLAYERS);
+    live = { state: 'play', t: 0, score: [0, 0], half: 1, you: liveTeam(0, youCards), them: liveTeam(1, themCards), ball: { x: 50, y: 30, vx: 0, vy: 0, owner: null }, ctl: null, noPick: null, noPickT: 0, banner: null, banner2: 0, acc: 0, last: 0, shotSide: -1, kicker: null, swT: 0, shown: '' };
+    live.all = live.you.concat(live.them);
+    liveKick(0);
+    $('liveintro').hidden = true; $('livegame').hidden = false; $('liveresult').hidden = true; $('livepause').hidden = true;
+    $('lpts-you').textContent = '0'; $('lpts-ai').textContent = '0'; $('liveclock').textContent = '0:00';
+    $('lside-you').classList.remove('lead'); $('lside-ai').classList.remove('lead');
+    liveSay('Kick-off! You attack the right goal.');
+    renderBattle(); liveFit(); $('livecanvas').focus();
+    cancelAnimationFrame(liveRaf); liveRaf = requestAnimationFrame(liveLoop);
+  }
+  function liveKick(side) {
+    var L = live, team = side === 0 ? L.you : L.them;
+    L.all.forEach(function (p) { p.x = p.hx; p.y = p.hy; p.tk = 0; p.face = { x: p.side === 0 ? 1 : -1, y: 0 }; });
+    var c = team[3]; c.x = side === 0 ? 48 : 52; c.y = 30;
+    L.ball.x = 50; L.ball.y = 30; L.ball.vx = L.ball.vy = 0; L.ball.owner = c; L.ctl = L.you[3]; L.noPick = null;
+  }
+  function liveSay(text) { $('livesay').textContent = text; }
+  function liveScoreText() { return 'You ' + live.score[0] + ', Them ' + live.score[1] + '.'; }
+  function liveNear(team, pt, skip) {
+    var best = null;
+    team.forEach(function (p) { if (!p.gk && p !== skip && (!best || dist(p, pt) < dist(best, pt))) best = p; });
+    return best;
+  }
+  function liveKickBall(p, tx, ty, speed, noise) {
+    var L = live, b = L.ball, d = unit(tx - b.x, ty - b.y), a = Math.atan2(d.y, d.x) + rnd(-noise, noise);
+    b.vx = Math.cos(a) * speed; b.vy = Math.sin(a) * speed; b.owner = null; L.noPick = p; L.noPickT = .35; L.kicker = p;
+  }
+  function livePass(p, aim, noise) {
+    var team = p.side === 0 ? live.you : live.them, best = null, bs = -9;
+    team.forEach(function (m) {
+      if (m === p) return;
+      var d = unit(m.x - p.x, m.y - p.y), sc = d.x * aim.x + d.y * aim.y - dist(m, p) / 120;
+      if (sc > bs) { bs = sc; best = m; }
+    });
+    if (!best) return;
+    live.shotSide = -1; liveKickBall(p, best.x, best.y, 52, noise);
+    liveSay(p.name + ' passes to ' + best.name);
+    if (p.side === 0 && !best.gk) live.ctl = best;
+  }
+  function liveShoot(p, aim, noise) {
+    var gx = p.side === 0 ? LW + 2 : -2, gy = clamp(p.y + aim.y * 14, G_TOP + 1.5, G_BOT - 1.5);
+    live.shotSide = p.side; liveKickBall(p, gx, gy + rnd(-noise * 20, noise * 20), 74, noise);
+    liveSay(p.name + ' shoots');
+  }
+  function liveInput() {
+    var x = (liveKeys.arrowright || liveKeys.d ? 1 : 0) - (liveKeys.arrowleft || liveKeys.a ? 1 : 0);
+    var y = (liveKeys.arrowdown || liveKeys.s ? 1 : 0) - (liveKeys.arrowup || liveKeys.w ? 1 : 0);
+    if (x || y) return unit(x, y);
+    var m = Math.hypot(liveStick.x, liveStick.y);
+    return m > 1 ? unit(liveStick.x, liveStick.y) : { x: liveStick.x, y: liveStick.y };
+  }
+  function liveAct(kind) {
+    var L = live; if (!L || L.state !== 'play') return;
+    if (kind === 'switch') {
+      var next = liveNear(L.you, L.ball, L.ctl);
+      if (next) { L.ctl = next; liveSay('You control ' + next.name); }
+      return;
+    }
+    if (L.ball.owner !== L.ctl) return;
+    if (kind === 'pass') livePass(L.ctl, L.ctl.face, .1);
+    if (kind === 'shoot') liveShoot(L.ctl, L.ctl.face, .05);
+  }
+  // Where a player wants to go this step, and how hard to run.
+  function liveWant(p, L, dt) {
+    var b = L.ball, dirX = p.side === 0 ? 1 : -1, goalX = p.side === 0 ? LW : 0, team = p.side === 0 ? L.you : L.them, foe = p.side === 0 ? L.them : L.you;
+    p.think -= dt;
+    if (p.gk) {
+      if (b.owner === p && p.think <= 0) { p.think = .6; livePass(p, { x: dirX, y: 0 }, .12); }
+      return { t: { x: p.hx, y: clamp(b.y, G_TOP - 3, G_BOT + 3) }, k: .8 };
+    }
+    if (b.owner === p) {
+      if (p.think <= 0) {
+        p.think = rnd(.35, .7);
+        var marked = foe.some(function (o) { return dist(o, p) < 6; });
+        if (Math.abs(goalX - p.x) < 26 && Math.random() < .3) liveShoot(p, { x: dirX, y: rnd(-.5, .5) }, .12);
+        else if (marked && Math.random() < .6) livePass(p, { x: dirX, y: 0 }, .1);
+      }
+      return { t: { x: goalX, y: 30 + (p.y < 30 ? 7 : -7) }, k: .92 };
+    }
+    if (p === liveNear(team, b, L.ctl) && (!b.owner || b.owner.side !== p.side)) return { t: b, k: 1 };
+    var tgt = { x: clamp(p.hx + (b.x - 50) * .5, 6, LW - 6), y: p.hy + (b.y - 30) * .25 };
+    if (b.owner && b.owner.side === p.side) tgt.x = clamp(tgt.x + dirX * 10, 6, LW - 6);
+    return { t: tgt, k: .85 };
+  }
+  function liveStep(dt) {
+    var L = live, b = L.ball, sdt = dt * liveSpeed(), input = liveInput();
+    if (L.banner) { L.banner.t -= dt; if (L.banner.t <= 0) { L.banner = null; liveKick(L.banner2); } return; }
+    L.swT -= dt; L.noPickT -= dt; if (L.noPickT <= 0) L.noPick = null;
+    if (b.owner && b.owner.side === 1 && L.swT <= 0) { L.swT = .25; L.ctl = liveNear(L.you, b, null) || L.ctl; }
+    L.all.forEach(function (p) {
+      p.tk -= sdt;
+      var dx = 0, dy = 0, sp = RUN * p.sp * (b.owner === p ? .92 : 1);
+      if (p === L.ctl) { dx = input.x; dy = input.y; }
+      else {
+        var w = liveWant(p, L, sdt), d = unit(w.t.x - p.x, w.t.y - p.y), far = Math.min(1, dist(w.t, p) / 2);
+        dx = d.x * far; dy = d.y * far; sp *= w.k * (p.side === 1 ? .94 : 1);
+      }
+      if (dx || dy) { p.face = unit(dx, dy); p.x = clamp(p.x + dx * sp * sdt, 2, LW - 2); p.y = clamp(p.y + dy * sp * sdt, 2, LH - 2); }
+    });
+    if (b.owner) {
+      var c = b.owner;
+      b.x = c.x + c.face.x * 2.4; b.y = c.y + c.face.y * 2.4; b.vx = b.vy = 0;
+      L.all.forEach(function (o) {
+        if (o.side !== c.side && o.tk <= 0 && dist(o, c) < 3) {
+          o.tk = .4;
+          if (Math.random() < (o.side === 1 ? .6 : .4)) { b.owner = o; c.tk = .6; L.kicker = o; liveSay(o.name + ' wins the ball'); }
+        }
+      });
+      return;
+    }
+    b.x += b.vx * sdt; b.y += b.vy * sdt;
+    var f = Math.pow(.45, sdt); b.vx *= f; b.vy *= f;
+    if (b.y < 1 || b.y > LH - 1) { b.y = clamp(b.y, 1, LH - 1); b.vy = -b.vy; }
+    var inMouth = b.y > G_TOP && b.y < G_BOT;
+    if ((b.x < 0 || b.x > LW) && !inMouth) { b.x = clamp(b.x, 0, LW); b.vx = -b.vx; }
+    else if (b.x < -.5 || b.x > LW + .5) { liveGoal(b.x > LW ? 0 : 1); return; }
+    var speed = Math.hypot(b.vx, b.vy);
+    L.all.forEach(function (p) {
+      if (b.owner || p === L.noPick || dist(p, b) > (p.gk ? 4.2 : 2.2)) return;
+      if (p.gk && speed > 35 && p.side !== L.shotSide) {
+        b.vx *= -.4; b.vy *= -.4; L.noPick = p; L.noPickT = .3;
+        if (Math.random() < .85) { b.owner = p; b.vx = b.vy = 0; }
+        liveSay('Saved by ' + p.name + '!');
+      } else if (speed < 60 || p.gk) { b.owner = p; L.kicker = p; if (p.side === 0 && !p.gk) L.ctl = p; }
+    });
+  }
+  function liveGoal(side) {
+    var L = live, who = L.kicker && L.kicker.side === side ? L.kicker.name : (side === 0 ? 'You' : 'They');
+    L.score[side]++; L.ball.vx = L.ball.vy = 0; L.ball.owner = null; L.shotSide = -1;
+    L.banner = { t: 1.6, text: 'GOAL!' }; L.banner2 = side === 0 ? 1 : 0;
+    $('lpts-you').textContent = L.score[0]; $('lpts-ai').textContent = L.score[1];
+    $('lside-you').classList.toggle('lead', L.score[0] > L.score[1]); $('lside-ai').classList.toggle('lead', L.score[1] > L.score[0]);
+    liveSay('Goal! ' + who + (side === 0 ? ' scores for you. ' : ' scores for them. ') + liveScoreText());
+  }
+  function liveClock() {
+    var L = live, s = Math.min(FULL_S, Math.floor(L.t)), txt = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    if (txt !== L.shown) { L.shown = txt; $('liveclock').textContent = txt; }
+    if (L.half === 1 && L.t >= HALF_S) { L.half = 2; liveKick(0); L.banner = { t: 1.6, text: 'Half time' }; L.banner2 = 0; liveSay('Half time. ' + liveScoreText()); }
+    if (L.t >= FULL_S) liveEnd();
+  }
+  function liveEnd() {
+    var L = live; L.state = 'over'; cancelAnimationFrame(liveRaf); L.banner = null;
+    var a = L.score[0], c = L.score[1], head = a > c ? 'You win!' : a === c ? 'Draw' : 'You lose';
+    liveSay('Full time. ' + liveScoreText() + ' ' + head);
+    $('liveclock').textContent = 'FT'; liveDraw();
+    var r = $('liveresult'); r.hidden = false;
+    r.innerHTML = '<h2>' + head + '</h2><p>' + a + ' – ' + c + '. ' + (a > c ? 'In the real game this pays coins.' : a === c ? 'In the real game a draw goes to penalties.' : 'Good try. Play again, or switch to Slow.') + '</p>' +
+      '<div class="row center"><button class="btn primary" type="button" id="liveagain">Play again</button></div>';
+    $('liveagain').addEventListener('click', liveStart); $('liveagain').focus();
+    renderBattle();
+  }
+  function livePause(on) {
+    var L = live; if (!L || (L.state !== 'play' && L.state !== 'pause')) return;
+    L.state = on ? 'pause' : 'play'; $('livepause').hidden = !on; liveKeys = {}; liveStick.x = liveStick.y = 0; $('liveknob').style.transform = '';
+    L.last = 0; if (on) { liveSay('Paused'); $('liveresume').focus(); } else { liveSay('Play on'); $('livecanvas').focus(); }
+  }
+  function liveStop() {
+    cancelAnimationFrame(liveRaf);
+    if (live) { live = null; $('liveintro').hidden = false; $('livegame').hidden = true; }
+    liveKeys = {};
+  }
+  function liveLoop(ts) {
+    var L = live; if (!L || L.state === 'over') return;
+    liveRaf = requestAnimationFrame(liveLoop);
+    if (L.state === 'play') {
+      L.acc += L.last ? Math.min(.1, (ts - L.last) / 1000) : 0; L.last = ts;
+      while (L.acc >= 1 / 60 && L.state === 'play') { L.acc -= 1 / 60; L.t += 1 / 60; liveStep(1 / 60); }
+      liveClock();
+    }
+    if (live && L.state !== 'over') liveDraw();
+  }
+  function liveFit() {
+    var cv = $('livecanvas'), w = cv.clientWidth; if (!w) return;
+    var dpr = window.devicePixelRatio || 1, pw = Math.round(w * dpr);
+    if (cv.width !== pw) { cv.width = pw; cv.height = Math.round(pw * LH / LW); }
+    if (live) liveDraw();
+  }
+  function liveDraw() {
+    var L = live, cv = $('livecanvas'), g = cv.getContext('2d'), s = cv.width / LW, cs = getComputedStyle(document.documentElement);
+    var ink = cs.getPropertyValue('--card-ink').trim() || '#0E1512', red = cs.getPropertyValue('--accent').trim(), blue = cs.getPropertyValue('--def').trim(), gold = cs.getPropertyValue('--booking').trim();
+    g.setTransform(s, 0, 0, s, 0, 0);
+    for (var i = 0; i < 10; i++) { g.fillStyle = i % 2 ? '#2A9A5E' : '#2FA866'; g.fillRect(i * 10, 0, 10, LH); }
+    g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = .4;
+    g.strokeRect(0, 0, LW, LH); g.beginPath(); g.moveTo(50, 0); g.lineTo(50, LH); g.stroke();
+    g.beginPath(); g.arc(50, 30, 7, 0, 7); g.stroke();
+    g.strokeRect(0, 18, 12, 24); g.strokeRect(LW - 12, 18, 12, 24);
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(-3, G_TOP, 3, G_BOT - G_TOP); g.fillRect(LW, G_TOP, 3, G_BOT - G_TOP);
+    g.strokeStyle = ink; g.lineWidth = 1.4; g.beginPath();
+    [[0, 0, 0, G_TOP], [0, G_BOT, 0, LH], [LW, 0, LW, G_TOP], [LW, G_BOT, LW, LH], [0, 0, LW, 0], [0, LH, LW, LH]].forEach(function (w) { g.moveTo(w[0], w[1]); g.lineTo(w[2], w[3]); });
+    g.stroke();
+    g.font = '800 ' + Math.max(2.2, 11 / s) + 'px "Saira Condensed", "Arial Narrow", sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round';
+    L.all.forEach(function (p) {
+      g.beginPath(); g.arc(p.x, p.y, 2.1, 0, 7); g.fillStyle = p.gk ? gold : p.side === 0 ? red : blue; g.fill();
+      g.lineWidth = .5; g.strokeStyle = ink; g.stroke();
+      if (p === L.ctl) { g.beginPath(); g.arc(p.x, p.y, 3.4, 0, 7); g.lineWidth = .9; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = .3; g.strokeStyle = ink; g.stroke(); }
+      g.lineWidth = .7; g.strokeStyle = ink; g.strokeText(p.name, p.x, p.y + 5.4); g.fillStyle = '#fff'; g.fillText(p.name, p.x, p.y + 5.4);
+    });
+    g.beginPath(); g.arc(L.ball.x, L.ball.y, 1.3, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = .4; g.strokeStyle = ink; g.stroke();
+    if (L.banner) {
+      var pop = reduceMotion ? 1 : 1 + .12 * Math.sin(Math.min(1, (1.6 - L.banner.t) * 3) * Math.PI);
+      g.save(); g.translate(50, 30); g.scale(pop, pop); g.fillStyle = ink; g.fillRect(-24, -7, 48, 14);
+      g.fillStyle = gold; g.font = '400 8px "Bowlby One", "Arial Black", sans-serif'; g.fillText(L.banner.text, 0, 3); g.restore();
+    }
+  }
+  function setLiveMode(m) { liveMode = m; renderBattle(); }
+  $('mode-card').addEventListener('click', function () { liveStop(); setLiveMode('card'); });
+  $('mode-live').addEventListener('click', function () { setLiveMode('live'); });
+  $('livego').addEventListener('click', liveStart);
+  $('liveresume').addEventListener('click', function () { livePause(false); });
+  function setSpeed(v) {
+    S.liveSpeed = v; save();
+    $('speed-slow').setAttribute('aria-pressed', String(v !== 'normal')); $('speed-normal').setAttribute('aria-pressed', String(v === 'normal'));
+  }
+  $('speed-slow').addEventListener('click', function () { setSpeed('slow'); });
+  $('speed-normal').addEventListener('click', function () { setSpeed('normal'); });
+  setSpeed(S.liveSpeed === 'normal' ? 'normal' : 'slow');
+  document.addEventListener('keydown', function (e) {
+    if (!live || (live.state !== 'play' && live.state !== 'pause') || e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key.toLowerCase();
+    if (k === 'escape' || k === 'p') { if (!e.repeat) livePause(live.state === 'play'); e.preventDefault(); return; }
+    if (live.state !== 'play') return;
+    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].indexOf(k) >= 0) { liveKeys[k] = true; e.preventDefault(); return; }
+    if (e.repeat) { if ([' ', 'enter', 'x', 'shift', 'q'].indexOf(k) >= 0) e.preventDefault(); return; }
+    if (k === ' ') liveAct('pass'); else if (k === 'enter' || k === 'x') liveAct('shoot'); else if (k === 'shift' || k === 'q') liveAct('switch'); else return;
+    e.preventDefault();
+  });
+  document.addEventListener('keyup', function (e) { delete liveKeys[e.key.toLowerCase()]; });
+  window.addEventListener('blur', function () { liveKeys = {}; if (live && live.state === 'play') livePause(true); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && live && live.state === 'play') livePause(true); });
+  window.addEventListener('resize', liveFit);
+  if (window.ResizeObserver) new ResizeObserver(liveFit).observe($('livecanvas'));
+  [['lb-pass', 'pass'], ['lb-shoot', 'shoot'], ['lb-switch', 'switch']].forEach(function (a) {
+    $(a[0]).addEventListener('click', function () { liveAct(a[1]); });
+  });
+  $('lb-pause').addEventListener('click', function () { livePause(!!live && live.state === 'play'); });
+  var stickEl = $('livestick');
+  function stickMove(e) {
+    var r = stickEl.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), R = r.width / 2, m = Math.min(1, Math.hypot(dx, dy) / R), d = unit(dx, dy);
+    liveStick.x = d.x * m; liveStick.y = d.y * m;
+    $('liveknob').style.transform = 'translate(' + d.x * m * R * .6 + 'px,' + d.y * m * R * .6 + 'px)';
+  }
+  function stickEnd() { liveStick.x = liveStick.y = 0; $('liveknob').style.transform = ''; }
+  stickEl.addEventListener('pointerdown', function (e) { stickEl.setPointerCapture(e.pointerId); stickMove(e); e.preventDefault(); });
+  stickEl.addEventListener('pointermove', function (e) { if (stickEl.hasPointerCapture(e.pointerId)) stickMove(e); });
+  stickEl.addEventListener('pointerup', stickEnd); stickEl.addEventListener('pointercancel', stickEnd);
 
   // ---------- Start: load photo credits, then draw ----------
   function start() { go(location.hash.slice(1) || 'packs'); }
