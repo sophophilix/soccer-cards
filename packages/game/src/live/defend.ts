@@ -6,7 +6,7 @@ import type { BallState, PitchState, PlayerRef, Side, Vec } from './pitch.ts';
 export const TACKLE_CHANCE_MIN = 0.15;
 export const TACKLE_CHANCE_MAX = 0.75;
 /** How close an outfield player must be to the ball carrier to try a tackle. */
-export const TACKLE_RANGE = 3;
+const TACKLE_RANGE = 3;
 /** Steps before the same player can try another tackle. */
 export const TACKLE_COOLDOWN_STEPS = 45;
 /** How far a goalkeeper reaches for a shot at an `overall` of 1 and of 99, in pitch units. */
