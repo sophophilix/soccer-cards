@@ -47,11 +47,12 @@ lead can listen before anything is published. T-0233 publishes the files.
 - A file over 600 KB is refused. All kept files together over 2 MB is
   refused (D6).
 - A file whose page says it is a recording of a child is refused (D4).
-- The list starts with a shortlist the agent found on Commons, each one
-  checked: two or three crowd recordings, one goal roar, one whistle, one
-  kick, and one or two upbeat music tracks. None is commercial or
-  game-soundtrack music. The report lists each with its Commons link, so
-  the tech lead can listen.
+- The list starts with the `.mp3` files the agent found on Commons that
+  pass the check. None is commercial or game-soundtrack music. The report
+  lists each with its Commons link, so the tech lead can listen. Commons
+  has few football sounds as `.mp3`, so the fuller set (more crowd, a goal
+  roar, a whistle, a real kick) comes from Commons' own MP3 copies in
+  T-0236 (tech lead, 2026-11-30: "Use Commons' MP3 copies").
 
 ## Edge cases
 

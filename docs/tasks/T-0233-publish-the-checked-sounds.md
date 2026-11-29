@@ -13,14 +13,14 @@ paths:
   - data/api/v1/sounds/**
   - data/api/v1/index.json
 dependencies:
-  - T-0232
+  - T-0236
 max_changed_lines: 400
 status: ready
 ---
 
 ## Goal
 
-ADR 0015 D4 and D6: the build downloads each sound T-0232 checked and
+ADR 0015 D4 and D6: the build downloads each sound T-0232 and T-0236 checked and
 publishes it with its credit, so the site can serve it from its own domain.
 
 ## Context
