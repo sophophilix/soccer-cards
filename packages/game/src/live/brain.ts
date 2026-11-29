@@ -1,0 +1,157 @@
+import type { Division } from '../divisions.ts';
+import type { Random } from '../random.ts';
+import { PITCH_LENGTH, PITCH_WIDTH } from './pitch.ts';
+import type { PitchState, PlayerState, Side, SideInput, Vec } from './pitch.ts';
+
+type DivisionId = Division['id'];
+
+/** An opponent this close to the ball carrier marks them, so the carrier looks to pass. */
+export const MARKED_DISTANCE = 8;
+/** A carrier this close to the goal they attack shoots. */
+export const SHOOT_DISTANCE = 30;
+/** How many steps a side takes to react, by division. Fewer is faster. A caller applies it. */
+export const REACTION_STEPS_BY_DIVISION: Readonly<Record<DivisionId, number>> = {
+	'division-4': 30,
+	'division-3': 24,
+	'division-2': 18,
+	'division-1': 12,
+	'champions-league': 6
+};
+export const MISTAKE_CHANCE_BY_DIVISION: Readonly<Record<DivisionId, number>> = {
+	'division-4': 0.3,
+	'division-3': 0.22,
+	'division-2': 0.15,
+	'division-1': 0.08,
+	'champions-league': 0.03
+};
+
+const FORWARD_GAIN = 1;
+const ARRIVED_DISTANCE = 1;
+const SHAPE_MARGIN = 3;
+// In front: this much nearer the goal. Arrived: this close to a spot. Shape keeps this far
+// from a wall and follows the ball by this share of the way.
+const SHAPE_BALL_PULL = 0.4;
+const MIN_DISTANCE = 1e-6;
+const STILL: Vec = { x: 0, y: 0 };
+// Each outfield player's spot, as shares of the length and width from the side's goal.
+const SHAPE = [
+	null,
+	{ along: 0.2, across: 0.25 },
+	{ along: 0.2, across: 0.75 },
+	{ along: 0.35, across: 0.5 },
+	{ along: 0.5, across: 0.5 }
+] as const;
+
+const attackDirection = (side: Side): 1 | -1 => (side === 'home' ? 1 : -1);
+const goalCentre = (side: Side): Vec => ({
+	x: side === 'home' ? PITCH_LENGTH : 0,
+	y: PITCH_WIDTH / 2
+});
+const distance = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
+
+/** The unit vector from one point to another, or zero when they are the same point. */
+function unitTowards(from: Vec, to: Vec): Vec {
+	const length = distance(from, to);
+	return length < MIN_DISTANCE
+		? STILL
+		: { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
+}
+
+const wrongWay = (direction: Vec): Vec => ({ x: -direction.y, y: direction.x });
+
+function nearestOutfield(
+	players: readonly PlayerState[],
+	point: Vec,
+	except: number | null
+): number | null {
+	return (
+		players.reduce<{ index: number; distance: number } | null>((best, player, index) => {
+			if (index === 0 || index === except) return best;
+			const gap = distance(player.pos, point);
+			return best === null || gap < best.distance ? { index, distance: gap } : best;
+		}, null)?.index ?? null
+	);
+}
+
+/** The outfield player of a side nearest the ball, for the child's switch and for a change of possession. */
+export function switchPlayer(state: PitchState, side: Side): number {
+	return nearestOutfield(state.players[side], state.ball.pos, null) ?? 1;
+}
+
+function mateInFront(players: readonly PlayerState[], carrier: number, side: Side): Vec | null {
+	const from = players[carrier]?.pos ?? STILL;
+	return players.reduce<Vec | null>((best, mate, index) => {
+		const ahead = (mate.pos.x - from.x) * attackDirection(side) >= FORWARD_GAIN;
+		if (index === 0 || index === carrier || !ahead) return best;
+		return best === null || distance(mate.pos, from) < distance(best, from) ? mate.pos : best;
+	}, null);
+}
+
+const isMarked = (opponents: readonly PlayerState[], carrier: Vec): boolean =>
+	opponents.some((opponent) => distance(opponent.pos, carrier) <= MARKED_DISTANCE);
+
+function withTheBall(state: PitchState, side: Side, index: number, mistake: boolean): SideInput {
+	const own = state.players[side];
+	const here = own[index]?.pos ?? state.ball.pos;
+	const goal = goalCentre(side);
+	const run = unitTowards(here, goal);
+	const direction = run === STILL ? { x: attackDirection(side), y: 0 } : run;
+	if (mistake) return { player: index, direction };
+	const mate = mateInFront(own, index, side);
+	const other: Side = side === 'home' ? 'away' : 'home';
+	const mustPass = index === 0 || isMarked(state.players[other], here);
+	if (mustPass && mate !== null) {
+		return { player: index, direction: unitTowards(here, mate), action: 'pass' };
+	}
+	if (distance(here, goal) <= SHOOT_DISTANCE) return { player: index, direction, action: 'shoot' };
+	return { player: index, direction };
+}
+
+/** The input for a side the computer plays. It reads only the pitch, as a child sees it. */
+export function chooseInput(
+	state: PitchState,
+	side: Side,
+	division: DivisionId,
+	random: Random
+): SideInput {
+	const mistake = random.chance(MISTAKE_CHANCE_BY_DIVISION[division]);
+	const { carrier } = state.ball;
+	if (carrier?.side === side) return withTheBall(state, side, carrier.index, mistake);
+	const player = switchPlayer(state, side);
+	const from = state.players[side][player]?.pos ?? state.ball.pos;
+	const direction = unitTowards(from, state.ball.pos);
+	return { player, direction: mistake ? wrongWay(direction) : direction };
+}
+
+const clamp = (value: number, min: number, max: number): number =>
+	Math.min(max, Math.max(min, value));
+
+/** Where a player keeps shape: their own spot, drawn part of the way to the ball. */
+function shapeSpot(side: Side, index: number, ball: Vec): Vec {
+	const spot = SHAPE[index] ?? SHAPE[3];
+	const homeX = PITCH_LENGTH * spot.along;
+	const baseX = side === 'home' ? homeX : PITCH_LENGTH - homeX;
+	const x = baseX + (ball.x - baseX) * SHAPE_BALL_PULL;
+	return {
+		x: clamp(x, SHAPE_MARGIN, PITCH_LENGTH - SHAPE_MARGIN),
+		y: clamp(PITCH_WIDTH * spot.across, SHAPE_MARGIN, PITCH_WIDTH - SHAPE_MARGIN)
+	};
+}
+
+const moveTo = (from: Vec, to: Vec): Vec =>
+	distance(from, to) <= ARRIVED_DISTANCE ? STILL : unitTowards(from, to);
+
+/** One move per player, zero for the keeper and `controlled`. The nearest other chases a ball the side lacks. */
+export function teammateMoves(state: PitchState, side: Side, controlled: number): readonly Vec[] {
+	const target = state.ball.pos;
+	const chaser =
+		state.ball.carrier?.side === side
+			? null
+			: nearestOutfield(state.players[side], target, controlled);
+	return state.players[side].map((player, index) => {
+		if (index === 0 || index === controlled) return STILL;
+		return index === chaser
+			? unitTowards(player.pos, target)
+			: moveTo(player.pos, shapeSpot(side, index, state.ball.pos));
+	});
+}
