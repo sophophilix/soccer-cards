@@ -1,5 +1,6 @@
 import type { Card, CardId, Position } from '../cards.ts';
 import type { Random } from '../random.ts';
+import { KEEPER_BOX_DEPTH, saved, towardsBall, tryTackle } from './defend.ts';
 import { KICK_COOLDOWN_STEPS, passVelocity, shotVelocity } from './kick.ts';
 import type { GoalMouth, KickAction } from './kick.ts';
 
@@ -53,6 +54,10 @@ export interface PlayerState {
 	readonly control: number;
 	/** The card's `attack`, which shapes a shot. */
 	readonly attack: number;
+	/** The card's `defence`, which shapes a tackle. */
+	readonly defence: number;
+	/** Steps until this player can try another tackle. */
+	readonly tackleWait: number;
 	readonly pos: Vec;
 	/** A unit vector, or zero before the player first moves. */
 	readonly facing: Vec;
@@ -70,6 +75,8 @@ export interface BallState {
 	readonly carrier: PlayerRef | null;
 	/** The player who just kicked the ball, who can't retake it until `stepsLeft` runs out. */
 	readonly kicker: { readonly by: PlayerRef; readonly stepsLeft: number } | null;
+	/** The side whose kick sent the ball loose, until a player takes it. */
+	readonly kickedBy?: Side | null | undefined;
 }
 
 /** One match's pitch. Each side's goalkeeper is at index 0. */
@@ -157,7 +164,13 @@ function atKickOff(state: PitchState, kickOff: Side): PitchState {
 		...state,
 		players,
 		kickOff,
-		ball: { pos: { x: PITCH_LENGTH / 2, y: MID_Y }, vel: STILL, carrier: null, kicker: null }
+		ball: {
+			pos: { x: PITCH_LENGTH / 2, y: MID_Y },
+			vel: STILL,
+			carrier: null,
+			kicker: null,
+			kickedBy: null
+		}
 	};
 }
 
@@ -172,6 +185,8 @@ function toPlayers(cards: readonly Card[]): PlayerState[] | PitchRefusal {
 		overall: card.overall,
 		control: card.control,
 		attack: card.attack,
+		defence: card.defence,
+		tackleWait: 0,
 		pos: STILL,
 		facing: STILL
 	}));
@@ -185,7 +200,7 @@ export function createPitch(home: readonly Card[], away: readonly Card[]): Pitch
 	if (typeof awayPlayers === 'string') return { ok: false, reason: awayPlayers, side: 'away' };
 	const empty: PitchState = {
 		players: { home: homePlayers, away: awayPlayers },
-		ball: { pos: STILL, vel: STILL, carrier: null, kicker: null },
+		ball: { pos: STILL, vel: STILL, carrier: null, kicker: null, kickedBy: null },
 		score: { home: 0, away: 0 },
 		lastScorer: null,
 		kickOff: 'home'
@@ -246,11 +261,36 @@ function movePlayer(player: PlayerState, direction: Vec): PlayerState {
 	};
 }
 
+/** The box a side's goalkeeper stays in, in front of its own goal. */
+const keeperBox = (side: Side): { minX: number; maxX: number } =>
+	side === 'home'
+		? { minX: PLAYER_RADIUS, maxX: PLAYER_RADIUS + KEEPER_BOX_DEPTH }
+		: { minX: PITCH_LENGTH - PLAYER_RADIUS - KEEPER_BOX_DEPTH, maxX: PITCH_LENGTH - PLAYER_RADIUS };
+
+/** Moves one player: the one the child or computer drives, or a goalkeeper left to itself. */
+function movedBy(
+	player: PlayerState,
+	index: number,
+	side: Side,
+	state: PitchState,
+	inputs: PitchInputs
+) {
+	const driven = index === inputs[side].player;
+	const direction = driven ? inputs[side].direction : towardsBall(player.pos, state.ball.pos);
+	const cooled = { ...player, tackleWait: Math.max(0, player.tackleWait - 1) };
+	if (!driven && index !== 0) return cooled;
+	const moved = movePlayer(cooled, direction);
+	if (index !== 0) return moved;
+	const { minX, maxX } = keeperBox(side);
+	return {
+		...moved,
+		pos: { x: clamp(moved.pos.x, minX, maxX), y: clamp(moved.pos.y, GOAL_TOP, GOAL_BOTTOM) }
+	};
+}
+
 function movePlayers(state: PitchState, inputs: PitchInputs): PitchState['players'] {
 	const side = (key: Side): PlayerState[] =>
-		state.players[key].map((player, index) =>
-			index === inputs[key].player ? movePlayer(player, inputs[key].direction) : player
-		);
+		state.players[key].map((player, index) => movedBy(player, index, key, state, inputs));
 	return { home: side('home'), away: side('away') };
 }
 
@@ -287,7 +327,8 @@ function kickedBall(
 		pos: feetOf(kicker),
 		vel,
 		carrier: null,
-		kicker: { by: carrier, stepsLeft: KICK_COOLDOWN_STEPS }
+		kicker: { by: carrier, stepsLeft: KICK_COOLDOWN_STEPS },
+		kickedBy: carrier.side
 	};
 }
 
@@ -323,18 +364,24 @@ export function step(state: PitchState, inputs: PitchInputs, random?: Random): P
 	const { carrier } = state.ball;
 	const carrying = carrier === null ? undefined : players[carrier.side][carrier.index];
 	if (carrier !== null && carrying !== undefined) {
-		const ball = kickedBall(state, players, inputs, random) ?? {
-			pos: feetOf(carrying),
-			vel: STILL,
-			carrier,
-			kicker: null
-		};
-		return { ...state, players, ball };
+		const kicked = kickedBall(state, players, inputs, random);
+		if (kicked !== null) return { ...state, players, ball: kicked };
+		const held = { pos: feetOf(carrying), vel: STILL, carrier, kicker: null, kickedBy: null };
+		const tackle = tryTackle(players, carrier, random);
+		const taker =
+			tackle.winner === null ? undefined : players[tackle.winner.side][tackle.winner.index];
+		const ball =
+			tackle.winner === null || taker === undefined
+				? held
+				: { ...held, pos: feetOf(taker), carrier: tackle.winner };
+		return { ...state, players: tackle.players, ball };
 	}
 	const { kicker } = state.ball;
 	const waiting =
 		kicker !== null && kicker.stepsLeft > 1 ? { ...kicker, stepsLeft: kicker.stepsLeft - 1 } : null;
 	const rolled = rollBall({ ...state.ball, kicker: waiting });
+	const stopped = saved(players, rolled.ball);
+	if (stopped !== null) return { ...state, players, ball: stopped };
 	if (rolled.scorer !== null) {
 		const score = { ...state.score, [rolled.scorer]: state.score[rolled.scorer] + 1 };
 		const afterGoal = { ...state, players, score, lastScorer: rolled.scorer };
@@ -346,6 +393,6 @@ export function step(state: PitchState, inputs: PitchInputs, random?: Random): P
 	return {
 		...state,
 		players,
-		ball: { pos: feetOf(takerState), vel: STILL, carrier: taker, kicker: null }
+		ball: { pos: feetOf(takerState), vel: STILL, carrier: taker, kicker: null, kickedBy: null }
 	};
 }

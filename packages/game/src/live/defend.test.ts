@@ -29,12 +29,13 @@ const aPitch = (awayDefence = 50, homeKeeperOverall = 50): PitchState => {
 	return result.value;
 };
 
-/** Home player 1 carries the ball at the centre, with away players 1 and 2 either side of it. */
-const underTackle = (awayDefence = 50): PitchState => {
+/** Home player 1 carries the ball at the centre, with away player 1 beside it, or 2 too. */
+const underTackle = (awayDefence = 50, rivalNear = false): PitchState => {
 	const state = aPitch(awayDefence);
 	const away = state.players.away.map((p, i) => {
 		if (i === 1) return { ...p, pos: { x: 51, y: MID } };
-		return i === 2 ? { ...p, pos: { x: 49, y: MID } } : p;
+		if (i === 2 && rivalNear) return { ...p, pos: { x: 49, y: MID } };
+		return i >= 2 ? { ...p, pos: { x: 90, y: 5 } } : p;
 	});
 	const home = state.players.home.map((p, i) => (i === 1 ? { ...p, pos: { x: 50, y: MID } } : p));
 	return {
@@ -99,7 +100,7 @@ describe('tackles', () => {
 	});
 
 	it('lets the nearer tackler try, and the lower index when they are level', () => {
-		const after = step(underTackle(), IDLE_INPUTS, stubRandom(false).random);
+		const after = step(underTackle(50, true), IDLE_INPUTS, stubRandom(false).random);
 		expect(after.players.away.map((p) => p.tackleWait)).toEqual([
 			0,
 			TACKLE_COOLDOWN_STEPS,
@@ -131,23 +132,35 @@ describe('tackles', () => {
 
 describe('goalkeepers', () => {
 	it('saves a shot just inside full reach, and it bounces back out', () => {
-		const after = stepsOf(shotAt(KEEPER_Y + SAVE_REACH_MAX - 0.5, 'away', 99), 12, HOME_KEEPER_STILL);
+		const after = stepsOf(
+			shotAt(KEEPER_Y + SAVE_REACH_MAX - 0.5, 'away', 99),
+			12,
+			HOME_KEEPER_STILL
+		);
 		expect(after.score).toEqual({ home: 0, away: 0 });
 		expect(after.ball.vel.x).toBeGreaterThan(0);
 	});
 
 	it('lets in a shot just past full reach', () => {
-		const after = stepsOf(shotAt(KEEPER_Y + SAVE_REACH_MAX + 0.5, 'away', 99), 12, HOME_KEEPER_STILL);
+		const after = stepsOf(
+			shotAt(KEEPER_Y + SAVE_REACH_MAX + 0.5, 'away', 99),
+			12,
+			HOME_KEEPER_STILL
+		);
 		expect(after.score.away).toBe(1);
 	});
 
 	it('reaches less far at a low overall', () => {
-		const after = stepsOf(shotAt(KEEPER_Y + SAVE_REACH_MAX - 0.5, 'away', 1), 12, HOME_KEEPER_STILL);
+		const after = stepsOf(
+			shotAt(KEEPER_Y + SAVE_REACH_MAX - 0.5, 'away', 1),
+			12,
+			HOME_KEEPER_STILL
+		);
 		expect(after.score.away).toBe(1);
 	});
 
 	it('never saves a ball its own side kicked', () => {
-		const after = stepsOf(shotAt(KEEPER_Y + 1, 'home', 99), 12, HOME_KEEPER_STILL);
+		const after = stepsOf(shotAt(KEEPER_Y + SAVE_REACH_MAX - 1, 'home', 99), 12, HOME_KEEPER_STILL);
 		expect(after.score.away).toBe(1);
 	});
 
