@@ -33,12 +33,15 @@ test('Normal runs at full speed, is kept, and sits under the player state prefix
 	expect([next.value, next.scale, SPEED_KEY]).toEqual(['normal', 1, `${STATE_KEY}:speed`]);
 });
 
-test.each(['"fast"', 'normal', '7', 'null', '{}', ''])('a stored %j falls back to Slow', (stored) => {
-	const storage = aStorage();
-	storage.setItem(SPEED_KEY, stored);
+test.each(['"fast"', '"normal"', '7', 'null', '{}', ''])(
+	'a stored %j falls back to Slow',
+	(stored) => {
+		const storage = aStorage();
+		storage.setItem(SPEED_KEY, stored);
 
-	expect(load(storage).value).toBe('slow');
-});
+		expect(load(storage).value).toBe('slow');
+	}
+);
 
 test('storage that throws still lets the speed change for the session', () => {
 	const throwing = {
