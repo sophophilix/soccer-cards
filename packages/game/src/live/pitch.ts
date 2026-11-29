@@ -277,16 +277,11 @@ function kickedBall(
 	const action = input?.action ?? 'none';
 	if (carrier === null || input?.player !== carrier.index || kicker === undefined) return null;
 	if (action === 'none') return null;
-	const mates = players[carrier.side].filter((_, index) => index !== carrier.index);
 	const goal = goalOf(carrier.side);
+	const mates = players[carrier.side].filter((_, i) => i !== carrier.index).map((m) => m.pos);
 	const vel =
 		action === 'pass'
-			? passVelocity(
-					kicker,
-					mates.map((mate) => mate.pos),
-					goal,
-					random
-				)
+			? passVelocity(kicker, mates, goal, random)
 			: shotVelocity(kicker, goal, random);
 	return {
 		pos: feetOf(kicker),

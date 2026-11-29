@@ -7,7 +7,6 @@ interface Point {
 	readonly y: number;
 }
 
-/** What a kick needs to know about the player who takes it. */
 export interface Kicker {
 	readonly pos: Point;
 	/** A unit vector, or zero before the player first moves. */
@@ -16,26 +15,20 @@ export interface Kicker {
 	readonly attack: number;
 }
 
-/** The goal mouth a kick heads for. */
 export interface GoalMouth {
 	readonly x: number;
 	readonly centreY: number;
 	readonly halfWidth: number;
 }
 
-/** The speed of every pass, in units per second. */
+/** The speed of a pass, and of a shot at an `attack` of 1 and of 99, in units per second. */
 export const PASS_SPEED = 45;
-/** The speed of a shot from an `attack` of 1, in units per second. */
 export const SHOT_SPEED_MIN = 60;
-/** The speed of a shot from an `attack` of 99, in units per second. */
 export const SHOT_SPEED_MAX = 90;
-/** The widest a pass strays from its line, in radians, at a `control` of 1. */
-export const PASS_SPREAD_AT_MIN = 0.35;
-/** The widest a pass strays from its line, in radians, at a `control` of 99. */
-export const PASS_SPREAD_AT_MAX = 0.03;
-/** The widest a shot strays from its line, in radians, at an `attack` of 1. */
-export const SHOT_SPREAD_AT_MIN = 0.3;
-/** The widest a shot strays from its line, in radians, at an `attack` of 99. */
+// The widest a kick strays from its line, in radians, at a rating of 1 and of 99.
+const PASS_SPREAD_AT_MIN = 0.35;
+const PASS_SPREAD_AT_MAX = 0.03;
+const SHOT_SPREAD_AT_MIN = 0.3;
 const SHOT_SPREAD_AT_MAX = 0.04;
 /** Steps after a kick in which the kicker can't take the ball back. */
 export const KICK_COOLDOWN_STEPS = 30;
@@ -50,15 +43,9 @@ const STRAY_RESOLUTION = 1000;
 const shareOf = (rating: number): number =>
 	Math.min(1, Math.max(0, (rating - MIN_RATING) / RATING_SPAN));
 
-/** The widest stray, in radians, for a rating. It narrows in a line as the rating rises. */
-export function spreadFor(rating: number, atMin: number, atMax: number): number {
-	return atMin + (atMax - atMin) * shareOf(rating);
-}
-
-/** The speed of a shot for an `attack` rating. */
-function shotSpeed(attack: number): number {
-	return SHOT_SPEED_MIN + (SHOT_SPEED_MAX - SHOT_SPEED_MIN) * shareOf(attack);
-}
+/** A value that moves in a line from `atMin` at a rating of 1 to `atMax` at 99. */
+const scaled = (rating: number, atMin: number, atMax: number): number =>
+	atMin + (atMax - atMin) * shareOf(rating);
 
 const unit = (from: Point, to: Point): Point | null => {
 	const dx = to.x - from.x;
@@ -96,10 +83,7 @@ function sent(line: Point, speed: number, spread: number, random: Random | undef
 	};
 }
 
-/**
- * The velocity of a pass. It goes to the teammate nearest the way the kicker
- * faces, else the way they face, else towards the goal they attack.
- */
+/** The velocity of a pass: to the teammate nearest the way they face, else that way, else at goal. */
 export function passVelocity(
 	kicker: Kicker,
 	mates: readonly Point[],
@@ -110,16 +94,18 @@ export function passVelocity(
 	const line = faces
 		? (towardsMateInFront(kicker, mates) ?? kicker.facing)
 		: straightAt(kicker, goal, goal.centreY);
-	const spread = spreadFor(kicker.control, PASS_SPREAD_AT_MIN, PASS_SPREAD_AT_MAX);
+	const spread = scaled(kicker.control, PASS_SPREAD_AT_MIN, PASS_SPREAD_AT_MAX);
 	return sent(line, PASS_SPEED, spread, random);
 }
 
-/**
- * The velocity of a shot. It aims across the goal mouth by the way the kicker
- * faces, and is faster than a pass.
- */
+/** The velocity of a shot. It aims across the goal mouth by the way the kicker faces. */
 export function shotVelocity(kicker: Kicker, goal: GoalMouth, random: Random | undefined): Point {
 	const aimY = goal.centreY + kicker.facing.y * goal.halfWidth;
-	const spread = spreadFor(kicker.attack, SHOT_SPREAD_AT_MIN, SHOT_SPREAD_AT_MAX);
-	return sent(straightAt(kicker, goal, aimY), shotSpeed(kicker.attack), spread, random);
+	const spread = scaled(kicker.attack, SHOT_SPREAD_AT_MIN, SHOT_SPREAD_AT_MAX);
+	return sent(
+		straightAt(kicker, goal, aimY),
+		scaled(kicker.attack, SHOT_SPEED_MIN, SHOT_SPEED_MAX),
+		spread,
+		random
+	);
 }
