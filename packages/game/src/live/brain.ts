@@ -109,10 +109,7 @@ function withTheBall(state: PitchState, side: Side, index: number, mistake: bool
 	return { player: index, direction };
 }
 
-/**
- * The input for a side the computer plays. It reads only the pitch, so it sees nothing a
- * child can't. The random generator decides a mistake, at the division's chance.
- */
+/** The input for a side the computer plays. It reads only the pitch, as a child sees it. */
 export function chooseInput(
 	state: PitchState,
 	side: Side,
@@ -146,11 +143,7 @@ function shapeSpot(side: Side, index: number, ball: Vec): Vec {
 const moveTo = (from: Vec, to: Vec): Vec =>
 	distance(from, to) <= ARRIVED_DISTANCE ? STILL : unitTowards(from, to);
 
-/**
- * How each of a side's players moves when the child controls `controlled`: one index per
- * player, zero for the goalkeeper and the controlled player. When the side lacks the
- * ball, the nearest other outfield player chases it and the rest keep shape.
- */
+/** One move per player, zero for the keeper and `controlled`. The nearest other chases a ball the side lacks. */
 export function teammateMoves(state: PitchState, side: Side, controlled: number): readonly Vec[] {
 	const target = state.ball.pos;
 	const chaser =

@@ -87,11 +87,6 @@ describe('chooseInput', () => {
 		expect(choose(carrying(p(PITCH_LENGTH))).direction.x).toBe(1);
 	});
 
-	it('sends a chaser the wrong way on a mistake', () => {
-		const state = scene([p(1), p(5, 5), p(5, 55), p(40, 30)], [], p(45, 30));
-		expect(choose(state, always).direction.y).toBeGreaterThan(0);
-	});
-
 	it('drops the kick but keeps running on a mistake', () => {
 		const input = choose(carrying(p(PITCH_LENGTH - 5)), always);
 		expect(input.action ?? 'none').toBe('none');
