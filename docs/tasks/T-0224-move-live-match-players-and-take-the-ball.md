@@ -43,12 +43,16 @@ a loose ball and run with it (ADR 0014 D2, D4 and D9).
 - Two players reach a loose ball on the same step: a fixed rule picks one,
   the same every time.
 - An input that names a player the side doesn't have is ignored.
+- A slow ball that stops part-way over the goal line is not a goal and
+  stays in play. A player can reach it there and take it (review finding
+  F1 on T-0215, pull request #380).
 
 ## Tests
 
 - unit: `pitch.test.ts`: only the controlled player moves, the diagonal
   speed, the speed at `overall` 1 and 99, taking a loose ball and keeping
-  it while running, the same-step tie.
+  it while running, the same-step tie, taking a ball stopped part-way over
+  the goal line.
 - property: `pitch.property.test.ts`: for random inputs, the ball and
   players stay on the pitch, speed never exceeds the top speed, and two
   runs with the same inputs give equal states.
