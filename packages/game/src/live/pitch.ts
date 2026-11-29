@@ -1,4 +1,7 @@
 import type { Card, CardId, Position } from '../cards.ts';
+import type { Random } from '../random.ts';
+import { KICK_COOLDOWN_STEPS, passVelocity, shotVelocity } from './kick.ts';
+import type { GoalMouth, KickAction } from './kick.ts';
 
 /** The pitch is a walled rectangle in pitch units, not pixels. The home side defends x = 0. */
 export const PITCH_LENGTH = 100;
@@ -46,6 +49,10 @@ export interface PlayerState {
 	readonly id: CardId;
 	readonly position: Position;
 	readonly overall: number;
+	/** The card's `control`, which shapes a pass. */
+	readonly control: number;
+	/** The card's `attack`, which shapes a shot. */
+	readonly attack: number;
 	readonly pos: Vec;
 	/** A unit vector, or zero before the player first moves. */
 	readonly facing: Vec;
@@ -61,6 +68,8 @@ export interface BallState {
 	readonly vel: Vec;
 	/** The player running with the ball, or null while it is loose. */
 	readonly carrier: PlayerRef | null;
+	/** The player who just kicked the ball, who can't retake it until `stepsLeft` runs out. */
+	readonly kicker: { readonly by: PlayerRef; readonly stepsLeft: number } | null;
 }
 
 /** One match's pitch. Each side's goalkeeper is at index 0. */
@@ -73,10 +82,14 @@ export interface PitchState {
 	readonly kickOff: Side;
 }
 
-/** Which player a side moves, and the way. A direction longer than 1 counts as 1. */
+/**
+ * Which player a side moves, and the way. A direction longer than 1 counts as 1.
+ * An action counts only from the player who carries the ball.
+ */
 export interface SideInput {
 	readonly player: number;
 	readonly direction: Vec;
+	readonly action?: KickAction;
 }
 
 export type PitchInputs = Readonly<Record<Side, SideInput>>;
@@ -144,7 +157,7 @@ function atKickOff(state: PitchState, kickOff: Side): PitchState {
 		...state,
 		players,
 		kickOff,
-		ball: { pos: { x: PITCH_LENGTH / 2, y: MID_Y }, vel: STILL, carrier: null }
+		ball: { pos: { x: PITCH_LENGTH / 2, y: MID_Y }, vel: STILL, carrier: null, kicker: null }
 	};
 }
 
@@ -157,6 +170,8 @@ function toPlayers(cards: readonly Card[]): PlayerState[] | PitchRefusal {
 		id: card.id,
 		position: card.position,
 		overall: card.overall,
+		control: card.control,
+		attack: card.attack,
 		pos: STILL,
 		facing: STILL
 	}));
@@ -170,7 +185,7 @@ export function createPitch(home: readonly Card[], away: readonly Card[]): Pitch
 	if (typeof awayPlayers === 'string') return { ok: false, reason: awayPlayers, side: 'away' };
 	const empty: PitchState = {
 		players: { home: homePlayers, away: awayPlayers },
-		ball: { pos: STILL, vel: STILL, carrier: null },
+		ball: { pos: STILL, vel: STILL, carrier: null, kicker: null },
 		score: { home: 0, away: 0 },
 		lastScorer: null,
 		kickOff: 'home'
@@ -239,8 +254,46 @@ function movePlayers(state: PitchState, inputs: PitchInputs): PitchState['player
 	return { home: side('home'), away: side('away') };
 }
 
+const isSame = (a: PlayerRef, b: PlayerRef | undefined): boolean =>
+	a.side === b?.side && a.index === b.index;
+
+/** The goal a side attacks. The home side attacks the far end. */
+const goalOf = (side: Side): GoalMouth => ({
+	x: side === 'home' ? PITCH_LENGTH : 0,
+	centreY: MID_Y,
+	halfWidth: GOAL_WIDTH / 2
+});
+
+/** The ball after the carrier kicks it, or null when they don't. */
+function kickedBall(
+	state: PitchState,
+	players: PitchState['players'],
+	inputs: PitchInputs,
+	random: Random | undefined
+): BallState | null {
+	const { carrier } = state.ball;
+	const input = carrier === null ? undefined : inputs[carrier.side];
+	const kicker = carrier === null ? undefined : players[carrier.side][carrier.index];
+	const action = input?.action ?? 'none';
+	if (carrier === null || input?.player !== carrier.index || kicker === undefined) return null;
+	if (action === 'none') return null;
+	const goal = goalOf(carrier.side);
+	const mates = players[carrier.side].filter((_, i) => i !== carrier.index).map((m) => m.pos);
+	const vel =
+		action === 'pass'
+			? passVelocity(kicker, mates, goal, random)
+			: shotVelocity(kicker, goal, random);
+	return {
+		pos: feetOf(kicker),
+		vel,
+		carrier: null,
+		kicker: { by: carrier, stepsLeft: KICK_COOLDOWN_STEPS }
+	};
+}
+
 /** The player who takes a loose ball. The nearest wins, then the kick-off side, then the lower index. */
 function takerOf(state: PitchState, players: PitchState['players'], ball: Vec): PlayerRef | null {
+	const barred = state.ball.kicker?.by;
 	const order: readonly Side[] = state.kickOff === 'home' ? ['home', 'away'] : ['away', 'home'];
 	const candidates = order.flatMap((side) =>
 		players[side].map((player, index) => ({
@@ -250,21 +303,38 @@ function takerOf(state: PitchState, players: PitchState['players'], ball: Vec): 
 	);
 	const winner = candidates.reduce<(typeof candidates)[number] | null>(
 		(best, one) =>
-			one.distance <= TOUCH_RANGE && (best === null || one.distance < best.distance) ? one : best,
+			one.distance <= TOUCH_RANGE &&
+			!isSame(one.ref, barred) &&
+			(best === null || one.distance < best.distance)
+				? one
+				: best,
 		null
 	);
 	return winner?.ref ?? null;
 }
 
-/** Advances the match by one fixed step and returns the new state. */
-export function step(state: PitchState, inputs: PitchInputs): PitchState {
+/**
+ * Advances the match by one fixed step and returns the new state. The generator
+ * spreads passes and shots, so a replay with the same seed gives the same states.
+ * Without one, kicks go true.
+ */
+export function step(state: PitchState, inputs: PitchInputs, random?: Random): PitchState {
 	const players = movePlayers(state, inputs);
 	const { carrier } = state.ball;
 	const carrying = carrier === null ? undefined : players[carrier.side][carrier.index];
 	if (carrier !== null && carrying !== undefined) {
-		return { ...state, players, ball: { pos: feetOf(carrying), vel: STILL, carrier } };
+		const ball = kickedBall(state, players, inputs, random) ?? {
+			pos: feetOf(carrying),
+			vel: STILL,
+			carrier,
+			kicker: null
+		};
+		return { ...state, players, ball };
 	}
-	const rolled = rollBall(state.ball);
+	const { kicker } = state.ball;
+	const waiting =
+		kicker !== null && kicker.stepsLeft > 1 ? { ...kicker, stepsLeft: kicker.stepsLeft - 1 } : null;
+	const rolled = rollBall({ ...state.ball, kicker: waiting });
 	if (rolled.scorer !== null) {
 		const score = { ...state.score, [rolled.scorer]: state.score[rolled.scorer] + 1 };
 		const afterGoal = { ...state, players, score, lastScorer: rolled.scorer };
@@ -273,5 +343,9 @@ export function step(state: PitchState, inputs: PitchInputs): PitchState {
 	const taker = takerOf(state, players, rolled.ball.pos);
 	const takerState = taker === null ? undefined : players[taker.side][taker.index];
 	if (taker === null || takerState === undefined) return { ...state, players, ball: rolled.ball };
-	return { ...state, players, ball: { pos: feetOf(takerState), vel: STILL, carrier: taker } };
+	return {
+		...state,
+		players,
+		ball: { pos: feetOf(takerState), vel: STILL, carrier: taker, kicker: null }
+	};
 }
