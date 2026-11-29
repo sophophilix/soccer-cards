@@ -60,7 +60,7 @@
       "startYear": 2018
     }
   ],
-  "club": "clubs/a-c-milan",
+  "club": "clubs/a-s-roma-women",
   "clubGoalCount": {
     "retrieveDate": "2026-11-15",
     "sourceUri": "https://www.wikidata.org/w/index.php?title=Q17399538&oldid=2569604176",
@@ -102,5 +102,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T11:42:50Z"
+  "updateTime": "2026-11-29T10:23:03Z"
 }

@@ -2,7 +2,7 @@
   "collections": [
     {
       "collectionId": "clubs",
-      "itemCount": 482,
+      "itemCount": 484,
       "schemaId": "clubs.schema.json",
       "uri": "clubs.json"
     },
@@ -19,7 +19,7 @@
       "uri": "players.json"
     }
   ],
-  "dataVersion": 18,
+  "dataVersion": 19,
   "formulaVersion": 1,
-  "generateTime": "2026-11-28T22:30:15Z"
+  "generateTime": "2026-11-29T10:23:03Z"
 }

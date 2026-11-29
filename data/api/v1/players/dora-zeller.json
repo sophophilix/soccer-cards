@@ -24,7 +24,7 @@
       "startYear": 2014
     }
   ],
-  "club": "clubs/tsg-1899-hoffenheim",
+  "club": "clubs/fc-koln-women",
   "displayName": "Dóra Zeller",
   "name": "players/dora-zeller",
   "nationalTeamCode": "HUN",
@@ -56,5 +56,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T21:28:33Z"
+  "updateTime": "2026-11-29T10:23:03Z"
 }
