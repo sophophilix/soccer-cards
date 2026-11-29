@@ -71,4 +71,5 @@ test('shows a short message and draws nothing without a 2D context', async () =>
 	await expect
 		.element(screen.getByText('This browser cannot show the live match.'))
 		.toBeInTheDocument();
+	await expect.element(screen.getByLabelText(/^Pitch\./)).not.toBeInTheDocument();
 });

@@ -8,7 +8,6 @@
 		pitch: PitchState;
 		names: SurnameBook;
 		controlled: number | null;
-		/** Finds the 2D context. A test passes its own. */
 		contextOf?: (canvas: HTMLCanvasElement) => PitchCanvas | null;
 	}
 
@@ -17,7 +16,7 @@
 
 	let { pitch, names, controlled, contextOf = (c) => c.getContext('2d') }: Props = $props();
 
-	let canvas = $state<HTMLCanvasElement>();
+	let canvas = $state<HTMLCanvasElement | null>(null);
 	let hasContext = $state(true);
 	let resizes = $state(0);
 
@@ -35,7 +34,7 @@
 	}
 
 	$effect(() => {
-		if (canvas === undefined) return;
+		if (canvas === null) return;
 		const watcher = new ResizeObserver(() => (resizes += 1));
 		watcher.observe(canvas);
 		return () => {
@@ -45,7 +44,7 @@
 	// Each run cancels its predecessor's frame, so a late frame draws only the newest state.
 	$effect(() => {
 		const target = canvas;
-		if (target === undefined) return;
+		if (target === null) return;
 		const g = contextOf(target);
 		hasContext = g !== null;
 		if (g === null) return;
@@ -67,9 +66,9 @@
 	});
 </script>
 
-<canvas bind:this={canvas} width="800" height="480" aria-label={LABEL} hidden={!hasContext}
-></canvas>
-{#if !hasContext}
+{#if hasContext}
+	<canvas bind:this={canvas} width="800" height="480" aria-label={LABEL}></canvas>
+{:else}
 	<p class="m-0 font-body text-fg">This browser cannot show the live match.</p>
 {/if}
 
