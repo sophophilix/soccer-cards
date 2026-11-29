@@ -18,7 +18,7 @@ export const TACKLE_COOLDOWN_STEPS = 45;
 export const SAVE_REACH_MIN = 3;
 export const SAVE_REACH_MAX = 9;
 /** The share of its speed a saved ball keeps as it bounces back out. */
-export const SAVE_KEEP = 0.5;
+const SAVE_KEEP = 0.5;
 /** How far in front of its goal line a goalkeeper may go. */
 export const KEEPER_BOX_DEPTH = 10;
 
@@ -42,7 +42,7 @@ export function saveReach(overall: number): number {
 }
 
 /** Whether a tackle wins. Without a generator it wins when it is at least an even chance. */
-export function tackleWins(defence: number, random: Random | undefined): boolean {
+function tackleWins(defence: number, random: Random | undefined): boolean {
 	const chance = tackleChance(defence);
 	return random === undefined ? chance >= 0.5 : random.chance(chance);
 }
