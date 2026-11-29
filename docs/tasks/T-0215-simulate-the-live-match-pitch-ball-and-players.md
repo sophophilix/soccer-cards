@@ -1,6 +1,6 @@
 ---
 id: T-0215
-title: Simulate the live match's pitch, ball and player movement
+title: Simulate the live match's pitch, ball and goals
 component: game
 kind: feature
 agent: web-implementer
@@ -18,8 +18,9 @@ status: ready
 
 ADR 0014 D9 runs the live match as a pure, fixed-step simulation in
 `packages/game`, so a test can replay a match exactly. This first task
-moves the ball and players on a walled pitch and counts goals. Passing,
-shooting, the computer team and the clock come in later tasks.
+moves the ball on a walled pitch, places the players and counts goals.
+Player movement and taking the ball come in T-0224. Passing, shooting, the
+computer team and the clock come in later tasks.
 
 ## Context
 
@@ -37,22 +38,15 @@ shooting, the computer team and the clock come in later tasks.
   and four outfield) and places them for a kick-off.
 - `step(state, inputs)` advances one fixed step (a named constant, such as
   1/60 s) and returns a new state. It never changes its input.
-- An input per side says which player it controls and a move direction. A
-  diagonal move is no faster than a straight one.
-- A player's top speed is a base speed times a factor from 0.9 at
-  `overall` 1 to 1.1 at `overall` 99, in a straight line (D4).
-- A player who touches a loose ball takes it, and the ball stays at their
-  feet while they run.
 - The ball slows by a named friction each step and stops.
 - A ball wholly over the goal line between the posts is a goal for the
   other side. The state records it, and both sides go back to kick-off
   positions with the side that let it in to kick off (D1).
 - The same start and the same inputs give the same states, step by step.
+  The `inputs` argument exists, and T-0224 gives it meaning.
 
 ## Edge cases
 
-- Two players reach a loose ball on the same step: a fixed rule picks one,
-  the same every time.
 - A ball moving fast enough to pass a wall in one step still bounces and
   doesn't pass through it.
 - A side without five players or without a goalkeeper is refused with a
@@ -61,13 +55,14 @@ shooting, the computer team and the clock come in later tasks.
 ## Tests
 
 - unit: `pitch.test.ts`: kick-off places, wall bounce, friction stops the
-  ball, taking a loose ball, a goal resets to kick-off, the diagonal speed,
-  the refused side.
-- property: `pitch.property.test.ts`: for random inputs, the ball and
-  players stay on the pitch, speed never exceeds the top speed, and two
-  runs with the same inputs give equal states.
+  ball, a goal resets to kick-off, a ball past the post is no goal, the
+  refused side.
+- property: `pitch.property.test.ts`: for random starting ball speeds, the
+  ball stays on the pitch, and two runs from the same start give equal
+  states.
 
 ## Out of scope
 
+- Player movement, top speed and taking a loose ball (T-0224).
 - Passing, shooting, tackling, saves, the computer team, the clock, the
   penalty shoot-out, drawing and controls.

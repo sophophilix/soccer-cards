@@ -1,6 +1,6 @@
 <!-- The Connections view: loads the players and their careers, then plays one round. -->
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import {
 		answerConnection,
 		createRandom,
@@ -15,6 +15,9 @@
 	import { loadCardSet, CLUBS_PATH } from '../../../lib/data/load-card-set.ts';
 	import { loadCareer, type Career } from '../../../lib/data/load-career.ts';
 	import { randomSeed } from '../../../lib/packs/pack-session.ts';
+	import { getSoundPlayer } from '../../../lib/sound/player.ts';
+	import SoundToggle from '../../../lib/sound/SoundToggle.svelte';
+	import type { Sound } from '../../../lib/sound/sound.svelte.ts';
 	import { browserStorage, createPlayerStore } from '../../../lib/state/player-store.ts';
 	import { cardPropsOf } from '../../packs/card-props.ts';
 	import ConnectionsBoard from './ConnectionsBoard.svelte';
@@ -42,9 +45,14 @@
 	let result = $state.raw<Result>();
 	let notice = $state('');
 	let heading = $state<HTMLElement>();
+	let sound = $state.raw<Sound>();
+	const isPlaying = $derived(stage.status === 'playing');
 	const store = createPlayerStore(browserStorage);
 
 	onMount(() => {
+		// Made here, in the browser, so prerendering never touches the audio.
+		sound = getSoundPlayer();
+		sound.listen();
 		const loaded = store.load();
 		player = loaded.state;
 		if (loaded.outcome === 'not-saving') notice = CONNECTIONS_SAVE_NOTICES['not-saving'];
@@ -86,6 +94,18 @@
 		stage = { status: 'playing' };
 	}
 
+	// The calm tune plays while a round is on. The switches are not tracked.
+	$effect(() => {
+		if (!isPlaying || sound === undefined) return;
+		const player = sound;
+		untrack(() => {
+			player.startMusic('calm');
+		});
+		return () => {
+			player.stopMusic();
+		};
+	});
+
 	function persist(next: PlayerState): void {
 		player = next;
 		const saved = store.save(next);
@@ -105,7 +125,10 @@
 		if (!answered.ok) return;
 		const { isRight, paid: nextPaid, state } = answered.value;
 		// Only a first answer changes the round, and only a first right answer pays.
-		if (nextPaid !== paid && isRight) rightCount += 1;
+		if (nextPaid !== paid) {
+			if (isRight) rightCount += 1;
+			sound?.play(isRight ? 'right' : 'wrong');
+		}
 		paid = nextPaid;
 		if (state !== player) persist(state);
 		result = {
@@ -171,6 +194,11 @@
 				<span class="chip">Question {index + 1} of {paid.round.questions.length}</span>
 				<span class="chip legend">Right: {rightCount}</span>
 				<a class="btn small" href={resolve('/games')}>Back to games</a>
+				{#if sound !== undefined}
+					<div class="switches">
+						<SoundToggle {sound} />
+					</div>
+				{/if}
 			</div>
 			{#key index}
 				<ConnectionsBoard
@@ -191,3 +219,11 @@
 		{/if}
 	{/if}
 </main>
+
+<style>
+	.switches {
+		margin-inline-start: auto;
+		--switches-start: auto;
+		--switches-end: 0;
+	}
+</style>
