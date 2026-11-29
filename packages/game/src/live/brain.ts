@@ -59,7 +59,6 @@ function unitTowards(from: Vec, to: Vec): Vec {
 
 const wrongWay = (direction: Vec): Vec => ({ x: -direction.y, y: direction.x });
 
-/** The outfield player of a side nearest a point, skipping `except`. The lower index wins a tie. */
 function nearestOutfield(
 	players: readonly PlayerState[],
 	point: Vec,
@@ -91,7 +90,6 @@ function mateInFront(players: readonly PlayerState[], carrier: number, side: Sid
 const isMarked = (opponents: readonly PlayerState[], carrier: Vec): boolean =>
 	opponents.some((opponent) => distance(opponent.pos, carrier) <= MARKED_DISTANCE);
 
-/** What the side's ball carrier does: pass when marked, shoot when near, else run on. */
 function withTheBall(state: PitchState, side: Side, index: number, mistake: boolean): SideInput {
 	const own = state.players[side];
 	const here = own[index]?.pos ?? state.ball.pos;
