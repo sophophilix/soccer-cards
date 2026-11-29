@@ -168,3 +168,7 @@ export {
 	tickMatch
 } from './live/match.ts';
 export type { LiveMatch, LiveMatchPayResult, LiveMatchResult, LiveOutcome } from './live/match.ts';
+export { NO_EVENT_MEMORY, describeStep } from './live/events.ts';
+export type { EventMemory, LiveEvent, StepRecord, SurnameBook } from './live/events.ts';
+export { playStep, startLiveGame } from './live/play.ts';
+export type { ChildInput, LiveGame, LiveGameResult, LiveStep } from './live/play.ts';

@@ -113,7 +113,10 @@ describe('describeStep', () => {
 	it('names a save by the goalkeeper', () => {
 		const before = withBall(aMatch(), { kicker: { by: home1, stepsLeft: 20 }, kickedBy: 'home' });
 		const keeper: PlayerRef = { side: 'away', index: 0 };
-		const after = withBall(next(before), { kicker: { by: keeper, stepsLeft: 30 }, kickedBy: 'away' });
+		const after = withBall(next(before), {
+			kicker: { by: keeper, stepsLeft: 30 },
+			kickedBy: 'away'
+		});
 		expect(record(before, after).events).toEqual([
 			{ kind: 'save', step: 11, side: 'away', by: 'Moss' }
 		]);
@@ -124,12 +127,10 @@ describe('describeStep', () => {
 		const after = next(before, {
 			pitch: { ...before.pitch, score: { home: 1, away: 0 }, lastScorer: 'home' }
 		});
-		expect(record(before, after, IDLE_INPUTS, { lastKick: home1, passFrom: null }).events).toEqual(
-			[
-				{ kind: 'goal', step: 11, side: 'home', scorer: 'Kerr' },
-				{ kind: 'kick-off', step: 11 }
-			]
-		);
+		expect(record(before, after, IDLE_INPUTS, { lastKick: home1, passFrom: null }).events).toEqual([
+			{ kind: 'goal', step: 11, side: 'home', scorer: 'Kerr' },
+			{ kind: 'kick-off', step: 11 }
+		]);
 	});
 
 	it('names an away goal with the computer player who shot', () => {

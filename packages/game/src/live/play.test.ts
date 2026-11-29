@@ -25,12 +25,10 @@ const aGame = (defence = 60): LiveGame => {
 };
 
 const placed = (game: LiveGame, side: Side, spots: readonly (readonly [number, number])[]) =>
-	game.match.pitch.players[side].map(
-		(player, index): PlayerState => ({
-			...player,
-			pos: { x: spots[index]?.[0] ?? 0, y: spots[index]?.[1] ?? 0 }
-		})
-	);
+	game.match.pitch.players[side].map((player, index): PlayerState => ({
+		...player,
+		pos: { x: spots[index]?.[0] ?? 0, y: spots[index]?.[1] ?? 0 }
+	}));
 
 const withPitch = (game: LiveGame, pitch: PitchState, controlled = game.controlled): LiveGame => ({
 	...game,
@@ -58,8 +56,20 @@ describe('playStep', () => {
 		const pitch: PitchState = {
 			...game.match.pitch,
 			players: {
-				home: placed(game, 'home', [[5, 30], [50, 30], [40, 10], [40, 50], [10, 30]]),
-				away: placed(game, 'away', [[95, 30], [52, 30], [90, 5], [90, 55], [95, 5]])
+				home: placed(game, 'home', [
+					[5, 30],
+					[50, 30],
+					[40, 10],
+					[40, 50],
+					[10, 30]
+				]),
+				away: placed(game, 'away', [
+					[95, 30],
+					[52, 30],
+					[90, 5],
+					[90, 55],
+					[95, 5]
+				])
 			},
 			ball: {
 				...game.match.pitch.ball,
@@ -78,8 +88,20 @@ describe('playStep', () => {
 		const pitch: PitchState = {
 			...game.match.pitch,
 			players: {
-				home: placed(game, 'home', [[5, 30], [10, 30], [52, 30], [60, 30], [70, 30]]),
-				away: placed(game, 'away', [[95, 30], [95, 5], [95, 55], [90, 5], [90, 55]])
+				home: placed(game, 'home', [
+					[5, 30],
+					[10, 30],
+					[52, 30],
+					[60, 30],
+					[70, 30]
+				]),
+				away: placed(game, 'away', [
+					[95, 30],
+					[95, 5],
+					[95, 55],
+					[90, 5],
+					[90, 55]
+				])
 			},
 			ball: { ...game.match.pitch.ball, pos: { x: 50, y: 30 }, carrier: null }
 		};
@@ -98,12 +120,28 @@ describe('playStep', () => {
 		const pitch: PitchState = {
 			...game.match.pitch,
 			players: {
-				home: placed(game, 'home', [[5, 30], [10, 30], [52, 30], [60, 30], [70, 30]]),
-				away: placed(game, 'away', [[95, 30], [95, 5], [95, 55], [90, 5], [90, 55]])
+				home: placed(game, 'home', [
+					[5, 30],
+					[10, 30],
+					[52, 30],
+					[60, 30],
+					[70, 30]
+				]),
+				away: placed(game, 'away', [
+					[95, 30],
+					[95, 5],
+					[95, 55],
+					[90, 5],
+					[90, 55]
+				])
 			},
 			ball: { ...game.match.pitch.ball, pos: { x: 50, y: 30 }, carrier: null }
 		};
-		const { game: after } = playStep(withPitch(game, pitch, 1), { ...idle, action: 'switch' }, never);
+		const { game: after } = playStep(
+			withPitch(game, pitch, 1),
+			{ ...idle, action: 'switch' },
+			never
+		);
 		expect(after.controlled).toBe(2);
 	});
 
@@ -124,8 +162,20 @@ describe('playStep', () => {
 		const pitch: PitchState = {
 			...game.match.pitch,
 			players: {
-				home: placed(game, 'home', [[5, 30], [10, 30], [20, 30], [30, 30], [40, 5]]),
-				away: placed(game, 'away', [[95, 30], [90, 5], [90, 55], [80, 5], [80, 55]])
+				home: placed(game, 'home', [
+					[5, 30],
+					[10, 30],
+					[20, 30],
+					[30, 30],
+					[40, 5]
+				]),
+				away: placed(game, 'away', [
+					[95, 30],
+					[90, 5],
+					[90, 55],
+					[80, 5],
+					[80, 55]
+				])
 			},
 			ball: {
 				pos: { x: 99, y: 30 },
