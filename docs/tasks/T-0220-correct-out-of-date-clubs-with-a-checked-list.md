@@ -1,6 +1,6 @@
 ---
 id: T-0220
-title: Correct out-of-date clubs with a checked list
+title: Load a checked list of club corrections
 component: data
 kind: feature
 agent: data-implementer
@@ -8,12 +8,8 @@ paths:
   - data/pipeline/grades/clubs.toml
   - data/pipeline/src/soccer_cards_data/grades.py
   - data/pipeline/src/soccer_cards_data/normalise.py
-  - data/pipeline/src/soccer_cards_data/build.py
   - data/pipeline/tests/test_grades.py
   - data/pipeline/tests/test_normalise.py
-  - data/pipeline/tests/test_build.py
-  - data/pipeline/tests/test_published_api.py
-  - data/api/v1/**
 dependencies:
   - T-0207
 max_changed_lines: 400
@@ -40,8 +36,9 @@ agents and reviewers:
   current women's club on Wikipedia, for example Paris Saint-Germain
   Féminine (`clubs/paris-saint-germain-feminine`).
 
-This task adds a short, checked list of club corrections that the build
-applies, so the published club is right without waiting for Wikidata.
+This task adds a short, checked list of club corrections and applies it
+when a player is normalised. T-0230 wires it into the build and publishes
+the corrected data. The split keeps each change under 400 lines.
 
 ## Context
 
@@ -58,31 +55,27 @@ applies, so the published club is right without waiting for Wikidata.
   it was checked, and a short reason. It starts with the players above,
   each re-checked on Wikipedia before it is added. A player whose move
   can't be confirmed is left out and named in the report.
-- The build publishes the listed club as the player's current club, with
-  its name and slug from Wikidata like any other club, and the correction's
-  page and date as the source.
-- A correction whose player isn't in the set, or whose club Q-id isn't a
-  football club, stops the build with a message naming the line.
-- When Wikidata already shows the listed club as current, the build prints
-  that the correction can be removed, and still builds.
-- The career spells are not rewritten. Only the current club changes.
+- `grades.py` loads the list and refuses a bad Q-id, a source that isn't
+  an English Wikipedia page, a bad date and a missing reason, each with a
+  message naming the line.
+- Normalising a player with a correction makes the listed club the
+  current club. The career spells are not rewritten.
+- A correction to a men's club for a woman, or the reverse, is refused,
+  unless the club's Q-id is the women's side.
 
 ## Edge cases
 
-- A correction to a club with no other player in the set: a new club file.
-- A correction to a men's club for a woman, or the reverse: refused, unless
-  the club's Q-id is the women's side.
 - Two lines for one player: refused.
+- A correction to the club Wikidata already shows: reported as removable.
 
 ## Tests
 
 - unit: `test_grades.py`: loading the list, the refusals.
 - unit: `test_normalise.py`: a correction replaces the current club and
-  leaves the spells alone.
-- unit: `test_build.py`: an unneeded correction is reported.
-- `test_published_api.py`: the corrected players show their new clubs.
+  leaves the spells alone, the men's and women's club refusal.
 
 ## Out of scope
 
+- The build, the published data and `ids.toml` (T-0230).
 - Fixing Wikidata itself, the duplicate Augsburg items, a league filter for
   `scdata check`, and any grade.
