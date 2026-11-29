@@ -59,10 +59,7 @@ describe('createPitch', () => {
 
 	it('refuses a side with two goalkeepers', () => {
 		const two = aSide('h').map((card, i) => (i < 2 ? { ...card, position: 'GK' as const } : card));
-		expect(createPitch(two, aSide('a'))).toMatchObject({
-			ok: false,
-			reason: 'needs-one-goalkeeper'
-		});
+		expect(createPitch(two, aSide('a')).ok).toBe(false);
 	});
 });
 

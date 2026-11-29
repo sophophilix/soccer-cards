@@ -34,7 +34,6 @@ export interface Vec {
 export interface PlayerState {
 	readonly id: CardId;
 	readonly position: Position;
-	readonly overall: number;
 	readonly pos: Vec;
 }
 
@@ -115,7 +114,6 @@ function toPlayers(cards: readonly Card[]): PlayerState[] | PitchRefusal {
 	return [keeper, ...cards.filter((card) => card.position !== 'GK')].map((card) => ({
 		id: card.id,
 		position: card.position,
-		overall: card.overall,
 		pos: STILL
 	}));
 }
