@@ -916,7 +916,7 @@
       "tier": "BASE"
     },
     {
-      "club": "clubs/juventus-fc-women",
+      "club": "clubs/san-diego-wave-fc",
       "displayName": "Barbara Bonansea",
       "name": "players/barbara-bonansea",
       "nationalTeamCode": "ITA",
@@ -1835,7 +1835,7 @@
       "tier": "RARE"
     },
     {
-      "club": "clubs/acf-fiorentina-femminile",
+      "club": "clubs/a-s-d-sassuolo-calcio-femminile",
       "displayName": "Davina Philtjens",
       "name": "players/davina-philtjens",
       "nationalTeamCode": "BEL",
@@ -2107,7 +2107,7 @@
       "tier": "BASE"
     },
     {
-      "club": "clubs/tsg-1899-hoffenheim",
+      "club": "clubs/fc-koln-women",
       "displayName": "Dóra Zeller",
       "name": "players/dora-zeller",
       "nationalTeamCode": "HUN",
@@ -4007,7 +4007,7 @@
       "tier": "BASE"
     },
     {
-      "club": "clubs/paris-saint-germain-fc",
+      "club": "clubs/paris-saint-germain-feminine",
       "displayName": "Katarzyna Kiedrzynek",
       "goalkeeperRatings": {
         "diving": 75,
@@ -4234,7 +4234,7 @@
       "tier": "RARE"
     },
     {
-      "club": "clubs/sc-freiburg-women",
+      "club": "clubs/fc-bayern-munich-women",
       "displayName": "Klara Bühl",
       "name": "players/klara-buhl",
       "nationalTeamCode": "GER",
@@ -4472,7 +4472,7 @@
       "tier": "BASE"
     },
     {
-      "club": "clubs/sgs-essen",
+      "club": "clubs/fc-bayern-munich-women",
       "displayName": "Lena Oberdorf",
       "name": "players/lena-oberdorf",
       "nationalTeamCode": "GER",
@@ -5140,7 +5140,7 @@
       "tier": "BASE"
     },
     {
-      "club": "clubs/parma-calcio-1913-women",
+      "club": "clubs/napoli-women",
       "displayName": "Marija Banušić",
       "name": "players/marija-banusic",
       "nationalTeamCode": "SWE",
@@ -5343,7 +5343,7 @@
       "tier": "BASE"
     },
     {
-      "club": "clubs/tsg-1899-hoffenheim-women",
+      "club": "clubs/vfl-wolfsburg",
       "displayName": "Martina Tufeković",
       "goalkeeperRatings": {
         "diving": 75,
@@ -7826,7 +7826,7 @@
       "tier": "BASE"
     },
     {
-      "club": "clubs/a-c-milan",
+      "club": "clubs/a-s-roma-women",
       "displayName": "Valentina Bergamaschi",
       "name": "players/valentina-bergamaschi",
       "nationalTeamCode": "ITA",
