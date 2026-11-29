@@ -80,7 +80,17 @@ describe('a pass', () => {
 
 describe('a shot', () => {
 	it('heads for the goal and scores', () => {
-		expect(play(aCarry({ x: 1, y: 0 }), doing('shoot'), 200).score).toEqual({ home: 1, away: 0 });
+		// The shot is taken at once, then the away keeper is held in its box, out of reach.
+		const shot = step(aCarry({ x: 1, y: 0 }), doing('shoot'), createRandom(1));
+		const heldKeeper: PitchInputs = {
+			...IDLE_INPUTS,
+			away: { player: 0, direction: { x: 0, y: 0 } }
+		};
+		const after = Array.from({ length: 200 }).reduce<PitchState>(
+			(state) => step(state, heldKeeper),
+			shot
+		);
+		expect(after.score).toEqual({ home: 1, away: 0 });
 	});
 
 	it('is faster than a pass and inside the shot bounds', () => {
