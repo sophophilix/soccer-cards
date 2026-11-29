@@ -1,0 +1,24 @@
+{
+	"sounds": [
+		{
+			"role": "crowd",
+			"uri": "sounds/crowd.mp3",
+			"bytes": 184320,
+			"attribution": {
+				"author": "Ina Vented",
+				"licenseCode": "CC-BY-4.0",
+				"sourceUri": "https://commons.wikimedia.org/wiki/File:Crowd_Cheering_2026.ogg"
+			}
+		},
+		{
+			"role": "line-goal",
+			"uri": "sounds/line-goal.mp3",
+			"bytes": 41200,
+			"attribution": {
+				"author": "Ina Vented",
+				"licenseCode": "CC0-1.0",
+				"sourceUri": "https://commons.wikimedia.org/wiki/File:Goal_Line_2026.ogg"
+			}
+		}
+	]
+}

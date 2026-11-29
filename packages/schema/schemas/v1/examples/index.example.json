@@ -8,6 +8,12 @@
 			"uri": "players.json",
 			"schemaId": "players.schema.json",
 			"itemCount": 2
+		},
+		{
+			"collectionId": "sounds",
+			"uri": "sounds.json",
+			"schemaId": "sounds.schema.json",
+			"itemCount": 2
 		}
 	]
 }
