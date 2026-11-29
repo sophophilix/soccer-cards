@@ -14,7 +14,7 @@
       "startYear": 2018
     }
   ],
-  "club": "clubs/a-s-d-sassuolo-calcio-femminile",
+  "club": "clubs/acf-fiorentina-femminile",
   "displayName": "Davina Philtjens",
   "name": "players/davina-philtjens",
   "nationalTeamCode": "BEL",
@@ -46,5 +46,5 @@
   "position": "DEFENDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-29T10:23:03Z"
+  "updateTime": "2026-11-28T11:42:50Z"
 }

@@ -5,7 +5,7 @@
       "startYear": 2010
     }
   ],
-  "club": "clubs/vfl-wolfsburg",
+  "club": "clubs/tsg-1899-hoffenheim-women",
   "displayName": "Martina Tufeković",
   "goalkeeperRatings": {
     "diving": 75,
@@ -37,5 +37,5 @@
   "position": "GOALKEEPER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-29T10:23:03Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

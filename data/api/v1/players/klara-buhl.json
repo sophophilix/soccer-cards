@@ -1,5 +1,5 @@
 {
-  "club": "clubs/fc-bayern-munich-women",
+  "club": "clubs/sc-freiburg-women",
   "displayName": "Klara Bühl",
   "name": "players/klara-buhl",
   "nationalTeamCode": "GER",
@@ -31,5 +31,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-29T10:23:03Z"
+  "updateTime": "2026-11-28T21:28:33Z"
 }

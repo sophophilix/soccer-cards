@@ -115,7 +115,7 @@
       "startYear": 2022
     }
   ],
-  "club": "clubs/napoli-women",
+  "club": "clubs/parma-calcio-1913-women",
   "displayName": "Marija Banušić",
   "name": "players/marija-banusic",
   "nationalTeamCode": "SWE",
@@ -152,5 +152,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-29T10:23:03Z"
+  "updateTime": "2026-11-28T11:42:50Z"
 }

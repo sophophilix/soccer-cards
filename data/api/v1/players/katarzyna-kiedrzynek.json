@@ -29,7 +29,7 @@
       "startYear": 2013
     }
   ],
-  "club": "clubs/paris-saint-germain-feminine",
+  "club": "clubs/paris-saint-germain-fc",
   "displayName": "Katarzyna Kiedrzynek",
   "goalkeeperRatings": {
     "diving": 75,
@@ -61,5 +61,5 @@
   "position": "GOALKEEPER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-29T10:23:03Z"
+  "updateTime": "2026-11-28T22:30:15Z"
 }
