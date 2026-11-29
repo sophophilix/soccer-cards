@@ -14,6 +14,7 @@ import {
 	topSpeed
 } from './pitch.ts';
 import type { PitchInputs, PitchState } from './pitch.ts';
+import { teammateMoves } from './brain.ts';
 
 const aSide = (prefix: string, overall = 65): Card[] => [
 	aCard({ id: toCardId(`${prefix}-gk`), position: 'GK', overall }),
@@ -90,11 +91,37 @@ describe('step', () => {
 		expect(state).toEqual(copy);
 	});
 
-	it('moves the controlled player and no other', () => {
-		const state = aPitch();
+	it('moves the controlled player by the input only', () => {
+		const state = withBall(aPitch(), { pos: FAR_FROM_PLAYERS });
 		const next = step(state, moving(1, 0, 2));
-		expect(next.players.home[2]?.pos.x).toBeGreaterThan(state.players.home[2]?.pos.x ?? 0);
-		expect(next.players.home[3]?.pos).toEqual(state.players.home[3]?.pos);
+		const before = state.players.home[2]?.pos ?? NOWHERE;
+		const after = next.players.home[2]?.pos ?? NOWHERE;
+		expect(after.y).toBeCloseTo(before.y, 9);
+		expect(after.x - before.x).toBeCloseTo(topSpeed(65) * STEP_SECONDS, 9);
+	});
+
+	it('moves an uncontrolled outfield player by its teammate direction at top speed', () => {
+		const state = withBall(aPitch(), { pos: FAR_FROM_PLAYERS });
+		const direction = teammateMoves(state, 'home', 2)[3] ?? NOWHERE;
+		const before = state.players.home[3]?.pos ?? NOWHERE;
+		const after = step(state, moving(0, 0, 2)).players.home[3]?.pos ?? NOWHERE;
+		expect(Math.hypot(direction.x, direction.y)).toBeGreaterThan(0);
+		expect(after.x - before.x).toBeCloseTo(direction.x * topSpeed(65) * STEP_SECONDS, 9);
+		expect(after.y - before.y).toBeCloseTo(direction.y * topSpeed(65) * STEP_SECONDS, 9);
+	});
+
+	it('moves the player the child just left by teammate directions', () => {
+		const state = withBall(aPitch(), { pos: FAR_FROM_PLAYERS });
+		const before = state.players.home[2]?.pos ?? NOWHERE;
+		const after = step(state, moving(0, 0, 3)).players.home[2]?.pos ?? NOWHERE;
+		expect(after).not.toEqual(before);
+	});
+
+	it('moves the other side by its own teammate directions too', () => {
+		const state = withBall(aPitch(), { pos: FAR_FROM_PLAYERS });
+		const before = state.players.away[3]?.pos ?? NOWHERE;
+		const after = step(state, moving(0, 0)).players.away[3]?.pos ?? NOWHERE;
+		expect(after).not.toEqual(before);
 	});
 
 	it('moves a diagonal no faster than a straight line', () => {
@@ -201,7 +228,7 @@ describe('step', () => {
 	it('ignores an input for a player the side does not have', () => {
 		const state = aPitch();
 		const next = step(state, moving(1, 0, 9));
-		expect(next.players).toEqual(state.players);
+		expect(next.players).toEqual(step(state, moving(0, 0, 9)).players);
 	});
 
 	it('keeps a ball stopped part-way over the goal line in play and lets a player take it', () => {

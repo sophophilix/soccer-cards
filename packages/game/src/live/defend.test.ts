@@ -92,7 +92,12 @@ describe('tackles', () => {
 	});
 
 	it('lets the nearer tackler try, and the lower index when they are level', () => {
-		const after = step(underTackle(50, true), IDLE_INPUTS, stubRandom(false).random);
+		// The second rival chases the ball by itself, so the first runs the other way in to stay level.
+		const level: PitchInputs = {
+			...IDLE_INPUTS,
+			away: { player: 1, direction: { x: -1, y: 0 } }
+		};
+		const after = step(underTackle(50, true), level, stubRandom(false).random);
 		expect(after.players.away.map((p) => p.tackleWait)).toEqual([
 			0,
 			TACKLE_COOLDOWN_STEPS,
