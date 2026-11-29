@@ -4,6 +4,7 @@ import pytest
 
 from soccer_cards_data.grades import (
     GradeFileError,
+    load_club_corrections,
     load_grades,
     load_overrides,
     load_photo_choices,
@@ -124,3 +125,57 @@ def test_a_bad_photo_entry_is_refused(tmp_path: Path, text: str, error: str) -> 
 def test_the_real_photo_file_removes_schmeichels_photo() -> None:
     choices = load_photo_choices(load_grades())
     assert choices["Q182314"].file is None
+
+
+WIKI = "https://en.wikipedia.org/wiki/Invented_Player"
+
+
+def _line(qid: str = "Q1", **fields: str) -> str:
+    body = {
+        "club": "Q9",
+        "source": WIKI,
+        "checked": "2026-11-29",
+        "reason": "Moved in the summer",
+    } | fields
+    shown = ", ".join(f'{k} = "{v}"' for k, v in body.items())
+    return f"{qid} = {{ {shown} }}\n"
+
+
+def test_a_club_correction_holds_the_club_the_page_and_the_day(tmp_path: Path) -> None:
+    players = load_grades(write(tmp_path, "p.toml", player()))
+
+    found = load_club_corrections(players, write(tmp_path, "c.toml", _line()))
+
+    line = found["Q1"]
+    assert (line.club, line.source, line.checked) == ("Q9", WIKI, "2026-11-29")
+    assert line.reason == "Moved in the summer"
+
+
+def test_the_real_club_file_loads_and_corrects_kiedrzynek() -> None:
+    found = load_club_corrections(load_grades())
+
+    assert len(found) >= 8
+    assert found["Q16648117"].club == "Q3365295"  # Paris Saint-Germain Feminine.
+
+
+@pytest.mark.parametrize(
+    ("text", "error"),
+    [
+        (_line("Q2"), "Q2: is not in the grade file"),
+        (_line(club="Paris"), "Paris: must be a Wikidata Q-id"),
+        (_line(source="https://example.com/x"), "Q1: source must be an English"),
+        (_line(source="https://sofifa.com/player/1"), "Q1: source must be an English"),
+        (_line(checked="29 Nov"), "Q1: checked must be a date"),
+        (_line(checked="2026-13-01"), "Q1: checked must be a date"),
+        (_line(reason=" "), "Q1: needs a reason"),
+        (_line(reason="Moved <b>"), "Q1: must be plain text"),
+        ('Q1 = { club = "Q9" }\n', "Q1: must be { club = ..., source = ..."),
+        (_line() + _line(club="Q8"), "c.toml: is not valid TOML"),
+    ],
+)
+def test_a_bad_club_correction_is_refused(
+    tmp_path: Path, text: str, error: str
+) -> None:
+    players = load_grades(write(tmp_path, "p.toml", player()))
+    with pytest.raises(GradeFileError, match=error):
+        load_club_corrections(players, write(tmp_path, "c.toml", text))

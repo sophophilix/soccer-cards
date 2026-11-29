@@ -1,0 +1,10 @@
+# Club corrections (T-0220): player Q-id, the club's Q-id, the Wikipedia page that shows the move, the day it was read and a reason. Remove a line when the build says Wikidata has caught up.
+Q27077870 = { club = "Q540384", source = "https://en.wikipedia.org/wiki/Klara_B%C3%BChl", checked = "2026-11-29", reason = "Joined Bayern Munich women from Freiburg in 2020" } # Klara Buhl
+Q56928666 = { club = "Q540384", source = "https://en.wikipedia.org/wiki/Lena_Oberdorf", checked = "2026-11-29", reason = "Joined Bayern Munich women from Wolfsburg in 2024" } # Lena Oberdorf
+Q1467012 = { club = "Q162289", source = "https://en.wikipedia.org/wiki/D%C3%B3ra_Zeller", checked = "2026-11-29", reason = "Plays for FC Koln women since 2023, signed from Hacken" } # Dora Zeller
+Q16739250 = { club = "Q285131", source = "https://en.wikipedia.org/wiki/Martina_Tufekovic", checked = "2026-11-29", reason = "Moved from Hoffenheim to Wolfsburg women in 2025" } # Martina Tufekovic
+Q3019149 = { club = "Q28670545", source = "https://en.wikipedia.org/wiki/Davina_Philtjens", checked = "2026-11-29", reason = "Plays for Sassuolo women since 2020, signed from Fiorentina" } # Davina Philtjens
+Q18581042 = { club = "Q4400851", source = "https://en.wikipedia.org/wiki/Marija_Banu%C5%A1i%C4%87", checked = "2026-11-29", reason = "Signed for Napoli women from Parma in 2023" } # Marija Banusic
+Q17399538 = { club = "Q56084793", source = "https://en.wikipedia.org/wiki/Valentina_Bergamaschi", checked = "2026-11-29", reason = "Moved from Juventus to Roma women in 2025" } # Valentina Bergamaschi
+Q3634595 = { club = "Q107324446", source = "https://en.wikipedia.org/wiki/Barbara_Bonansea", checked = "2026-11-29", reason = "On loan from Juventus at San Diego Wave until June 2027" } # Barbara Bonansea
+Q16648117 = { club = "Q3365295", source = "https://en.wikipedia.org/wiki/Katarzyna_Kiedrzynek", checked = "2026-11-29", reason = "Rejoined Paris Saint-Germain women in 2023; the men's club was listed" } # Katarzyna Kiedrzynek
