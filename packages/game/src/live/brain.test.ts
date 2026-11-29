@@ -20,7 +20,6 @@ const MID = PITCH_WIDTH / 2;
 const never: Random = { nextInt: (min) => min, sample: (items) => [...items], chance: () => false };
 const always: Random = { ...never, chance: () => true };
 const p = (x: number, y = MID): Vec => ({ x, y });
-/** Where a side's players stand when a test doesn't care: far behind the ball. */
 const BACK = [p(1), p(5, 10), p(5, 20), p(5, 40), p(5, 50)];
 
 const aSide = (prefix: string): Card[] => [

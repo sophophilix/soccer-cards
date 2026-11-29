@@ -79,7 +79,6 @@ export function switchPlayer(state: PitchState, side: Side): number {
 	return nearestOutfield(state.players[side], state.ball.pos, null) ?? 1;
 }
 
-/** The nearest outfield teammate ahead of the carrier, as a point to pass to. */
 function mateInFront(players: readonly PlayerState[], carrier: number, side: Side): Vec | null {
 	const from = players[carrier]?.pos ?? STILL;
 	return players.reduce<Vec | null>((best, mate, index) => {
