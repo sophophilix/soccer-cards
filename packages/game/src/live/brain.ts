@@ -1,6 +1,6 @@
 import type { Division } from '../divisions.ts';
 import type { Random } from '../random.ts';
-import { GOAL_WIDTH, PITCH_LENGTH, PITCH_WIDTH } from './pitch.ts';
+import { PITCH_LENGTH, PITCH_WIDTH } from './pitch.ts';
 import type { PitchState, PlayerState, Side, SideInput, Vec } from './pitch.ts';
 
 type DivisionId = Division['id'];
@@ -26,17 +26,14 @@ export const MISTAKE_CHANCE_BY_DIVISION: Readonly<Record<DivisionId, number>> = 
 	'champions-league': 0.03
 };
 
-/** A teammate must be this much nearer the goal than the carrier to count as in front. */
 const FORWARD_GAIN = 1;
-/** A player this close to a spot is there, and stands. */
 const ARRIVED_DISTANCE = 1;
-/** Players keep this far from every wall when they keep shape. */
 const SHAPE_MARGIN = 3;
-/** How far a spot follows the ball along the pitch, from 0 (not at all) to 1 (fully). */
+// A teammate is in front when this much nearer the goal. A player this close to a spot
+// stands. Players in shape keep this far from a wall, and a spot follows the ball by
+// this share of the way.
 const SHAPE_BALL_PULL = 0.4;
-/** Points closer than this are the same point, which keeps a unit vector exact. */
 const MIN_DISTANCE = 1e-6;
-const MID_Y = PITCH_WIDTH / 2;
 const STILL: Vec = { x: 0, y: 0 };
 // Where each outfield player keeps shape, as shares of the length and width from the
 // side's own goal. Index 0 is the goalkeeper, who has no spot.
@@ -49,7 +46,10 @@ const SHAPE = [
 ] as const;
 
 const attackDirection = (side: Side): 1 | -1 => (side === 'home' ? 1 : -1);
-const goalCentre = (side: Side): Vec => ({ x: side === 'home' ? PITCH_LENGTH : 0, y: MID_Y });
+const goalCentre = (side: Side): Vec => ({
+	x: side === 'home' ? PITCH_LENGTH : 0,
+	y: PITCH_WIDTH / 2
+});
 const distance = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 
 /** The unit vector from one point to another, or zero when they are the same point. */
@@ -60,7 +60,6 @@ function unitTowards(from: Vec, to: Vec): Vec {
 		: { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
 }
 
-/** A quarter turn, which sends a player the wrong way. */
 const wrongWay = (direction: Vec): Vec => ({ x: -direction.y, y: direction.x });
 
 /** The outfield player of a side nearest a point, skipping `except`. The lower index wins a tie. */
@@ -85,17 +84,12 @@ export function switchPlayer(state: PitchState, side: Side): number {
 
 /** The nearest outfield teammate ahead of the carrier, as a point to pass to. */
 function mateInFront(players: readonly PlayerState[], carrier: number, side: Side): Vec | null {
-	const from = players[carrier]?.pos;
-	if (from === undefined) return null;
-	const ahead = players
-		.filter((_, index) => index !== 0 && index !== carrier)
-		.filter((mate) => (mate.pos.x - from.x) * attackDirection(side) >= FORWARD_GAIN);
-	const nearest = ahead.reduce<PlayerState | null>(
-		(best, mate) =>
-			best === null || distance(mate.pos, from) < distance(best.pos, from) ? mate : best,
-		null
-	);
-	return nearest?.pos ?? null;
+	const from = players[carrier]?.pos ?? STILL;
+	return players.reduce<Vec | null>((best, mate, index) => {
+		const ahead = (mate.pos.x - from.x) * attackDirection(side) >= FORWARD_GAIN;
+		if (index === 0 || index === carrier || !ahead) return best;
+		return best === null || distance(mate.pos, from) < distance(best, from) ? mate.pos : best;
+	}, null);
 }
 
 const isMarked = (opponents: readonly PlayerState[], carrier: Vec): boolean =>
@@ -132,7 +126,7 @@ export function chooseInput(
 	const mistake = random.chance(MISTAKE_CHANCE_BY_DIVISION[division]);
 	const { carrier } = state.ball;
 	if (carrier?.side === side) return withTheBall(state, side, carrier.index, mistake);
-	const player = nearestOutfield(state.players[side], state.ball.pos, null) ?? 1;
+	const player = switchPlayer(state, side);
 	const from = state.players[side][player]?.pos ?? state.ball.pos;
 	const direction = unitTowards(from, state.ball.pos);
 	return { player, direction: mistake ? wrongWay(direction) : direction };
@@ -162,11 +156,12 @@ const moveTo = (from: Vec, to: Vec): Vec =>
  * ball, the nearest other outfield player chases it and the rest keep shape.
  */
 export function teammateMoves(state: PitchState, side: Side, controlled: number): readonly Vec[] {
-	const own = state.players[side];
 	const target = state.ball.pos;
 	const chaser =
-		state.ball.carrier?.side === side ? null : nearestOutfield(own, target, controlled);
-	return own.map((player, index) => {
+		state.ball.carrier?.side === side
+			? null
+			: nearestOutfield(state.players[side], target, controlled);
+	return state.players[side].map((player, index) => {
 		if (index === 0 || index === controlled) return STILL;
 		return index === chaser
 			? unitTowards(player.pos, target)
