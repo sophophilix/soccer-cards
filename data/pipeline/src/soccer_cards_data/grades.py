@@ -4,6 +4,7 @@ import re
 import tomllib
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,7 @@ GRADES_DIR = Path(__file__).resolve().parents[2] / "grades"
 PLAYERS_FILE = GRADES_DIR / "players.toml"
 OVERRIDES_FILE = GRADES_DIR / "overrides.toml"
 PHOTOS_FILE = GRADES_DIR / "photos.toml"
+CLUBS_FILE = GRADES_DIR / "clubs.toml"
 AVATAR = "avatar"
 
 GROUPS = {
@@ -24,6 +26,8 @@ GRADE_RANGE = range(ratings.MIN_GRADE, ratings.MAX_GRADE + 1)
 MAX_REASON_LENGTH = 160
 
 _QID = re.compile(r"Q[1-9][0-9]*")
+# The page that shows a move: an English Wikipedia article, as a plain address.
+_WIKIPEDIA = re.compile(r"https://en\.wikipedia\.org/wiki/[A-Za-z0-9_%().,'-]+")
 # Letters, digits, spaces and plain punctuation: no markup, links or new lines.
 _PLAIN = re.compile(r"[\w ,.;:'()&/-]+")
 # A number of one or two digits could be read as a rating on the 1 to 99 scale.
@@ -67,6 +71,21 @@ class PhotoChoice:
 
     qid: str
     file: str | None
+    reason: str
+
+
+@dataclass(frozen=True)
+class ClubCorrection:
+    """The club a player has now, where Wikidata is behind (T-0220).
+
+    `source` is the Wikipedia page that shows the move and `checked` the day
+    a person read it.
+    """
+
+    qid: str
+    club: str
+    source: str
+    checked: str
     reason: str
 
 
@@ -124,6 +143,50 @@ def load_photo_choices(
         else:
             raise GradeFileError(f"{qid}: must be avatar or a Commons file name")
     return choices
+
+
+def load_club_corrections(
+    players: Mapping[str, GradeEntry], path: Path = CLUBS_FILE
+) -> dict[str, ClubCorrection]:
+    """Return each club correction by player Q-id. Any broken rule raises.
+
+    A second line for one player is a repeated TOML key, which TOML refuses.
+
+    Raises:
+        GradeFileError: A line is malformed or names a player not in the set.
+    """
+    found: dict[str, ClubCorrection] = {}
+    for qid, line in _read(path).items():
+        if _check_qid(qid) not in players:
+            raise GradeFileError(f"{qid}: is not in the grade file")
+        match line:
+            case {
+                "club": str() as club,
+                "source": str() as source,
+                "checked": str() as checked,
+                "reason": str() as reason,
+            } if len(line) == 4:
+                pass
+            case _:
+                raise GradeFileError(
+                    f"{qid}: must be {{ club = ..., source = ..., "
+                    "checked = ..., reason = ... }"
+                )
+        _check_qid(club)
+        if not _WIKIPEDIA.fullmatch(source):
+            raise GradeFileError(f"{qid}: source must be an English Wikipedia page")
+        if not _is_day(checked):
+            raise GradeFileError(f"{qid}: checked must be a date such as 2026-11-29")
+        reason = _check_reason(qid, reason)
+        found[qid] = ClubCorrection(qid, club, source, checked, reason)
+    return found
+
+
+def _is_day(text: str) -> bool:
+    try:
+        return date.fromisoformat(text).isoformat() == text
+    except ValueError:
+        return False
 
 
 def _file_name(name: str) -> bool:
