@@ -255,7 +255,7 @@ function movePlayers(state: PitchState, inputs: PitchInputs): PitchState['player
 }
 
 const isSame = (a: PlayerRef, b: PlayerRef | undefined): boolean =>
-	b !== undefined && a.side === b.side && a.index === b.index;
+	a.side === b?.side && a.index === b.index;
 
 /** The goal a side attacks. The home side attacks the far end. */
 const goalOf = (side: Side): GoalMouth => ({

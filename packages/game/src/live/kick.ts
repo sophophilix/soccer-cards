@@ -36,7 +36,7 @@ export const PASS_SPREAD_AT_MAX = 0.03;
 /** The widest a shot strays from its line, in radians, at an `attack` of 1. */
 export const SHOT_SPREAD_AT_MIN = 0.3;
 /** The widest a shot strays from its line, in radians, at an `attack` of 99. */
-export const SHOT_SPREAD_AT_MAX = 0.04;
+const SHOT_SPREAD_AT_MAX = 0.04;
 /** Steps after a kick in which the kicker can't take the ball back. */
 export const KICK_COOLDOWN_STEPS = 30;
 
@@ -56,7 +56,7 @@ export function spreadFor(rating: number, atMin: number, atMax: number): number 
 }
 
 /** The speed of a shot for an `attack` rating. */
-export function shotSpeed(attack: number): number {
+function shotSpeed(attack: number): number {
 	return SHOT_SPEED_MIN + (SHOT_SPEED_MAX - SHOT_SPEED_MIN) * shareOf(attack);
 }
 
