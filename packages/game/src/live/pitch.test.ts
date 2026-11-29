@@ -50,6 +50,12 @@ describe('createPitch', () => {
 		expect(state.players.away.every((p) => p.pos.x > PITCH_LENGTH / 2)).toBe(true);
 	});
 
+	it('keeps each card defence on its player', () => {
+		const keeper = aCard({ id: toCardId('d-gk'), position: 'GK', defence: 77 });
+		const result = createPitch([keeper, ...aSide('h').slice(1)], aSide('a'));
+		expect(result.ok && result.value.players.home[0]?.defence).toBe(77);
+	});
+
 	it('puts the goalkeeper first whatever order the cards come in', () => {
 		const cards = aSide('h');
 		const result = createPitch([...cards.slice(1), ...cards.slice(0, 1)], aSide('a'));
