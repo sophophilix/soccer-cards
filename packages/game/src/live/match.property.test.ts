@@ -37,7 +37,11 @@ const command: fc.Arbitrary<Command> = fc.oneof(
 );
 const commands = fc.array(command, { maxLength: 300 });
 
-const apply = (match: LiveMatch, one: Command, random: ReturnType<typeof createRandom>): LiveMatch => {
+const apply = (
+	match: LiveMatch,
+	one: Command,
+	random: ReturnType<typeof createRandom>
+): LiveMatch => {
 	if (one.kind === 'tick') return tickMatch(match, one.inputs, random);
 	return one.kind === 'pause' ? pause(match) : resume(match);
 };

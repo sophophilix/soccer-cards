@@ -156,9 +156,4 @@ export {
 	resume,
 	tickMatch
 } from './live/match.ts';
-export type {
-	LiveMatch,
-	LiveMatchPayResult,
-	LiveMatchResult,
-	LiveOutcome
-} from './live/match.ts';
+export type { LiveMatch, LiveMatchPayResult, LiveMatchResult, LiveOutcome } from './live/match.ts';
