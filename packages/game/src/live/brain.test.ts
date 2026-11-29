@@ -39,6 +39,19 @@ const at = (state: PitchState, side: Side, index: number, pos: Vec): PitchState 
 	}
 });
 
+/** A loose ball at `ball`, with home players 1 to 4 placed at `spots`. */
+const looseWith = (ball: Vec, spots: readonly Vec[]): PitchState => {
+	const base = aPitch();
+	return {
+		...base,
+		players: {
+			...base.players,
+			home: base.players.home.map((p, i) => ({ ...p, pos: spots[i - 1] ?? p.pos }))
+		},
+		ball: { ...base.ball, pos: ball, carrier: null }
+	};
+};
+
 /** Home player 1 carries the ball at `pos`, every other outfield player far away. */
 const carrying = (pos: Vec): PitchState => {
 	const base = aPitch();
@@ -54,8 +67,12 @@ const carrying = (pos: Vec): PitchState => {
 
 describe('chooseInput', () => {
 	it('chases a loose ball with the nearest outfield player', () => {
-		const base = at(aPitch(), 'home', 3, { x: 40, y: 30 });
-		const state = { ...base, ball: { ...base.ball, pos: { x: 45, y: 30 }, carrier: null } };
+		const state = looseWith({ x: 45, y: 30 }, [
+			{ x: 5, y: 5 },
+			{ x: 5, y: 55 },
+			{ x: 40, y: 30 },
+			{ x: 5, y: 30 }
+		]);
 		const input = chooseInput(state, 'home', 'division-4', never);
 		expect(input.player).toBe(3);
 		expect(input.direction.x).toBeGreaterThan(0);
@@ -73,7 +90,7 @@ describe('chooseInput', () => {
 	});
 
 	it('does not pass when a marker is close but no teammate is ahead', () => {
-		const marked = at(carrying({ x: 40, y: MID }), 'away', 1, { x: 41, y: MID });
+		const marked = at(carrying({ x: 60, y: MID }), 'away', 1, { x: 61, y: MID });
 		const input = chooseInput(marked, 'home', 'division-4', never);
 		expect(input.action).not.toBe('pass');
 		expect(input.direction.x).toBeGreaterThan(0);
@@ -96,7 +113,9 @@ describe('chooseInput', () => {
 			...base,
 			ball: { ...base.ball, carrier: { side: 'away', index: 1 } }
 		};
-		expect(chooseInput(at(away, 'away', 1, { x: 60, y: MID }), 'away', 'division-4', never).direction.x).toBeLessThan(0);
+		expect(
+			chooseInput(at(away, 'away', 1, { x: 60, y: MID }), 'away', 'division-4', never).direction.x
+		).toBeLessThan(0);
 	});
 
 	it('presses the carrier with the nearest player when the other side has the ball', () => {
@@ -107,7 +126,12 @@ describe('chooseInput', () => {
 	});
 
 	it('drops the kick but keeps running on a mistake', () => {
-		const input = chooseInput(carrying({ x: PITCH_LENGTH - 5, y: MID }), 'home', 'division-4', always);
+		const input = chooseInput(
+			carrying({ x: PITCH_LENGTH - 5, y: MID }),
+			'home',
+			'division-4',
+			always
+		);
 		expect(input.action ?? 'none').toBe('none');
 		expect(Math.hypot(input.direction.x, input.direction.y)).toBeGreaterThan(0);
 	});
@@ -133,7 +157,13 @@ describe('chooseInput', () => {
 
 describe('division table', () => {
 	it('reacts sooner and errs less in each higher division', () => {
-		const ids = ['division-4', 'division-3', 'division-2', 'division-1', 'champions-league'] as const;
+		const ids = [
+			'division-4',
+			'division-3',
+			'division-2',
+			'division-1',
+			'champions-league'
+		] as const;
 		const reaction = ids.map((id) => REACTION_STEPS_BY_DIVISION[id]);
 		const mistakes = ids.map((id) => MISTAKE_CHANCE_BY_DIVISION[id]);
 		expect(reaction).toEqual([...reaction].sort((a, b) => b - a));
@@ -180,8 +210,12 @@ describe('teammateMoves', () => {
 	});
 
 	it('sends the nearest other outfield player after a loose ball', () => {
-		const base = at(at(aPitch(), 'home', 2, { x: 40, y: 10 }), 'home', 3, { x: 40, y: 30 });
-		const state = { ...base, ball: { ...base.ball, pos: { x: 45, y: 30 }, carrier: null } };
+		const state = looseWith({ x: 45, y: 30 }, [
+			{ x: 5, y: 5 },
+			{ x: 40, y: 10 },
+			{ x: 40, y: 30 },
+			{ x: 5, y: 30 }
+		]);
 		const moves = teammateMoves(state, 'home', 1);
 		expect(moves[3]?.x).toBeGreaterThan(0);
 		expect(moves[3]?.y).toBeCloseTo(0);
@@ -196,7 +230,10 @@ describe('teammateMoves', () => {
 
 	it('presses the carrier with the nearest teammate when the other side has the ball', () => {
 		const base = carrying({ x: 60, y: MID });
-		const away: PitchState = { ...base, ball: { ...base.ball, carrier: { side: 'away', index: 1 } } };
+		const away: PitchState = {
+			...base,
+			ball: { ...base.ball, carrier: { side: 'away', index: 1 } }
+		};
 		const state = at(at(away, 'away', 1, { x: 60, y: MID }), 'home', 3, { x: 50, y: MID });
 		const moves = teammateMoves(state, 'home', 1);
 		expect(moves[3]?.x).toBeGreaterThan(0);
