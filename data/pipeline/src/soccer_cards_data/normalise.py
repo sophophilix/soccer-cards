@@ -257,6 +257,7 @@ def build_player(
     current = sorted((s for s in clubs if s.end is None), key=_newest)
     state = _state(facts, clubs, update_time, problems)
     if correction is not None:
+        check_correction(facts, correction)
         if current and current[-1].team == correction.qid:
             problems.append(
                 f"{qid}: Wikidata already shows {correction.qid} as the current "

@@ -646,9 +646,16 @@ def test_a_correction_to_the_club_wikidata_already_shows_is_reported() -> None:
 
 
 def test_a_womens_correction_marks_the_club_as_a_womens_side() -> None:
-    record: Any = _build(_facts(), correction=_club(women=True))
+    record: Any = _build(_woman(), correction=_club(women=True))
 
     assert "Q777" in record.women
+
+
+def test_building_a_player_refuses_a_correction_to_the_other_sexs_club() -> None:
+    with pytest.raises(NormaliseError, match=r"Q615: .*Q777.*"):
+        _build(_facts(), correction=_club(women=True))
+    with pytest.raises(NormaliseError, match=r"Q615: .*Q777.*"):
+        _build(_woman(), correction=_club())
 
 
 def _woman() -> PlayerFacts:
