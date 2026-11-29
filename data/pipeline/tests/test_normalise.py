@@ -603,3 +603,67 @@ def test_a_mens_side_is_never_renamed() -> None:
     names = {"Q1": "Sydney FC", "Q2": "Sydney FC"}
     renamed = normalise.tell_womens_sides_apart(names, frozenset({"Q2"}))
     assert renamed["Q1"] == "Sydney FC"
+
+
+def _club(
+    qid: str = "Q777", label: str | None = "Invented Town FC", **changes: Any
+) -> Any:
+    fields: dict[str, Any] = {
+        "qid": qid,
+        "label": label,
+        "women": False,
+        "source": "https://en.wikipedia.org/wiki/Invented_Player",
+        "checked": "2026-11-29",
+    }
+    return normalise.CorrectedClub(**(fields | changes))
+
+
+def test_a_correction_replaces_the_current_club_and_leaves_the_spells_alone() -> None:
+    plain: Any = _build(_facts())
+
+    record: Any = _build(_facts(), correction=_club())
+
+    assert record.club_qid == "Q777"
+    assert record.club_display_name == "Invented Town FC"
+    assert record.player["club"] == record.summary["club"] == "clubs/invented-town-fc"
+    assert record.career == plain.career
+    assert plain.club_qid != "Q777"
+    assert not [p for p in record.problems if "can be removed" in p]
+
+
+def test_a_correction_to_the_club_wikidata_already_shows_is_reported() -> None:
+    plain: Any = _build(_facts())
+
+    record: Any = _build(
+        _facts(), correction=_club(plain.club_qid, plain.club_display_name)
+    )
+
+    assert record.club_qid == plain.club_qid
+    assert any(
+        "Q615" in p and "can be removed" in p and plain.club_qid in p
+        for p in record.problems
+    )
+
+
+def test_a_womens_correction_marks_the_club_as_a_womens_side() -> None:
+    record: Any = _build(_facts(), correction=_club(women=True))
+
+    assert "Q777" in record.women
+
+
+def _woman() -> PlayerFacts:
+    barca = replace(_facts().clubs[2], team="Q999002", women=True)
+    return replace(_facts(), clubs=(barca, _facts().clubs[-1]))
+
+
+def test_a_woman_may_move_to_a_womens_side_and_a_man_to_a_mens_club() -> None:
+    normalise.check_correction(_woman(), _club(women=True))
+    normalise.check_correction(_facts(), _club())
+
+
+@pytest.mark.parametrize("women", [True, False])
+def test_a_correction_to_the_other_sexs_club_is_refused(women: bool) -> None:
+    facts = _facts() if women else _woman()
+
+    with pytest.raises(NormaliseError, match=r"Q615: .*Q777.*"):
+        normalise.check_correction(replace(facts, qid="Q615"), _club(women=women))

@@ -1,13 +1,16 @@
 """The committed `data/api/v1` folder is valid and can fill a pack (T-0084)."""
 
 import json
+import tomllib
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from soccer_cards_data.grades import load_club_corrections, load_grades
 from soccer_cards_data.normalise import is_youth_side
 from soccer_cards_data.validate import validate
 
+PIPELINE = Path(__file__).resolve().parents[1]
 API = Path(__file__).resolve().parents[2] / "api/v1"
 PLAYER_COUNT = 253
 
@@ -96,3 +99,20 @@ def test_no_reserve_or_academy_side_is_a_club() -> None:
         "New South Wales Institute of Sport",
     }
     assert not [n for n in names if is_youth_side(n)]
+
+
+def test_the_corrected_players_show_their_new_clubs() -> None:
+    ids = tomllib.loads((PIPELINE / "ids.toml").read_text(encoding="utf-8"))
+    corrections = load_club_corrections(load_grades())
+    players = {p["name"]: p for p in _json("players.json")["players"]}
+    clubs = {c["name"] for c in _json("clubs.json")["clubs"]}
+
+    for qid, line in corrections.items():
+        slug = ids["players"][qid]
+        club = f"clubs/{ids['clubs'][line.club]}"
+        assert players[f"players/{slug}"]["club"] == club
+        assert _json(f"players/{slug}.json")["club"] == club
+        assert club in clubs
+    kiedrzynek = players["players/katarzyna-kiedrzynek"]
+    assert kiedrzynek["club"] == "clubs/paris-saint-germain-feminine"
+    assert players["players/klara-buhl"]["club"] == "clubs/fc-bayern-munich-women"
