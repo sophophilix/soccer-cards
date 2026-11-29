@@ -45,7 +45,7 @@
       "startYear": 2017
     }
   ],
-  "club": "clubs/juventus-fc-women",
+  "club": "clubs/san-diego-wave-fc",
   "clubGoalCount": {
     "retrieveDate": "2026-11-25",
     "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3634595&oldid=2574666134",
@@ -87,5 +87,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T11:42:50Z"
+  "updateTime": "2026-11-29T10:23:03Z"
 }

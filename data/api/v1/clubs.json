@@ -11,6 +11,11 @@
       "updateTime": "2026-11-28T06:44:11Z"
     },
     {
+      "displayName": "A.S.D. Sassuolo Calcio Femminile",
+      "name": "clubs/a-s-d-sassuolo-calcio-femminile",
+      "updateTime": "2026-11-29T10:23:03Z"
+    },
+    {
       "displayName": "A.S. Roma Women",
       "name": "clubs/a-s-roma-women",
       "updateTime": "2026-11-28T11:42:50Z"
@@ -779,6 +784,11 @@
       "displayName": "1. FC Köln",
       "name": "clubs/fc-koln",
       "updateTime": "2026-11-28T21:28:33Z"
+    },
+    {
+      "displayName": "1. FC Köln (women)",
+      "name": "clubs/fc-koln-women",
+      "updateTime": "2026-11-29T10:23:03Z"
     },
     {
       "displayName": "FC Liefering",
@@ -1876,6 +1886,11 @@
       "updateTime": "2026-11-22T17:33:08Z"
     },
     {
+      "displayName": "San Diego Wave FC",
+      "name": "clubs/san-diego-wave-fc",
+      "updateTime": "2026-11-29T10:23:03Z"
+    },
+    {
       "displayName": "Santos F.C.",
       "name": "clubs/santos-f-c",
       "updateTime": "2026-11-22T17:33:08Z"
@@ -1929,11 +1944,6 @@
       "displayName": "SFC Opava",
       "name": "clubs/sfc-opava",
       "updateTime": "2026-11-28T22:30:15Z"
-    },
-    {
-      "displayName": "SGS Essen",
-      "name": "clubs/sgs-essen",
-      "updateTime": "2026-11-28T21:28:33Z"
     },
     {
       "displayName": "Shabab Al-Ordon Club",

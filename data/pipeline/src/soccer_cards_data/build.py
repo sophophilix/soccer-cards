@@ -19,7 +19,7 @@ from typing import Any
 
 from soccer_cards_data import grades, names, normalise, photos, wikidata
 from soccer_cards_data.commons import Avatar, check_photo
-from soccer_cards_data.http import PoliteClient
+from soccer_cards_data.http import PoliteClient, mediawiki_error
 from soccer_cards_data.ratings import FORMULA_VERSION
 from soccer_cards_data.validate import ValidationError, validate
 from soccer_cards_data.wikidata import WikidataError
@@ -30,6 +30,17 @@ LISTS = ("clubs", "credits", "players")  # In the order the index lists them.
 IDS_FILE = Path(__file__).resolve().parents[2] / "ids.toml"
 IDS_HEADER = "# Stable ids (ADR 0005 D2), written by `scdata build`. Never reuse one."
 KINDS = ("players", "clubs")
+_CLUB_PARAMS = {
+    "action": "wbgetentities",
+    "languages": "en|mul",
+    "format": "json",
+    "props": "labels|claims",
+    "formatversion": "2",
+}
+# Instance of (P31) for a women's side that `wikidata.FOOTBALL_CLUBS` lacks, and
+# the two that say a club is a women's one.
+_WOMENS_TEAM = frozenset(("Q28140340",))
+_WOMENS_CLUBS = frozenset(("Q51481377", "Q28140340"))
 STAMP = ("dataVersion", "generateTime")  # Index fields that move with a release.
 
 
@@ -45,6 +56,7 @@ def build(
     grades_file: Path = grades.PLAYERS_FILE,
     overrides_file: Path = grades.OVERRIDES_FILE,
     photos_file: Path = grades.PHOTOS_FILE,
+    clubs_file: Path = grades.CLUBS_FILE,
     ids_file: Path = IDS_FILE,
 ) -> tuple[str, ...]:
     """Build the API at `now`, an RFC 3339 moment, and return what was dropped.
@@ -58,7 +70,9 @@ def build(
         raise BuildError(f"{grades_file.name} lists no players")
     overrides = grades.load_overrides(entries, overrides_file)
     chosen = grades.load_photo_choices(entries, photos_file)
+    corrections = grades.load_club_corrections(entries, clubs_file)
     facts = {qid: wikidata.fetch_player(client, qid) for qid in sorted(entries)}
+    corrected = _corrected_clubs(client, corrections, facts)  # Before any download.
     years = {q: y for q, f in facts.items() if (y := names.birth_year(f)) is not None}
     labels = {qid: names.display_name(f) for qid, f in facts.items()}
     codes = _team_codes(facts)  # Before any download.
@@ -91,6 +105,7 @@ def build(
                 slug=slugs[qid],
                 national_team_code=codes[qid],
                 update_time=now,
+                correction=corrected.get(qid),
             )
             records.append(record)
             problems += record.problems
@@ -215,6 +230,76 @@ def _photo(
         return decision
     image = client.get_bytes(decision.image_url, max_bytes=MAX_PHOTO_BYTES)
     return normalise.SizedPhoto(decision, photos.write_photo(image, slug, work))
+
+
+def _corrected_clubs(
+    client: PoliteClient,
+    corrections: Mapping[str, grades.ClubCorrection],
+    facts: Mapping[str, wikidata.PlayerFacts],
+) -> dict[str, normalise.CorrectedClub]:
+    """Read each corrected club from Wikidata and check the line, or fail naming it.
+
+    A club must be a football club with a plain label, and on the player's side:
+    women's for a woman, men's for a man.
+    """
+    ids = sorted({c.club for c in corrections.values()})
+    items: dict[str, object] = {}
+    for i in range(0, len(ids), wikidata.BATCH):
+        params = _CLUB_PARAMS | {"ids": "|".join(ids[i : i + wikidata.BATCH])}
+        reply = client.get_json(wikidata.API_URL, params, check=mediawiki_error)
+        entities = reply.get("entities") if isinstance(reply, dict) else None
+        if not isinstance(entities, dict):
+            raise BuildError("unexpected reply from Wikidata for the club corrections")
+        items.update(entities)
+    found: dict[str, normalise.CorrectedClub] = {}
+    for qid, line in sorted(corrections.items()):
+        club = _club_item(items.get(line.club), line)
+        try:
+            names.club_name(club.qid, club.label)
+        except names.LabelError as exc:
+            raise BuildError(f"{qid}: club {exc}") from exc
+        try:
+            normalise.check_correction(facts[qid], club)
+        except normalise.NormaliseError as exc:
+            raise BuildError(str(exc)) from exc
+        found[qid] = club
+    return found
+
+
+def _club_item(item: object, line: grades.ClubCorrection) -> normalise.CorrectedClub:
+    """Return the club a correction names, or raise BuildError naming its line."""
+    where = f"{line.qid}: {line.club}"
+    if not isinstance(item, dict) or "missing" in item:
+        raise BuildError(f"{where} is not an item in Wikidata")
+    claims = item.get("claims")
+    kinds = _item_ids(claims, "P31")
+    classes = _item_ids(claims, "P2094")
+    if not (wikidata.FOOTBALL_CLUBS | _WOMENS_TEAM) & kinds:
+        raise BuildError(f"{where} is not a football club")
+    women = wikidata.WOMENS_FOOTBALL in classes or bool(_WOMENS_CLUBS & kinds)
+    labels = item.get("labels")
+    label = None
+    for language in ("en", "mul"):
+        value = labels.get(language) if isinstance(labels, dict) else None
+        text = value.get("value") if isinstance(value, dict) else None
+        if isinstance(text, str) and text.strip():
+            label = text
+            break
+    return normalise.CorrectedClub(line.club, label, women, line.source, line.checked)
+
+
+def _item_ids(claims: object, prop: str) -> frozenset[str]:
+    """Return the item ids a property names, leaving out deprecated statements."""
+    found = set()
+    for statement in claims.get(prop, []) if isinstance(claims, dict) else []:
+        if not isinstance(statement, dict) or statement.get("rank") == "deprecated":
+            continue
+        snak = statement.get("mainsnak")
+        value = snak.get("datavalue") if isinstance(snak, dict) else None
+        body = value.get("value") if isinstance(value, dict) else None
+        if isinstance(body, dict) and isinstance(body.get("id"), str):
+            found.add(body["id"])
+    return frozenset(found)
 
 
 def _team_codes(facts: Mapping[str, wikidata.PlayerFacts]) -> dict[str, str]:
