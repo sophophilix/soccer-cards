@@ -6,7 +6,7 @@ export const SPEED_KEY = `${STATE_KEY}:speed`;
 /** How fast a Slow match runs, against Normal at 1 (ADR 0014 D8). */
 export const SLOW_SCALE = 0.6;
 
-export type SpeedSetting = 'slow' | 'normal';
+type SpeedSetting = 'slow' | 'normal';
 
 /** The match speed a child chose, kept on the device. */
 export interface Speed {

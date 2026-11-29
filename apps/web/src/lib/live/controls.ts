@@ -27,7 +27,7 @@ const ACTIONS: ReadonlyMap<string, Action> = new Map([
 const PAUSE_KEYS: readonly string[] = ['escape', 'p'];
 
 /** What the child asked for in one step. */
-export interface Taken {
+interface Taken {
 	readonly input: ChildInput;
 	readonly pause: boolean;
 }
