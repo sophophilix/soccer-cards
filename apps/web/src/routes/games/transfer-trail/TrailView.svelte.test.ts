@@ -7,6 +7,22 @@ import {
 } from '../../../lib/state/player-store.ts';
 import TrailView from './TrailView.svelte';
 
+const sound = vi.hoisted(() => {
+	const log: string[] = [];
+	return {
+		log,
+		music: true,
+		sounds: true,
+		listen: () => log.push('listen'),
+		setMusic: () => undefined,
+		setSounds: () => undefined,
+		play: (name: string) => log.push(`play:${name}`),
+		startMusic: (name?: string) => log.push(`startMusic:${name ?? ''}`),
+		stopMusic: () => log.push('stopMusic')
+	};
+});
+vi.mock('../../../lib/sound/player.ts', () => ({ getSoundPlayer: () => sound }));
+
 const IDS = ['p-1', 'p-2', 'p-3', 'p-4', 'p-5'];
 const CLUBS = ['Alpha FC', 'Beta United', 'Gamma Town'];
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
@@ -59,6 +75,7 @@ function serve(careersLoad: boolean, brokenIds: readonly string[] = []): void {
 }
 
 beforeEach(() => {
+	sound.log.length = 0;
 	clearPlayerStorage(browserStorage);
 });
 afterEach(() => {
@@ -155,4 +172,66 @@ test('a second tap on Check, then on Finish, pays nothing more', async () => {
 
 	await expect.element(screen.getByRole('heading', { name: 'Round finished!' })).toBeVisible();
 	expect(createPlayerStore(browserStorage).load().state.coins).toBe(7);
+});
+
+const plays = (): string[] => sound.log.filter((entry) => entry.startsWith('play:'));
+
+async function placeInOrder(
+	screen: Awaited<ReturnType<typeof render>>,
+	order: readonly string[]
+): Promise<void> {
+	for (const club of order) await screen.getByRole('button', { name: club }).click();
+	await screen.getByRole('button', { name: 'Check' }).click();
+}
+
+test('listens once and plays the calm tune while the round is on', async () => {
+	serve(true);
+	const screen = await render(TrailView);
+	await expect.element(screen.getByText('Player 1 of 5')).toBeVisible();
+
+	expect(sound.log.filter((entry) => entry === 'listen')).toHaveLength(1);
+	expect(sound.log).toContain('startMusic:calm');
+	expect(sound.log).not.toContain('stopMusic');
+});
+
+test('stops the music when the round ends', async () => {
+	serve(true);
+	vi.useFakeTimers();
+	const screen = await render(TrailView);
+	for (let player = 0; player < IDS.length; player++) {
+		await placeInOrder(screen, CLUBS);
+		await vi.advanceTimersByTimeAsync(1000);
+		await screen
+			.getByRole('button', { name: player === IDS.length - 1 ? 'Finish round' : 'Next player' })
+			.click();
+	}
+	await expect.element(screen.getByRole('heading', { name: 'Round finished!' })).toBeVisible();
+
+	expect(sound.log.at(-1)).toBe('stopMusic');
+	expect(plays()).toEqual(Array<string>(IDS.length).fill('play:right'));
+});
+
+test('stops the music when the child leaves', async () => {
+	serve(true);
+	const screen = await render(TrailView);
+	await expect.element(screen.getByText('Player 1 of 5')).toBeVisible();
+	await screen.unmount();
+
+	expect(sound.log.at(-1)).toBe('stopMusic');
+});
+
+test('a right trail plays the right sound', async () => {
+	serve(true);
+	const screen = await render(TrailView);
+	await placeInOrder(screen, CLUBS);
+
+	await expect.poll(plays).toEqual(['play:right']);
+});
+
+test('a wrong trail plays the wrong sound', async () => {
+	serve(true);
+	const screen = await render(TrailView);
+	await placeInOrder(screen, [...CLUBS].reverse());
+
+	await expect.poll(plays).toEqual(['play:wrong']);
 });

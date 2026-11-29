@@ -1,6 +1,6 @@
 <!-- The Transfer Trail view: loads the players and their careers, then plays one round. -->
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import {
 		checkTrailInRound,
 		createRandom,
@@ -16,6 +16,9 @@
 	import { loadCareer } from '../../../lib/data/load-career.ts';
 	import type { Career } from '../../../lib/data/load-career.ts';
 	import { randomSeed } from '../../../lib/packs/pack-session.ts';
+	import { getSoundPlayer } from '../../../lib/sound/player.ts';
+	import SoundToggle from '../../../lib/sound/SoundToggle.svelte';
+	import type { Sound } from '../../../lib/sound/sound.svelte.ts';
 	import { browserStorage, createPlayerStore } from '../../../lib/state/player-store.ts';
 	import { cardPropsOf } from '../../packs/card-props.ts';
 	import TrailBoard from './TrailBoard.svelte';
@@ -38,9 +41,14 @@
 	let rightCount = $state(0);
 	let notice = $state('');
 	let heading = $state<HTMLElement>();
+	let sound = $state.raw<Sound>();
+	const isPlaying = $derived(stage.status === 'playing');
 	const store = createPlayerStore(browserStorage);
 
 	onMount(() => {
+		// Made here, in the browser, so prerendering never touches the audio.
+		sound = getSoundPlayer();
+		sound.listen();
 		const loaded = store.load();
 		player = loaded.state;
 		if (loaded.outcome === 'not-saving') notice = TRAIL_SAVE_NOTICES['not-saving'];
@@ -92,6 +100,18 @@
 		stage = { status: 'playing' };
 	}
 
+	// The calm tune plays while a round is on. The switches are not tracked.
+	$effect(() => {
+		if (!isPlaying || sound === undefined) return;
+		const player = sound;
+		untrack(() => {
+			player.startMusic('calm');
+		});
+		return () => {
+			player.stopMusic();
+		};
+	});
+
 	function persist(next: PlayerState): void {
 		player = next;
 		const saved = store.save(next);
@@ -105,7 +125,10 @@
 		if (!result.ok) return undefined;
 		const { check: checked, paid: nextPaid, state } = result.value;
 		// Only a first check changes the round, and only a first right check pays.
-		if (nextPaid !== paid && checked.isRight) rightCount += 1;
+		if (nextPaid !== paid) {
+			if (checked.isRight) rightCount += 1;
+			sound?.play(checked.isRight ? 'right' : 'wrong');
+		}
 		paid = nextPaid;
 		if (state !== player) persist(state);
 		return checked;
@@ -162,6 +185,11 @@
 				<span class="chip">Player {index + 1} of {paid.round.steps.length}</span>
 				<span class="chip legend">Right: {rightCount}</span>
 				<a class="btn small" href={resolve('/games')}>Back to games</a>
+				{#if sound !== undefined}
+					<div class="switches">
+						<SoundToggle {sound} />
+					</div>
+				{/if}
 			</div>
 			{#key step.playerId}
 				<TrailBoard
@@ -178,6 +206,11 @@
 </main>
 
 <style>
+	.switches {
+		margin-inline-start: auto;
+		--switches-start: auto;
+		--switches-end: 0;
+	}
 	.done {
 		display: grid;
 		gap: 10px;

@@ -205,6 +205,22 @@ for (const colorScheme of ['light', 'dark'] as const) {
 					await scan(page);
 				});
 
+				test('the board with the sound switches open has no violation and fits 360 px', async ({
+					page
+				}) => {
+					await page.setViewportSize({ width: 360, height: 740 });
+					await serve(page, true);
+					await game.open(page);
+					await page.getByRole('button', { name: /^Sound (on|off)$/ }).click();
+					const panel = page.getByRole('switch', { name: 'Sounds' }).locator('xpath=../..');
+					await expect(panel).toBeVisible();
+
+					const box = await panel.boundingBox();
+					expect((box?.x ?? -1) >= 0).toBe(true);
+					expect((box?.x ?? 0) + (box?.width ?? 0) <= 360).toBe(true);
+					await scan(page);
+				});
+
 				test('the answered state has no accessibility violation', async ({ page }) => {
 					await serve(page, true);
 					await game.open(page);
