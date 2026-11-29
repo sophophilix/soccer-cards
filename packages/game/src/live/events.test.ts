@@ -4,10 +4,10 @@ import type { Card } from '../cards.ts';
 import { aCard } from '../testing/cards.ts';
 import { NO_EVENT_MEMORY, describeStep } from './events.ts';
 import type { EventMemory, SurnameBook } from './events.ts';
+import { PASS_SPEED } from './kick.ts';
 import { createLiveMatch } from './match.ts';
 import type { LiveMatch } from './match.ts';
-import { IDLE_INPUTS } from './pitch.ts';
-import type { BallState, PitchInputs, PlayerRef } from './pitch.ts';
+import type { BallState, PlayerRef } from './pitch.ts';
 
 const aSide = (prefix: string): Card[] => [
 	aCard({ id: toCardId(`${prefix}-gk`), position: 'GK' }),
@@ -48,17 +48,8 @@ const next = (match: LiveMatch, changes: Partial<LiveMatch> = {}): LiveMatch => 
 	...changes
 });
 
-const homeKick = (action: 'pass' | 'shoot'): PitchInputs => ({
-	...IDLE_INPUTS,
-	home: { player: 1, direction: { x: 1, y: 0 }, action }
-});
-
-const record = (
-	before: LiveMatch,
-	after: LiveMatch,
-	inputs: PitchInputs = IDLE_INPUTS,
-	memory: EventMemory = NO_EVENT_MEMORY
-) => describeStep({ before, after, inputs, names: NAMES, memory });
+const record = (before: LiveMatch, after: LiveMatch, memory: EventMemory = NO_EVENT_MEMORY) =>
+	describeStep(before, after, NAMES, memory);
 
 const home1: PlayerRef = { side: 'home', index: 1 };
 
@@ -75,29 +66,38 @@ describe('describeStep', () => {
 
 	it('names a shot and its taker', () => {
 		const before = withBall(aMatch(), { carrier: home1 });
-		const after = withBall(next(before), { kicker: { by: home1, stepsLeft: 30 } });
-		expect(record(before, after, homeKick('shoot')).events).toEqual([
+		const after = withBall(next(before), {
+			vel: { x: 70, y: 0 },
+			kicker: { by: home1, stepsLeft: 30 }
+		});
+		expect(record(before, after).events).toEqual([
 			{ kind: 'shot', step: 11, side: 'home', by: 'Kerr' }
 		]);
 	});
 
 	it('names a pass with its passer and receiver once a teammate takes it', () => {
 		const before = withBall(aMatch(), { carrier: home1 });
-		const flying = withBall(next(before), { kicker: { by: home1, stepsLeft: 30 } });
-		const sent = record(before, flying, homeKick('pass'));
+		const flying = withBall(next(before), {
+			vel: { x: PASS_SPEED, y: 0 },
+			kicker: { by: home1, stepsLeft: 30 }
+		});
+		const sent = record(before, flying);
 		expect(sent.events).toEqual([]);
 		const taken = withBall(next(flying), { carrier: { side: 'home', index: 2 } });
-		expect(record(flying, taken, IDLE_INPUTS, sent.memory).events).toEqual([
+		expect(record(flying, taken, sent.memory).events).toEqual([
 			{ kind: 'pass', step: 12, side: 'home', from: 'Kerr', to: 'Fowler' }
 		]);
 	});
 
 	it('names only the passer when no teammate takes the pass', () => {
 		const before = withBall(aMatch(), { carrier: home1 });
-		const flying = withBall(next(before), { kicker: { by: home1, stepsLeft: 30 } });
-		const { memory } = record(before, flying, homeKick('pass'));
+		const flying = withBall(next(before), {
+			vel: { x: PASS_SPEED, y: 0 },
+			kicker: { by: home1, stepsLeft: 30 }
+		});
+		const { memory } = record(before, flying);
 		const stolen = withBall(next(flying), { carrier: { side: 'away', index: 2 } });
-		expect(record(flying, stolen, IDLE_INPUTS, memory).events).toEqual([
+		expect(record(flying, stolen, memory).events).toEqual([
 			{ kind: 'pass', step: 12, side: 'home', from: 'Kerr', to: null }
 		]);
 	});
@@ -127,7 +127,7 @@ describe('describeStep', () => {
 		const after = next(before, {
 			pitch: { ...before.pitch, score: { home: 1, away: 0 }, lastScorer: 'home' }
 		});
-		expect(record(before, after, IDLE_INPUTS, { lastKick: home1, passFrom: null }).events).toEqual([
+		expect(record(before, after, { lastKick: home1, passFrom: null }).events).toEqual([
 			{ kind: 'goal', step: 11, side: 'home', scorer: 'Kerr' },
 			{ kind: 'kick-off', step: 11 }
 		]);
@@ -139,7 +139,7 @@ describe('describeStep', () => {
 			pitch: { ...before.pitch, score: { home: 0, away: 1 }, lastScorer: 'away' }
 		});
 		const memory = { lastKick: { side: 'away', index: 1 } as const, passFrom: null };
-		expect(record(before, after, IDLE_INPUTS, memory).events[0]).toEqual({
+		expect(record(before, after, memory).events[0]).toEqual({
 			kind: 'goal',
 			step: 11,
 			side: 'away',
@@ -153,7 +153,7 @@ describe('describeStep', () => {
 			pitch: { ...before.pitch, score: { home: 1, away: 0 }, lastScorer: 'home' }
 		});
 		const memory = { lastKick: { side: 'away', index: 1 } as const, passFrom: null };
-		expect(record(before, after, IDLE_INPUTS, memory).events[0]).toMatchObject({ scorer: null });
+		expect(record(before, after, memory).events[0]).toMatchObject({ scorer: null });
 	});
 
 	it('gives the goal before half time when it comes on the last step of a half', () => {

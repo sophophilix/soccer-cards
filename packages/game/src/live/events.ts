@@ -1,5 +1,6 @@
 import type { LiveMatch } from './match.ts';
-import type { PitchInputs, PitchState, PlayerRef, Side } from './pitch.ts';
+import { PASS_SPEED } from './kick.ts';
+import type { PitchState, PlayerRef, Side } from './pitch.ts';
 
 /** Surnames by card id. A card without one is named by nothing. */
 export type SurnameBook = Readonly<Record<string, string>>;
@@ -38,10 +39,9 @@ export interface EventMemory {
 
 export const NO_EVENT_MEMORY: EventMemory = { lastKick: null, passFrom: null };
 
-export interface StepRecord {
+interface StepRecord {
 	readonly before: LiveMatch;
 	readonly after: LiveMatch;
-	readonly inputs: PitchInputs;
 	readonly names: SurnameBook;
 	readonly memory: EventMemory;
 }
@@ -60,13 +60,16 @@ function surnameOf(pitch: PitchState, ref: PlayerRef | null, names: SurnameBook)
 
 const sameRef = (a: PlayerRef, b: PlayerRef): boolean => a.side === b.side && a.index === b.index;
 
-/** The kick the carrier made this step, or null. The pitch kicks exactly when this says so. */
-function kickOf(before: PitchState, inputs: PitchInputs): { by: PlayerRef; shot: boolean } | null {
+/**
+ * The kick the carrier made this step, or null. A kicked ball leaves the carrier's feet
+ * with its kicker set, and it is a shot when it is faster than any pass.
+ */
+function kickOf(before: PitchState, after: PitchState): { by: PlayerRef; shot: boolean } | null {
 	const { carrier } = before.ball;
-	const input = carrier === null ? undefined : inputs[carrier.side];
-	if (carrier === null || input?.player !== carrier.index) return null;
-	if (input.action !== 'pass' && input.action !== 'shoot') return null;
-	return { by: carrier, shot: input.action === 'shoot' };
+	const { kicker, vel } = after.ball;
+	if (carrier === null || after.ball.carrier !== null || kicker === null) return null;
+	if (!sameRef(kicker.by, carrier)) return null;
+	return { by: carrier, shot: Math.hypot(vel.x, vel.y) > PASS_SPEED + 1e-6 };
 }
 
 /** The pass a side ends when `to` takes the ball. It names no receiver for a stray one. */
@@ -86,9 +89,9 @@ function endedPass(memory: EventMemory, to: PlayerRef | null, step: number, name
 
 /** The kick, tackle, pass or save that the ball's move shows. */
 function ballEvents(record: StepRecord, name: Namer): Part {
-	const { before, after, inputs, memory } = record;
+	const { before, after, memory } = record;
 	const step = after.steps;
-	const kick = kickOf(before.pitch, inputs);
+	const kick = kickOf(before.pitch, after.pitch);
 	const was = before.pitch.ball;
 	const now = after.pitch.ball;
 	if (kick !== null) {
@@ -137,8 +140,13 @@ function goalEvents(record: StepRecord, part: Part, name: Namer): Part {
  * The events of one step, and what to remember for the next. A pass is named when
  * someone takes the ball, so it carries the receiver, or none for a stray one.
  */
-export function describeStep(record: StepRecord): { events: LiveEvent[]; memory: EventMemory } {
-	const { before, after, names } = record;
+export function describeStep(
+	before: LiveMatch,
+	after: LiveMatch,
+	names: SurnameBook,
+	memory: EventMemory
+): { events: LiveEvent[]; memory: EventMemory } {
+	const record: StepRecord = { before, after, names, memory };
 	const step = after.steps;
 	const name: Namer = (ref) => surnameOf(after.pitch, ref, names);
 	const played = goalEvents(record, ballEvents(record, name), name);
