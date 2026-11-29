@@ -7,6 +7,22 @@ import {
 } from '../../../lib/state/player-store.ts';
 import ConnectionsView from './ConnectionsView.svelte';
 
+const sound = vi.hoisted(() => {
+	const log: string[] = [];
+	return {
+		log,
+		music: true,
+		sounds: true,
+		listen: () => log.push('listen'),
+		setMusic: () => undefined,
+		setSounds: () => undefined,
+		play: (name: string) => log.push(`play:${name}`),
+		startMusic: (name?: string) => log.push(`startMusic:${name ?? ''}`),
+		stopMusic: () => log.push('stopMusic')
+	};
+});
+vi.mock('../../../lib/sound/player.ts', () => ({ getSoundPlayer: () => sound }));
+
 const IDS = ['p-1', 'p-2', 'p-3', 'p-4', 'p-5'];
 const SHARED_CLUB = 'Alpha FC';
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
@@ -75,6 +91,7 @@ async function playRound(screen: Awaited<ReturnType<typeof render>>, taps: numbe
 }
 
 beforeEach(() => {
+	sound.log.length = 0;
 	clearPlayerStorage(browserStorage);
 });
 afterEach(() => {
@@ -137,4 +154,47 @@ test('a second tap on a club, then on Finish, pays nothing more', async () => {
 	await playRound(screen, 2);
 
 	expect(createPlayerStore(browserStorage).load().state.coins).toBe(7);
+});
+
+const plays = (): string[] => sound.log.filter((entry) => entry.startsWith('play:'));
+
+test('listens once and plays the calm tune while the round is on', async () => {
+	serve(true);
+	const screen = await render(ConnectionsView);
+	await expect.element(screen.getByText('Question 1 of 5')).toBeVisible();
+
+	expect(sound.log.filter((entry) => entry === 'listen')).toHaveLength(1);
+	expect(sound.log).toContain('startMusic:calm');
+	expect(sound.log).not.toContain('stopMusic');
+});
+
+test('stops the music when the round ends', async () => {
+	serve(true);
+	vi.useFakeTimers();
+	const screen = await render(ConnectionsView);
+	await playRound(screen, 1);
+
+	expect(sound.log.at(-1)).toBe('stopMusic');
+	expect(plays()).toEqual(Array<string>(IDS.length).fill('play:right'));
+});
+
+test('stops the music when the child leaves', async () => {
+	serve(true);
+	const screen = await render(ConnectionsView);
+	await expect.element(screen.getByText('Question 1 of 5')).toBeVisible();
+	await screen.unmount();
+
+	expect(sound.log.at(-1)).toBe('stopMusic');
+});
+
+test('a wrong pick plays the wrong sound', async () => {
+	serve(true);
+	const screen = await render(ConnectionsView);
+	await expect.element(screen.getByRole('button', { name: SHARED_CLUB })).toBeVisible();
+	const wrong = [...screen.container.querySelectorAll('button')].find((button) =>
+		/^Club \d+$/.test(button.textContent.trim())
+	);
+	wrong?.click();
+
+	await expect.poll(plays).toEqual(['play:wrong']);
 });
