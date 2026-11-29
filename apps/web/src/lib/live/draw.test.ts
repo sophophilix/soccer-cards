@@ -97,3 +97,30 @@ test('draws the ball where it is, and both goals', () => {
 	]);
 	expect(calls.filter((c) => c.op === 'fillRect' && c.args[2] === GOAL_DEPTH)).toHaveLength(2);
 });
+
+test('strokes both penalty boxes, 12 deep and 24 wide, centred on the goals', () => {
+	const boxes = drawn().calls.filter((c) => c.op === 'strokeRect' && c.args[2] === 12);
+
+	expect(boxes.map((box) => box.args)).toEqual([
+		[0, 18, 12, 24],
+		[PITCH_LENGTH - 12, 18, 12, 24]
+	]);
+});
+
+test('cuts a surname on whole letters, never inside an accent or an emoji', () => {
+	const decomposed = 'JoséFernandez';
+	const emoji = 'AB\u{1F600}'.repeat(5);
+
+	expect(shortSurname('Étienne-Beaulieu')).toBe('Étienne-B…');
+	expect(shortSurname(decomposed)).toBe('JoséFerna…');
+	expect(shortSurname(emoji)).toBe('AB\u{1F600}AB\u{1F600}AB\u{1F600}…');
+});
+
+test('keeps a surname of exactly 10 letters with an accent whole', () => {
+	expect(shortSurname('Étienne-Be')).toBe('Étienne-Be');
+	expect(shortSurname('JoséFernan')).toBe('JoséFernan');
+});
+
+test('draws no ring when the child has no player', () => {
+	expect(arcs(drawn(null).calls, 3.4)).toEqual([]);
+});

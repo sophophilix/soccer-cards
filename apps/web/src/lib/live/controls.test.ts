@@ -4,8 +4,12 @@ import { createControls } from './controls.ts';
 function aSetup() {
 	const target = new EventTarget();
 	const controls = createControls(target);
-	const press = (key: string, repeat = false): Event => {
-		const event = Object.assign(new Event('keydown', { cancelable: true }), { key, repeat });
+	const press = (key: string, repeat = false, modifier: object = {}): Event => {
+		const event = Object.assign(new Event('keydown', { cancelable: true }), {
+			key,
+			repeat,
+			...modifier
+		});
 		target.dispatchEvent(event);
 		return event;
 	};
@@ -136,4 +140,25 @@ test('detach stops listening', () => {
 	press('ArrowRight');
 
 	expect(controls.take().input.direction).toEqual({ x: 0, y: 0 });
+});
+
+test.each([
+	['p', { ctrlKey: true }],
+	['s', { metaKey: true }],
+	['ArrowLeft', { altKey: true }]
+])('lets the browser keep %s with a modifier held', (key, modifier) => {
+	const { controls, press } = aSetup();
+
+	const event = press(key, false, modifier);
+
+	expect(event.defaultPrevented).toBe(false);
+	expect(controls.take()).toEqual({ input: { direction: { x: 0, y: 0 } }, pause: false });
+});
+
+test('ignores a keydown that has no key', () => {
+	const { controls, target } = aSetup();
+
+	target.dispatchEvent(new Event('keydown', { cancelable: true }));
+
+	expect(controls.take().pause).toBe(false);
 });
