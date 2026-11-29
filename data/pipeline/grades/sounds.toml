@@ -22,11 +22,6 @@ file = "Audionautix-com-ccby-allgoodinthewood.mp3"
 reason = "Bouncy, bright dance tune for the mini games; not a game soundtrack"
 checked = "2026-11-30"
 [[sound]]
-role = "crowd"
-file = "Applause i.ogg"
-reason = "A bigger crowd applauding for a few seconds, public domain; listen first"
-checked = "2026-11-30"
-[[sound]]
 role = "goal-roar"
 file = "Hurray.ogg"
 reason = "A short cheer of hurray, public domain; stands in for a goal roar"
