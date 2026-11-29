@@ -628,6 +628,8 @@ def _correction(club: str = "Q555", player: str = "Q615") -> str:
 def test_a_correction_publishes_the_listed_club_and_leaves_the_spells(
     tmp_path: Path,
 ) -> None:
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
     _run(tmp_path / "a")
     net = FakeWikimedia()
     net.clubs["Q555"] = _club_item()

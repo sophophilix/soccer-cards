@@ -94,6 +94,21 @@ class SizedPhoto:
 
 
 @dataclass(frozen=True)
+class CorrectedClub:
+    """A club a hand-kept correction names, read from Wikidata (T-0220).
+
+    `source` is the Wikipedia page that shows the move and `checked` the day
+    it was read. `label` is Wikidata's, and `club_name` checks it like any other.
+    """
+
+    qid: str
+    label: str | None
+    women: bool
+    source: str
+    checked: str
+
+
+@dataclass(frozen=True)
 class ClubSpell:
     """One senior club spell, keyed by the club's Q-id until the build has a slug."""
 
@@ -172,6 +187,28 @@ def current_senior_teams(facts: PlayerFacts) -> tuple[list[Spell], list[Spell]]:
     )
 
 
+def check_correction(facts: PlayerFacts, club: CorrectedClub) -> None:
+    """Refuse a correction that moves a woman to a men's club or a man to a women's.
+
+    A player is a woman when one of her club spells is at a women's side.
+
+    Raises:
+        NormaliseError: The club is on the wrong side. The message names the
+            player and the club.
+    """
+    woman = any(s.women for s in facts.clubs)
+    if woman and not club.women:
+        raise NormaliseError(
+            f"{facts.qid}: club {club.qid} is not a women's side, "
+            "but the player has played for one"
+        )
+    if club.women and not woman:
+        raise NormaliseError(
+            f"{facts.qid}: club {club.qid} is a women's side, "
+            "but the player has no women's club spell"
+        )
+
+
 def build_player(
     facts: PlayerFacts,
     entry: GradeEntry,
@@ -181,8 +218,13 @@ def build_player(
     slug: str,
     national_team_code: str,
     update_time: str,
+    correction: CorrectedClub | None = None,
 ) -> PlayerRecord:
-    """Build one player's records, or raise NormaliseError naming the Q-id."""
+    """Build one player's records, or raise NormaliseError naming the Q-id.
+
+    A `correction` replaces the current club alone. The career spells stay as
+    Wikidata has them.
+    """
     qid = facts.qid
     owners = {entry.qid, override.qid if override else qid}
     _require(owners == {qid}, qid, "grades or override belong to another player")
@@ -214,6 +256,25 @@ def build_player(
     keeper = position == Position.GOALKEEPER
     current = sorted((s for s in clubs if s.end is None), key=_newest)
     state = _state(facts, clubs, update_time, problems)
+    if correction is not None:
+        if current and current[-1].team == correction.qid:
+            problems.append(
+                f"{qid}: Wikidata already shows {correction.qid} as the current "
+                "club, so its correction can be removed"
+            )
+        # The page and day are the correction's source, as a spell's are Wikidata's.
+        current = [
+            Spell(
+                correction.qid,
+                correction.label,
+                None,
+                None,
+                None,
+                None,
+                correction.source,
+                correction.checked,
+            )
+        ]
     club, club_slug = _club(current, qid, problems)
     player: dict[str, object] = {
         "name": f"players/{slug}",
@@ -236,6 +297,8 @@ def build_player(
     club_qid = current[-1].team if club else None
     career = career_spells(facts, clubs, problems)
     women = frozenset(s.team for s in clubs if s.women)
+    if correction is not None and correction.women and club:
+        women |= {correction.qid}
     return PlayerRecord(
         player, summary, club or None, tuple(problems), club_qid, career, women
     )
