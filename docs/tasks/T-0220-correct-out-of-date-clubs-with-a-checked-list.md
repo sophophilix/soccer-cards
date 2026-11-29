@@ -35,6 +35,10 @@ agents and reviewers:
 - Banušić: published Parma, plays for Napoli (women).
 - Bergamaschi: published AC Milan, plays for Roma (women).
 - Bonansea: published Juventus, on loan at San Diego Wave.
+- Kiedrzynek: published under the men's club, Paris Saint-Germain FC
+  (`clubs/paris-saint-germain-fc`). Her club is a women's team. Check her
+  current women's club on Wikipedia, for example Paris Saint-Germain
+  Féminine (`clubs/paris-saint-germain-feminine`).
 
 This task adds a short, checked list of club corrections that the build
 applies, so the published club is right without waiting for Wikidata.
