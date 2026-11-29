@@ -1,13 +1,10 @@
 ---
 id: T-0237
-title: Drive a live match frame and name its events
+title: Name the events of a live match step
 component: game
 kind: feature
 agent: web-implementer
 paths:
-  - packages/game/src/live/play.ts
-  - packages/game/src/live/play.test.ts
-  - packages/game/src/live/play.property.test.ts
   - packages/game/src/live/events.ts
   - packages/game/src/live/events.test.ts
   - packages/game/src/index.ts
@@ -19,39 +16,31 @@ status: ready
 
 ## Goal
 
-ADR 0014 D3, D5 and D8: the screen needs one call per step that plays the
-child's input, the computer side and automatic player switching, and says
-what happened, so the commentary and the sounds can follow. The rules are
-built (T-0215 to T-0235). This joins them.
+ADR 0014 D8: the commentary and the sounds need to know what happened in
+each step of a live match. This task compares one match state with the
+next and names the events. T-0242 drives the match and uses it. The split
+keeps each change under 400 lines.
 
 ## Context
 
-- `docs/decisions/0014-live-five-a-side-match.md`, D3, D5, D6 and D8.
-- `packages/game/src/live/match.ts`: `tickMatch`, `pause`, `resume`.
-- `packages/game/src/live/computer.ts`: `playComputer`,
-  `NEW_COMPUTER_DRIVER`.
-- `packages/game/src/live/brain.ts`: `switchPlayer`.
+- `docs/decisions/0014-live-five-a-side-match.md`, D3 and D8.
+- `packages/game/src/live/match.ts`: `LiveMatch`, `tickMatch`.
+- `packages/game/src/live/pitch.ts`: `PitchState`, `BallState`.
 
 ## Acceptance criteria
 
-- `playStep(game, childInput, random)` advances a live game by one step.
-  The child plays home and the computer plays away, through its driver at
-  the game's division.
-- When the away side takes the ball, the child's control moves to their
-  player nearest the ball (D3). A Switch input moves it to the next nearest
-  player.
-- The driver starts fresh at each kick-off, including after half time.
-- Each step returns a list of events, each with the player's surname where
-  there is one:
+- `describeStep(before, after, names, memory)` returns the events between
+  two match states, each with the player's surname from a book keyed by
+  card id, or null when the book has none:
   - kick-off
-  - pass, from and to
+  - pass, from and to, when a teammate takes the ball
   - shot
   - tackle won
   - save
   - goal, with the scorer
   - half time and full time
-- A paused game returns the same game and no events.
-- The same seed and inputs give the same games and events.
+- `index.ts` exports `describeStep`, its memory start value and its
+  types.
 
 ## Edge cases
 
@@ -61,13 +50,10 @@ built (T-0215 to T-0235). This joins them.
 
 ## Tests
 
-- unit: `play.test.ts`: the computer side plays, the switch on losing the
-  ball, the Switch input, the fresh driver after half time, pause.
-- unit: `events.test.ts`: each event above, from a set-up step.
-- property: `play.property.test.ts`: over any inputs, events come in step
-  order, there is one full time at most, and the same seed gives the same
-  events.
+- unit: `events.test.ts`: one test per event above, from a set-up step,
+  and each edge case.
 
 ## Out of scope
 
+- Driving the match, the computer side and player switching (T-0242).
 - Drawing, controls, the screen, sound and pay.

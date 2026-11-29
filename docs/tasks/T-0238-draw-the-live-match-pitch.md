@@ -11,7 +11,7 @@ paths:
   - apps/web/src/lib/live/LivePitch.svelte.test.ts
 max_changed_lines: 400
 dependencies:
-  - T-0237
+  - T-0242
 status: ready
 ---
 
