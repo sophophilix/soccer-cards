@@ -2,8 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { toCardId } from '../cards.ts';
 import type { Card } from '../cards.ts';
 import { aCard } from '../testing/cards.ts';
-import { GOAL_WIDTH, IDLE_INPUTS, PITCH_LENGTH, PITCH_WIDTH, createPitch, step } from './pitch.ts';
-import type { PitchState } from './pitch.ts';
+import {
+	BASE_SPEED,
+	GOAL_WIDTH,
+	IDLE_INPUTS,
+	PITCH_LENGTH,
+	PITCH_WIDTH,
+	STEP_SECONDS,
+	createPitch,
+	step,
+	topSpeed
+} from './pitch.ts';
+import type { PitchInputs, PitchState } from './pitch.ts';
 
 const aSide = (prefix: string, overall = 65): Card[] => [
 	aCard({ id: toCardId(`${prefix}-gk`), position: 'GK', overall }),
@@ -18,11 +28,17 @@ const aPitch = (homeOverall = 65): PitchState => {
 
 const withBall = (state: PitchState, ball: Partial<PitchState['ball']>): PitchState => ({
 	...state,
-	ball: { ...state.ball, vel: { x: 0, y: 0 }, ...ball }
+	ball: { ...state.ball, carrier: null, vel: { x: 0, y: 0 }, ...ball }
+});
+
+const moving = (x: number, y: number, player = 1): PitchInputs => ({
+	home: { player, direction: { x, y } },
+	away: IDLE_INPUTS.away
 });
 
 const MID = PITCH_WIDTH / 2;
 const FAR_FROM_PLAYERS = { x: PITCH_LENGTH / 2, y: 2 };
+const NOWHERE = { x: 0, y: 0 };
 
 describe('createPitch', () => {
 	it('puts the kicker on the ball at the centre and each side on its own half', () => {
@@ -59,7 +75,10 @@ describe('createPitch', () => {
 
 	it('refuses a side with two goalkeepers', () => {
 		const two = aSide('h').map((card, i) => (i < 2 ? { ...card, position: 'GK' as const } : card));
-		expect(createPitch(two, aSide('a')).ok).toBe(false);
+		expect(createPitch(two, aSide('a'))).toMatchObject({
+			ok: false,
+			reason: 'needs-one-goalkeeper'
+		});
 	});
 });
 
@@ -67,8 +86,43 @@ describe('step', () => {
 	it('does not change the state it is given', () => {
 		const state = aPitch();
 		const copy = structuredClone(state);
-		step(state, IDLE_INPUTS);
+		step(state, moving(1, 0));
 		expect(state).toEqual(copy);
+	});
+
+	it('moves the controlled player and no other', () => {
+		const state = aPitch();
+		const next = step(state, moving(1, 0, 2));
+		expect(next.players.home[2]?.pos.x).toBeGreaterThan(state.players.home[2]?.pos.x ?? 0);
+		expect(next.players.home[3]?.pos).toEqual(state.players.home[3]?.pos);
+	});
+
+	it('moves a diagonal no faster than a straight line', () => {
+		const state = aPitch();
+		const distance = (x: number, y: number): number => {
+			const from = state.players.home[1]?.pos ?? NOWHERE;
+			const to = step(state, moving(x, y)).players.home[1]?.pos ?? from;
+			return Math.hypot(to.x - from.x, to.y - from.y);
+		};
+		expect(distance(1, 1)).toBeCloseTo(distance(1, 0), 9);
+		expect(distance(3, 4)).toBeCloseTo(distance(1, 0), 9);
+	});
+
+	it('scales the top speed from 90% at overall 1 to 110% at overall 99', () => {
+		expect(topSpeed(1)).toBeCloseTo(BASE_SPEED * 0.9, 9);
+		expect(topSpeed(99)).toBeCloseTo(BASE_SPEED * 1.1, 9);
+		const start = aPitch(99);
+		const fast = step(start, moving(0, 1));
+		const ran = (fast.players.home[1]?.pos.y ?? 0) - (start.players.home[1]?.pos.y ?? 0);
+		expect(ran).toBeCloseTo(topSpeed(99) * STEP_SECONDS, 9);
+	});
+
+	it('keeps a player on the pitch', () => {
+		const state = aPitch();
+		const corner = state.players.home.map((p) => ({ ...p, pos: { x: 0.2, y: 0.2 } }));
+		const next = step({ ...state, players: { ...state.players, home: corner } }, moving(-1, -1));
+		expect(next.players.home[1]?.pos.x).toBeGreaterThan(0);
+		expect(next.players.home[1]?.pos.y).toBeGreaterThan(0);
 	});
 
 	it('bounces the ball off a side wall', () => {
@@ -101,6 +155,67 @@ describe('step', () => {
 			rolling
 		);
 		expect(stopped.ball.vel).toEqual({ x: 0, y: 0 });
+	});
+
+	it('lets a player take a loose ball and keep it while running', () => {
+		const state = aPitch();
+		const runner = state.players.home[1]?.pos ?? NOWHERE;
+		const loose = withBall(state, { pos: { x: runner.x + 1, y: runner.y } });
+		const taken = step(loose, IDLE_INPUTS);
+		expect(taken.ball.carrier).toEqual({ side: 'home', index: 1 });
+		const later = Array.from({ length: 30 }).reduce<PitchState>(
+			(s) => step(s, moving(0, 1)),
+			taken
+		);
+		const feet = later.players.home[1]?.pos ?? NOWHERE;
+		expect(later.ball.carrier).toEqual({ side: 'home', index: 1 });
+		expect(Math.hypot(later.ball.pos.x - feet.x, later.ball.pos.y - feet.y)).toBeLessThan(3);
+	});
+
+	it('gives a ball both sides reach at once to the same one every time', () => {
+		const state = aPitch();
+		const spot = { x: PITCH_LENGTH / 2, y: 10 };
+		const place = (x: number) => (p: (typeof state.players.home)[number], i: number) =>
+			i === 1 ? { ...p, pos: { x, y: spot.y } } : p;
+		const both: PitchState = {
+			...withBall(state, { pos: spot }),
+			players: {
+				home: state.players.home.map(place(spot.x - 1)),
+				away: state.players.away.map(place(spot.x + 1))
+			}
+		};
+		const first = step(both, IDLE_INPUTS).ball.carrier;
+		expect(first).toEqual({ side: 'home', index: 1 });
+		expect(step(both, IDLE_INPUTS).ball.carrier).toEqual(first);
+		const awayFirst = step({ ...both, kickOff: 'away' }, IDLE_INPUTS).ball.carrier;
+		expect(awayFirst).toEqual({ side: 'away', index: 1 });
+	});
+
+	it('lets the kicker take the ball at kick-off without a move', () => {
+		const taken = step(aPitch(), IDLE_INPUTS);
+		expect(taken.ball.carrier).toEqual({ side: 'home', index: 4 });
+		const swapped = step({ ...aPitch(), kickOff: 'away' }, IDLE_INPUTS);
+		expect(swapped.ball.carrier).toEqual({ side: 'away', index: 4 });
+	});
+
+	it('ignores an input for a player the side does not have', () => {
+		const state = aPitch();
+		const next = step(state, moving(1, 0, 9));
+		expect(next.players).toEqual(state.players);
+	});
+
+	it('keeps a ball stopped part-way over the goal line in play and lets a player take it', () => {
+		const state = aPitch();
+		const keeper = { x: 1.6, y: MID };
+		const crowded = state.players.home.map((p, i) => (i === 0 ? { ...p, pos: keeper } : p));
+		const mouth = withBall(
+			{ ...state, players: { ...state.players, home: crowded } },
+			{ pos: { x: -0.5, y: MID } }
+		);
+		const next = step(mouth, IDLE_INPUTS);
+		expect(next.score).toEqual({ home: 0, away: 0 });
+		expect(next.ball.carrier).toEqual({ side: 'home', index: 0 });
+		expect(next.ball.pos.x).toBeGreaterThanOrEqual(0);
 	});
 
 	it('scores for the other side when the ball is wholly over the line between the posts', () => {
@@ -138,10 +253,7 @@ describe('step', () => {
 
 	it('gives the same states for the same inputs', () => {
 		const run = (): PitchState =>
-			Array.from({ length: 50 }).reduce<PitchState>(
-				(s) => step(s, IDLE_INPUTS),
-				withBall(aPitch(), { pos: FAR_FROM_PLAYERS, vel: { x: 30, y: 17 } })
-			);
+			Array.from({ length: 50 }).reduce<PitchState>((s) => step(s, moving(1, 0.5)), aPitch());
 		expect(run()).toEqual(run());
 	});
 });
