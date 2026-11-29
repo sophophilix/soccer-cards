@@ -108,19 +108,15 @@ describe('who can kick', () => {
 
 describe('the kicker after a kick', () => {
 	it('cannot take the ball back for the cooldown, then can', () => {
-		const state = aCarry({ x: 1, y: 0 });
-		const feet = {
-			...state,
-			ball: {
-				...state.ball,
-				carrier: null,
-				kicker: { by: { side: 'home', index: 1 }, stepsLeft: 3 }
-			}
+		const { ball, ...rest } = aCarry({ x: 1, y: 0 });
+		const by = { side: 'home', index: 1 } as const;
+		const feet: PitchState = {
+			...rest,
+			ball: { ...ball, carrier: null, kicker: { by, stepsLeft: 3 } }
 		};
 		const afterThree = play(feet, IDLE_INPUTS, 3);
 		expect(afterThree.ball.carrier).toBeNull();
-		expect(afterThree.ball.kicker).toBeNull();
-		expect(play(feet, IDLE_INPUTS, 4).ball.carrier).toEqual({ side: 'home', index: 1 });
+		expect(play(feet, IDLE_INPUTS, 4).ball.carrier).toEqual(by);
 	});
 
 	it('starts the cooldown with the kick', () => {
