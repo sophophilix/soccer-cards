@@ -79,6 +79,37 @@ describe('pitch properties', () => {
 		);
 	});
 
+	it('keeps every player on the pitch and under top speed while teammates run on their own', () => {
+		fc.assert(
+			fc.property(overall, runs, (level, all) => {
+				const idle = all.map(() => ({
+					home: { player: 1, direction: { x: 0, y: 0 } },
+					away: { player: 1, direction: { x: 0, y: 0 } }
+				}));
+				const states = play(start(level, level), idle);
+				const limit = topSpeed(level) * STEP_SECONDS + 1e-9;
+				const steps = states.slice(1).map((state, i) => {
+					const before = states[i] ?? state;
+					if (goals(state) !== goals(before)) return 0;
+					return Math.max(
+						...(['home', 'away'] as const).flatMap((key) =>
+							state.players[key].map((p, n) => {
+								const from = before.players[key][n]?.pos ?? p.pos;
+								return Math.hypot(p.pos.x - from.x, p.pos.y - from.y);
+							})
+						)
+					);
+				});
+				const everyone = states.flatMap((s) => [
+					...s.players.home.map((p) => p.pos),
+					...s.players.away.map((p) => p.pos)
+				]);
+				expect(Math.max(...steps)).toBeLessThanOrEqual(limit);
+				expect(everyone.every(isOnPitch)).toBe(true);
+			})
+		);
+	});
+
 	it('gives equal states for two runs with the same inputs', () => {
 		fc.assert(
 			fc.property(overall, overall, runs, (home, away, all) => {
