@@ -1,0 +1,67 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "sounds.schema.json",
+	"title": "SoundList",
+	"description": "Every sound file the API serves, with its job and credit, as served at sounds.json. Two sounds must not share a uri; the pipeline checks that.",
+	"type": "object",
+	"properties": {
+		"sounds": {
+			"description": "Each sound. The list is one file, so it is capped.",
+			"type": "array",
+			"maxItems": 200,
+			"items": { "$ref": "#/$defs/sound" }
+		}
+	},
+	"required": ["sounds"],
+	"$defs": {
+		"sound": {
+			"title": "Sound",
+			"type": "object",
+			"properties": {
+				"role": {
+					"description": "The job of the sound: a fixed name, or line- and a lowercase slug for a recorded line.",
+					"type": "string",
+					"maxLength": 64,
+					"pattern": "^(crowd|goal-roar|whistle|kick|music-match|music-games|line-[a-z0-9]+(-[a-z0-9]+)*)$"
+				},
+				"uri": {
+					"description": "The sound file, as a path inside the API with no host.",
+					"type": "string",
+					"maxLength": 2048,
+					"pattern": "^sounds/[a-z0-9]+(-[a-z0-9]+)*\\.mp3$"
+				},
+				"bytes": {
+					"description": "The size of the file in bytes.",
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 2000000
+				},
+				"attribution": {
+					"description": "The sound's credit and licence.",
+					"$ref": "#/$defs/soundAttribution"
+				}
+			},
+			"required": ["role", "uri", "bytes", "attribution"]
+		},
+		"soundAttribution": {
+			"title": "SoundAttribution",
+			"type": "object",
+			"properties": {
+				"author": {
+					"description": "The sound's author, as plain text with no markup.",
+					"$ref": "player.schema.json#/$defs/attribution/properties/author"
+				},
+				"licenseCode": {
+					"description": "The licence's SPDX id. Only CC0-1.0, CC-PDM-1.0 for the public domain, and the CC-BY versions on the SPDX list are allowed. A share-alike licence is refused.",
+					"type": "string",
+					"pattern": "^(CC0-1\\.0|CC-PDM-1\\.0|CC-BY-(1\\.0|2\\.0|2\\.5(-AU)?|3\\.0(-(AT|AU|DE|IGO|NL|US))?|4\\.0))$"
+				},
+				"sourceUri": {
+					"description": "The sound's file page on Wikimedia Commons.",
+					"$ref": "player.schema.json#/$defs/attribution/properties/sourceUri"
+				}
+			},
+			"required": ["author", "licenseCode", "sourceUri"]
+		}
+	}
+}
