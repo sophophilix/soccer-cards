@@ -122,7 +122,6 @@ export type { GuessQuestion, GuessRound } from './guess-the-club.ts';
 export { answerGuess, finishGuessRound, openGuessRound } from './guess-the-club-round.ts';
 export type { GuessRefusal, GuessResult, PaidGuessRound } from './guess-the-club-round.ts';
 export {
-	BASE_SPEED,
 	GOAL_WIDTH,
 	IDLE_INPUTS,
 	PITCH_LENGTH,
@@ -130,8 +129,7 @@ export {
 	STEP_SECONDS,
 	WALL_BOUNCE,
 	createPitch,
-	step,
-	topSpeed
+	step
 } from './live/pitch.ts';
 export type {
 	BallState,
