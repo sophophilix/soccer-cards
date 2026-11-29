@@ -8,8 +8,10 @@ paths:
   - data/pipeline/grades/sounds.toml
   - data/pipeline/src/soccer_cards_data/sounds.py
   - data/pipeline/src/soccer_cards_data/grades.py
+  - data/pipeline/src/soccer_cards_data/http.py
   - data/pipeline/tests/test_sounds.py
   - data/pipeline/tests/test_grades.py
+  - data/pipeline/tests/test_http.py
   - data/pipeline/tests/fixtures/**
 dependencies:
   - T-0232
@@ -45,6 +47,9 @@ real crowd, a whistle, a goal roar and a kick with no new tool.
 - The 600 KB and 2 MB limits apply to the MP3 copy's size, read with a
   `HEAD` request through the polite client. A copy with no size is
   refused.
+- `PoliteClient` gains a public `head()` that returns `Content-Length` or
+  none. It keeps the same host allow-list, User-Agent, gap between calls
+  and back-off as a `GET`, and is never cached.
 - The list gains, each one checked: one or two more crowd recordings, a
   goal roar, a whistle and a real kick, where Commons has one within the
   limits. The report lists each with its Commons link, so the tech lead
@@ -65,6 +70,8 @@ real crowd, a whistle, a goal roar and a kick with no new tool.
   refused, the size read from the copy.
 - unit: `test_grades.py`: a `.ogg` or `.wav` name accepted, any other
   ending refused.
+- unit: `test_http.py`: `head()` returns the size, refuses another host,
+  and keeps the gap and back-off.
 
 ## Out of scope
 
