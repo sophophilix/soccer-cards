@@ -15,6 +15,7 @@ max_changed_lines: 400
 dependencies:
   - T-0238
   - T-0239
+  - T-0243
 status: ready
 ---
 
@@ -30,8 +31,8 @@ line that says what happens.
 - `prototype/soccer-cards-prototype.html`: `#livegame`, `#liveboard`,
   `#livepause`, `#livesay`.
 - `packages/game/src/live/play.ts` (T-0242), `LivePitch.svelte`
-  (T-0238), `controls.ts`, `TouchControls.svelte` and `speed.svelte.ts`
-  (T-0239).
+  (T-0238), `controls.ts` and `speed.svelte.ts` (T-0239), and
+  `TouchControls.svelte` (T-0243).
 
 ## Acceptance criteria
 
