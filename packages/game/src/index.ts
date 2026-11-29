@@ -147,3 +147,18 @@ export type {
 	SideInput,
 	Vec
 } from './live/pitch.ts';
+export {
+	FULL_TIME_SECONDS,
+	HALF_SECONDS,
+	createLiveMatch,
+	liveMatchPay,
+	pause,
+	resume,
+	tickMatch
+} from './live/match.ts';
+export type {
+	LiveMatch,
+	LiveMatchPayResult,
+	LiveMatchResult,
+	LiveOutcome
+} from './live/match.ts';

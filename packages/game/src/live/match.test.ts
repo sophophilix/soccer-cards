@@ -99,15 +99,23 @@ describe('tickMatch', () => {
 	});
 
 	it('counts a goal on the last step of a half', () => {
-		const ready = tickTo(aMatch(), HALF_SECONDS - 2 / 60);
+		const ready = tickTo(aMatch(), HALF_SECONDS - 1.5 / 60);
+		const away = ready.pitch.players.away.map((player) => ({ ...player, pos: { x: 50, y: 5 } }));
 		const shot = {
 			...ready,
 			pitch: {
 				...ready.pitch,
-				ball: { ...ready.pitch.ball, pos: { x: 99, y: 30 }, vel: { x: 400, y: 0 } }
+				players: { ...ready.pitch.players, away },
+				ball: {
+					pos: { x: 99, y: 30 },
+					vel: { x: 400, y: 0 },
+					carrier: null,
+					kicker: null,
+					kickedBy: null
+				}
 			}
 		};
-		const next = tickMatch(tickMatch(shot, IDLE_INPUTS), IDLE_INPUTS);
+		const next = tickMatch(shot, IDLE_INPUTS);
 		expect(next.half).toBe(2);
 		expect(next.pitch.score.home).toBe(1);
 	});
