@@ -121,3 +121,23 @@ export { GUESS_OPTIONS, GUESS_QUESTIONS, startGuessRound } from './guess-the-clu
 export type { GuessQuestion, GuessRound } from './guess-the-club.ts';
 export { answerGuess, finishGuessRound, openGuessRound } from './guess-the-club-round.ts';
 export type { GuessRefusal, GuessResult, PaidGuessRound } from './guess-the-club-round.ts';
+export {
+	GOAL_WIDTH,
+	IDLE_INPUTS,
+	PITCH_LENGTH,
+	PITCH_WIDTH,
+	STEP_SECONDS,
+	WALL_BOUNCE,
+	createPitch,
+	step
+} from './live/pitch.ts';
+export type {
+	PitchInputs,
+	PitchRefusal,
+	PitchResult,
+	PitchState,
+	PlayerState as PitchPlayer,
+	Side,
+	SideInput,
+	Vec
+} from './live/pitch.ts';
