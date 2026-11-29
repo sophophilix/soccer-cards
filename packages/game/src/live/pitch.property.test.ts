@@ -13,7 +13,7 @@ const side = (prefix: string): Card[] => [
 const start = (vel: Vec): PitchState => {
 	const result = createPitch(side('h'), side('a'));
 	if (!result.ok) throw new Error(result.reason);
-	return { ...result.value, ball: { ...result.value.ball, carrier: null, vel } };
+	return { ...result.value, ball: { ...result.value.ball, vel } };
 };
 
 const speed = fc.double({ min: -2000, max: 2000, noNaN: true });

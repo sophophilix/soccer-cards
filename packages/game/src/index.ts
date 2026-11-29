@@ -132,12 +132,10 @@ export {
 	step
 } from './live/pitch.ts';
 export type {
-	BallState,
 	PitchInputs,
 	PitchRefusal,
 	PitchResult,
 	PitchState,
-	PlayerRef,
 	PlayerState as PitchPlayer,
 	Side,
 	SideInput,

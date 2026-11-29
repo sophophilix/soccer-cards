@@ -13,10 +13,8 @@ const BALL_STOP_SPEED = 0.2;
 /** One step of the simulation, in seconds. */
 export const STEP_SECONDS = 1 / 60;
 const BALL_RADIUS = 1;
-/** How far in front of a player a carried ball sits. */
-const CARRY_OFFSET = 2;
 const PLAYERS_PER_SIDE = 5;
-const KICKER_INDEX = 4;
+const KICKER_GAP = 2;
 // Where each player stands for a kick-off, as shares of the length and width
 // from the side's own goal. The kicker's spot is set apart from this table.
 const FORMATION = [
@@ -38,19 +36,11 @@ export interface PlayerState {
 	readonly position: Position;
 	readonly overall: number;
 	readonly pos: Vec;
-	/** A unit vector. */
-	readonly facing: Vec;
 }
 
-export interface PlayerRef {
-	readonly side: Side;
-	readonly index: number;
-}
-
-export interface BallState {
+interface BallState {
 	readonly pos: Vec;
 	readonly vel: Vec;
-	readonly carrier: PlayerRef | null;
 }
 
 /** One match's pitch. Each side's goalkeeper is at index 0. */
@@ -59,6 +49,8 @@ export interface PitchState {
 	readonly ball: BallState;
 	readonly score: Readonly<Record<Side, number>>;
 	readonly lastScorer: Side | null;
+	/** The side that kicks off next. */
+	readonly kickOff: Side;
 }
 
 /** Which player a side moves, and the way. A direction longer than 1 counts as 1. */
@@ -95,46 +87,28 @@ const clampTo = (pos: Vec, margin: number): Vec => ({
 	y: clamp(pos.y, margin, PITCH_WIDTH - margin)
 });
 
-const feetOf = (player: PlayerState): Vec =>
-	clampTo(
-		{
-			x: player.pos.x + player.facing.x * CARRY_OFFSET,
-			y: player.pos.y + player.facing.y * CARRY_OFFSET
-		},
-		BALL_RADIUS
-	);
-
 function kickOffPlayers(side: Side, players: readonly PlayerState[]): PlayerState[] {
-	const sign = side === 'home' ? 1 : -1;
 	const spots: Vec[] = [
 		...FORMATION.map(({ along, across }) => ({
 			x: side === 'home' ? PITCH_LENGTH * along : PITCH_LENGTH * (1 - along),
 			y: PITCH_WIDTH * across
 		})),
-		{ x: PITCH_LENGTH / 2 - sign * CARRY_OFFSET, y: MID_Y }
+		{ x: PITCH_LENGTH / 2 + (side === 'home' ? -KICKER_GAP : KICKER_GAP), y: MID_Y }
 	];
-	return players.map((player, index) => ({
-		...player,
-		pos: spots[index] ?? player.pos,
-		facing: { x: sign, y: 0 }
-	}));
+	return players.map((player, index) => ({ ...player, pos: spots[index] ?? player.pos }));
 }
 
-/** Puts both sides at their kick-off places, with `kicker` on the ball at the centre. */
-function atKickOff(state: PitchState, kicker: Side): PitchState {
+/** Puts both sides at their kick-off places and the ball at the centre. */
+function atKickOff(state: PitchState, kickOff: Side): PitchState {
 	const players = {
 		home: kickOffPlayers('home', state.players.home),
 		away: kickOffPlayers('away', state.players.away)
 	};
-	const kickerState = players[kicker][KICKER_INDEX];
 	return {
 		...state,
 		players,
-		ball: {
-			pos: kickerState === undefined ? { x: PITCH_LENGTH / 2, y: MID_Y } : feetOf(kickerState),
-			vel: STILL,
-			carrier: { side: kicker, index: KICKER_INDEX }
-		}
+		kickOff,
+		ball: { pos: { x: PITCH_LENGTH / 2, y: MID_Y }, vel: STILL }
 	};
 }
 
@@ -147,8 +121,7 @@ function toPlayers(cards: readonly Card[]): PlayerState[] | PitchRefusal {
 		id: card.id,
 		position: card.position,
 		overall: card.overall,
-		pos: STILL,
-		facing: STILL
+		pos: STILL
 	}));
 }
 
@@ -160,9 +133,10 @@ export function createPitch(home: readonly Card[], away: readonly Card[]): Pitch
 	if (typeof awayPlayers === 'string') return { ok: false, reason: awayPlayers, side: 'away' };
 	const empty: PitchState = {
 		players: { home: homePlayers, away: awayPlayers },
-		ball: { pos: STILL, vel: STILL, carrier: null },
+		ball: { pos: STILL, vel: STILL },
 		score: { home: 0, away: 0 },
-		lastScorer: null
+		lastScorer: null,
+		kickOff: 'home'
 	};
 	return { ok: true, value: atKickOff(empty, 'home') };
 }
@@ -204,12 +178,8 @@ function rollBall(ball: BallState): { ball: BallState; scorer: Side | null } {
 }
 
 /** Advances the match by one fixed step and returns the new state. Players do not move yet. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- T-0224 gives the inputs meaning
 export function step(state: PitchState, _inputs: PitchInputs): PitchState {
-	const { carrier } = state.ball;
-	const carrying = carrier === null ? undefined : state.players[carrier.side][carrier.index];
-	if (carrier !== null && carrying !== undefined) {
-		return { ...state, ball: { pos: feetOf(carrying), vel: STILL, carrier } };
-	}
 	const rolled = rollBall(state.ball);
 	if (rolled.scorer === null) return { ...state, ball: rolled.ball };
 	const score = { ...state.score, [rolled.scorer]: state.score[rolled.scorer] + 1 };

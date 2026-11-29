@@ -18,7 +18,7 @@ const aPitch = (homeOverall = 65): PitchState => {
 
 const withBall = (state: PitchState, ball: Partial<PitchState['ball']>): PitchState => ({
 	...state,
-	ball: { ...state.ball, carrier: null, vel: { x: 0, y: 0 }, ...ball }
+	ball: { ...state.ball, vel: { x: 0, y: 0 }, ...ball }
 });
 
 const MID = PITCH_WIDTH / 2;
@@ -29,7 +29,7 @@ describe('createPitch', () => {
 		const state = aPitch();
 		expect(state.score).toEqual({ home: 0, away: 0 });
 		expect(state.ball.pos).toEqual({ x: PITCH_LENGTH / 2, y: MID });
-		expect(state.ball.carrier).toEqual({ side: 'home', index: 4 });
+		expect(state.kickOff).toBe('home');
 		expect(state.players.home.every((p) => p.pos.x < PITCH_LENGTH / 2)).toBe(true);
 		expect(state.players.away.every((p) => p.pos.x > PITCH_LENGTH / 2)).toBe(true);
 	});
@@ -131,11 +131,11 @@ describe('step', () => {
 		const state = withBall(aPitch(), { pos: { x: 3, y: MID }, vel: { x: -400, y: 0 } });
 		const next = step(state, IDLE_INPUTS);
 		expect(next.ball.pos).toEqual({ x: PITCH_LENGTH / 2, y: MID });
-		expect(next.ball.carrier).toEqual({ side: 'home', index: 4 });
+		expect(next.kickOff).toBe('home');
 		const again = withBall(next, { pos: { x: PITCH_LENGTH - 3, y: MID }, vel: { x: 400, y: 0 } });
 		const second = step(again, IDLE_INPUTS);
 		expect(second.score).toEqual({ home: 1, away: 1 });
-		expect(second.ball.carrier).toEqual({ side: 'away', index: 4 });
+		expect(second.kickOff).toBe('away');
 		expect(second.players.home[0]?.pos).toEqual(aPitch().players.home[0]?.pos);
 	});
 
