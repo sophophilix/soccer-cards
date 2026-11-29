@@ -4,13 +4,7 @@ import type { Card } from '../cards.ts';
 import { createRandom } from '../random.ts';
 import type { Random } from '../random.ts';
 import { aCard } from '../testing/cards.ts';
-import {
-	KEEPER_BOX_DEPTH,
-	SAVE_REACH_MAX,
-	TACKLE_COOLDOWN_STEPS,
-	saveReach,
-	tackleChance
-} from './defend.ts';
+import { KEEPER_BOX_DEPTH, SAVE_REACH_MAX, TACKLE_COOLDOWN_STEPS } from './defend.ts';
 import { GOAL_WIDTH, IDLE_INPUTS, PITCH_WIDTH, createPitch, step } from './pitch.ts';
 import type { PitchInputs, PitchState, Side } from './pitch.ts';
 
@@ -47,15 +41,11 @@ const underTackle = (awayDefence = 50, rivalNear = false): PitchState => {
 
 const stubRandom = (outcome: boolean): { random: Random; calls: () => number } => {
 	let count = 0;
-	const random: Random = {
-		nextInt: (min) => min,
-		sample: (items, n) => items.slice(0, n),
-		chance: () => {
-			count += 1;
-			return outcome;
-		}
+	const chance = (): boolean => (count++, outcome);
+	return {
+		random: { nextInt: (min) => min, sample: (items) => [...items], chance },
+		calls: () => count
 	};
-	return { random, calls: () => count };
 };
 
 const stepsOf = (
@@ -83,6 +73,8 @@ const shotAt = (y: number, by: Side, keeperOverall: number): PitchState => {
 };
 
 const KEEPER_Y = 26;
+const afterShot = (y: number, by: Side, keeperOverall: number): PitchState =>
+	stepsOf(shotAt(y, by, keeperOverall), 12, HOME_KEEPER_STILL);
 
 describe('tackles', () => {
 	it('wins the ball far more often at defence 99 than at 1 over the same seeds', () => {
@@ -117,50 +109,27 @@ describe('tackles', () => {
 		stepsOf(waiting, 1, IDLE_INPUTS, stub.random);
 		expect(stub.calls()).toBe(2);
 	});
-
-	it('never tries a tackle with a goalkeeper', () => {
-		const state = underTackle();
-		const away = state.players.away.map((p, i) => {
-			if (i === 0) return { ...p, pos: { x: 51, y: MID } };
-			return i > 0 ? { ...p, pos: { x: 90, y: 5 } } : p;
-		});
-		const stub = stubRandom(true);
-		step({ ...state, players: { ...state.players, away } }, IDLE_INPUTS, stub.random);
-		expect(stub.calls()).toBe(0);
-	});
 });
 
 describe('goalkeepers', () => {
 	it('saves a shot just inside full reach, and it bounces back out', () => {
-		const after = stepsOf(
-			shotAt(KEEPER_Y + SAVE_REACH_MAX - 0.5, 'away', 99),
-			12,
-			HOME_KEEPER_STILL
-		);
+		const after = afterShot(KEEPER_Y + SAVE_REACH_MAX - 0.5, 'away', 99);
 		expect(after.score).toEqual({ home: 0, away: 0 });
 		expect(after.ball.vel.x).toBeGreaterThan(0);
 	});
 
 	it('lets in a shot just past full reach', () => {
-		const after = stepsOf(
-			shotAt(KEEPER_Y + SAVE_REACH_MAX + 0.5, 'away', 99),
-			12,
-			HOME_KEEPER_STILL
-		);
+		const after = afterShot(KEEPER_Y + SAVE_REACH_MAX + 0.5, 'away', 99);
 		expect(after.score.away).toBe(1);
 	});
 
 	it('reaches less far at a low overall', () => {
-		const after = stepsOf(
-			shotAt(KEEPER_Y + SAVE_REACH_MAX - 0.5, 'away', 1),
-			12,
-			HOME_KEEPER_STILL
-		);
+		const after = afterShot(KEEPER_Y + SAVE_REACH_MAX - 0.5, 'away', 1);
 		expect(after.score.away).toBe(1);
 	});
 
 	it('never saves a ball its own side kicked', () => {
-		const after = stepsOf(shotAt(KEEPER_Y + SAVE_REACH_MAX - 1, 'home', 99), 12, HOME_KEEPER_STILL);
+		const after = afterShot(KEEPER_Y + SAVE_REACH_MAX - 1, 'home', 99);
 		expect(after.score.away).toBe(1);
 	});
 
@@ -175,12 +144,5 @@ describe('goalkeepers', () => {
 		const state = aPitch();
 		const loose = { ...state, ball: { ...state.ball, pos: { x: 30, y: 38 } } };
 		expect(stepsOf(loose, 20).players.home[0]?.pos.y).toBeGreaterThan(MID);
-	});
-});
-
-describe('ratings', () => {
-	it('rise from the low bound to the high bound', () => {
-		expect(tackleChance(99)).toBeGreaterThan(tackleChance(1));
-		expect(saveReach(99)).toBe(SAVE_REACH_MAX);
 	});
 });

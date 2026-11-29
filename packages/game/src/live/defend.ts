@@ -1,11 +1,6 @@
 import type { Random } from '../random.ts';
 import { KICK_COOLDOWN_STEPS } from './kick.ts';
-import type { BallState, PitchState, PlayerRef, Side } from './pitch.ts';
-
-interface Point {
-	readonly x: number;
-	readonly y: number;
-}
+import type { BallState, PitchState, PlayerRef, Side, Vec } from './pitch.ts';
 
 /** The chance a tackle wins the ball at a `defence` of 1 and of 99. */
 export const TACKLE_CHANCE_MIN = 0.15;
@@ -48,7 +43,7 @@ function tackleWins(defence: number, random: Random | undefined): boolean {
 }
 
 /** The way a goalkeeper steps to line up with the ball. It never leaves its own line. */
-export function towardsBall(keeper: Point, ball: Point): Point {
+export function towardsBall(keeper: Vec, ball: Vec): Vec {
 	return { x: 0, y: ball.y - keeper.y };
 }
 

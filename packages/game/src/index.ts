@@ -124,17 +124,6 @@ export type { GuessRefusal, GuessResult, PaidGuessRound } from './guess-the-club
 export { KICK_COOLDOWN_STEPS, PASS_SPEED, SHOT_SPEED_MAX, SHOT_SPEED_MIN } from './live/kick.ts';
 export type { KickAction } from './live/kick.ts';
 export {
-	KEEPER_BOX_DEPTH,
-	SAVE_REACH_MAX,
-	SAVE_REACH_MIN,
-	TACKLE_CHANCE_MAX,
-	TACKLE_CHANCE_MIN,
-	TACKLE_COOLDOWN_STEPS,
-	TACKLE_RANGE,
-	saveReach,
-	tackleChance
-} from './live/defend.ts';
-export {
 	BASE_SPEED,
 	GOAL_WIDTH,
 	IDLE_INPUTS,
