@@ -4,8 +4,8 @@ import { toCardId } from '../cards.ts';
 import type { Card } from '../cards.ts';
 import { createRandom } from '../random.ts';
 import { aCard } from '../testing/cards.ts';
-import { PASS_SPEED, SHOT_SPEED_MAX, SHOT_SPEED_MIN } from './kick.ts';
-import type { KickAction } from './kick.ts';
+import { PASS_SPEED, SHOT_SPEED_MAX, SHOT_SPEED_MIN, passVelocity, shotVelocity } from './kick.ts';
+import type { GoalMouth, KickAction, Kicker } from './kick.ts';
 import { IDLE_INPUTS, createPitch, step } from './pitch.ts';
 import type { PitchInputs, PitchState } from './pitch.ts';
 
@@ -13,6 +13,18 @@ const rating = fc.integer({ min: 1, max: 99 });
 const seed = fc.integer({ min: 0, max: 2 ** 31 });
 const kind = fc.constantFrom<KickAction>('pass', 'shoot');
 const SLACK = 1e-9;
+const GOAL: GoalMouth = { x: 100, centreY: 30, halfWidth: 5 };
+// The widest stray at a rating of 1 and of 99, from the spread table in kick.ts.
+const PASS_WIDEST: readonly [number, number] = [0.35, 0.03];
+const SHOT_WIDEST: readonly [number, number] = [0.3, 0.04];
+const widestAt = ([atMin, atMax]: readonly [number, number], r: number): number =>
+	atMin + ((atMax - atMin) * (r - 1)) / 98;
+const aKicker = (r: number): Kicker => ({
+	pos: { x: 50, y: 30 },
+	facing: { x: 1, y: 0 },
+	control: r,
+	attack: r
+});
 
 const side = (prefix: string, control: number, attack: number): Card[] => [
 	aCard({ id: toCardId(`${prefix}-gk`), position: 'GK' }),
@@ -57,6 +69,20 @@ describe('kick properties', () => {
 					);
 				};
 				expect(run()).toEqual(run());
+			})
+		);
+	});
+
+	it('strays no further than the widest spread the rating allows', () => {
+		fc.assert(
+			fc.property(rating, seed, kind, (r, s, action) => {
+				const random = createRandom(s);
+				const vel =
+					action === 'pass'
+						? passVelocity(aKicker(r), [], GOAL, random)
+						: shotVelocity(aKicker(r), GOAL, random);
+				const widest = widestAt(action === 'pass' ? PASS_WIDEST : SHOT_WIDEST, r);
+				expect(Math.abs(Math.atan2(vel.y, vel.x))).toBeLessThanOrEqual(widest + SLACK);
 			})
 		);
 	});
