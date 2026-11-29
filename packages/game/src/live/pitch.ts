@@ -7,20 +7,20 @@ export const GOAL_WIDTH = 20;
 /** The share of speed a ball keeps when it bounces off a wall. */
 export const WALL_BOUNCE = 0.8;
 /** The share of speed a loose ball keeps each step. */
-export const BALL_FRICTION = 0.98;
+const BALL_FRICTION = 0.98;
 /** A loose ball slower than this, in units per second, stops. */
-export const BALL_STOP_SPEED = 0.2;
+const BALL_STOP_SPEED = 0.2;
 /** One step of the simulation, in seconds. */
 export const STEP_SECONDS = 1 / 60;
 /** Running speed in units per second, before a card's `overall` scales it. */
 export const BASE_SPEED = 20;
-export const PLAYER_RADIUS = 1.5;
-export const BALL_RADIUS = 1;
+const PLAYER_RADIUS = 1.5;
+const BALL_RADIUS = 1;
 /** A player this close to a loose ball takes it. */
-export const TOUCH_RANGE = 3;
+const TOUCH_RANGE = 3;
 /** How far in front of a player a carried ball sits. */
-export const CARRY_OFFSET = 2;
-export const PLAYERS_PER_SIDE = 5;
+const CARRY_OFFSET = 2;
+const PLAYERS_PER_SIDE = 5;
 const KICKER_INDEX = 4;
 const SPEED_FACTOR_AT_MIN = 0.9;
 const SPEED_FACTOR_SPREAD = 0.2;
