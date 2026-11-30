@@ -23,3 +23,9 @@ trustPolicy: no-downgrade
 allowBuilds:
   esbuild: false
   workerd: false
+
+# Dependabot alert 1: minimatch 7.0.0 up to 11.0.0 allows a denial of service
+# through globparts amplification. Fixed in 11.0.1. typescript-estree still
+# asks for 10.x, so lift it. Drop this when it asks for 11.0.1 or later.
+overrides:
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1

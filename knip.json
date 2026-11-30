@@ -3,11 +3,13 @@
 	"workspaces": {
 		".": {},
 		"apps/web": {
-			"project": ["src/**/*.{ts,svelte}", "tests/**/*.ts"],
-			"ignoreDependencies": ["@fontsource/*", "tailwindcss"]
+			"project": ["src/**/*.{ts,svelte,css}", "tests/**/*.ts"]
 		},
 		"packages/*": {
 			"project": ["src/**/*.ts"]
 		}
+	},
+	"ignoreIssues": {
+		"apps/web/tsconfig.json": ["unlisted"]
 	}
 }
