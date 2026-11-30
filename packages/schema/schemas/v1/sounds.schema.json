@@ -65,7 +65,7 @@
 					"type": "string",
 					"minLength": 1,
 					"maxLength": 200,
-					"pattern": "^[^<>\\r\\n]*[^<>\\s][^<>\\r\\n]*$"
+					"pattern": "^[^\\s<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069][^<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*$"
 				}
 			},
 			"required": ["author", "licenseCode", "sourceUri"]

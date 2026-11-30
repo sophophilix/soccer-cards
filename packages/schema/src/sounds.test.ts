@@ -52,6 +52,10 @@ it.each([
 	['refuses', 'a note of 201 characters', sounds({}, { changes: 'a'.repeat(201) })],
 	['refuses', 'a note with markup', sounds({}, { changes: 'Cut <b>short</b>' })],
 	['refuses', 'a note with a line feed', sounds({}, { changes: 'Cut\nshort' })],
+	['refuses', 'a note with a bidi override', sounds({}, { changes: 'Cut \u202eshort' })],
+	['refuses', 'a note with a tab', sounds({}, { changes: 'Cut\tshort' })],
+	['refuses', 'a note with a NUL', sounds({}, { changes: 'Cut\u0000short' })],
+	['refuses', 'a note with a line separator', sounds({}, { changes: 'Cut\u2028short' })],
 	['refuses', 'a note that is not text', sounds({}, { changes: 25 })]
 ])('%s %s', (verdict, _case, [schema, data]) => {
 	expect(ajv.validate(schema, data)).toBe(verdict === 'accepts');
