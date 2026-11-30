@@ -335,9 +335,9 @@ def test_a_folder_in_sounds_fails(api: Path) -> None:
 
 def test_a_sound_file_name_outside_the_pattern_fails(api: Path) -> None:
     _add_sound(api)
-    (api / "sounds/Crowd.mp3").write_bytes(b"xxxx")
+    (api / "sounds/crowd_loud.mp3").write_bytes(b"xxxx")
 
-    with pytest.raises(ValidationError, match=r"sounds/Crowd\.mp3 is not an API"):
+    with pytest.raises(ValidationError, match=r"sounds/crowd_loud\.mp3 is not an API"):
         validate(api)
 
 
