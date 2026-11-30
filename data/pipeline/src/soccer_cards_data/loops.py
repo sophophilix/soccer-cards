@@ -41,8 +41,12 @@ def loop_command(
     out: Path,
     protocols: str = PROTOCOLS,
     clean: bool = False,
+    input_format: str | None = None,
 ) -> list[str]:
     """Return the ffmpeg arguments for a loop of `seconds` from `start`.
+
+    With `input_format`, ffmpeg reads the source as that format and does not
+    guess it from the bytes.
 
     It cuts `seconds + 1.5` and crossfades the last 1.5 seconds into the
     first 1.5, so the end of the loop runs on into its start. With `clean`,
@@ -63,8 +67,16 @@ def loop_command(
     quiet = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
     quiet += ["-protocol_whitelist", protocols]
     encode = f"-map [out] -c:a libmp3lame -b:a {BIT_RATE} -ar {SAMPLE_RATE}".split()
-    cut = ["-ss", _num(start), "-t", _num(total), "-i", source]
+    forced = ["-f", input_format] if input_format else []
+    cut = ["-ss", _num(start), "-t", _num(total), *forced, "-i", source]
     return [FFMPEG, *quiet, *cut, "-filter_complex", graph, *encode, str(out)]
+
+
+def looks_like_mp3(data: bytes) -> bool:
+    """Return whether `data` starts with an ID3 tag or an MP3 frame sync."""
+    return data[:3] == b"ID3" or (
+        len(data) >= 2 and data[0] == 0xFF and data[1] & 0xE0 == 0xE0
+    )
 
 
 def cut_loop(
@@ -96,10 +108,13 @@ def cut_loop_bytes(
     came from. Without it, ffmpeg fetches `source` itself.
 
     Raises:
-        LoopError: the source is not https, ffmpeg is missing, failed, timed out or wrote nothing.
+        LoopError: the source is not https or the given bytes are not an MP3,
+            or ffmpeg is missing, failed, timed out or wrote nothing.
     """
     if not source.startswith("https://"):
         raise LoopError("the sound source must be an https:// address")
+    if audio is not None and not looks_like_mp3(audio):
+        raise LoopError("the sound source does not start like an MP3")
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder) / "loop.mp3"
         if audio is None:
@@ -107,7 +122,9 @@ def cut_loop_bytes(
         else:
             local = Path(folder) / "source.bin"
             local.write_bytes(audio)
-            args = loop_command(str(local), start, seconds, out, LOCAL_PROTOCOLS, clean)
+            args = loop_command(
+                str(local), start, seconds, out, LOCAL_PROTOCOLS, clean, "mp3"
+            )
         try:
             done: Any = run(
                 args,
@@ -120,6 +137,8 @@ def cut_loop_bytes(
             raise LoopError("ffmpeg is not installed") from exc
         except subprocess.TimeoutExpired as exc:
             raise LoopError(f"ffmpeg took more than {FFMPEG_TIMEOUT} seconds") from exc
+        except OSError as exc:
+            raise LoopError(f"ffmpeg could not run: {exc.strerror or exc}") from exc
         if done.returncode != 0:
             detail = (done.stderr or "").strip()[:200]
             raise LoopError(f"ffmpeg failed with exit {done.returncode}: {detail}")

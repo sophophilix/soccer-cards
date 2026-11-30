@@ -367,3 +367,10 @@ def test_sounds_at_two_million_bytes_pass(api: Path) -> None:
     _add_sound(api, size=2_000_000)
 
     validate(api)
+
+
+def test_a_regular_file_named_sounds_fails(api: Path) -> None:
+    (api / "sounds").write_bytes(b"xxxx")
+
+    with pytest.raises(ValidationError, match=r"sounds is not a folder"):
+        validate(api)
