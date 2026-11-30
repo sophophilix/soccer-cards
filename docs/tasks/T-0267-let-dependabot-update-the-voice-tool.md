@@ -1,13 +1,15 @@
 ---
 id: T-0267
-title: Let Dependabot update the voice tool's packages
+title: Watch the voice tool with Dependabot, not dependency review
 component: ci
 kind: chore
 agent: infra-implementer
 paths:
   - .github/dependabot.yml
+  - .github/workflows/scans.yml
+  - .github/dependency-review-config.yml
 dependencies: []
-max_changed_lines: 30
+max_changed_lines: 60
 status: ready
 ---
 
@@ -20,6 +22,11 @@ accepted that risk for this local tool ("yes agree, add dependabot for
 data/voice") on condition that Dependabot watches it, so fixes arrive as
 pull requests.
 
+The `dependency-review` job, a required check, fails on T-0265's pull
+request (#449) because of those accepted advisories in
+`data/voice/uv.lock`. Under that same decision, dependency review skips
+that one lockfile, while it keeps checking every other manifest as now.
+
 ## Context
 
 - `.github/dependabot.yml`: the `uv` entries for `/data/pipeline` and
@@ -27,6 +34,10 @@ pull requests.
 - T-0265 adds `data/voice/pyproject.toml` and `data/voice/uv.lock`. Its
   `[tool.uv]` section has `override-dependencies` (numpy) and
   `constraint-dependencies` (setuptools below 81).
+- `.github/workflows/scans.yml`, job `dependency-review`:
+  `actions/dependency-review-action` v5.0.0, pinned by commit, with no
+  configuration today.
+- The waiver and its controls are in #449's description.
 - Skill: `ci-supply-chain`.
 
 ## Acceptance criteria
@@ -36,12 +47,19 @@ pull requests.
   patch updates grouped, and `build` commit messages with the scope.
 - A comment on the entry says it is a local-only tool, which is why it is
   watched but not scanned in CI.
+- Dependency review leaves out `data/voice/uv.lock` only, using a
+  setting the pinned action documents (read its `action.yml` at the
+  pinned commit; don't guess). A comment names the waiver in #449 and its
+  review date, 2027-03-01. Every other manifest is still reviewed with the
+  same severity and licence rules as before.
+- If the pinned action has no way to leave out one path, stop and tell
+  the lead; don't list advisory ids one by one.
 - `make check COMPONENT=ci` passes.
 
 ## Edge cases
 
-- Run this after T-0265 merges, so the directory exists when Dependabot
-  first reads it.
+- This merges before T-0265, which it unblocks. Dependabot reports a
+  missing directory until T-0265 lands; that is expected.
 
 ## Tests
 
@@ -52,4 +70,5 @@ No behaviour changes, so no test changes. The gate is the check:
 ## Out of scope
 
 - Adding `data/voice/uv.lock` to the OSV scan in `scans.yml`.
+- Any change to the other jobs in `scans.yml`.
 - Changing any package version in `data/voice`.
