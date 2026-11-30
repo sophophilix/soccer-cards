@@ -4,7 +4,7 @@
 import type { SoundName } from './tones.ts';
 
 /** The part of a `fetch` reply the loader uses. */
-export interface FileReply {
+interface FileReply {
 	readonly ok: boolean;
 	json(): Promise<unknown>;
 	arrayBuffer(): Promise<ArrayBuffer>;
@@ -14,7 +14,7 @@ export interface FileReply {
 export type FetchFile = (path: string) => Promise<FileReply>;
 
 /** Where the list of published sounds is. */
-export const SOUND_LIST_PATH = '/api/v1/sounds.json';
+const SOUND_LIST_PATH = '/api/v1/sounds.json';
 const API_ROOT = '/api/v1/';
 // A listed file is one MP3 directly under `sounds/`. Anything else is never fetched.
 const SOUND_URI = /^sounds\/[a-z0-9-]+\.mp3$/;
