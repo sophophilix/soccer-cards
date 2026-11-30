@@ -7,7 +7,9 @@ import pytest
 
 from soccer_cards_data.grades import SoundChoice
 from soccer_cards_data.http import FetchError, PoliteClient
+from soccer_cards_data.loops import LoopError
 from soccer_cards_data.sounds import (
+    MAX_LOOP_SOURCE_BYTES,
     MAX_SOUND_BYTES,
     MAX_TOTAL_BYTES,
     Kept,
@@ -218,3 +220,106 @@ def test_share_alike_wav_is_refused_whatever_its_copy_says(tmp_path: Path) -> No
     with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
         result = check_sound(client, _choice("Crowd clapping.wav"))
     assert result == Refused("Crowd clapping.wav", "share-alike licence CC-BY-SA-3.0")
+
+
+def _loop_choice(
+    start: float | None = 8.0, seconds: float | None = 25.0
+) -> SoundChoice:
+    return SoundChoice(
+        "music-match", "Boom.ogg", "Upbeat", "2026-11-30", start, seconds
+    )
+
+
+class Cutter:
+    """A fake cutter that records its calls and returns `size` or raises."""
+
+    def __init__(self, size: int = 400_000, error: str | None = None) -> None:
+        self.size, self.error = size, error
+        self.calls: list[tuple[str, float, float]] = []
+
+    def __call__(self, url: str, start: float, seconds: float) -> int:
+        self.calls.append((url, start, seconds))
+        if self.error:
+            raise LoopError(self.error)
+        return self.size
+
+
+def _loop(
+    tmp_path: Path,
+    cut: Cutter,
+    *,
+    source: int = 3_600_000,
+    duration: float = 120.0,
+    choice: SoundChoice | None = None,
+) -> Kept | Refused:
+    """Check a looped .ogg whose Commons page says `source` bytes and `duration`."""
+    reply = _reply("cc0", mime="application/ogg", size=source)
+    info = _saved("copy-mp3")
+    info["query"]["pages"][0]["videoinfo"][0]["duration"] = duration
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "GET"
+        prop = request.url.params["prop"]
+        return httpx.Response(200, json=info if prop == "videoinfo" else reply)
+
+    transport = httpx.MockTransport(handler)
+    with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
+        return check_sound(client, choice or _loop_choice(), cut)
+
+
+def test_a_loop_is_kept_with_the_cut_size_and_what_changed(tmp_path: Path) -> None:
+    cut = Cutter(size=412_000)
+    kept = _loop(tmp_path, cut)
+    assert isinstance(kept, Kept)
+    assert kept.size == 412_000
+    assert kept.changes == "Cut to a 25-second loop with faded ends"
+    assert kept.audio_url == UPLOAD + "Crowd_clapping.mp3"
+    assert cut.calls == [(UPLOAD + "Crowd_clapping.mp3", 8.0, 25.0)]
+
+
+def test_a_loop_source_may_be_8_mb_but_not_more(tmp_path: Path) -> None:
+    assert MAX_LOOP_SOURCE_BYTES == 8_000_000
+    assert isinstance(_loop(tmp_path, Cutter(), source=MAX_LOOP_SOURCE_BYTES), Kept)
+    cut = Cutter()
+    refused = _loop(tmp_path, cut, source=MAX_LOOP_SOURCE_BYTES + 1)
+    assert refused == Refused("Boom.ogg", "source size is not 1 to 8000000 bytes")
+    assert cut.calls == []
+
+
+def test_a_loop_over_600_kb_after_cutting_is_refused_with_its_size(
+    tmp_path: Path,
+) -> None:
+    refused = _loop(tmp_path, Cutter(size=MAX_SOUND_BYTES + 1))
+    assert refused == Refused("Boom.ogg", "loop is 600001 bytes, over 600000 bytes")
+
+
+def test_a_loop_longer_than_the_file_is_refused(tmp_path: Path) -> None:
+    cut = Cutter()
+    assert isinstance(_loop(tmp_path, cut, duration=34.5), Kept)  # 8 + 25 + 1.5
+    refused = _loop(tmp_path, cut, duration=34.4)
+    assert refused == Refused(
+        "Boom.ogg", "loop needs 34.5 seconds but the file has 34.4"
+    )
+
+
+def test_ffmpeg_that_fails_refuses_the_sound_with_its_reason(tmp_path: Path) -> None:
+    refused = _loop(tmp_path, Cutter(error="ffmpeg is not installed"))
+    assert refused == Refused("Boom.ogg", "ffmpeg is not installed")
+
+
+def test_the_total_counts_cut_sizes_not_source_sizes(tmp_path: Path) -> None:
+    reply = _reply("cc0", mime="application/ogg", size=7_000_000)
+    info = _saved("copy-mp3")
+    info["query"]["pages"][0]["videoinfo"][0]["duration"] = 120.0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200, json=info if request.url.params["prop"] == "videoinfo" else reply
+        )
+
+    choices = [_loop_choice() for _ in range(4)]
+    transport = httpx.MockTransport(handler)
+    with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
+        assert len(check_sounds(client, choices, Cutter(500_000)).kept) == 4
+        with pytest.raises(SoundBudgetError, match="2000004"):
+            check_sounds(client, choices, Cutter(500_001))
