@@ -6,7 +6,6 @@ kind: fix
 agent: data-implementer
 paths:
   - data/pipeline/grades/sounds.toml
-  - data/pipeline/src/soccer_cards_data/grades.py
   - data/pipeline/tests/test_grades.py
   - data/pipeline/tests/test_published_api.py
   - data/api/v1/sounds.json
@@ -26,15 +25,15 @@ its file, which also frees about 59 KB of the 2 MB sound budget.
 
 - ADR 0015, Amendment 2, D3 and D6.
 - `data/pipeline/grades/sounds.toml`: the `goal-roar` entry (`Hurray.ogg`).
-- `data/pipeline/src/soccer_cards_data/grades.py`: the role pattern lists
-  `goal-roar`.
+- The role pattern in `grades.py` and the schema still allow `goal-roar`.
+  Leave both alone: a test keeps them equal, and removing the entry is
+  enough.
 - `data/api/v1/sounds.json` and `data/api/v1/sounds/goal-roar.mp3`.
 - Run T-0263 first, and after T-0258, which also writes `data/api/v1`.
 
 ## Acceptance criteria
 
-- `sounds.toml` has no `goal-roar` entry, and the role pattern no longer
-  accepts `goal-roar`.
+- `sounds.toml` has no `goal-roar` entry.
 - `sounds.json` lists 4 sounds: `crowd`, `kick`, `music-match`, `whistle`,
   each with its credit unchanged.
 - `data/api/v1/sounds/goal-roar.mp3` is deleted, and the published files
@@ -43,12 +42,12 @@ its file, which also frees about 59 KB of the 2 MB sound budget.
 
 ## Edge cases
 
-- A shortlist entry with role `goal-roar` is refused by the role check.
+- Nothing else in the pipeline or its tests expects a `goal-roar` file.
 
 ## Tests
 
 - unit: `data/pipeline/tests/test_grades.py`: the shortlist holds the 4
-  roles, and a `goal-roar` role is refused.
+  roles.
 - unit: `data/pipeline/tests/test_published_api.py`: the published roles
   are the 4 above, each file present and within its size limit.
 
