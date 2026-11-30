@@ -4,7 +4,7 @@ ffmpeg runs at build time only. The cut reads the Commons file by address and
 writes a temporary MP3 that is measured and then thrown away.
 """
 
-import subprocess
+import subprocess  # nosec B404 - ffmpeg only, with an argument list
 import tempfile
 from collections.abc import Callable
 from pathlib import Path
