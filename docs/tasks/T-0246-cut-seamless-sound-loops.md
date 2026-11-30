@@ -13,7 +13,7 @@ paths:
 dependencies:
   - ffmpeg (system tool, build time only; not a Python package)
 max_changed_lines: 400
-status: ready
+status: done
 ---
 
 ## Goal
