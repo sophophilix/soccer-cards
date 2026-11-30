@@ -1,5 +1,6 @@
 """Load and check the hand-set skill grades and tier overrides (ADR 0006 D2, D4)."""
 
+import math
 import re
 import tomllib
 from collections.abc import Mapping
@@ -260,6 +261,8 @@ def _loop(file: str, line: dict[str, Any]) -> tuple[float | None, float | None]:
     if not all(isinstance(n, int | float) and not isinstance(n, bool) for n in numbers):
         raise GradeFileError(f"{file}: loop_start and loop_seconds must be numbers")
     low, high = LOOP_SECONDS
+    if not (math.isfinite(start) and math.isfinite(seconds)):
+        raise GradeFileError(f"{file}: loop_start and loop_seconds must be finite")
     if start < 0 or not low <= seconds <= high:
         raise GradeFileError(
             f"{file}: loop_start must be 0 or more and loop_seconds {low:g} to {high:g}"

@@ -73,7 +73,8 @@ def test_ffmpeg_that_fails_raises_a_loop_error(run: Runner, reason: str) -> None
 
 
 @pytest.mark.parametrize(
-    "source", ["file:/etc/passwd", "concat:a|b", "http://example.org/a.ogg", "/tmp/a"]
+    "source",
+    ["file:/etc/passwd", "concat:a|b", "http://example.org/a.ogg", "local/a.ogg"],
 )
 def test_a_source_that_is_not_https_is_refused_before_ffmpeg_runs(source: str) -> None:
     run = Runner()

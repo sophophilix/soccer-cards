@@ -15,6 +15,7 @@ FADE_SECONDS = 1.5
 FFMPEG_TIMEOUT = 120  # Seconds.
 BIT_RATE = "128k"
 SAMPLE_RATE = "44100"
+PROTOCOLS = "https,tls,tcp,crypto"  # Never file:, concat: or a playlist.
 
 Runner = Callable[..., "subprocess.CompletedProcess[str]"]
 
@@ -44,6 +45,7 @@ def loop_command(source: str, start: float, seconds: float, out: Path) -> list[s
         "[x][m1]concat=n=2:v=0:a=1[out]"
     )
     quiet = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
+    quiet += ["-protocol_whitelist", PROTOCOLS]
     encode = f"-map [out] -c:a libmp3lame -b:a {BIT_RATE} -ar {SAMPLE_RATE}".split()
     cut = ["-ss", _num(start), "-t", _num(total), "-i", source]
     return [FFMPEG, *quiet, *cut, "-filter_complex", graph, *encode, str(out)]
@@ -58,8 +60,10 @@ def cut_loop(
     """Cut the loop and return the size of the MP3 in bytes.
 
     Raises:
-        LoopError: ffmpeg is missing, failed, timed out or wrote nothing.
+        LoopError: the source is not https, ffmpeg is missing, failed, timed out or wrote nothing.
     """
+    if not source.startswith("https://"):
+        raise LoopError("the sound source must be an https:// address")
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder) / "loop.mp3"
         args = loop_command(source, start, seconds, out)
