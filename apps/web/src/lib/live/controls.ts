@@ -79,7 +79,8 @@ export function createControls(target: Keys): Controls {
 		else action ??= kick;
 	};
 	const onKeyUp = (event: Event): void => {
-		held.delete((event as Event & { key: string }).key.toLowerCase());
+		const { key } = event as Event & { key: string | undefined };
+		if (key !== undefined) held.delete(key.toLowerCase());
 	};
 	const release = (): void => {
 		held.clear();
