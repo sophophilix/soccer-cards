@@ -260,6 +260,7 @@ export function createSound(deps: SoundDeps): Sound {
 		leaving = leaving.filter((m) => m !== found);
 		found.name = name;
 		found.fade.to(1, MUSIC_FADE_IN_S);
+		if (found.duck.target !== 1) found.duck.to(1, DUCK_UP_S);
 		if (isFile) found.voice.busLevel.to(fileLevel(name), MUSIC_LEVEL_CHANGE_S);
 		return found;
 	};

@@ -137,10 +137,15 @@ test('a second dip during a dip extends it and does not go lower', () => {
 	s.context.events.length = 0;
 
 	s.sound.play('goal');
-	s.elapse(30);
+	s.elapse(1.1);
+	const early = s.context.ramps.filter((r) => r.value === 1).length;
+	s.elapse(0.05);
 
+	const rises = s.context.ramps.filter((r) => r.value === 1);
 	expect(s.context.ramps.filter((r) => r.value < 0.4)).toHaveLength(0);
-	expect(s.context.ramps.filter((r) => r.value === 1)).toHaveLength(1);
+	expect(early).toBe(0);
+	expect(rises).toHaveLength(1);
+	expect(rises[0]?.time).toBeCloseTo(12.15, 5);
 });
 
 test.each(['kick', 'right', 'wrong'] as const)('%s does not dip the music', (name) => {
@@ -179,4 +184,34 @@ test('switching Music off during a dip lets nothing come back up', () => {
 	s.elapse(30);
 
 	expect(s.context.ramps.some((r) => r.value === 1)).toBe(false);
+});
+
+test('the music comes back to full level when the page is hidden in a dip and shown within 1.5 s', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	s.context.currentTime = 10;
+	s.sound.play('goal');
+	s.setHidden(true);
+	s.elapse(0.5);
+	s.context.events.length = 0;
+
+	s.setHidden(false);
+
+	expect(s.context.ramps).toContainEqual({ value: 1, time: 11.3 });
+});
+
+test('the music comes back to full level when Music is switched off in a dip and on within 1.5 s', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	s.context.currentTime = 10;
+	s.sound.play('whistle');
+	s.sound.setMusic(false);
+	s.elapse(0.5);
+	s.context.events.length = 0;
+
+	s.sound.setMusic(true);
+
+	expect(s.context.ramps).toContainEqual({ value: 1, time: 11.3 });
 });
