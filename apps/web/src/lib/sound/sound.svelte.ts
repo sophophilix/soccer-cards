@@ -192,7 +192,7 @@ export function createSound(deps: SoundDeps): Sound {
 	let tune: Music | undefined;
 	let effects: Voice | undefined;
 	let dip: { until: number; cancel: () => void } | undefined;
-	const leaving = new Set<Music>();
+	let leaving: Music[] = [];
 	const files: Record<string, object | undefined> = {};
 	const later = deps.later ?? defaultLater;
 
@@ -204,7 +204,7 @@ export function createSound(deps: SoundDeps): Sound {
 		music.done = true;
 		music.voice.stop();
 		for (const gain of music.gains) gain.disconnect();
-		leaving.delete(music);
+		leaving = leaving.filter((m) => m !== music);
 	};
 	/** Fades the music out and stops its source after the fade. Nothing stops with a click. */
 	const stopTune = (): void => {
@@ -213,7 +213,7 @@ export function createSound(deps: SoundDeps): Sound {
 		tune = undefined;
 		clearDip();
 		music.fade.to(0, MUSIC_FADE_OUT_S);
-		leaving.add(music);
+		leaving.push(music);
 		music.cancelStop = later(() => {
 			finish(music);
 		}, MUSIC_FADE_OUT_S * MS_PER_SECOND);
@@ -254,10 +254,10 @@ export function createSound(deps: SoundDeps): Sound {
 
 	/** Takes back a tune that is still fading out, so it fades in from where it is. */
 	const reviveMusic = (name: TuneName, isFile: boolean): Music | undefined => {
-		const found = [...leaving].find((m) => m.isFile === isFile && (isFile || m.name === name));
+		const found = leaving.find((m) => m.isFile === isFile && (isFile || m.name === name));
 		if (found === undefined) return undefined;
 		found.cancelStop?.();
-		leaving.delete(found);
+		leaving = leaving.filter((m) => m !== found);
 		found.name = name;
 		found.fade.to(1, MUSIC_FADE_IN_S);
 		if (isFile) found.voice.busLevel.to(fileLevel(name), MUSIC_LEVEL_CHANGE_S);
