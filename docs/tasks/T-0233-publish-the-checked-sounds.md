@@ -9,6 +9,8 @@ paths:
   - data/pipeline/src/soccer_cards_data/sounds.py
   - data/pipeline/src/soccer_cards_data/loops.py
   - data/pipeline/tests/test_build.py
+  - data/pipeline/tests/test_loops.py
+  - data/pipeline/tests/test_sounds.py
   - data/pipeline/tests/test_published_api.py
   - data/api/v1/sounds.json
   - data/api/v1/sounds/**
@@ -24,7 +26,7 @@ ADR 0015 D4 and D6, and Amendment 1: the build downloads each sound T-0232,
 T-0236 and T-0246 checked, cuts the listed loops, and publishes each file with
 its credit, so the site can serve it from its own domain.
 
-Start after T-0245 and T-0252 are merged.
+Start after T-0253 is merged. T-0245, T-0246 and T-0252 are merged.
 
 ## Context
 
@@ -33,7 +35,10 @@ Start after T-0245 and T-0252 are merged.
   `credits.json` are written.
 - `data/pipeline/src/soccer_cards_data/sounds.py` (T-0232).
 - `packages/schema/schemas/v1/sounds.schema.json` (T-0231, T-0245).
-- `data/pipeline/src/soccer_cards_data/loops.py` (T-0246).
+- `data/pipeline/src/soccer_cards_data/loops.py` (T-0246): `cut_loop` returns
+  only a size today.
+- `data/pipeline/src/soccer_cards_data/validate.py` (T-0253), which checks what
+  this task writes.
 
 ## Acceptance criteria
 
@@ -41,8 +46,14 @@ Start after T-0245 and T-0252 are merged.
   writes it to `data/api/v1/sounds/<slug>.mp3`, and lists it in
   `sounds.json` with its role, size and credit. A looped sound is cut with
   `loops.py` and written as the cut loop, with `changes` in its credit.
-- A music author is written as "Jason Shaw, audionautix.com", with no link,
-  not as the paragraph Commons returns.
+- `loops.py` gains a function that returns the cut loop's bytes. `cut_loop` keeps
+  its signature and uses it. The build takes the byte cutter as a parameter, so
+  `test_build.py` fakes it.
+- `sounds.py` has a small table of credited names, keyed by the Commons file page.
+  It holds only the two Jason Shaw tracks' pages, mapped to "Jason Shaw,
+  audionautix.com". Every other author is the plain text from Commons. The
+  published author never contains a link.
+- `index.json` lists `sounds` after `players`, with its count.
 - `sounds.json` passes `sounds.schema.json`, and `index.json` lists it.
 - A downloaded file whose size differs from what Commons reported, or
   that doesn't start like an MP3, is refused.
