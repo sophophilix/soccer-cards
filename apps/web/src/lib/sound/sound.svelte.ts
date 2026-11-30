@@ -48,8 +48,9 @@ export interface ContextLike {
 	resume(): Promise<void>;
 	createOscillator(): OscillatorLike;
 	createGain(): GainLike;
-	createBufferSource(): BufferSourceLike;
-	decodeAudioData(data: ArrayBuffer): Promise<object>;
+	/** Both are missing from a context that can't play files. The tones play instead. */
+	createBufferSource?(): BufferSourceLike;
+	decodeAudioData?(data: ArrayBuffer): Promise<object>;
 }
 
 /** What the module needs from the browser, so a test can pass fakes. */
@@ -58,7 +59,7 @@ export interface SoundDeps {
 	/** Makes the audio context, or returns nothing where there is no Web Audio. */
 	readonly createContext: () => ContextLike | undefined;
 	/** Fetches a path from the site's own origin, for the sound files. */
-	readonly fetchFile: FetchFile;
+	readonly fetchFile?: FetchFile;
 	/** Gets the first `pointerdown` or `keydown`. */
 	readonly input: EventTarget;
 	readonly page: { readonly isHidden: () => boolean; readonly events: EventTarget };
@@ -121,7 +122,8 @@ function createVoice(context: ContextLike, level: number) {
 			};
 		},
 		file(buffer: object, loop: boolean): void {
-			const source = context.createBufferSource();
+			const source = context.createBufferSource?.();
+			if (source === undefined) return;
 			source.buffer = buffer;
 			source.loop = loop;
 			source.connect(bus);
@@ -212,8 +214,10 @@ export function createSound(deps: SoundDeps): Sound {
 		wake();
 		beginMusic();
 		const ready = context;
-		if (ready === undefined) return;
-		void loadSounds(deps.fetchFile, (data) => ready.decodeAudioData(data), onDecoded);
+		const { fetchFile } = deps;
+		if (ready?.decodeAudioData === undefined || fetchFile === undefined) return;
+		const decode = ready.decodeAudioData.bind(ready);
+		void loadSounds(fetchFile, decode, onDecoded);
 	};
 
 	const onVisibility = (): void => {

@@ -50,12 +50,6 @@ class FakeContext implements ContextLike {
 			disconnect: () => undefined
 		};
 	}
-	createBufferSource(): never {
-		throw new Error('no files in these tests');
-	}
-	decodeAudioData(): Promise<object> {
-		return Promise.reject(new Error('no files in these tests'));
-	}
 	get running(): FakeOscillator[] {
 		return this.oscillators.filter((o) => o.started && !o.stopped);
 	}
@@ -76,7 +70,6 @@ function setup(
 			if (options.throws === true) throw new Error('no audio');
 			return options.noAudio === true ? undefined : context;
 		},
-		fetchFile: () => Promise.reject(new Error('offline')),
 		input,
 		page: { isHidden: () => page.hidden, events: page.events }
 	});

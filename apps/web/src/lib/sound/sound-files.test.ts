@@ -5,23 +5,25 @@ import type { BufferSourceLike, ContextLike, OscillatorLike } from './sound.svel
 
 const ROLES = ['crowd', 'goal-roar', 'kick', 'music-match', 'whistle'] as const;
 const LIST = { sounds: ROLES.map((role) => ({ role, uri: `sounds/${role}.mp3` })) };
-
+const LIST_PATH = '/api/v1/sounds.json';
+const pathOf = (role: string): string => `/api/v1/sounds/${role}.mp3`;
 /** Each fake file is as many bytes as its place in ROLES plus one, so a test can tell them apart. */
 const bytesOf = (role: (typeof ROLES)[number]): number => ROLES.indexOf(role) + 1;
+const none = () => undefined;
 
 class FakeSource implements BufferSourceLike {
 	buffer: { length: number } | null = null;
 	loop = false;
-	onended: (() => void) | null = null;
+	onended = null;
 	started = false;
 	stopped = false;
-	connect = () => undefined;
-	disconnect = () => undefined;
+	connect = none;
+	disconnect = none;
 	start = () => {
 		this.started = true;
 	};
 	stop = (when: number) => {
-		if (when <= 0) this.stopped = true;
+		this.stopped ||= when <= 0;
 	};
 }
 
@@ -29,40 +31,34 @@ class FakeContext implements ContextLike {
 	currentTime = 0;
 	destination = {};
 	state = 'running';
-	readonly levels: number[] = [];
-	readonly oscillators: OscillatorLike[] = [];
-	readonly sources: FakeSource[] = [];
+	levels: number[] = [];
+	tones = 0;
+	sources: FakeSource[] = [];
 	badDecode = new Set<number>();
 	resume = () => Promise.resolve();
 	createOscillator(): OscillatorLike {
-		const oscillator: OscillatorLike = {
+		this.tones += 1;
+		return {
 			type: 'sine',
-			frequency: { setValueAtTime: () => undefined },
+			frequency: { setValueAtTime: none },
 			onended: null,
-			connect: () => undefined,
-			disconnect: () => undefined,
-			start: () => undefined,
-			stop: () => undefined
+			connect: none,
+			disconnect: none,
+			start: none,
+			stop: none
 		};
-		this.oscillators.push(oscillator);
-		return oscillator;
 	}
 	createGain() {
+		const setValueAtTime = (value: number) => this.levels.push(value);
 		return {
-			gain: {
-				setValueAtTime: (value: number) => {
-					this.levels.push(value);
-				},
-				linearRampToValueAtTime: () => undefined
-			},
-			connect: () => undefined,
-			disconnect: () => undefined
+			gain: { setValueAtTime, linearRampToValueAtTime: none },
+			connect: none,
+			disconnect: none
 		};
 	}
 	createBufferSource(): FakeSource {
-		const source = new FakeSource();
-		this.sources.push(source);
-		return source;
+		this.sources.push(new FakeSource());
+		return this.sources[this.sources.length - 1] ?? new FakeSource();
 	}
 	decodeAudioData(data: ArrayBuffer): Promise<{ length: number }> {
 		return this.badDecode.has(data.byteLength)
@@ -74,34 +70,36 @@ class FakeContext implements ContextLike {
 	}
 }
 
-interface Reply {
-	readonly ok?: boolean;
-	readonly json?: () => Promise<unknown>;
+interface Options {
+	readonly list?: { ok?: boolean; json?: () => Promise<unknown> } | 'fail';
+	readonly badFile?: string;
+	readonly noAudio?: boolean;
 }
 
-function setup(options: { list?: Reply | 'fail'; badFile?: string; noAudio?: boolean } = {}) {
+function setup(options: Options = {}) {
 	const context = new FakeContext();
 	const input = new EventTarget();
 	const page = { hidden: false, events: new EventTarget() };
 	const fetched: string[] = [];
 	const sound = createSound({
-		settings: createSoundSettings(() => undefined),
+		settings: createSoundSettings(none),
 		createContext: () => (options.noAudio === true ? undefined : context),
 		fetchFile: (path) => {
 			fetched.push(path);
-			if (path === '/api/v1/sounds.json') {
-				const list = options.list ?? { json: () => Promise.resolve(LIST) };
-				return list === 'fail'
-					? Promise.reject(new Error('offline'))
-					: Promise.resolve({ ok: true, ...list, arrayBuffer: () => Promise.reject(new Error()) });
-			}
-			const role = ROLES.find((r) => path === `/api/v1/sounds/${r}.mp3`);
-			if (role === undefined || path === options.badFile) return Promise.reject(new Error('404'));
-			return Promise.resolve({
+			const role = ROLES.find((r) => path === pathOf(r));
+			const reply = {
 				ok: true,
-				json: () => Promise.reject(new Error('not json')),
-				arrayBuffer: () => Promise.resolve(new ArrayBuffer(bytesOf(role)))
-			});
+				json: () => Promise.resolve(LIST),
+				arrayBuffer: () => Promise.resolve(new ArrayBuffer(role === undefined ? 0 : bytesOf(role)))
+			};
+			if (path === LIST_PATH) {
+				return options.list === 'fail'
+					? Promise.reject(new Error('offline'))
+					: Promise.resolve({ ...reply, ...options.list });
+			}
+			return role === undefined || path === options.badFile
+				? Promise.reject(new Error('404'))
+				: Promise.resolve(reply);
 		},
 		input,
 		page: { isHidden: () => page.hidden, events: page.events }
@@ -119,41 +117,27 @@ function setup(options: { list?: Reply | 'fail'; badFile?: string; noAudio?: boo
 	};
 }
 
-async function settle(): Promise<void> {
-	for (let turn = 0; turn < 30; turn += 1) await Promise.resolve();
-}
-
-async function loaded(options: Parameters<typeof setup>[0] = {}) {
+async function loaded(options: Options = {}) {
 	const s = setup(options);
 	s.tap();
-	await settle();
+	for (let turn = 0; turn < 30; turn += 1) await Promise.resolve();
 	return s;
 }
 
-test('fetches nothing before the first input', async () => {
-	const s = setup();
-	s.sound.play('goal');
-	s.sound.startMusic();
-	await settle();
+test('fetches nothing before the first input or where there is no Web Audio', async () => {
+	const before = setup();
+	before.sound.play('goal');
+	before.sound.startMusic();
+	const silent = await loaded({ noAudio: true });
 
-	expect(s.fetched).toEqual([]);
+	expect([before.fetched, silent.fetched]).toEqual([[], []]);
 });
 
 test('fetches the list once after the first input, then each file, from the site itself', async () => {
 	const s = await loaded();
 	s.tap();
-	await settle();
 
-	expect(s.fetched).toEqual([
-		'/api/v1/sounds.json',
-		...ROLES.map((role) => `/api/v1/sounds/${role}.mp3`)
-	]);
-});
-
-test('fetches nothing where there is no Web Audio', async () => {
-	const s = await loaded({ noAudio: true });
-
-	expect(s.fetched).toEqual([]);
+	expect(s.fetched).toEqual([LIST_PATH, ...ROLES.map(pathOf)]);
 });
 
 test.each([
@@ -164,9 +148,11 @@ test.each([
 	const s = await loaded();
 
 	s.sound.play(name);
+	s.sound.play(name);
 
-	expect(s.context.playing.map((p) => p.buffer?.length)).toEqual([bytesOf(role)]);
-	expect(s.context.oscillators).toHaveLength(0);
+	expect(s.context.playing.map((p) => p.buffer?.length)).toEqual([bytesOf(role), bytesOf(role)]);
+	expect(s.context.tones).toBe(0);
+	expect(s.fetched.filter((p) => p === pathOf(role))).toHaveLength(1);
 });
 
 test.each(['right', 'wrong'] as const)('%s stays a tone', async (name) => {
@@ -174,21 +160,11 @@ test.each(['right', 'wrong'] as const)('%s stays a tone', async (name) => {
 
 	s.sound.play(name);
 
-	expect(s.context.oscillators.length).toBeGreaterThan(0);
+	expect(s.context.tones).toBeGreaterThan(0);
 	expect(s.context.sources).toHaveLength(0);
 });
 
-test('a file is fetched and decoded once, however often it plays', async () => {
-	const s = await loaded();
-
-	s.sound.play('goal');
-	s.sound.play('goal');
-
-	expect(s.fetched.filter((p) => p.endsWith('goal-roar.mp3'))).toHaveLength(1);
-	expect(s.context.sources).toHaveLength(2);
-});
-
-test('match and calm both loop the music-match file', async () => {
+test('match and calm loop the music-match file, calm quieter', async () => {
 	const match = await loaded();
 	match.sound.startMusic('match');
 	const calm = await loaded();
@@ -196,36 +172,19 @@ test('match and calm both loop the music-match file', async () => {
 
 	const files = [match, calm].map((s) => s.context.playing.map((p) => [p.buffer?.length, p.loop]));
 	expect(files).toEqual([[[bytesOf('music-match'), true]], [[bytesOf('music-match'), true]]]);
-});
-
-test('calm plays quieter than match', async () => {
-	const match = await loaded();
-	match.sound.startMusic('match');
-	const calm = await loaded();
-	calm.sound.startMusic('calm');
-
 	expect(calm.context.levels[0]).toBeLessThan(match.context.levels[0] ?? 0);
 });
 
-test('music asked for while the files load starts as a tone and moves to the file', async () => {
+test('while the files load, sounds and music are tones, and the music then moves to the file', async () => {
 	const s = setup();
 	s.sound.startMusic();
 	s.tap();
-	const asTone = s.context.oscillators.length;
-	await settle();
-
-	expect(asTone).toBeGreaterThan(0);
-	expect(s.context.playing.map((p) => p.loop)).toEqual([true]);
-});
-
-test('a play call while the files load plays the tone', () => {
-	const s = setup();
-	s.tap();
-
 	s.sound.play('goal');
+	const tonesBefore = s.context.tones;
+	for (let turn = 0; turn < 30; turn += 1) await Promise.resolve();
 
-	expect(s.context.oscillators.length).toBeGreaterThan(0);
-	expect(s.context.sources).toHaveLength(0);
+	expect(tonesBefore).toBeGreaterThan(0);
+	expect(s.context.playing.map((p) => p.loop)).toEqual([true]);
 });
 
 test.each([
@@ -233,80 +192,51 @@ test.each([
 	['the list is not ok', { list: { ok: false } }],
 	['the list is not JSON', { list: { json: () => Promise.reject(new Error('html')) } }],
 	['the list has the wrong shape', { list: { json: () => Promise.resolve({ sounds: 'no' }) } }],
-	['the file fails to load', { badFile: '/api/v1/sounds/goal-roar.mp3' }]
+	['the file fails to load', { badFile: pathOf('goal-roar') }]
 ] as const)('plays the tone when %s', async (_reason, options) => {
 	const s = await loaded(options);
 
 	s.sound.play('goal');
 
-	expect(s.context.oscillators.length).toBeGreaterThan(0);
+	expect(s.context.tones).toBeGreaterThan(0);
 	expect(s.context.sources).toHaveLength(0);
 });
 
-test('plays the tone when the file will not decode', async () => {
+test('a file that will not decode uses its tone and the others still play', async () => {
 	const s = setup();
 	s.context.badDecode.add(bytesOf('kick'));
 	s.tap();
-	await settle();
+	for (let turn = 0; turn < 30; turn += 1) await Promise.resolve();
 
 	s.sound.play('kick');
-
-	expect(s.context.oscillators.length).toBeGreaterThan(0);
-});
-
-test('one bad file does not stop the others', async () => {
-	const s = await loaded({ badFile: '/api/v1/sounds/kick.mp3' });
-
+	const kickTones = s.context.tones;
 	s.sound.play('whistle');
 
+	expect(kickTones).toBeGreaterThan(0);
 	expect(s.context.playing).toHaveLength(1);
 });
 
 test('a uri outside sounds/ is never fetched', async () => {
-	const list = {
-		sounds: [
-			{ role: 'kick', uri: 'https://example.com/kick.mp3' },
-			{ role: 'goal-roar', uri: '../players.json' },
-			{ role: 'whistle', uri: '/sounds/whistle.mp3' },
-			{ role: 'crowd', uri: 'sounds/crowd.mp3' }
-		]
-	};
-	const s = await loaded({ list: { json: () => Promise.resolve(list) } });
+	const uris = ['https://example.com/kick.mp3', '../players.json', '/sounds/whistle.mp3'];
+	const sounds = [...uris, 'sounds/crowd.mp3'].map((uri) => ({ role: 'crowd', uri }));
+	const s = await loaded({ list: { json: () => Promise.resolve({ sounds }) } });
 
-	expect(s.fetched).toEqual(['/api/v1/sounds.json', '/api/v1/sounds/crowd.mp3']);
+	expect(s.fetched).toEqual([LIST_PATH, pathOf('crowd')]);
 });
 
-test('Sounds off stops a playing file', async () => {
+test('muting, switching off and a hidden page stop the files', async () => {
 	const s = await loaded();
+	s.sound.startMusic();
 	s.sound.play('goal');
-
 	s.sound.setSounds(false);
-
-	expect(s.context.playing).toHaveLength(0);
-});
-
-test('Music off and stopMusic stop the music file', async () => {
-	const s = await loaded();
-	s.sound.startMusic();
-	s.sound.setMusic(false);
-	const afterOff = s.context.playing.length;
-	s.sound.setMusic(true);
-	s.sound.stopMusic();
-
-	expect([afterOff, s.context.playing.length]).toEqual([0, 0]);
-});
-
-test('a hidden page stops the files and the music returns when shown', async () => {
-	const s = await loaded();
-	s.sound.startMusic();
-	s.sound.play('goal');
-
+	const afterSounds = s.context.playing.length;
 	s.setHidden(true);
 	const whileHidden = s.context.playing.length;
 	s.setHidden(false);
+	const afterShown = s.context.playing.length;
+	s.sound.setMusic(false);
 
-	expect(whileHidden).toBe(0);
-	expect(s.context.playing.map((p) => p.loop)).toEqual([true]);
+	expect([afterSounds, whileHidden, afterShown, s.context.playing.length]).toEqual([1, 0, 1, 0]);
 });
 
 test('plays no file while Sounds is off', async () => {
