@@ -2,7 +2,8 @@
 
 > Status: Accepted
 > Created: 2026-11-28T20:40:36Z
-> Last reviewed: 2026-11-28T20:43:37Z
+> Last reviewed: 2026-11-30T01:15:10Z
+> Amended: 2026-11-30, D1, D3, D4 and D6 (see "Amendment 1")
 > Next review: Not scheduled
 
 ## Review guide
@@ -90,6 +91,60 @@ loaded, it works offline.
 commentary, so a deaf child misses nothing. The mute button has a visible
 label and works with the keyboard. Music stays quieter than the commentary.
 
+## Amendment 1 (2026-11-30)
+
+The tech lead listened to the first shortlist on 2026-11-30. The banjo
+music and the clapping crowd were "very poor", and the music lacked "the
+upbeat catchy tone that sports needs". They chose "Boom" by Jason Shaw
+and a large stadium-style crowd by eguobyte, asked for "background music
+as the game starts", tuned "such that its catchy and fades etc and not
+too jarry", and chose to cut loops rather than raise the size limit.
+These replace the matching parts of D1, D3, D4 and D6.
+
+**D1, amended. Where sound plays.** Music plays on every screen from the
+child's first tap or key press, and carries on across screens without
+starting again. Sound effects still play only on the Match and game
+screens.
+
+**D2, added to.** The mute button sits in the same place on every screen,
+since every screen now has music.
+
+**D3, amended. What plays.**
+
+| Where      | Music                         | Sounds                                     |
+| ---------- | ----------------------------- | ------------------------------------------ |
+| Menus      | The music loop, quiet         | None                                       |
+| Card match | The music loop                | Crowd loop, whistle, goal cheer            |
+| Live match | The music loop, quieter       | Crowd loop, whistle, kicks, goal cheer     |
+| Games      | The music loop, quieter       | A soft chime for right, a low one for wrong |
+| Penalties  | Music fades out, then back in | Crowd, whistle, cheer                      |
+
+**D3a. How it moves.** Music fades in over about 2 seconds when it starts,
+and fades out over about 1.5 seconds when it stops, when the page is
+hidden, or when Music is switched off. A change of level between screens
+is a fade, never a jump. The music dips for a whistle, a goal cheer or a
+recorded line, then comes back up. Nothing starts or stops with a click.
+
+**D4, added to.** The pipeline may cut a loop from a checked file and fade
+its ends together so it repeats without a seam. It uses `ffmpeg` at build
+time only; the site never runs it. The credit of an edited file says how
+it was changed, as CC BY asks. The size limit applies to the published
+loop, not to the file on Commons.
+
+**D6, amended.** The 2 MB limit and the loading rules stay. Music loads
+after the first tap on any screen. The site falls back to the tones the
+browser makes when a file can't load.
+
+The chosen files, all checked by the pipeline on 2026-11-30:
+
+| Role        | Commons file                                           | Licence           |
+| ----------- | ------------------------------------------------------ | ----------------- |
+| music-match | Jason Shaw - Boom.ogg                                  | CC BY 3.0 US      |
+| crowd       | 360703 eguobyte large-crowd-medium-distance-stereo.wav | CC0               |
+| whistle     | 218318 splicesound referee-whistle-blow-gymnasium.wav  | CC0               |
+| goal-roar   | Hurray.ogg                                             | Public domain     |
+| kick        | Hit (Gravity Sound).mp3                                | CC BY 4.0         |
+
 ## Consequences
 
 - The data pipeline gains a sound source with a licence check and credits,
@@ -114,7 +169,10 @@ label and works with the keyboard. Music stays quieter than the commentary.
 - **Sound off until the child turns it on.** Quieter in a classroom, but
   many children wouldn't find it. The tech lead chose on after the first
   tap.
-- **Music on every screen.** The tech lead chose matches and games only.
+- **Music on every screen.** The tech lead first chose matches and games
+  only, then chose music on every screen in Amendment 1.
+- **A bigger size limit for whole tracks.** About 6 MB for Boom and the
+  crowd in full. More to download on a phone. The tech lead chose cut loops.
 - **Music the browser generates.** No licence to check and no files, but it
   sounds thin. It stays as the fallback in the first brief.
 
@@ -124,3 +182,4 @@ label and works with the keyboard. Music stays quieter than the commentary.
 | -------------------- | -------- | ------------------------------------------------------------------------- |
 | 2026-11-28T20:40:36Z | Drafted  | From the children's suggestion and the tech lead's answers of 2026-11-28. |
 | 2026-11-28T20:43:37Z | Accepted | Approved by the tech lead in the main session: "approved ADR 0014 and 0015". |
+| 2026-11-30T01:15:10Z | Amended  | Amendment 1 from the tech lead's listening session in the main session; the tech lead approves it by merging the plan pull request. |
