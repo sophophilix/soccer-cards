@@ -52,9 +52,10 @@ Nothing is published yet.
 - `data/voice/` is its own `uv` project (`pyproject.toml`, `uv.lock`) with
   the three dependencies above. It is not part of the pipeline, the site
   or CI.
-- `data/voice/lines.toml` holds about 80 lines, enough to cover every
-  event and level below; T-0266 adds about 40 more for variety (split
-  2026-12-01 for the size limit). Each line has a unique
+- `data/voice/lines.toml` holds the smallest set that covers every
+  event and level below (about 45 lines); T-0266 adds the rest for
+  variety (split 2026-12-01 for the size limit, after the voice
+  weights were pinned and checked). Each line has a unique
   `id`, `speaker` (`lead` or `second`), `event`, `level` (lead only:
   `calm`, `building` or `huge`), `tags` (second only: the moments it suits,
   such as `late-goal`, `equaliser`, `second-miss`, `big-lead`, `any`) and
