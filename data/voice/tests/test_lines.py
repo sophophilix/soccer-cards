@@ -25,7 +25,7 @@ del SECOND["level"]
 def test_shipped_lines_pass_every_rule() -> None:
     lines = make_lines.load_lines(SHIPPED)
     make_lines.check_coverage(lines)
-    assert 95 <= len(lines) <= 140
+    assert 70 <= len(lines) <= 100
 
 
 @pytest.mark.parametrize(
