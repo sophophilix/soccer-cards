@@ -112,8 +112,40 @@ def test_a_source_that_is_not_https_is_refused_before_ffmpeg_runs(source: str) -
 
 def test_given_bytes_ffmpeg_reads_a_local_file_and_makes_no_request() -> None:
     run = Runner(size=400_000)
-    cut_loop_bytes(SOURCE, 8.0, 25.0, b"OggS", run=run)
+    cut_loop_bytes(SOURCE, 8.0, 25.0, b"ID3xx", run=run)
     ((args, _),) = run.calls
     assert SOURCE not in args
     assert args[args.index("-protocol_whitelist") + 1] == "file"
     assert args[args.index("-i") + 1].endswith("source.bin")
+    assert args.index("-f") + 1 == args.index("mp3")
+    assert args.index("-f") < args.index("-i")  # The format applies to this input.
+
+
+def test_a_remote_source_forces_no_input_format() -> None:
+    run = Runner()
+    cut_loop_bytes(SOURCE, 8.0, 25.0, run=run)
+    ((args, _),) = run.calls
+    assert "-f" not in args[: args.index("-i")]
+
+
+@pytest.mark.parametrize("audio", [b"ID3\x04rest", b"\xff\xfbrest", b"\xff\xe3rest"])
+def test_a_source_that_starts_like_an_mp3_is_cut(audio: bytes) -> None:
+    run = Runner()
+    cut_loop_bytes(SOURCE, 8.0, 25.0, audio, run=run)
+    assert len(run.calls) == 1
+
+
+@pytest.mark.parametrize("audio", [b"<html><body>", b"OggS", b"\xff", b"", b"\xff\x00"])
+def test_a_source_that_does_not_start_like_an_mp3_is_refused_before_ffmpeg(
+    audio: bytes,
+) -> None:
+    run = Runner()
+    with pytest.raises(LoopError, match="does not start like an MP3"):
+        cut_loop_bytes(SOURCE, 8.0, 25.0, audio, run=run)
+    assert run.calls == []
+
+
+def test_any_os_error_from_ffmpeg_becomes_a_loop_error() -> None:
+    run = Runner(error=PermissionError("denied"))
+    with pytest.raises(LoopError, match="ffmpeg could not run: denied"):
+        cut_loop_bytes(SOURCE, 8.0, 25.0, run=run)

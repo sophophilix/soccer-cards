@@ -377,3 +377,49 @@ def test_a_loop_whose_original_is_not_an_mp3_needs_an_mp3_copy(tmp_path: Path) -
     with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
         refused = check_sound(client, _loop_choice(), Cutter())
     assert refused == Refused("Boom.ogg", "has no MP3 copy")
+
+
+def test_a_looped_mp3_that_commons_does_not_call_audio_mpeg_is_refused(
+    tmp_path: Path,
+) -> None:
+    reply = _reply("cc0", mime="text/html", size=400_000)
+    info = _saved("copy-mp3")
+    cut = Cutter()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        prop = request.url.params["prop"]
+        return httpx.Response(200, json=info if prop == "videoinfo" else reply)
+
+    transport = httpx.MockTransport(handler)
+    with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
+        choice = SoundChoice(
+            "music-match", "Boom.mp3", "Upbeat", "2026-11-30", 8.0, 25.0, False
+        )
+        refused = check_sound(client, choice, cut)
+    assert refused == Refused("Boom.mp3", "is not an MP3 file")
+    assert cut.calls == []
+
+
+def test_a_loop_whose_file_has_no_known_length_is_refused(tmp_path: Path) -> None:
+    reply = _reply("cc0", mime="application/ogg", size=99_000_000)
+    info = _saved("copy-mp3")
+    del info["query"]["pages"][0]["videoinfo"][0]["duration"]
+    cut = Cutter()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "HEAD":
+            return httpx.Response(200, headers={"Content-Length": "3600000"})
+        prop = request.url.params["prop"]
+        return httpx.Response(200, json=info if prop == "videoinfo" else reply)
+
+    transport = httpx.MockTransport(handler)
+    with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
+        refused = check_sound(client, _loop_choice(), cut)
+    assert refused == Refused("Boom.ogg", "has no known length")
+    assert cut.calls == []
+
+
+def test_a_cut_of_exactly_600_kb_is_kept(tmp_path: Path) -> None:
+    kept = _loop(tmp_path, Cutter(size=MAX_SOUND_BYTES))
+    assert isinstance(kept, Kept)
+    assert kept.size == 600_000
