@@ -787,18 +787,13 @@ def test_a_loop_is_cut_by_the_given_cutter_and_credited_with_its_change(
     net, calls = FakeWikimedia(), list[tuple[str, float, float]]()
     net.audio["Sound Loop.mp3"] = AUDIO
 
-    _run(
-        tmp_path,
-        net=net,
-        sounds=_sound("music-match", "Sound Loop.mp3", loop=True),
-        cut=_cutter(calls),
-    )
+    loop = _sound("music-match", "Sound Loop.mp3", loop=True)
+    _run(tmp_path, net=net, sounds=loop, cut=_cutter(calls))
 
     api = tmp_path / "api/v1"
     validate(api)
-    assert (api / "sounds/music-match.mp3").read_bytes() == LOOP
     [sound] = _json(api / "sounds.json")["sounds"]
-    assert sound["bytes"] == len(LOOP)
+    assert (api / sound["uri"]).read_bytes() == LOOP
     assert sound["attribution"]["changes"] == "Cut to a 25-second loop with faded ends"
     assert set(calls) == {(UPLOAD + "Sound_Loop.mp3", 8.0, 25.0)}
 

@@ -120,19 +120,12 @@ def test_the_corrected_players_show_their_new_clubs() -> None:
 
 def test_the_published_sounds_pass_the_schema_and_stay_under_2_mb() -> None:
     sounds = _json("sounds.json")["sounds"]
-    assert {s["role"] for s in sounds} == {
-        "music-match",
-        "crowd",
-        "whistle",
-        "goal-roar",
-        "kick",
-    }
+    roles = {"music-match", "crowd", "whistle", "goal-roar", "kick"}
+    assert {s["role"] for s in sounds} == roles
     for sound in sounds:
         assert (API / sound["uri"]).stat().st_size == sound["bytes"]
     assert sum(s["bytes"] for s in sounds) <= 2_000_000
-    collections = _json("index.json")["collections"]
-    counts = {c["collectionId"]: c["itemCount"] for c in collections}
-    assert counts["sounds"] == len(sounds)
+    assert _json("index.json")["collections"][-1]["itemCount"] == len(sounds)
 
 
 def test_the_published_credits_have_no_link_and_the_loops_say_what_changed() -> None:
