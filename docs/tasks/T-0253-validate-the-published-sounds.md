@@ -9,7 +9,7 @@ paths:
   - data/pipeline/tests/test_validate.py
 dependencies: []
 max_changed_lines: 250
-status: ready
+status: done
 ---
 
 ## Goal

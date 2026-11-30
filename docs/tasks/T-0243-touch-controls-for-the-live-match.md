@@ -10,7 +10,7 @@ paths:
 max_changed_lines: 400
 dependencies:
   - T-0239
-status: ready
+status: done
 ---
 
 ## Goal
