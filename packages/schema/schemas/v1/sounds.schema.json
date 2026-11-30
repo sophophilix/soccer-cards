@@ -59,6 +59,13 @@
 				"sourceUri": {
 					"description": "The sound's file page on Wikimedia Commons.",
 					"$ref": "player.schema.json#/$defs/attribution/properties/sourceUri"
+				},
+				"changes": {
+					"description": "How the file was edited, as plain text with no markup or line break, such as a cut to a loop.",
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 200,
+					"pattern": "^[^<>\\r\\n]*[^<>\\s][^<>\\r\\n]*$"
 				}
 			},
 			"required": ["author", "licenseCode", "sourceUri"]
