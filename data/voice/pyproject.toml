@@ -9,20 +9,12 @@ dependencies = [
     "soundfile>=0.14.0",
 ]
 
-[dependency-groups]
-dev = []
-
 [tool.uv]
 package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-ra --strict-markers --tb=short --import-mode=importlib"
-
-[tool.ruff]
-line-length = 88
-target-version = "py311"
 
 [tool.mypy]
 python_version = "3.11"
