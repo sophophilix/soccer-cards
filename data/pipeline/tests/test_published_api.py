@@ -137,9 +137,9 @@ def test_the_published_sounds_pass_the_schema_and_stay_under_2_mb() -> None:
 
 def test_the_published_credits_have_no_link_and_the_loops_say_what_changed() -> None:
     by_role = {s["role"]: s["attribution"] for s in _json("sounds.json")["sounds"]}
-    for credit in by_role.values():
-        assert "<" not in credit["author"]
-        assert "http" not in credit["author"]
+    assert not [
+        c for c in by_role.values() if "<" in c["author"] or "http" in c["author"]
+    ]
     assert by_role["music-match"]["author"] == "Jason Shaw, audionautix.com"
     assert "changes" in by_role["music-match"]
     assert "changes" in by_role["crowd"]

@@ -5,7 +5,6 @@ from typing import Any
 
 import pytest
 
-from soccer_cards_data.http import USER_AGENT
 from soccer_cards_data.loops import (
     FFMPEG_TIMEOUT,
     LoopError,
@@ -19,7 +18,7 @@ SOURCE = "https://upload.wikimedia.org/wikipedia/commons/a/ab/A (b) [c].ogg"
 
 def test_the_command_cuts_crossfades_and_encodes_as_one_argument_list() -> None:
     args = loop_command(SOURCE, 8.0, 25.0, Path("/work/out.mp3"))
-    head = "ffmpeg -nostdin -hide_banner -loglevel error -y -protocol_whitelist https,tls,tcp,crypto -ss 8 -t 26.5 -user_agent"
+    head = "ffmpeg -nostdin -hide_banner -loglevel error -y -protocol_whitelist https,tls,tcp,crypto -ss 8 -t 26.5 -i"
     tail = "-map [out] -c:a libmp3lame -b:a 128k -ar 44100 /work/out.mp3"
     graph = (
         "[0:a]asplit=3[h][m][t];"
@@ -29,15 +28,7 @@ def test_the_command_cuts_crossfades_and_encodes_as_one_argument_list() -> None:
         "[t1][h1]acrossfade=d=1.5:c1=tri:c2=tri[x];"
         "[x][m1]concat=n=2:v=0:a=1[out]"
     )
-    assert args == [
-        *head.split(),
-        USER_AGENT,
-        "-i",
-        SOURCE,
-        "-filter_complex",
-        graph,
-        *tail.split(),
-    ]
+    assert args == [*head.split(), SOURCE, "-filter_complex", graph, *tail.split()]
 
 
 class Runner:
@@ -117,4 +108,3 @@ def test_given_bytes_ffmpeg_reads_a_local_file_and_makes_no_request() -> None:
     assert SOURCE not in args
     assert args[args.index("-protocol_whitelist") + 1] == "file"
     assert args[args.index("-i") + 1].endswith("source.bin")
-    assert "-user_agent" not in args  # ffmpeg refuses it for a file input.

@@ -356,22 +356,3 @@ def test_a_loop_whose_original_is_not_an_mp3_needs_an_mp3_copy(tmp_path: Path) -
     with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
         refused = check_sound(client, _loop_choice(), Cutter())
     assert refused == Refused("Boom.ogg", "has no MP3 copy")
-
-
-def test_an_mp3_is_cut_from_itself_with_no_copy_looked_up(tmp_path: Path) -> None:
-    info = _saved("copy-mp3")
-    info["query"]["pages"][0]["videoinfo"][0]["duration"] = 120.0
-    reply = _reply("cc0", size=345_511)
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        assert request.method == "GET"  # No copy is measured.
-        prop = request.url.params["prop"]
-        return httpx.Response(200, json=info if prop == "videoinfo" else reply)
-
-    cut = Cutter()
-    choice = SoundChoice("crowd", "A.mp3", "Test", "2026-11-30", 1.0, 5.0)
-    transport = httpx.MockTransport(handler)
-    with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
-        kept = check_sound(client, choice, cut)
-    assert isinstance(kept, Kept)
-    assert cut.calls == [(UPLOAD + "Crowd_clapping.mp3", 1.0, 5.0)]

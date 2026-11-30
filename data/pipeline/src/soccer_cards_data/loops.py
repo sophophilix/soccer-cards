@@ -12,8 +12,6 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from soccer_cards_data.http import USER_AGENT
-
 FFMPEG = "ffmpeg"
 FADE_SECONDS = 1.5
 FFMPEG_TIMEOUT = 120  # Seconds.
@@ -60,11 +58,7 @@ def loop_command(
     quiet = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
     quiet += ["-protocol_whitelist", protocols]
     encode = f"-map [out] -c:a libmp3lame -b:a {BIT_RATE} -ar {SAMPLE_RATE}".split()
-    # Wikimedia refuses ffmpeg's own User-Agent with HTTP 429.
-    cut = ["-ss", _num(start), "-t", _num(total)]
-    if source.startswith("https://"):  # The option is for HTTP inputs only.
-        cut += ["-user_agent", USER_AGENT]
-    cut += ["-i", source]
+    cut = ["-ss", _num(start), "-t", _num(total), "-i", source]
     return [FFMPEG, *quiet, *cut, "-filter_complex", graph, *encode, str(out)]
 
 
