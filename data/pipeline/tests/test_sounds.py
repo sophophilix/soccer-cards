@@ -9,6 +9,7 @@ from soccer_cards_data.grades import SoundChoice
 from soccer_cards_data.http import FetchError, PoliteClient
 from soccer_cards_data.loops import LoopError
 from soccer_cards_data.sounds import (
+    CREDITED_NAMES,
     MAX_LOOP_SOURCE_BYTES,
     MAX_SOUND_BYTES,
     MAX_TOTAL_BYTES,
@@ -76,6 +77,20 @@ def test_cc_by_file_is_kept_with_its_plain_text_credit(tmp_path: Path) -> None:
     kept = _check(tmp_path, _reply("cc-by"))
     assert isinstance(kept, Kept)
     assert (kept.author, kept.license_code) == ("Example Composer", "CC-BY-3.0")
+
+
+def test_a_credited_name_replaces_the_commons_author_by_file_page(
+    tmp_path: Path,
+) -> None:
+    page = PAGE + "Jason_Shaw_-_Boom.ogg"
+    assert CREDITED_NAMES == {page: "Jason Shaw, audionautix.com"}
+    reply = _reply("cc-by", descriptionurl=page)
+    kept = _check(tmp_path, reply)
+    assert isinstance(kept, Kept)
+    assert kept.author == "Jason Shaw, audionautix.com"
+    other = _check(tmp_path, _reply("cc-by"))
+    assert isinstance(other, Kept)
+    assert other.author == "Example Composer"
 
 
 @pytest.mark.parametrize(

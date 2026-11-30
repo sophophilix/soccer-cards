@@ -5,7 +5,13 @@ from typing import Any
 
 import pytest
 
-from soccer_cards_data.loops import FFMPEG_TIMEOUT, LoopError, cut_loop, loop_command
+from soccer_cards_data.loops import (
+    FFMPEG_TIMEOUT,
+    LoopError,
+    cut_loop,
+    cut_loop_bytes,
+    loop_command,
+)
 
 SOURCE = "https://upload.wikimedia.org/wikipedia/commons/a/ab/A (b) [c].ogg"
 
@@ -41,7 +47,7 @@ class Runner:
         if self.error:
             raise self.error
         if self.code == 0:
-            Path(args[-1]).write_bytes(b"x" * self.size)
+            Path(args[-1]).write_bytes(b"ID3" + b"x" * (self.size - 3))
         return subprocess.CompletedProcess(args, self.code, "", "bad filter")
 
 
@@ -53,6 +59,11 @@ def test_cut_loop_returns_the_cut_size_and_runs_without_a_shell() -> None:
     assert SOURCE in args
     assert kwargs["timeout"] == FFMPEG_TIMEOUT
     assert not kwargs.get("shell")
+
+
+def test_cut_loop_bytes_returns_the_cut_file_and_cut_loop_measures_it() -> None:
+    data = cut_loop_bytes(SOURCE, 8.0, 25.0, run=Runner(size=1_000))
+    assert data == b"ID3" + b"x" * 997
 
 
 @pytest.mark.parametrize(
@@ -69,7 +80,7 @@ def test_cut_loop_returns_the_cut_size_and_runs_without_a_shell() -> None:
 )
 def test_ffmpeg_that_fails_raises_a_loop_error(run: Runner, reason: str) -> None:
     with pytest.raises(LoopError, match=reason):
-        cut_loop(SOURCE, 8.0, 25.0, run=run)
+        cut_loop_bytes(SOURCE, 8.0, 25.0, run=run)
 
 
 @pytest.mark.parametrize(
