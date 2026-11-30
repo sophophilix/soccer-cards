@@ -2,60 +2,60 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2574976338",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2576042715",
         "value": 28
       },
       "club": "clubs/madrid-c-f-f",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2574976338",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2576042715",
         "value": 0
       },
       "startYear": 2017
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2574976338",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2576042715",
         "value": 39
       },
       "club": "clubs/levante-ud-women",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2574976338",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2576042715",
         "value": 3
       },
       "startYear": 2018
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2574976338",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2576042715",
         "value": 59
       },
       "club": "clubs/manchester-united-w-f-c",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2574976338",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2576042715",
         "value": 2
       },
       "startYear": 2020
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2574976338",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2576042715",
         "value": 63
       },
       "club": "clubs/fc-barcelona",
       "endYear": 2026,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2574976338",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2576042715",
         "value": 11
       },
       "startYear": 2023
@@ -70,8 +70,8 @@
   "name": "players/ona-batlle",
   "nationalTeamCode": "ESP",
   "nationalTeamGoalCount": {
-    "retrieveDate": "2026-11-26",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2574976338",
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q50375727&oldid=2576042715",
     "value": 0
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "DEFENDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T06:53:19Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

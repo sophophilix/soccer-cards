@@ -1,0 +1,136 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 43
+      },
+      "club": "clubs/maryland-terrapins-men-s-soccer",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 13
+      },
+      "club": "clubs/k-w-united-fc",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 5
+      },
+      "club": "clubs/forward-madison-fc",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 0
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 147
+      },
+      "club": "clubs/minnesota-united-fc",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 0
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 5
+      },
+      "club": "clubs/san-antonio-fc",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 0
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-06-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 14
+      },
+      "club": "clubs/inter-miami-cf",
+      "goalCount": {
+        "retrieveDate": "2026-06-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/inter-miami-cf",
+  "clubGoalCount": {
+    "retrieveDate": "2026-06-13",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+    "value": 0
+  },
+  "displayName": "Dayne St. Clair",
+  "goalkeeperRatings": {
+    "diving": 85,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 75,
+    "reflexes": 85,
+    "speed": 75
+  },
+  "name": "players/dayne-st-clair",
+  "nationalTeamCode": "CAN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-12",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60583915&oldid=2575835550",
+    "value": 0
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Dayne_St._Clair_Canada_v_Qatar_18_June_2026-082.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/dayne-st-clair.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 81,
+    "overall": 81
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

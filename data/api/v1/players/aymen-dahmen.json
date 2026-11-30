@@ -1,0 +1,50 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2022-09-02",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64520753&oldid=2576175861",
+        "value": 85
+      },
+      "club": "clubs/cs-sfaxien",
+      "goalCount": {
+        "retrieveDate": "2022-09-02",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64520753&oldid=2576175861",
+        "value": 0
+      },
+      "startYear": 2018
+    }
+  ],
+  "club": "clubs/cs-sfaxien",
+  "clubGoalCount": {
+    "retrieveDate": "2022-09-02",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64520753&oldid=2576175861",
+    "value": 0
+  },
+  "displayName": "Aymen Dahmen",
+  "goalkeeperRatings": {
+    "diving": 85,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 75,
+    "reflexes": 75,
+    "speed": 75
+  },
+  "name": "players/aymen-dahmen",
+  "nationalTeamCode": "TUN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2022-09-02",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64520753&oldid=2576175861",
+    "value": 0
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 78,
+    "overall": 77
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

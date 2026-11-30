@@ -2,30 +2,30 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2562672442",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2576000152",
         "value": 118
       },
       "club": "clubs/bayer-04-leverkusen",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2562672442",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2576000152",
         "value": 36
       },
       "startYear": 2016
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2562672442",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2576000152",
         "value": 91
       },
       "club": "clubs/chelsea-f-c",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2562672442",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2576000152",
         "value": 19
       },
       "startYear": 2020
@@ -33,13 +33,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2562672442",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2576000152",
         "value": 78
       },
       "club": "clubs/arsenal-f-c",
       "goalCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2562672442",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2576000152",
         "value": 26
       },
       "startYear": 2023
@@ -48,7 +48,7 @@
   "club": "clubs/arsenal-f-c",
   "clubGoalCount": {
     "retrieveDate": "2026-10-10",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2562672442",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2576000152",
     "value": 81
   },
   "displayName": "Kai Havertz",
@@ -56,7 +56,7 @@
   "nationalTeamCode": "GER",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-09-25",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2562672442",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27310755&oldid=2576000152",
     "value": 25
   },
   "outfieldRatings": {
@@ -87,5 +87,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T06:44:11Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

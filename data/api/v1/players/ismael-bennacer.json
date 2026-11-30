@@ -1,0 +1,90 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/ac-arles",
+      "endYear": 2015,
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20740627&oldid=2568707125",
+        "value": 6
+      },
+      "club": "clubs/ac-arles",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-13",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q20740627&oldid=2568707125",
+        "value": 0
+      },
+      "startYear": 2015
+    },
+    {
+      "club": "clubs/arsenal-f-c",
+      "endYear": 2017,
+      "startYear": 2015
+    },
+    {
+      "club": "clubs/tours-fc",
+      "endYear": 2017,
+      "startYear": 2017
+    },
+    {
+      "club": "clubs/empoli-fc",
+      "endYear": 2019,
+      "startYear": 2017
+    },
+    {
+      "club": "clubs/ac-milan",
+      "startYear": 2019
+    },
+    {
+      "club": "clubs/olympique-de-marseille",
+      "endYear": 2025,
+      "startYear": 2025
+    },
+    {
+      "club": "clubs/gnk-dinamo-zagreb",
+      "endYear": 2026,
+      "startYear": 2025
+    },
+    {
+      "club": "clubs/al-gharafa-sc",
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/al-gharafa-sc",
+  "displayName": "Ismaël Bennacer",
+  "name": "players/ismael-bennacer",
+  "nationalTeamCode": "ALG",
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 85,
+    "pace": 75,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Werner100359",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:BennacerLeB2022.jpg"
+    },
+    "heightPx": 507,
+    "mimeType": "image/webp",
+    "uri": "photos/ismael-bennacer.webp",
+    "widthPx": 458
+  },
+  "playStats": {
+    "attack": 78,
+    "control": 83,
+    "defence": 81,
+    "overall": 82
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

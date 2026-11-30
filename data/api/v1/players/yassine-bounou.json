@@ -1,0 +1,151 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 10
+      },
+      "club": "clubs/wydad-athletic-club",
+      "endYear": 2012,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 0
+      },
+      "startYear": 2010
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 0
+      },
+      "club": "clubs/atletico-madrid",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 0
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 35
+      },
+      "club": "clubs/real-zaragoza",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 0
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 83
+      },
+      "club": "clubs/girona-fc",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 6
+      },
+      "club": "clubs/sevilla-fc",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 0
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 90
+      },
+      "club": "clubs/sevilla-fc",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 1
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 88
+      },
+      "club": "clubs/al-hilal-sfc",
+      "goalCount": {
+        "retrieveDate": "2026-05-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+        "value": 0
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/al-hilal-sfc",
+  "clubGoalCount": {
+    "retrieveDate": "2026-05-21",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+    "value": 1
+  },
+  "displayName": "Yassine Bounou",
+  "goalkeeperRatings": {
+    "diving": 95,
+    "handling": 85,
+    "kicking": 75,
+    "positioning": 85,
+    "reflexes": 85,
+    "speed": 75
+  },
+  "name": "players/yassine-bounou",
+  "nationalTeamCode": "MAR",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-24",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3571952&oldid=2575790385",
+    "value": 0
+  },
+  "photo": {
+    "attribution": {
+      "author": "Laloumance",
+      "licenseCode": "CC-BY-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Yassine_Bono_(cropped).jpg"
+    },
+    "heightPx": 645,
+    "mimeType": "image/webp",
+    "uri": "photos/yassine-bounou.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 80,
+    "defence": 88,
+    "overall": 89
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "LEGEND",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

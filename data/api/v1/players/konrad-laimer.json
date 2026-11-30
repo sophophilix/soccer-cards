@@ -2,45 +2,45 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2576016095",
         "value": 19
       },
       "club": "clubs/fc-liefering",
       "endYear": 2016,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2576016095",
         "value": 0
       },
       "startYear": 2014
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2576016095",
         "value": 77
       },
       "club": "clubs/fc-red-bull-salzburg",
       "endYear": 2017,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2576016095",
         "value": 8
       },
       "startYear": 2014
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2576016095",
         "value": 130
       },
       "club": "clubs/rb-leipzig",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2576016095",
         "value": 10
       },
       "startYear": 2017
@@ -48,13 +48,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-09-05",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2576016095",
         "value": 89
       },
       "club": "clubs/fc-bayern-munich",
       "goalCount": {
         "retrieveDate": "2026-09-05",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2576016095",
         "value": 5
       },
       "startYear": 2023
@@ -63,7 +63,7 @@
   "club": "clubs/fc-bayern-munich",
   "clubGoalCount": {
     "retrieveDate": "2026-09-05",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2576016095",
     "value": 23
   },
   "displayName": "Konrad Laimer",
@@ -71,7 +71,7 @@
   "nationalTeamCode": "AUT",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-04",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2575145769",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18670270&oldid=2576016095",
     "value": 7
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T21:28:33Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

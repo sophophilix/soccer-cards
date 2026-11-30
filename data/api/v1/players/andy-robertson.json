@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+        "value": 34
+      },
+      "club": "clubs/queen-s-park-f-c",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+        "value": 2
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+        "value": 36
+      },
+      "club": "clubs/dundee-united-f-c",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+        "value": 3
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+        "value": 99
+      },
+      "club": "clubs/hull-city-a-f-c",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+        "value": 3
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+        "value": 275
+      },
+      "club": "clubs/liverpool-f-c",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+        "value": 11
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+        "value": 5
+      },
+      "club": "clubs/tottenham-hotspur-f-c",
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/tottenham-hotspur-f-c",
+  "clubGoalCount": {
+    "retrieveDate": "2026-09-19",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+    "value": 19
+  },
+  "displayName": "Andy Robertson",
+  "name": "players/andy-robertson",
+  "nationalTeamCode": "SCO",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-06",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q15915040&oldid=2576171082",
+    "value": 4
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 83,
+    "passing": 95,
+    "physical": 85,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Andy_Robertson_Scotland_v_Bolivia_6_June_2026-43.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/andy-robertson.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 79,
+    "control": 85,
+    "defence": 86,
+    "overall": 89
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "LEGEND",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

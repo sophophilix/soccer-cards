@@ -2,45 +2,45 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575104809",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575999825",
         "value": 16
       },
       "club": "clubs/hamburger-sv",
       "endYear": 2015,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575104809",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575999825",
         "value": 0
       },
       "startYear": 2013
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575104809",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575999825",
         "value": 23
       },
       "club": "clubs/fortuna-dusseldorf",
       "endYear": 2015,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575104809",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575999825",
         "value": 0
       },
       "startYear": 2014
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575104809",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575999825",
         "value": 291
       },
       "club": "clubs/bayer-04-leverkusen",
       "endYear": 2025,
       "goalCount": {
-        "retrieveDate": "2026-11-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575104809",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575999825",
         "value": 15
       },
       "startYear": 2015
@@ -48,13 +48,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575104809",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575999825",
         "value": 32
       },
       "club": "clubs/fc-bayern-munich",
       "goalCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575104809",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575999825",
         "value": 2
       },
       "startYear": 2025
@@ -63,7 +63,7 @@
   "club": "clubs/fc-bayern-munich",
   "clubGoalCount": {
     "retrieveDate": "2026-10-10",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575104809",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575999825",
     "value": 17
   },
   "displayName": "Jonathan Tah",
@@ -71,7 +71,7 @@
   "nationalTeamCode": "GER",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-09-27",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575104809",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q14640027&oldid=2575999825",
     "value": 1
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "DEFENDER",
   "state": "ACTIVE",
   "tier": "RARE",
-  "updateTime": "2026-11-28T21:28:33Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

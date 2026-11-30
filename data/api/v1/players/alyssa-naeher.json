@@ -1,0 +1,111 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q450481&oldid=2570192128",
+        "value": 0
+      },
+      "club": "clubs/soccerplus-connecticut",
+      "endYear": 2008,
+      "startYear": 2008
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q450481&oldid=2570192128",
+        "value": 36
+      },
+      "club": "clubs/boston-breakers",
+      "endYear": 2011,
+      "goalCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q450481&oldid=2570192128",
+        "value": 0
+      },
+      "startYear": 2010
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q450481&oldid=2570192128",
+        "value": 7
+      },
+      "club": "clubs/ffc-turbine-potsdam",
+      "endYear": 2011,
+      "goalCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q450481&oldid=2570192128",
+        "value": 0
+      },
+      "startYear": 2011
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q450481&oldid=2570192128",
+        "value": 39
+      },
+      "club": "clubs/ffc-turbine-potsdam",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q450481&oldid=2570192128",
+        "value": 0
+      },
+      "startYear": 2011
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q450481&oldid=2570192128",
+        "value": 45
+      },
+      "club": "clubs/boston-breakers",
+      "endYear": 2015,
+      "goalCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q450481&oldid=2570192128",
+        "value": 0
+      },
+      "startYear": 2013
+    },
+    {
+      "club": "clubs/chicago-stars-fc",
+      "startYear": 2016
+    }
+  ],
+  "club": "clubs/chicago-stars-fc",
+  "displayName": "Alyssa Naeher",
+  "goalkeeperRatings": {
+    "diving": 95,
+    "handling": 85,
+    "kicking": 75,
+    "positioning": 85,
+    "reflexes": 85,
+    "speed": 75
+  },
+  "name": "players/alyssa-naeher",
+  "nationalTeamCode": "USA",
+  "photo": {
+    "attribution": {
+      "author": "Hameltion",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:NC_Courage_vs_Chicago_Red_Stars_(Jun_2024)_141.jpg"
+    },
+    "heightPx": 747,
+    "mimeType": "image/webp",
+    "uri": "photos/alyssa-naeher.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 80,
+    "defence": 88,
+    "overall": 86
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

@@ -1,0 +1,136 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 22
+      },
+      "club": "clubs/fc-metz",
+      "endYear": 2012,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 2
+      },
+      "startYear": 2010
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 63
+      },
+      "club": "clubs/fc-red-bull-salzburg",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 31
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 67
+      },
+      "club": "clubs/southampton-f-c",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 21
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 196
+      },
+      "club": "clubs/liverpool-f-c",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 90
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 25
+      },
+      "club": "clubs/fc-bayern-munich",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 7
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-05-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 89
+      },
+      "club": "clubs/al-nassr",
+      "goalCount": {
+        "retrieveDate": "2026-05-21",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+        "value": 37
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/al-nassr",
+  "clubGoalCount": {
+    "retrieveDate": "2026-05-21",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+    "value": 188
+  },
+  "displayName": "Sadio Mané",
+  "name": "players/sadio-mane",
+  "nationalTeamCode": "SEN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-06-22",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q209942&oldid=2576012688",
+    "value": 55
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 85,
+    "pace": 92,
+    "passing": 75,
+    "physical": 74,
+    "shooting": 95
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Sadio_Mane_France_v_Senegal_16_June_2026-450.jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/sadio-mane.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 90,
+    "control": 81,
+    "defence": 71,
+    "overall": 88
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "LEGEND",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

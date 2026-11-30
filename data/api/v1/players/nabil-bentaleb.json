@@ -42,7 +42,7 @@
   "outfieldRatings": {
     "defending": 75,
     "dribbling": 75,
-    "pace": 74,
+    "pace": 73,
     "passing": 75,
     "physical": 75,
     "shooting": 85
@@ -67,5 +67,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T22:30:15Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

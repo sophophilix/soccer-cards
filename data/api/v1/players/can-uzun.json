@@ -2,15 +2,15 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2576173065",
         "value": 33
       },
       "club": "clubs/fc-nurnberg",
       "endYear": 2024,
       "goalCount": {
-        "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2576173065",
         "value": 16
       },
       "startYear": 2023
@@ -18,13 +18,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2025-10-19",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2576173065",
         "value": 27
       },
       "club": "clubs/eintracht-frankfurt-2",
       "goalCount": {
         "retrieveDate": "2025-10-19",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2576173065",
         "value": 9
       },
       "startYear": 2024
@@ -33,7 +33,7 @@
   "club": "clubs/eintracht-frankfurt-2",
   "clubGoalCount": {
     "retrieveDate": "2025-10-19",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2576173065",
     "value": 25
   },
   "displayName": "Can Uzun",
@@ -41,7 +41,7 @@
   "nationalTeamCode": "TUR",
   "nationalTeamGoalCount": {
     "retrieveDate": "2025-10-14",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2555457394",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q118799181&oldid=2576173065",
     "value": 0
   },
   "outfieldRatings": {
@@ -61,5 +61,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T21:28:33Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

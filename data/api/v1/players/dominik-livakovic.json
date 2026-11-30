@@ -2,75 +2,75 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-15",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 104
       },
       "club": "clubs/n-k-zagreb",
       "endYear": 2016,
       "goalCount": {
-        "retrieveDate": "2026-10-15",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 0
       },
       "startYear": 2012
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-15",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 207
       },
       "club": "clubs/gnk-dinamo-zagreb",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-10-15",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 0
       },
       "startYear": 2016
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-15",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 57
       },
       "club": "clubs/fenerbahce-istanbul",
       "endYear": 2026,
       "goalCount": {
-        "retrieveDate": "2026-10-15",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 0
       },
       "startYear": 2023
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-15",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 0
       },
       "club": "clubs/girona-fc",
       "endYear": 2026,
       "goalCount": {
-        "retrieveDate": "2026-10-15",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 0
       },
       "startYear": 2025
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-15",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 14
       },
       "club": "clubs/gnk-dinamo-zagreb",
       "endYear": 2026,
       "goalCount": {
-        "retrieveDate": "2026-10-15",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 0
       },
       "startYear": 2026
@@ -78,13 +78,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-08-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 1
       },
       "club": "clubs/fc-barcelona",
       "goalCount": {
         "retrieveDate": "2026-08-27",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
         "value": 0
       },
       "startYear": 2026
@@ -93,7 +93,7 @@
   "club": "clubs/fc-barcelona",
   "clubGoalCount": {
     "retrieveDate": "2026-08-27",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
     "value": 0
   },
   "displayName": "Dominik Livaković",
@@ -109,7 +109,7 @@
   "nationalTeamCode": "CRO",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-07",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2557272610",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q18207229&oldid=2576017920",
     "value": 0
   },
   "photo": {
@@ -132,5 +132,5 @@
   "position": "GOALKEEPER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T08:08:39Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

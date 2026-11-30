@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+        "value": 26
+      },
+      "club": "clubs/as-cherbourg-football",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-10-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+        "value": 0
+      },
+      "startYear": 2011
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+        "value": 80
+      },
+      "club": "clubs/stade-de-reims",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-10-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+        "value": 25
+      },
+      "club": "clubs/stade-rennais-f-c",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-10-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+        "value": 0
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+        "value": 75
+      },
+      "club": "clubs/chelsea-f-c",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-10-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+        "value": 0
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-10-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+        "value": 87
+      },
+      "club": "clubs/al-ahli-fc",
+      "goalCount": {
+        "retrieveDate": "2026-10-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+        "value": 0
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/al-ahli-fc",
+  "clubGoalCount": {
+    "retrieveDate": "2026-10-01",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+    "value": 0
+  },
+  "displayName": "Édouard Mendy",
+  "goalkeeperRatings": {
+    "diving": 85,
+    "handling": 85,
+    "kicking": 75,
+    "positioning": 95,
+    "reflexes": 95,
+    "speed": 75
+  },
+  "name": "players/edouard-mendy",
+  "nationalTeamCode": "SEN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-10-01",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q27736107&oldid=2551771895",
+    "value": 0
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Edouard_Mendy_France_v_Senegal_16_June_2026-375_(cropped).jpg"
+    },
+    "heightPx": 720,
+    "mimeType": "image/webp",
+    "uri": "photos/edouard-mendy.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 81,
+    "defence": 90,
+    "overall": 91
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "LEGEND",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

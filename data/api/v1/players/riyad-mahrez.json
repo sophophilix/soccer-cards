@@ -1,0 +1,136 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 27
+      },
+      "club": "clubs/quimper-kerfeunteun-f-c",
+      "endYear": 2010,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 1
+      },
+      "startYear": 2009
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 60
+      },
+      "club": "clubs/le-havre-ac-2",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 24
+      },
+      "startYear": 2011
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 179
+      },
+      "club": "clubs/leicester-city-f-c",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 48
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 145
+      },
+      "club": "clubs/manchester-city-f-c",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 43
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 90
+      },
+      "club": "clubs/al-ahli-fc",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 23
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 0
+      },
+      "club": "clubs/al-shamal-sports-club",
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/al-shamal-sports-club",
+  "clubGoalCount": {
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+    "value": 139
+  },
+  "displayName": "Riyad Mahrez",
+  "name": "players/riyad-mahrez",
+  "nationalTeamCode": "ALG",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q8338725&oldid=2576083253",
+    "value": 40
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 95,
+    "pace": 72,
+    "passing": 85,
+    "physical": 73,
+    "shooting": 86
+  },
+  "photo": {
+    "attribution": {
+      "author": "Jeanpierrekepseu",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Mahrez_2021.jpg"
+    },
+    "heightPx": 873,
+    "mimeType": "image/webp",
+    "uri": "photos/riyad-mahrez.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 85,
+    "control": 87,
+    "defence": 70,
+    "overall": 84
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

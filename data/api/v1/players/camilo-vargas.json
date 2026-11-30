@@ -1,0 +1,60 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/independiente-santa-fe",
+      "startYear": 2007
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5026758&oldid=2575848065",
+        "value": 188
+      },
+      "club": "clubs/independiente-santa-fe",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5026758&oldid=2575848065",
+        "value": 2
+      },
+      "startYear": 2009
+    },
+    {
+      "club": "clubs/argentinos-juniors",
+      "startYear": 2016
+    }
+  ],
+  "club": "clubs/argentinos-juniors",
+  "displayName": "Camilo Vargas",
+  "goalkeeperRatings": {
+    "diving": 85,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 75,
+    "reflexes": 75,
+    "speed": 75
+  },
+  "name": "players/camilo-vargas",
+  "nationalTeamCode": "COL",
+  "photo": {
+    "attribution": {
+      "author": "jmmuguerza",
+      "licenseCode": "CC-BY-SA-3.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Camilo_Vargas_2022.jpeg"
+    },
+    "heightPx": 1042,
+    "mimeType": "image/webp",
+    "uri": "photos/camilo-vargas.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 78,
+    "overall": 77
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

@@ -30,8 +30,8 @@
   "name": "players/ismaila-sarr",
   "nationalTeamCode": "SEN",
   "nationalTeamGoalCount": {
-    "retrieveDate": "2026-11-13",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q26924482&oldid=2568858633",
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q26924482&oldid=2576012620",
     "value": 1
   },
   "outfieldRatings": {
@@ -62,5 +62,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T06:44:11Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

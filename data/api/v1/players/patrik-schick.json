@@ -2,75 +2,75 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 4
       },
       "club": "clubs/ac-sparta-prague",
       "endYear": 2015,
       "goalCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 0
       },
       "startYear": 2014
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 27
       },
       "club": "clubs/bohemians-1905",
       "endYear": 2016,
       "goalCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 8
       },
       "startYear": 2015
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 32
       },
       "club": "clubs/u-c-sampdoria",
       "endYear": 2017,
       "goalCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 11
       },
       "startYear": 2016
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 46
       },
       "club": "clubs/as-roma",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 5
       },
       "startYear": 2017
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 22
       },
       "club": "clubs/rb-leipzig",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 10
       },
       "startYear": 2019
@@ -78,13 +78,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 154
       },
       "club": "clubs/bayer-04-leverkusen",
       "goalCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
         "value": 85
       },
       "startYear": 2020
@@ -93,15 +93,15 @@
   "club": "clubs/bayer-04-leverkusen",
   "clubGoalCount": {
     "retrieveDate": "2026-10-10",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
     "value": 119
   },
   "displayName": "Patrik Schick",
   "name": "players/patrik-schick",
   "nationalTeamCode": "CZE",
   "nationalTeamGoalCount": {
-    "retrieveDate": "2026-10-30",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2562666568",
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q16910257&oldid=2576166849",
     "value": 26
   },
   "outfieldRatings": {
@@ -132,5 +132,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T21:28:33Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

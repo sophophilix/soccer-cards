@@ -1,0 +1,61 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/rivers-angels-f-c",
+      "endYear": 2019,
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2023-05-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60076556&oldid=2573952135",
+        "value": 55
+      },
+      "club": "clubs/paris-fc-women",
+      "goalCount": {
+        "retrieveDate": "2023-05-01",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60076556&oldid=2573952135",
+        "value": 0
+      },
+      "startYear": 2020
+    }
+  ],
+  "club": "clubs/paris-fc-women",
+  "displayName": "Chiamaka Cynthia Nnadozie",
+  "goalkeeperRatings": {
+    "diving": 95,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 85,
+    "reflexes": 95,
+    "speed": 75
+  },
+  "name": "players/chiamaka-cynthia-nnadozie",
+  "nationalTeamCode": "NGA",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2023-05-01",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60076556&oldid=2573952135",
+    "value": 0
+  },
+  "photo": {
+    "attribution": {
+      "author": "Happiraphael",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Chiamaka_Nnadozie.jpg"
+    },
+    "heightPx": 541,
+    "mimeType": "image/webp",
+    "uri": "photos/chiamaka-cynthia-nnadozie.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 76,
+    "defence": 89,
+    "overall": 87
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}
