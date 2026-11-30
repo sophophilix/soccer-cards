@@ -321,5 +321,5 @@ def test_the_total_counts_cut_sizes_not_source_sizes(tmp_path: Path) -> None:
     transport = httpx.MockTransport(handler)
     with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
         assert len(check_sounds(client, choices, Cutter(500_000)).kept) == 4
-        with pytest.raises(SoundBudgetError, match="2000002"):
+        with pytest.raises(SoundBudgetError, match="2000004"):
             check_sounds(client, choices, Cutter(500_001))
