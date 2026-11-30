@@ -35,7 +35,7 @@ export function sourceFileName(sourceUri: string): string {
 export const SOUND_CREDITS: readonly SoundCredit[] = sounds.sounds
 	.filter((sound) => sound.role !== 'goal-roar')
 	.map((sound) => {
-	const { author, licenseCode, sourceUri } = sound.attribution;
-	const base = { role: sound.role, author, licenseCode, sourceUri };
-	return 'changes' in sound.attribution ? { ...base, changes: sound.attribution.changes } : base;
-});
+		const { author, licenseCode, sourceUri } = sound.attribution;
+		const base = { role: sound.role, author, licenseCode, sourceUri };
+		return 'changes' in sound.attribution ? { ...base, changes: sound.attribution.changes } : base;
+	});
