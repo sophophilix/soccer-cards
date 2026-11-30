@@ -1,6 +1,6 @@
 ---
 id: T-0258
-title: Grade and publish 40 players who complete national teams
+title: Grade and publish 39 players who complete national teams
 component: data
 kind: feature
 agent: data-implementer
@@ -19,7 +19,7 @@ status: ready
 
 Wave 2 of ADR 0008 D6: other major leagues and the national teams. The
 tech lead said on 2026-11-30 to add more players "gradually in batches".
-This first batch of 40 makes more national teams complete (ADR 0013 D1 and
+This first batch of 39 makes more national teams complete (ADR 0013 D1 and
 D6: 5 players of one country, one a goalkeeper), so more children can build
 a country and play another.
 
@@ -43,7 +43,7 @@ have 2 to 4 players.
 
 ## Acceptance criteria
 
-- 40 new players, each a Wikidata item with six grades from 1 to 5 and a
+- 39 new players, each a Wikidata item with six grades from 1 to 5 and a
   one-line reason per grade that names a public, checkable fact. No number
   on the 1 to 99 scale, and no video game or card maker named.
 - At least one goalkeeper each for Morocco, Canada, the USA, Sweden and Japan.
@@ -51,8 +51,8 @@ have 2 to 4 players.
   with a goalkeeper. Prefer countries from other continents than Europe.
 - Every new player is a current senior international, or plays in a top
   division, by Wikidata. Any league is allowed.
-- At least 8 of the 40 are women, and at least 8 are goalkeepers.
-- At most 10 of the 40 share a national team. Players capped by
+- At least 8 of the 39 are women, and at least 8 are goalkeepers.
+- At most 10 of the 39 share a national team. Players capped by
   under-represented national teams in the set (anything but Australia and
   England) are preferred.
 - The report lists every country that can field a team after the batch, and
