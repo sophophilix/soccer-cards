@@ -5,12 +5,17 @@ description = "Makes the spoken commentary takes on the team's computer. Not par
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "chatterbox-tts>=0.1.7",
-    "kokoro-onnx>=0.3.3",
+    "kokoro-onnx>=0.4.0",
     "soundfile>=0.14.0",
 ]
 
 [tool.uv]
 package = false
+# kokoro-onnx 0.4 reads the v1.0 voices file but needs numpy 2. Chatterbox pins
+# numpy 1 only as a precaution.
+override-dependencies = ["numpy>=2.0.2"]
+# The Chatterbox watermark package needs pkg_resources, gone from setuptools 81.
+constraint-dependencies = ["setuptools<81"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

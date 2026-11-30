@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess  # noqa: S404
 import tomllib
 import urllib.request
 from pathlib import Path
@@ -176,7 +177,16 @@ def make_takes(lines: list[dict[str, Any]], takes: int, out: Path) -> None:
                 cfg_weight=cfg_weight,
             )
             name = f"{line['id']}-t{take}"
-            sf.write(out / f"{name}.mp3", wav.squeeze().cpu().numpy(), model.sr)
+            wav_path = out / f"{name}.wav"
+            sf.write(wav_path, wav.squeeze().cpu().numpy(), model.sr)
+            # Speech quality: mono MP3 at about 48 kbps (ADR 0015 D6).
+            subprocess.run(  # noqa: S603
+                ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path)]  # noqa: S607
+                + ["-ac", "1", "-b:a", "48k", str(wav_path.with_suffix(".mp3"))],
+                check=True,
+                timeout=120,
+            )
+            wav_path.unlink()
             record = {
                 "text": line["text"],
                 "voice": BASE_VOICES[line["speaker"]][0],
