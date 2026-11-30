@@ -42,4 +42,8 @@ export interface SoundAttribution {
 	 * The sound's file page on Wikimedia Commons.
 	 */
 	sourceUri: string;
+	/**
+	 * How the file was edited, as plain text with no markup or line break, such as a cut to a loop.
+	 */
+	changes?: string;
 }

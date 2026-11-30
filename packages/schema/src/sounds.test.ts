@@ -43,9 +43,27 @@ it.each([
 	['refuses', 'a licence that is not Creative Commons', sounds({}, { licenseCode: 'MIT' })],
 	['refuses', 'an author with markup', sounds({}, { author: '<b>A</b>' })],
 	['refuses', 'a source on another host', sounds({}, { sourceUri: OUTSIDE })],
-	['refuses', 'a sound without a credit', sounds({ attribution: undefined })]
+	['refuses', 'a sound without a credit', sounds({ attribution: undefined })],
+	['accepts', 'a plain note on the changes', sounds({}, { changes: 'Cut to a 25-second loop' })],
+	['accepts', 'a note of 200 characters', sounds({}, { changes: 'a'.repeat(200) })],
+	['accepts', 'a note of one character', sounds({}, { changes: 'a' })],
+	['refuses', 'an empty note', sounds({}, { changes: '' })],
+	['refuses', 'a note of only spaces', sounds({}, { changes: '   ' })],
+	['refuses', 'a note of 201 characters', sounds({}, { changes: 'a'.repeat(201) })],
+	['refuses', 'a note with markup', sounds({}, { changes: 'Cut <b>short</b>' })],
+	['refuses', 'a note with a line feed', sounds({}, { changes: 'Cut\nshort' })],
+	['refuses', 'a note with a bidi override', sounds({}, { changes: 'Cut \u202eshort' })],
+	['refuses', 'a note with a tab', sounds({}, { changes: 'Cut\tshort' })],
+	['refuses', 'a note with a NUL', sounds({}, { changes: 'Cut\u0000short' })],
+	['refuses', 'a note with a line separator', sounds({}, { changes: 'Cut\u2028short' })],
+	['refuses', 'a note that is not text', sounds({}, { changes: 25 })]
 ])('%s %s', (verdict, _case, [schema, data]) => {
 	expect(ajv.validate(schema, data)).toBe(verdict === 'accepts');
+});
+
+it('lists a sound with a note on its changes in the example', () => {
+	const noted = soundsExample.sounds.filter(({ attribution }) => 'changes' in attribution);
+	expect(noted).toHaveLength(1);
 });
 
 it('leaves the check for two sounds with one uri to the pipeline (T-0232)', () => {
