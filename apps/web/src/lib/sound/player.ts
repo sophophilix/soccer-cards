@@ -26,6 +26,7 @@ export function getSoundPlayer(): Sound {
 	player ??= createSound({
 		settings: createSoundSettings(browserStorage),
 		createContext: makeContext,
+		fetchFile: (path) => fetch(path),
 		input: window,
 		page: { isHidden: () => document.hidden, events: document }
 	});
