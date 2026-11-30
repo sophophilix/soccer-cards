@@ -135,6 +135,7 @@
 		<ul>
 			{#each sounds as sound (sound.role)}
 				<li>
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a Commons page, not a route of this site -->
 					<a href={sound.sourceUri}>{soundName(sound.role)}</a>
 					<span class="muted">{sound.author} · {sound.licenseCode}</span>
 					{#if sound.changes !== undefined}

@@ -18,13 +18,12 @@ const NAMES: Readonly<Record<string, string>> = {
 };
 
 /** The plain name a child reads for a sound's role. An unknown role shows as it is written. */
-export const soundName = (role: string): string => (Object.hasOwn(NAMES, role) ? (NAMES[role] ?? role) : role);
+export const soundName = (role: string): string =>
+	Object.hasOwn(NAMES, role) ? (NAMES[role] ?? role) : role;
 
 /** The credits of every published sound, read from `sounds.json` when the site is built. */
 export const SOUND_CREDITS: readonly SoundCredit[] = sounds.sounds.map((sound) => {
 	const { author, licenseCode, sourceUri } = sound.attribution;
 	const base = { role: sound.role, author, licenseCode, sourceUri };
-	return 'changes' in sound.attribution
-		? { ...base, changes: sound.attribution.changes }
-		: base;
+	return 'changes' in sound.attribution ? { ...base, changes: sound.attribution.changes } : base;
 });
