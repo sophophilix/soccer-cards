@@ -60,7 +60,14 @@ export function createControls(target: Keys): Controls {
 	let pause = false;
 
 	const onKeyDown = (event: Event): void => {
-		const { key, repeat } = event as Event & { key: string; repeat: boolean };
+		const { key, repeat, ctrlKey, metaKey, altKey } = event as Event & {
+			key: string | undefined;
+			repeat: boolean;
+			ctrlKey: boolean;
+			metaKey: boolean;
+			altKey: boolean;
+		};
+		if (key === undefined || ctrlKey || metaKey || altKey) return;
 		const name = key.toLowerCase();
 		const kick = ACTIONS.get(name);
 		const stop = PAUSE_KEYS.includes(name);

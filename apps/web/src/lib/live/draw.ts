@@ -8,6 +8,9 @@ const MAX_LETTERS = 10;
 const TURN = Math.PI * 2;
 const MIDDLE = PITCH_WIDTH / 2;
 const GOAL_TOP = MIDDLE - GOAL_WIDTH / 2;
+const BOX_DEPTH = 12;
+const BOX_WIDTH = 24;
+const BOX_TOP = MIDDLE - BOX_WIDTH / 2;
 
 export type PitchCanvas = CanvasRenderingContext2D;
 
@@ -37,7 +40,8 @@ export function pitchView(widthPx: number, heightPx: number) {
 
 /** A surname as it fits under a dot: past 10 letters, it is cut and ends with an ellipsis. */
 export function shortSurname(name: string): string {
-	return name.length > MAX_LETTERS ? `${name.slice(0, MAX_LETTERS - 1)}…` : name;
+	const letters = Array.from(new Intl.Segmenter().segment(name), (part) => part.segment);
+	return letters.length > MAX_LETTERS ? `${letters.slice(0, MAX_LETTERS - 1).join('')}…` : name;
 }
 
 function circle(g: PitchCanvas, at: Vec, radius: number): void {
@@ -61,6 +65,8 @@ function drawField(g: PitchCanvas, palette: PitchPalette): void {
 	g.stroke();
 	circle(g, { x: PITCH_LENGTH / 2, y: MIDDLE }, 7);
 	g.stroke();
+	g.strokeRect(0, BOX_TOP, BOX_DEPTH, BOX_WIDTH);
+	g.strokeRect(PITCH_LENGTH - BOX_DEPTH, BOX_TOP, BOX_DEPTH, BOX_WIDTH);
 	g.fillStyle = palette.paper;
 	g.globalAlpha = 0.55;
 	g.fillRect(-GOAL_DEPTH, GOAL_TOP, GOAL_DEPTH, GOAL_WIDTH);
