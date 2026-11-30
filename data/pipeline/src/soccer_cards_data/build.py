@@ -254,15 +254,10 @@ def _sounds(
     work: Path,
     cut_bytes: ByteCutter,
 ) -> tuple[list[dict[str, object]], list[str]]:
-    """Check each listed sound, write the kept files and return their entries.
-
-    A refused sound is left out and reported. A kept file that downloads at
-    another size than Commons gave, or doesn't start like an MP3, fails the run.
-    """
+    """Write each kept sound and return its entries. A refused one is reported."""
     cuts: dict[tuple[str, float, float], bytes] = {}
 
     def cut(source: str, start: float, seconds: float) -> int:
-        # Downloaded here, politely, because ffmpeg's own requests are refused.
         audio = client.get_bytes(source, max_bytes=MAX_LOOP_SOURCE_BYTES)
         data = cuts[source, start, seconds] = cut_bytes(source, start, seconds, audio)
         return len(data)
@@ -289,13 +284,11 @@ def _sounds(
 
 
 def _check_mp3(sound: Kept, data: bytes) -> None:
-    """Refuse a file of another size than checked, or that isn't an MP3."""
     if len(data) != sound.size:
         raise BuildError(
             f"sound {sound.file} is {len(data)} bytes, "
             f"not the {sound.size} Commons reported"
         )
-    # An ID3 tag, or an MPEG audio frame sync.
     if not (data[:3] == b"ID3" or (data[0] == 0xFF and data[1] & 0xE0 == 0xE0)):
         raise BuildError(f"sound {sound.file} does not start like an MP3")
 

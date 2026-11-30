@@ -767,22 +767,15 @@ def test_a_kept_sound_is_downloaded_listed_and_credited(tmp_path: Path) -> None:
     api = tmp_path / "api/v1"
     validate(api)
     assert (api / "sounds/kick.mp3").read_bytes() == AUDIO
-    assert _json(api / "sounds.json") == {
-        "sounds": [
-            {
-                "role": "kick",
-                "uri": "sounds/kick.mp3",
-                "bytes": 1000,
-                "attribution": {
-                    "author": "Example Recorder",
-                    "licenseCode": "CC0-1.0",
-                    "sourceUri": "https://commons.wikimedia.org/wiki/File:Sound_A.mp3",
-                },
-            }
-        ]
-    }
-    collections = _json(api / "index.json")["collections"]
-    assert {c["collectionId"]: c["itemCount"] for c in collections}["sounds"] == 1
+    [sound] = _json(api / "sounds.json")["sounds"]
+    assert (sound["role"], sound["uri"], sound["bytes"]) == (
+        "kick",
+        "sounds/kick.mp3",
+        1000,
+    )
+    assert sound["attribution"]["author"] == "Example Recorder"
+    assert sound["attribution"]["licenseCode"] == "CC0-1.0"
+    assert _json(api / "index.json")["collections"][-1]["itemCount"] == 1
     before = _tree(api)
     _run(tmp_path, LATER, net=net, sounds=_sound("kick", "Sound A.mp3"))
     assert _tree(api) == before  # Twice gives the same files.

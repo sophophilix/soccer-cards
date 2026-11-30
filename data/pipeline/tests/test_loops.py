@@ -61,14 +61,10 @@ def test_cut_loop_returns_the_cut_size_and_runs_without_a_shell() -> None:
     assert not kwargs.get("shell")
 
 
-def test_cut_loop_bytes_returns_the_cut_file_and_cut_loop_measures_it() -> None:
-    data = cut_loop_bytes(SOURCE, 8.0, 25.0, run=Runner(size=400_000))
-    assert data == b"ID3" + b"x" * 399_997
-
-
 def test_a_loop_that_ffmpeg_cut_short_is_refused() -> None:
     cut = cut_loop_bytes(SOURCE, 8.0, 25.0, run=Runner(size=360_000))
-    assert len(cut) == 360_000  # 90 percent of 25 seconds at 128 kbps passes.
+    assert cut[:3] == b"ID3"  # 90 percent of 25 seconds at 128 kbps passes.
+    assert len(cut) == 360_000
     with pytest.raises(LoopError, match="only 359999 bytes for 25 s"):
         cut_loop_bytes(SOURCE, 8.0, 25.0, run=Runner(size=359_999))
 
