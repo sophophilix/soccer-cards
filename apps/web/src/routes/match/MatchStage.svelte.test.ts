@@ -107,9 +107,7 @@ test('a goal moment plays no cheer when it is shown', async () => {
 	const match = aMatchWith([aGoalFor('away', aMatchWith([]))]);
 	const screen = await render(MatchStage, stageProps(match, sound));
 
-	await vi.waitFor(() => expect(screen.getByTestId('score-ai')).toHaveTextContent('1'), {
-		timeout: 5000
-	});
+	await expect.element(screen.getByTestId('score-ai'), { timeout: 5000 }).toHaveTextContent('1');
 
 	expect(sound.log).toEqual(['play:whistle', 'startMusic']);
 });
