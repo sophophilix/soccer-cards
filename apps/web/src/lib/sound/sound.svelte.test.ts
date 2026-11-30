@@ -38,6 +38,24 @@ class FakeContext implements ContextLike {
 		return this.rejectResume ? Promise.reject(new Error('blocked')) : Promise.resolve();
 	}
 	readonly oscillators: FakeOscillator[] = [];
+	readonly sources: { started: number; loop: boolean }[] = [];
+	createBufferSource() {
+		const source = {
+			buffer: null,
+			loop: false,
+			onended: null,
+			connect: () => undefined,
+			disconnect: () => undefined,
+			stop: () => undefined,
+			start: () => {
+				this.sources.push(source as never);
+			}
+		};
+		return source as never;
+	}
+	decodeAudioData(): Promise<object> {
+		return Promise.resolve({ duration: 3 });
+	}
 	createOscillator(): FakeOscillator {
 		const oscillator = new FakeOscillator();
 		this.oscillators.push(oscillator);
@@ -60,7 +78,9 @@ class FakeContext implements ContextLike {
 	}
 	/** Ramps of the music and dip gains. A note's own envelope ramps to the floor, so it is left out. */
 	get ramps(): { value: number; time: number }[] {
-		return this.events.filter((e) => e.kind === 'ramp' && e.value > 0.001);
+		return this.events
+			.filter((e) => e.kind === 'ramp' && e.value !== 0.0001)
+			.map(({ value, time }) => ({ value, time }));
 	}
 	get running(): FakeOscillator[] {
 		return this.oscillators.filter((o) => o.started && !o.stopped);
@@ -68,7 +88,13 @@ class FakeContext implements ContextLike {
 }
 
 function setup(
-	options: { noAudio?: boolean; hidden?: boolean; throws?: boolean; suspended?: boolean } = {}
+	options: {
+		noAudio?: boolean;
+		hidden?: boolean;
+		throws?: boolean;
+		suspended?: boolean;
+		withFiles?: boolean;
+	} = {}
 ) {
 	const context = new FakeContext();
 	if (options.suspended === true) context.state = 'suspended';
@@ -84,6 +110,14 @@ function setup(
 			return options.noAudio === true ? undefined : context;
 		},
 		input,
+		...(options.withFiles === true && {
+			fetchFile: (path: string) =>
+				Promise.resolve({
+					ok: true,
+					json: () => Promise.resolve({ sounds: [{ role: 'music-match', uri: 'sounds/m.mp3' }] }),
+					arrayBuffer: () => Promise.resolve(new ArrayBuffer(path.length))
+				})
+		}),
 		later: (fn, ms) => {
 			const timer = { fn, due: context.currentTime + ms / 1000, cancelled: false };
 			timers.push(timer);
@@ -419,16 +453,18 @@ test('a hidden page fades the music out and a shown page fades it in', () => {
 	expect(s.context.ramps).toContainEqual({ value: 1, time: 8.5 });
 });
 
-test('changing the tune changes the level over 1 second for a file without a restart', () => {
-	const s = setup();
+test('changing the tune changes the level over 1 second for a file without a restart', async () => {
+	const s = setup({ withFiles: true });
 	s.tap();
+	await new Promise((resolve) => setTimeout(resolve, 0));
 	s.sound.startMusic('match');
 	s.context.currentTime = 5;
-	s.context.events.length = 0;
+	const starts = s.context.sources.length;
 
 	s.sound.startMusic('calm');
 
-	expect(s.context.ramps.some((r) => r.time === 6)).toBe(true);
+	expect(s.context.ramps).toContainEqual({ value: 0.07, time: 6 });
+	expect(s.context.sources).toHaveLength(starts);
 });
 
 test('a start during a fade-out fades back in and does not play twice', () => {
@@ -490,7 +526,7 @@ test('a sound that is not a big one does not dip the music', () => {
 	s.tap();
 	s.sound.startMusic();
 
-	s.sound.play('tap');
+	s.sound.play('kick');
 
 	expect(s.context.ramps.some((r) => r.value === 0.4)).toBe(false);
 });
