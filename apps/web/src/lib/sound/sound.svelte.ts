@@ -1,3 +1,5 @@
+import { MUSIC_FADE_IN_S, MUSIC_FADE_OUT_S, MUSIC_LEVEL_CHANGE_S, createRamp } from './fades.ts';
+import type { ParamLike, Ramp } from './fades.ts';
 import type { SoundSettings } from './settings.svelte.ts';
 import {
 	CALM_FILE_MUSIC_LEVEL,
@@ -33,10 +35,7 @@ export interface BufferSourceLike {
 	stop(when: number): void;
 }
 interface GainLike {
-	readonly gain: {
-		setValueAtTime(value: number, time: number): unknown;
-		linearRampToValueAtTime(value: number, time: number): unknown;
-	};
+	readonly gain: ParamLike;
 	connect(destination: object): unknown;
 	disconnect(): unknown;
 }
@@ -59,6 +58,8 @@ export interface SoundDeps {
 	readonly fetchFile?: FetchFile;
 	/** Gets the first `pointerdown` or `keydown`. */
 	readonly input: EventTarget;
+	/** Runs `fn` after `ms` and returns a way to cancel it. Defaults to `setTimeout`. */
+	readonly later?: (fn: () => void, ms: number) => () => void;
 	readonly page: { readonly isHidden: () => boolean; readonly events: EventTarget };
 }
 
@@ -75,10 +76,10 @@ export interface Sound {
 }
 
 /** Plays notes through a bus and remembers the oscillators, so they can all be stopped at once. */
-function createVoice(context: ContextLike, level: number) {
+function createVoice(context: ContextLike, level: number, destination: object) {
 	const bus = context.createGain();
-	bus.gain.setValueAtTime(level, context.currentTime);
-	bus.connect(context.destination);
+	const busLevel = createRamp(bus.gain, () => context.currentTime, level);
+	bus.connect(destination);
 	let running: (OscillatorLike | BufferSourceLike)[] = [];
 	const forget = (o: OscillatorLike | BufferSourceLike): void => {
 		running = running.filter((r) => r !== o);
@@ -101,6 +102,7 @@ function createVoice(context: ContextLike, level: number) {
 		return oscillator;
 	};
 	return {
+		busLevel,
 		note(n: Note, from: number): void {
 			const at = from + n.atMs / MS_PER_SECOND;
 			addOscillator(n.hz, n.wave, at, at + n.durationMs / MS_PER_SECOND, n.level);
@@ -143,53 +145,116 @@ function createVoice(context: ContextLike, level: number) {
 
 type Voice = ReturnType<typeof createVoice>;
 
+/** The music: a voice behind a fade gain. */
+interface Music {
+	name: TuneName;
+	readonly isFile: boolean;
+	readonly voice: Voice;
+	readonly fade: Ramp;
+	readonly gains: readonly { disconnect(): unknown }[];
+	done: boolean;
+	cancelStop: (() => void) | undefined;
+}
+
+const fileLevel = (name: TuneName): number =>
+	name === 'calm' ? CALM_FILE_MUSIC_LEVEL : FILE_MUSIC_LEVEL;
+
+const defaultLater = (fn: () => void, ms: number): (() => void) => {
+	const handle = setTimeout(fn, ms);
+	return () => {
+		clearTimeout(handle);
+	};
+};
+
 /** Creates a sound module. Nothing touches the browser until `listen` is called. */
 export function createSound(deps: SoundDeps): Sound {
 	const { settings } = deps;
 	let wantedTune: TuneName | undefined;
-	let playingTune: TuneName | undefined;
 	let context: ContextLike | undefined;
-	let tune: Voice | undefined;
+	let tune: Music | undefined;
 	let effects: Voice | undefined;
-	let tuneIsFile = false;
+	let leaving: Music[] = [];
 	const files: Record<string, object | undefined> = {};
+	const later = deps.later ?? defaultLater;
 
+	const finish = (music: Music): void => {
+		music.done = true;
+		music.voice.stop();
+		for (const gain of music.gains) gain.disconnect();
+		leaving = leaving.filter((m) => m !== music);
+	};
+	/** Fades the music out and stops its source after the fade. Nothing stops with a click. */
 	const stopTune = (): void => {
-		tune?.stop();
+		const music = tune;
+		if (music === undefined) return;
 		tune = undefined;
-		playingTune = undefined;
+		music.fade.to(0, MUSIC_FADE_OUT_S);
+		leaving.push(music);
+		music.cancelStop = later(() => {
+			finish(music);
+		}, MUSIC_FADE_OUT_S * MS_PER_SECOND);
 	};
 	const stopEffects = (): void => {
 		effects?.stop();
 		effects = undefined;
 	};
 
-	const playBar = (voice: Voice, name: TuneName, from: number): void => {
-		const { barMs, notes } = TUNES[name];
-		for (const n of notes) voice.note(n, from);
-		voice.clock(from, barMs, () => {
-			if (tune === voice) playBar(voice, name, from + barMs / MS_PER_SECOND);
+	const playBar = (music: Music, from: number): void => {
+		const { barMs, notes } = TUNES[music.name];
+		for (const n of notes) music.voice.note(n, from);
+		music.voice.clock(from, barMs, () => {
+			if (!music.done) playBar(music, from + barMs / MS_PER_SECOND);
 		});
+	};
+
+	const createMusic = (ctx: ContextLike, name: TuneName, isFile: boolean): Music => {
+		const now = (): number => ctx.currentTime;
+		const fadeGain = ctx.createGain();
+		fadeGain.connect(ctx.destination);
+		const level = isFile ? fileLevel(name) : MUSIC_LEVEL;
+		const music: Music = {
+			name,
+			isFile,
+			voice: createVoice(ctx, level, fadeGain),
+			fade: createRamp(fadeGain.gain, now, 0),
+			gains: [fadeGain],
+			done: false,
+			cancelStop: undefined
+		};
+		music.fade.to(1, MUSIC_FADE_IN_S);
+		return music;
+	};
+
+	/** Takes back a tune that is still fading out, so it fades in from where it is. */
+	const reviveMusic = (name: TuneName, isFile: boolean): Music | undefined => {
+		const found = leaving.find((m) => m.isFile === isFile && (isFile || m.name === name));
+		if (found === undefined) return undefined;
+		found.cancelStop?.();
+		leaving = leaving.filter((m) => m !== found);
+		found.name = name;
+		found.fade.to(1, MUSIC_FADE_IN_S);
+		if (isFile) found.voice.busLevel.to(fileLevel(name), MUSIC_LEVEL_CHANGE_S);
+		return found;
 	};
 
 	const beginMusic = (): void => {
 		if (context === undefined || wantedTune === undefined || !settings.music) return;
 		if (tune !== undefined || deps.page.isHidden()) return;
-		playingTune = wantedTune;
 		const musicFile = files[MUSIC_ROLE];
-		tuneIsFile = musicFile !== undefined;
-		if (musicFile !== undefined) {
-			tune = createVoice(context, wantedTune === 'calm' ? CALM_FILE_MUSIC_LEVEL : FILE_MUSIC_LEVEL);
-			tune.file(musicFile, true);
+		const isFile = musicFile !== undefined;
+		const revived = reviveMusic(wantedTune, isFile);
+		if (revived !== undefined) {
+			tune = revived;
 			return;
 		}
-		tune = createVoice(context, MUSIC_LEVEL);
-		playBar(tune, wantedTune, context.currentTime);
+		tune = createMusic(context, wantedTune, isFile);
+		if (musicFile !== undefined) tune.voice.file(musicFile, true);
+		else playBar(tune, context.currentTime);
 	};
 
 	const onDecoded = (role: string, buffer: object): void => {
 		files[role] = buffer;
-		if (role !== MUSIC_ROLE || tune === undefined || tuneIsFile) return;
+		if (role !== MUSIC_ROLE || tune === undefined || tune.isFile) return;
 		stopTune();
 		beginMusic();
 	};
@@ -251,7 +316,7 @@ export function createSound(deps: SoundDeps): Sound {
 		},
 		play(name) {
 			if (context === undefined || !settings.sounds || deps.page.isHidden()) return;
-			effects ??= createVoice(context, SOUND_LEVEL);
+			effects ??= createVoice(context, SOUND_LEVEL, context.destination);
 			const role = EFFECT_ROLES[name];
 			const file = role === undefined ? undefined : files[role];
 			if (file !== undefined) {
@@ -262,7 +327,13 @@ export function createSound(deps: SoundDeps): Sound {
 		},
 		startMusic(name = 'match') {
 			wantedTune = name;
-			if (playingTune !== name) stopTune();
+			if (tune !== undefined && tune.name !== name) {
+				if (!tune.isFile) stopTune();
+				else {
+					tune.name = name;
+					tune.voice.busLevel.to(fileLevel(name), MUSIC_LEVEL_CHANGE_S);
+				}
+			}
 			beginMusic();
 		},
 		stopMusic() {

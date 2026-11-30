@@ -51,7 +51,7 @@ class FakeContext implements ContextLike {
 	createGain() {
 		const setValueAtTime = (value: number) => this.levels.push(value);
 		return {
-			gain: { setValueAtTime, linearRampToValueAtTime: none },
+			gain: { setValueAtTime, linearRampToValueAtTime: none, cancelScheduledValues: none },
 			connect: none,
 			disconnect: none
 		};
@@ -83,6 +83,7 @@ function setup(options: Options = {}) {
 	const input = new EventTarget();
 	const page = { hidden: false, events: new EventTarget() };
 	const fetched: string[] = [];
+	const timers: { fn: () => void; cancelled: boolean }[] = [];
 	if (options.badDecode === true) context.badDecode.add(bytesOf('goal-roar'));
 	const sound = createSound({
 		settings: createSoundSettings(none),
@@ -105,6 +106,13 @@ function setup(options: Options = {}) {
 				: Promise.resolve(reply);
 		},
 		input,
+		later: (fn) => {
+			const timer = { fn, cancelled: false };
+			timers.push(timer);
+			return () => {
+				timer.cancelled = true;
+			};
+		},
 		page: { isHidden: () => page.hidden, events: page.events }
 	});
 	sound.listen();
@@ -112,6 +120,10 @@ function setup(options: Options = {}) {
 		context,
 		sound,
 		fetched,
+		/** Lets the fades end, so the sources they were holding stop. */
+		finishFades() {
+			for (const t of timers) if (!t.cancelled) t.fn();
+		},
 		tap: () => input.dispatchEvent(new Event('pointerdown')),
 		setHidden(hidden: boolean) {
 			page.hidden = hidden;
@@ -224,10 +236,12 @@ test('muting, switching off and a hidden page stop the files', async () => {
 	s.sound.setSounds(false);
 	const afterSounds = s.context.playing.length;
 	s.setHidden(true);
+	s.finishFades();
 	const whileHidden = s.context.playing.length;
 	s.setHidden(false);
 	const afterShown = s.context.playing.length;
 	s.sound.setMusic(false);
+	s.finishFades();
 
 	expect([afterSounds, whileHidden, afterShown, s.context.playing.length]).toEqual([1, 0, 1, 0]);
 });
