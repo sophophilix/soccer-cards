@@ -1,9 +1,4 @@
-import {
-	MUSIC_FADE_IN_S,
-	MUSIC_FADE_OUT_S,
-	MUSIC_LEVEL_CHANGE_S,
-	createRamp
-} from './fades.ts';
+import { MUSIC_FADE_IN_S, MUSIC_FADE_OUT_S, MUSIC_LEVEL_CHANGE_S, createRamp } from './fades.ts';
 import type { ParamLike, Ramp } from './fades.ts';
 import type { SoundSettings } from './settings.svelte.ts';
 import {
