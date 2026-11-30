@@ -1,7 +1,7 @@
 """Check the licence of each listed Commons sound file (ADR 0015 D4 and D6)."""
 
 import re
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 from typing import Any, NamedTuple
 from urllib.parse import urlsplit
@@ -9,8 +9,10 @@ from urllib.parse import urlsplit
 from soccer_cards_data.commons import API_URL, Publish, decide, plain_author
 from soccer_cards_data.grades import SoundChoice
 from soccer_cards_data.http import PoliteClient, mediawiki_error
+from soccer_cards_data.loops import FADE_SECONDS, LoopError, cut_loop
 
-MAX_SOUND_BYTES = 600_000  # One file.
+MAX_SOUND_BYTES = 600_000  # One published file; a loop is measured after the cut.
+MAX_LOOP_SOURCE_BYTES = 8_000_000  # The Commons file a loop is cut from.
 MAX_TOTAL_BYTES = 2_000_000  # All kept files together.
 # A page that names a child (ADR 0015 D4). Whole words, so "chilly" passes.
 _CHILD = re.compile(
@@ -18,6 +20,9 @@ _CHILD = re.compile(
     r"|kindergarten|schoolchild(ren)?|pupils?)\b",
     re.IGNORECASE,
 )
+
+
+Cutter = Callable[[str, float, float], int]  # Address, start, length -> bytes.
 
 
 class SoundBudgetError(Exception):
@@ -34,7 +39,8 @@ class Kept:
     author: str  # Plain text.
     license_code: str
     audio_url: str  # On upload.wikimedia.org.
-    size: int  # Bytes.
+    size: int  # Bytes of the published file, after any cut.
+    changes: str | None = None  # How the file was edited, for its credit.
 
 
 @dataclass(frozen=True)
@@ -52,13 +58,17 @@ class SoundReport(NamedTuple):
     refused: list[Refused]
 
 
-def check_sounds(client: PoliteClient, choices: Sequence[SoundChoice]) -> SoundReport:
+def check_sounds(
+    client: PoliteClient,
+    choices: Sequence[SoundChoice],
+    cut: Cutter = cut_loop,
+) -> SoundReport:
     """Check each listed sound, then the size of the kept ones together.
 
     Raises:
         SoundBudgetError: The kept files are over `MAX_TOTAL_BYTES` together.
     """
-    results = [check_sound(client, choice) for choice in choices]
+    results = [check_sound(client, choice, cut) for choice in choices]
     kept = [r for r in results if isinstance(r, Kept)]
     refused = [r for r in results if isinstance(r, Refused)]
     total = sum(sound.size for sound in kept)
@@ -71,8 +81,12 @@ def check_sounds(client: PoliteClient, choices: Sequence[SoundChoice]) -> SoundR
     return SoundReport(kept, refused)
 
 
-def check_sound(client: PoliteClient, choice: SoundChoice) -> Kept | Refused:
+def check_sound(
+    client: PoliteClient, choice: SoundChoice, cut: Cutter = cut_loop
+) -> Kept | Refused:
     """Fetch the metadata of `File:<file>` and decide keep or refuse.
+
+    A sound with a loop is cut by `cut`, and the cut loop is what is measured.
 
     Raises:
         FetchError: Commons could not be asked. That fails the run.
@@ -99,6 +113,9 @@ def check_sound(client: PoliteClient, choice: SoundChoice) -> Kept | Refused:
     info: dict[str, Any] = reply["query"]["pages"][0]["imageinfo"][0]  # type: ignore[index]
     if _CHILD.search(f"{choice.file} {_page_text(info)}"):
         return Refused(choice.file, "page describes a child")
+    code = decision.license_code
+    if choice.loop_start is not None and choice.loop_seconds is not None:
+        return _looped(client, choice, decision, info, cut)
     if choice.file.lower().endswith(".mp3"):
         if info.get("mime") != "audio/mpeg":
             return Refused(choice.file, "is not an MP3 file")
@@ -113,10 +130,70 @@ def check_sound(client: PoliteClient, choice: SoundChoice) -> Kept | Refused:
             return Refused(choice.file, "MP3 copy is not ready: it has no size")
     if not isinstance(size, int) or not 0 < size <= MAX_SOUND_BYTES:
         return Refused(choice.file, f"size is not 1 to {MAX_SOUND_BYTES} bytes")
-    code = decision.license_code
     return Kept(
         choice.role, choice.file, decision.source_uri, decision.author, code, url, size
     )
+
+
+def _looped(
+    client: PoliteClient,
+    choice: SoundChoice,
+    decision: Publish,
+    info: dict[str, Any],
+    cut: Cutter,
+) -> Kept | Refused:
+    """Cut the loop from the Commons file and keep it if the cut is small enough."""
+    start, seconds = choice.loop_start, choice.loop_seconds
+    if start is None or seconds is None:
+        return Refused(choice.file, "loop_start and loop_seconds come as a pair")
+    source = info.get("size")
+    if not isinstance(source, int) or not 0 < source <= MAX_LOOP_SOURCE_BYTES:
+        reason = f"source size is not 1 to {MAX_LOOP_SOURCE_BYTES} bytes"
+        return Refused(choice.file, reason)
+    needed = start + seconds + FADE_SECONDS
+    duration = _duration(client, choice.file)
+    if duration is None:
+        return Refused(choice.file, "has no known length")
+    if needed > duration:
+        reason = f"loop needs {needed:g} seconds but the file has {duration:g}"
+        return Refused(choice.file, reason)
+    try:
+        size = cut(decision.image_url, start, seconds)
+    except LoopError as exc:
+        return Refused(choice.file, str(exc))
+    if not 0 < size <= MAX_SOUND_BYTES:
+        return Refused(
+            choice.file, f"loop is {size} bytes, over {MAX_SOUND_BYTES} bytes"
+        )
+    return Kept(
+        choice.role,
+        choice.file,
+        decision.source_uri,
+        decision.author,
+        decision.license_code,
+        decision.image_url,
+        size,
+        f"Cut to a {seconds:g}-second loop with faded ends",
+    )
+
+
+def _duration(client: PoliteClient, file: str) -> float | None:
+    """Return the length in seconds that Commons gives for `file`."""
+    params = {
+        "action": "query",
+        "format": "json",
+        "formatversion": "2",
+        "prop": "videoinfo",
+        "viprop": "derivatives|size|mime|url",
+        "titles": f"File:{file}",
+    }
+    reply = client.get_json(API_URL, params, check=mediawiki_error, cache=False)
+    try:
+        value = reply["query"]["pages"][0]["videoinfo"][0]["duration"]  # type: ignore[index]
+    except (KeyError, IndexError, TypeError):
+        return None
+    ok = isinstance(value, int | float) and not isinstance(value, bool)
+    return float(value) if ok else None
 
 
 def _mp3_copy(client: PoliteClient, file: str) -> str | Refused:

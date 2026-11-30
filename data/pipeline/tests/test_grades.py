@@ -274,7 +274,7 @@ def test_a_bad_loop_is_refused_with_the_file_name(
     tmp_path: Path, fields: dict[str, float]
 ) -> None:
     text = _sound(**fields)
-    with pytest.raises(GradeFileError, match="Crowd clapping.mp3: loop"):
+    with pytest.raises(GradeFileError, match=r"Crowd clapping\.mp3: loop"):
         load_sound_choices(write(tmp_path, "s.toml", text))
 
 

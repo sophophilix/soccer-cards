@@ -225,7 +225,9 @@ def test_share_alike_wav_is_refused_whatever_its_copy_says(tmp_path: Path) -> No
 def _loop_choice(
     start: float | None = 8.0, seconds: float | None = 25.0
 ) -> SoundChoice:
-    return SoundChoice("music-match", "Boom.ogg", "Upbeat", "2026-11-30", start, seconds)
+    return SoundChoice(
+        "music-match", "Boom.ogg", "Upbeat", "2026-11-30", start, seconds
+    )
 
 
 class Cutter:
@@ -301,7 +303,9 @@ def test_a_loop_longer_than_the_file_is_refused(tmp_path: Path) -> None:
     cut = Cutter()
     assert isinstance(_loop(tmp_path, cut, duration=34.5), Kept)  # 8 + 25 + 1.5
     refused = _loop(tmp_path, cut, duration=34.4)
-    assert refused == Refused("Boom.ogg", "loop needs 34.5 seconds but the file has 34.4")
+    assert refused == Refused(
+        "Boom.ogg", "loop needs 34.5 seconds but the file has 34.4"
+    )
 
 
 def test_ffmpeg_that_fails_refuses_the_sound_with_its_reason(tmp_path: Path) -> None:
