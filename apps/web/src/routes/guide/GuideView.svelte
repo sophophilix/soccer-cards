@@ -137,9 +137,9 @@
 				<li>
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a Commons page, not a route of this site -->
 					<a href={sound.sourceUri}>{soundName(sound.role)}</a>
-					<span class="muted">{sound.author} · {sound.licenseCode}</span>
+					<span class="muted"><span>{sound.author}</span> · <span>{sound.licenseCode}</span></span>
 					{#if sound.changes !== undefined}
-						<span class="muted">Changes: {sound.changes}</span>
+						<span class="muted"><span>Changes:</span> <span>{sound.changes}</span></span>
 					{/if}
 				</li>
 			{/each}
