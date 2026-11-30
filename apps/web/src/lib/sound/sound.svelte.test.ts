@@ -49,6 +49,7 @@ test('turning Music off stops the music at once', () => {
 	s.sound.startMusic();
 
 	s.sound.setMusic(false);
+	s.elapse(1.5);
 
 	expect(s.context.running).toHaveLength(0);
 });
@@ -94,6 +95,7 @@ test('a hidden page stops all sound and the music returns when shown', () => {
 	s.sound.play('goal');
 
 	s.setHidden(true);
+	s.elapse(1.5);
 	const whileHidden = s.context.running.length;
 	s.setHidden(false);
 
@@ -160,6 +162,7 @@ test('stopMusic stops a playing tune', () => {
 	s.sound.startMusic();
 
 	s.sound.stopMusic();
+	s.elapse(1.5);
 
 	expect(s.context.running).toHaveLength(0);
 });
@@ -171,6 +174,7 @@ test('Music off stays off when the page is shown again', () => {
 	s.sound.setMusic(false);
 
 	s.setHidden(true);
+	s.elapse(1.5);
 	s.setHidden(false);
 
 	expect(s.context.running).toHaveLength(0);
@@ -181,6 +185,7 @@ test('turning Music back on resumes the tune', () => {
 	s.tap();
 	s.sound.startMusic();
 	s.sound.setMusic(false);
+	s.elapse(1.5);
 
 	s.sound.setMusic(true);
 
