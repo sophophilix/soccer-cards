@@ -107,9 +107,7 @@ def cut_loop_bytes(
         else:
             local = Path(folder) / "source.bin"
             local.write_bytes(audio)
-            args = loop_command(
-                str(local), start, seconds, out, LOCAL_PROTOCOLS, clean
-            )
+            args = loop_command(str(local), start, seconds, out, LOCAL_PROTOCOLS, clean)
         try:
             done: Any = run(
                 args,

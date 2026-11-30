@@ -147,11 +147,7 @@ def _sound(**changes: str | float | bool) -> str:
         "checked": "2026-11-30",
     }
     fields |= changes
-    body = [
-        _field(key, value)
-        for key, value in fields.items()
-        if value != "<none>"
-    ]
+    body = [_field(key, value) for key, value in fields.items() if value != "<none>"]
     return "\n".join(["[[sound]]", *body, ""])
 
 
@@ -291,7 +287,9 @@ def test_clean_is_read_on_a_looped_sound(tmp_path: Path) -> None:
 
 def test_clean_without_a_loop_is_refused_with_the_file_name(tmp_path: Path) -> None:
     text = _sound(clean=True)
-    with pytest.raises(GradeFileError, match=r"Crowd clapping\.mp3: clean needs a loop"):
+    with pytest.raises(
+        GradeFileError, match=r"Crowd clapping\.mp3: clean needs a loop"
+    ):
         load_sound_choices(write(tmp_path, "s.toml", text))
 
 
