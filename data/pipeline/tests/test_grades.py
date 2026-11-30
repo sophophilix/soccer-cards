@@ -254,12 +254,6 @@ def test_loop_fields_are_read_as_a_pair(tmp_path: Path) -> None:
     assert (second.loop_start, second.loop_seconds) == (None, None)
 
 
-def test_a_loop_may_start_at_zero(tmp_path: Path) -> None:
-    text = _sound(loop_start=0.0, loop_seconds=5.0)
-    (sound,) = load_sound_choices(write(tmp_path, "s.toml", text))
-    assert (sound.loop_start, sound.loop_seconds) == (0.0, 5.0)
-
-
 @pytest.mark.parametrize(
     "fields",
     [

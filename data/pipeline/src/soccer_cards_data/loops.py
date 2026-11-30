@@ -43,31 +43,10 @@ def loop_command(source: str, start: float, seconds: float, out: Path) -> list[s
         f"[t1][h1]acrossfade=d={fade}:c1=tri:c2=tri[x];"
         "[x][m1]concat=n=2:v=0:a=1[out]"
     )
-    return [
-        FFMPEG,
-        "-nostdin",
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-y",
-        "-ss",
-        _num(start),
-        "-t",
-        _num(total),
-        "-i",
-        source,
-        "-filter_complex",
-        graph,
-        "-map",
-        "[out]",
-        "-c:a",
-        "libmp3lame",
-        "-b:a",
-        BIT_RATE,
-        "-ar",
-        SAMPLE_RATE,
-        str(out),
-    ]
+    quiet = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
+    encode = f"-map [out] -c:a libmp3lame -b:a {BIT_RATE} -ar {SAMPLE_RATE}".split()
+    cut = ["-ss", _num(start), "-t", _num(total), "-i", source]
+    return [FFMPEG, *quiet, *cut, "-filter_complex", graph, *encode, str(out)]
 
 
 def cut_loop(

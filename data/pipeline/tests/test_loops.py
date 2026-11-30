@@ -12,36 +12,17 @@ SOURCE = "https://upload.wikimedia.org/wikipedia/commons/a/ab/A (b) [c].ogg"
 
 def test_the_command_cuts_crossfades_and_encodes_as_one_argument_list() -> None:
     args = loop_command(SOURCE, 8.0, 25.0, Path("/work/out.mp3"))
-    assert args == [
-        "ffmpeg",
-        "-nostdin",
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-y",
-        "-ss",
-        "8",
-        "-t",
-        "26.5",
-        "-i",
-        SOURCE,
-        "-filter_complex",
+    head = "ffmpeg -nostdin -hide_banner -loglevel error -y -ss 8 -t 26.5 -i"
+    tail = "-map [out] -c:a libmp3lame -b:a 128k -ar 44100 /work/out.mp3"
+    graph = (
         "[0:a]asplit=3[h][m][t];"
         "[h]atrim=0:1.5,asetpts=PTS-STARTPTS[h1];"
         "[m]atrim=1.5:25,asetpts=PTS-STARTPTS[m1];"
         "[t]atrim=25:26.5,asetpts=PTS-STARTPTS[t1];"
         "[t1][h1]acrossfade=d=1.5:c1=tri:c2=tri[x];"
-        "[x][m1]concat=n=2:v=0:a=1[out]",
-        "-map",
-        "[out]",
-        "-c:a",
-        "libmp3lame",
-        "-b:a",
-        "128k",
-        "-ar",
-        "44100",
-        "/work/out.mp3",
-    ]
+        "[x][m1]concat=n=2:v=0:a=1[out]"
+    )
+    assert args == [*head.split(), SOURCE, "-filter_complex", graph, *tail.split()]
 
 
 class Runner:
