@@ -14,13 +14,15 @@ const API_ROOT = '/api/v1/';
 // A listed file is one MP3 directly under `sounds/`. Anything else is never fetched.
 const SOUND_URI = /^sounds\/[a-z0-9-]+\.mp3$/;
 
+// The goal cheer is dropped (ADR 0015 amendment 2). A list that still holds it is read without it.
+const DROPPED_ROLES: readonly string[] = ['goal-roar'];
+
 export const MUSIC_ROLE = 'music-match';
 export const FILE_MUSIC_LEVEL = 0.15;
 export const CALM_FILE_MUSIC_LEVEL = 0.07;
 
 export const EFFECT_ROLES: Partial<Record<SoundName, string>> = {
 	whistle: 'whistle',
-	goal: 'goal-roar',
 	kick: 'kick'
 };
 
@@ -41,7 +43,12 @@ function listedSounds(data: unknown): readonly ListedSound[] {
 	for (const item of sounds as unknown[]) {
 		if (!isRecord(item)) continue;
 		const { role, uri } = item;
-		if (typeof role === 'string' && typeof uri === 'string' && SOUND_URI.test(uri)) {
+		if (
+			typeof role === 'string' &&
+			typeof uri === 'string' &&
+			!DROPPED_ROLES.includes(role) &&
+			SOUND_URI.test(uri)
+		) {
 			listed.push({ role, uri });
 		}
 	}

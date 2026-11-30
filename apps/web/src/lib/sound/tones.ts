@@ -14,7 +14,7 @@ export interface Note {
 }
 
 /** The effects a screen can ask for. */
-export type SoundName = 'whistle' | 'goal' | 'kick' | 'right' | 'wrong';
+export type SoundName = 'whistle' | 'kick' | 'right' | 'wrong';
 
 /** One bar of a tune, played again and again. */
 export interface Tune {
@@ -36,12 +36,6 @@ function note(hz: number, atMs: number, durationMs: number, wave: Wave, level = 
 /** Each sound as the notes that make it. */
 export const SOUNDS = {
 	whistle: [note(2200, 0, 260, 'sine'), note(2400, 300, 380, 'sine')],
-	goal: [
-		note(262, 0, 220, 'triangle'),
-		note(330, 180, 220, 'triangle'),
-		note(392, 360, 220, 'triangle'),
-		note(523, 540, 600, 'triangle')
-	],
 	kick: [note(160, 0, 120, 'sine'), note(90, 40, 100, 'sine', 0.8)],
 	right: [note(784, 0, 160, 'sine'), note(1047, 140, 320, 'sine')],
 	wrong: [note(220, 0, 200, 'triangle'), note(165, 180, 360, 'triangle')]

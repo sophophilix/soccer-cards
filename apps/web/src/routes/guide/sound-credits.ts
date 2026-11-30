@@ -11,7 +11,6 @@ export interface SoundCredit {
 
 const NAMES: Readonly<Record<string, string>> = {
 	crowd: 'Crowd',
-	'goal-roar': 'Goal cheer',
 	kick: 'Kick',
 	'music-match': 'Music',
 	whistle: 'Whistle'
@@ -33,7 +32,9 @@ export function sourceFileName(sourceUri: string): string {
 }
 
 /** The credits of every published sound, read from `sounds.json` when the site is built. */
-export const SOUND_CREDITS: readonly SoundCredit[] = sounds.sounds.map((sound) => {
+export const SOUND_CREDITS: readonly SoundCredit[] = sounds.sounds
+	.filter((sound) => sound.role !== 'goal-roar')
+	.map((sound) => {
 	const { author, licenseCode, sourceUri } = sound.attribution;
 	const base = { role: sound.role, author, licenseCode, sourceUri };
 	return 'changes' in sound.attribution ? { ...base, changes: sound.attribution.changes } : base;
