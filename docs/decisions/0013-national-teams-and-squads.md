@@ -2,7 +2,7 @@
 
 > Status: Proposed
 > Created: 2026-11-28T08:00:19Z
-> Last reviewed: 2026-11-28T08:00:19Z
+> Last reviewed: 2026-11-30T06:00:00Z
 > Next review: Not scheduled
 
 ## Review guide
@@ -14,7 +14,8 @@ below.
 Check these points:
 
 - [ ] D2: a national match is five a side and reuses the match engine.
-- [ ] D4: a national win pays 6 coins, and a full squad pays 10 coins once.
+- [ ] D4: what a complete team earns: a badge, a match and coins.
+- [ ] D8: badges, and how they are kept.
 - [ ] D5: the names we use, with no trademarked competition name.
 - [ ] D6: what the child sees when a country or a club has too few cards.
 
@@ -69,15 +70,20 @@ owns 5 different cards whose current club is that club. The Cards screen
 shows each club's squad with how many of the 5 the child has. A squad never
 closes and never resets.
 
-**D4. Pay.** Two new rows go in the economy table, with a new
-`ECONOMY_VERSION`:
+**D4. What a complete team earns.** The tech lead chose "a mix" on
+2026-11-30: a badge, a match and coins.
 
-| Earn                                     | Coins |
-| ---------------------------------------- | ----- |
-| A national match win                     | 6     |
-| Completing a club's squad, once per club | 10    |
+| When                                       | Badge                    | Match                                         | Coins |
+| ------------------------------------------ | ------------------------ | --------------------------------------------- | ----- |
+| A national team is complete (D1)           | That country's badge     | National matches against other countries (D2) | -     |
+| A national match is won                    | -                        | -                                             | 6     |
+| A club's squad is complete (D3), once      | That club's badge        | A match against that club's computer side     | 10    |
+| A match against a club's side is won       | -                        | -                                             | 4     |
 
-A draw or a loss pays nothing and takes nothing, as a match does today.
+Two rows go in the economy table for the coins, with a new
+`ECONOMY_VERSION`. A draw or a loss pays nothing and takes nothing, as a
+match does today. A club's computer side is picked from that club's current
+players by the D2 rule, five a side.
 
 **D5. Names.** Countries use their plain English names, such as Australia
 and Argentina. Clubs use their names from the data, without a crest (ADR
@@ -94,12 +100,20 @@ can't finish.
 approved before they are built (ADR 0009 D3, ADR 0010 D7). They sit under
 Play (the national match) and Cards (squads).
 
+**D8. Badges.** A badge is the country's or club's plain name on a
+shape of the kit's own design, never a crest, flag artwork or league logo
+(ADR 0003, ADR 0009 D7). A badge is kept once earned, even if the child
+later trades away a card of that team: nothing earned is taken back. Badges
+show on the Cards screen beside the squads. They have no coin value and
+can't be traded.
+
 ## Consequences
 
 - The match engine takes the team size as a parameter. The 11-a-side match
   doesn't change.
-- Player state gains the set of clubs whose squad reward was paid, with a
-  version bump and a migration (ADR 0001 D6).
+- Player state gains the badges earned (countries and clubs), which also
+  records that a squad's coins were paid, with a version bump and a
+  migration (ADR 0001 D6).
 - Wave 1 should give the bigger countries and clubs at least 5 players each,
   one a goalkeeper. The batch briefs already ask for 10 from one club.
 
@@ -117,3 +131,4 @@ Play (the national match) and Cards (squads).
 | Reviewed at          | Decision | Notes                                                            |
 | -------------------- | -------- | ---------------------------------------------------------------- |
 | 2026-11-28T08:00:19Z | Drafted  | From the tech lead's answers of 2026-11-28 and the feature list. |
+| 2026-11-30T06:00:00Z | Revised  | D4 and D8 from the tech lead's answer of 2026-11-30 ("a mix of these": badge, match and coins). Still proposed: the tech lead approves by merging. |
