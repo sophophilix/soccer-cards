@@ -4,8 +4,8 @@ import type { SoundName, TuneName } from './tones.ts';
 
 const NAMES = Object.keys(SOUNDS) as SoundName[];
 
-test('the sounds are whistle, goal, kick, right and wrong', () => {
-	expect([...NAMES].sort()).toEqual(['goal', 'kick', 'right', 'whistle', 'wrong']);
+test('the sounds are whistle, kick, right and wrong', () => {
+	expect([...NAMES].sort()).toEqual(['kick', 'right', 'whistle', 'wrong']);
 });
 
 for (const name of NAMES) {
