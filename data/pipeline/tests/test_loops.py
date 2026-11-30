@@ -31,6 +31,19 @@ def test_the_command_cuts_crossfades_and_encodes_as_one_argument_list() -> None:
     assert args == [*head.split(), SOURCE, "-filter_complex", graph, *tail.split()]
 
 
+def test_a_clean_loop_filters_after_the_crossfade_in_the_same_run() -> None:
+    out = Path("/work/out.mp3")
+    plain = loop_command(SOURCE, 5.0, 18.0, out)
+    clean = loop_command(SOURCE, 5.0, 18.0, out, clean=True)
+    noise = "afftdn=nr=12,highpass=f=120,lowpass=f=3500,volume=0.8"
+    old = "[x][m1]concat=n=2:v=0:a=1[out]"
+    new = f"[x][m1]concat=n=2:v=0:a=1[c];[c]{noise}[out]"
+    at = plain.index("-filter_complex") + 1
+    assert plain[at].endswith(old)
+    expected = [*plain[:at], plain[at].replace(old, new), *plain[at + 1 :]]
+    assert clean == expected
+
+
 class Runner:
     """A fake `subprocess.run` that writes `size` bytes to the output file."""
 
