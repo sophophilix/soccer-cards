@@ -1896,13 +1896,6 @@ passing = [3, "No standout public record for passing"]
 dribbling = [3, "No standout public record for dribbling"]
 defending = [4, "Led Cameroon's defence at the 2019 Women's World Cup"]
 physical = [4, "A tall, strong centre-back who played for Cameroon at the 2019 Women's World Cup"]
-[outfield.Q116743] # Vincent Aboubakar
-pace = [4, "Known as a quick striker who runs onto long balls"]
-shooting = [5, "Top scorer of the 2021 Africa Cup of Nations, held in 2022"]
-passing = [3, "No standout public record for passing"]
-dribbling = [3, "No standout public record for dribbling"]
-defending = [2, "Plays further forward, a role that defends less"]
-physical = [4, "Scored a stoppage-time header to beat Brazil at the 2022 World Cup"]
 [goalkeeper.Q27736107] # Edouard Mendy
 diving = [4, "Won the Africa Cup of Nations with Senegal in 2022"]
 handling = [4, "Won the Champions League with Chelsea in 2021"]

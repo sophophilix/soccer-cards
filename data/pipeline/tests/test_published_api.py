@@ -12,7 +12,7 @@ from soccer_cards_data.validate import validate
 
 PIPELINE = Path(__file__).resolve().parents[1]
 API = Path(__file__).resolve().parents[2] / "api/v1"
-PLAYER_COUNT = 293
+PLAYER_COUNT = 292
 
 
 def _json(rel: str) -> Any:

@@ -9131,40 +9131,6 @@
       "tier": "RARE"
     },
     {
-      "club": "clubs/bodrum-fk",
-      "displayName": "Vincent Aboubakar",
-      "name": "players/vincent-aboubakar",
-      "nationalTeamCode": "CMR",
-      "outfieldRatings": {
-        "defending": 65,
-        "dribbling": 75,
-        "pace": 82,
-        "passing": 75,
-        "physical": 84,
-        "shooting": 95
-      },
-      "photo": {
-        "attribution": {
-          "author": "Beşiktaş JK",
-          "licenseCode": "CC-BY-2.0",
-          "sourceUri": "https://commons.wikimedia.org/wiki/File:Vincent_Aboubakar_in_2023_(cropped).jpg"
-        },
-        "heightPx": 543,
-        "mimeType": "image/webp",
-        "uri": "photos/vincent-aboubakar.webp",
-        "widthPx": 480
-      },
-      "playStats": {
-        "attack": 86,
-        "control": 77,
-        "defence": 73,
-        "overall": 85
-      },
-      "position": "FORWARD",
-      "state": "ACTIVE",
-      "tier": "RARE"
-    },
-    {
       "club": "clubs/sc-freiburg",
       "displayName": "Vincenzo Grifo",
       "name": "players/vincenzo-grifo",
