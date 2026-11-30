@@ -1,0 +1,56 @@
+{
+  "sounds": [
+    {
+      "attribution": {
+        "author": "eguobyte",
+        "changes": "Cut to a 18-second loop with faded ends",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:360703_eguobyte_large-crowd-medium-distance-stereo.wav"
+      },
+      "bytes": 289410,
+      "role": "crowd",
+      "uri": "sounds/crowd.mp3"
+    },
+    {
+      "attribution": {
+        "author": "starlite",
+        "licenseCode": "CC-PDM-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Hurray.ogg"
+      },
+      "bytes": 59139,
+      "role": "goal-roar",
+      "uri": "sounds/goal-roar.mp3"
+    },
+    {
+      "attribution": {
+        "author": "Gravity Sound",
+        "licenseCode": "CC-BY-4.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Hit_(Gravity_Sound).mp3"
+      },
+      "bytes": 12142,
+      "role": "kick",
+      "uri": "sounds/kick.mp3"
+    },
+    {
+      "attribution": {
+        "author": "Jason Shaw, audionautix.com",
+        "changes": "Cut to a 25-second loop with faded ends",
+        "licenseCode": "CC-BY-3.0-US",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:Jason_Shaw_-_Boom.ogg"
+      },
+      "bytes": 401284,
+      "role": "music-match",
+      "uri": "sounds/music-match.mp3"
+    },
+    {
+      "attribution": {
+        "author": "SpliceSound",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:218318_splicesound_referee-whistle-blow-gymnasium.wav"
+      },
+      "bytes": 45586,
+      "role": "whistle",
+      "uri": "sounds/whistle.mp3"
+    }
+  ]
+}

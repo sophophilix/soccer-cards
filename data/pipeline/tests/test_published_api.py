@@ -116,3 +116,24 @@ def test_the_corrected_players_show_their_new_clubs() -> None:
     kiedrzynek = players["players/katarzyna-kiedrzynek"]
     assert kiedrzynek["club"] == "clubs/paris-saint-germain-feminine"
     assert players["players/klara-buhl"]["club"] == "clubs/fc-bayern-munich-women"
+
+
+def test_the_published_sounds_pass_the_schema_and_stay_under_2_mb() -> None:
+    sounds = _json("sounds.json")["sounds"]
+    roles = {"music-match", "crowd", "whistle", "goal-roar", "kick"}
+    assert {s["role"] for s in sounds} == roles
+    for sound in sounds:
+        assert (API / sound["uri"]).stat().st_size == sound["bytes"]
+    assert sum(s["bytes"] for s in sounds) <= 2_000_000
+    assert _json("index.json")["collections"][-1]["itemCount"] == len(sounds)
+
+
+def test_the_published_credits_have_no_link_and_the_loops_say_what_changed() -> None:
+    by_role = {s["role"]: s["attribution"] for s in _json("sounds.json")["sounds"]}
+    assert not [
+        c for c in by_role.values() if "<" in c["author"] or "http" in c["author"]
+    ]
+    assert by_role["music-match"]["author"] == "Jason Shaw, audionautix.com"
+    assert "changes" in by_role["music-match"]
+    assert "changes" in by_role["crowd"]
+    assert "changes" not in by_role["kick"]

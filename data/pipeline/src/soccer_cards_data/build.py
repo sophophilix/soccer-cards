@@ -12,7 +12,7 @@ import json
 import shutil
 import tempfile
 import tomllib
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -20,16 +20,26 @@ from typing import Any
 from soccer_cards_data import grades, names, normalise, photos, wikidata
 from soccer_cards_data.commons import Avatar, check_photo
 from soccer_cards_data.http import PoliteClient, mediawiki_error
+from soccer_cards_data.loops import cut_loop_bytes
 from soccer_cards_data.ratings import FORMULA_VERSION
+from soccer_cards_data.sounds import (
+    MAX_LOOP_SOURCE_BYTES,
+    MAX_SOUND_BYTES,
+    Kept,
+    SoundBudgetError,
+    check_sounds,
+)
 from soccer_cards_data.validate import ValidationError, validate
 from soccer_cards_data.wikidata import WikidataError
 
 API_DIR = Path(__file__).resolve().parents[3] / "api" / "v1"
 MAX_PHOTO_BYTES = 25_000_000  # The largest original photo downloaded.
-LISTS = ("clubs", "credits", "players")  # In the order the index lists them.
+LISTS = ("clubs", "credits", "players", "sounds")  # In the order the index lists them.
 IDS_FILE = Path(__file__).resolve().parents[2] / "ids.toml"
 IDS_HEADER = "# Stable ids (ADR 0005 D2), written by `scdata build`. Never reuse one."
 KINDS = ("players", "clubs")
+# Address, start, length, the file's bytes -> MP3.
+ByteCutter = Callable[[str, float, float, bytes], bytes]
 _CLUB_PARAMS = {
     "action": "wbgetentities",
     "languages": "en|mul",
@@ -57,7 +67,9 @@ def build(
     overrides_file: Path = grades.OVERRIDES_FILE,
     photos_file: Path = grades.PHOTOS_FILE,
     clubs_file: Path = grades.CLUBS_FILE,
+    sounds_file: Path = grades.SOUNDS_FILE,
     ids_file: Path = IDS_FILE,
+    cut_bytes: ByteCutter = cut_loop_bytes,
 ) -> tuple[str, ...]:
     """Build the API at `now`, an RFC 3339 moment, and return what was dropped.
 
@@ -71,6 +83,7 @@ def build(
     overrides = grades.load_overrides(entries, overrides_file)
     chosen = grades.load_photo_choices(entries, photos_file)
     corrections = grades.load_club_corrections(entries, clubs_file)
+    sound_choices = grades.load_sound_choices(sounds_file)
     facts = {qid: wikidata.fetch_player(client, qid) for qid in sorted(entries)}
     corrected = _corrected_clubs(client, corrections, facts)  # Before any download.
     years = {q: y for q, f in facts.items() if (y := names.birth_year(f)) is not None}
@@ -92,6 +105,9 @@ def build(
     work = Path(tempfile.mkdtemp(prefix=f".{api_dir.name}-", dir=api_dir.parent))
     work.chmod(0o755)  # mkdtemp gives 0700, and this folder becomes the served API.
     try:
+        # First, while Wikimedia has seen few requests: ffmpeg's own are not paced.
+        sound_list, sound_problems = _sounds(client, sound_choices, work, cut_bytes)
+        problems += sound_problems
         records = []
         for qid, fact in facts.items():
             photo = _photo(client, fact, chosen.get(qid), slugs[qid], work)
@@ -111,7 +127,7 @@ def build(
             problems += record.problems
         problems += _career_report(records)
         problems += _left_out_report(facts.values())
-        problems += _write_all(work, api_dir, records, ids["clubs"], now)
+        problems += _write_all(work, api_dir, records, ids["clubs"], now, sound_list)
         try:
             validate(work)
         except ValidationError as exc:
@@ -230,6 +246,63 @@ def _photo(
         return decision
     image = client.get_bytes(decision.image_url, max_bytes=MAX_PHOTO_BYTES)
     return normalise.SizedPhoto(decision, photos.write_photo(image, slug, work))
+
+
+def _sounds(
+    client: PoliteClient,
+    choices: list[grades.SoundChoice],
+    work: Path,
+    cut_bytes: ByteCutter,
+) -> tuple[list[dict[str, object]], list[str]]:
+    """Write each kept sound and return its entries. A refused one is reported."""
+    cuts: dict[tuple[str, float, float], bytes] = {}
+
+    def cut(source: str, start: float, seconds: float) -> int:
+        audio = client.get_bytes(source, max_bytes=MAX_LOOP_SOURCE_BYTES)
+        data = cuts[source, start, seconds] = cut_bytes(source, start, seconds, audio)
+        return len(data)
+
+    try:
+        report = check_sounds(client, choices, cut)
+    except SoundBudgetError as exc:
+        raise BuildError(str(exc)) from exc
+    loops = {c.file: (c.loop_start, c.loop_seconds) for c in choices}
+    entries = []
+    for sound in report.kept:
+        start, seconds = loops[sound.file]
+        if start is not None and seconds is not None:
+            data = cuts[sound.audio_url, start, seconds]
+        else:
+            data = client.get_bytes(sound.audio_url, max_bytes=MAX_SOUND_BYTES)
+        _check_mp3(sound, data)
+        entry = _sound_entry(sound)
+        (work / "sounds").mkdir(exist_ok=True)
+        (work / str(entry["uri"])).write_bytes(data)
+        entries.append(entry)
+    problems = [f"sound {r.file}: refused, {r.reason!a}" for r in report.refused]
+    return entries, problems
+
+
+def _check_mp3(sound: Kept, data: bytes) -> None:
+    if len(data) != sound.size:
+        raise BuildError(
+            f"sound {sound.file} is {len(data)} bytes, "
+            f"not the {sound.size} Commons reported"
+        )
+    if not (data[:3] == b"ID3" or (data[0] == 0xFF and data[1] & 0xE0 == 0xE0)):
+        raise BuildError(f"sound {sound.file} does not start like an MP3")
+
+
+def _sound_entry(sound: Kept) -> dict[str, object]:
+    credit: dict[str, object] = {
+        "author": sound.author,
+        "licenseCode": sound.license_code,
+        "sourceUri": sound.source_uri,
+    }
+    if sound.changes:
+        credit["changes"] = sound.changes
+    uri = f"sounds/{sound.role}.mp3"
+    return {"role": sound.role, "uri": uri, "bytes": sound.size, "attribution": credit}
 
 
 def _corrected_clubs(
@@ -376,6 +449,7 @@ def _write_all(
     records: list[normalise.PlayerRecord],
     club_slugs: dict[str, str],
     now: str,
+    sounds: list[dict[str, object]],
 ) -> list[str]:
     """Write every file into `work`, keeping the times of what didn't change.
 
@@ -420,9 +494,10 @@ def _write_all(
             if isinstance(p := r.player.get("photo"), dict)
         ],
         "players": [r.summary for r in records],
+        "sounds": sounds,
     }
     for name, items in bodies.items():
-        key = "player" if name == "credits" else "name"
+        key = {"credits": "player", "sounds": "uri"}.get(name, "name")
         _write(work / f"{name}.json", {name: sorted(items, key=lambda i: str(i[key]))})
     index: dict[str, object] = {
         "formulaVersion": FORMULA_VERSION,

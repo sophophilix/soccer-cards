@@ -9,6 +9,7 @@ from soccer_cards_data.grades import SoundChoice
 from soccer_cards_data.http import FetchError, PoliteClient
 from soccer_cards_data.loops import LoopError
 from soccer_cards_data.sounds import (
+    CREDITED_NAMES,
     MAX_LOOP_SOURCE_BYTES,
     MAX_SOUND_BYTES,
     MAX_TOTAL_BYTES,
@@ -76,6 +77,20 @@ def test_cc_by_file_is_kept_with_its_plain_text_credit(tmp_path: Path) -> None:
     kept = _check(tmp_path, _reply("cc-by"))
     assert isinstance(kept, Kept)
     assert (kept.author, kept.license_code) == ("Example Composer", "CC-BY-3.0")
+
+
+def test_a_credited_name_replaces_the_commons_author_by_file_page(
+    tmp_path: Path,
+) -> None:
+    page = PAGE + "Jason_Shaw_-_Boom.ogg"
+    assert {page: "Jason Shaw, audionautix.com"} == CREDITED_NAMES
+    reply = _reply("cc-by", descriptionurl=page)
+    kept = _check(tmp_path, reply)
+    assert isinstance(kept, Kept)
+    assert kept.author == "Jason Shaw, audionautix.com"
+    other = _check(tmp_path, _reply("cc-by"))
+    assert isinstance(other, Kept)
+    assert other.author == "Example Composer"
 
 
 @pytest.mark.parametrize(
@@ -252,13 +267,14 @@ def _loop(
     duration: float = 120.0,
     choice: SoundChoice | None = None,
 ) -> Kept | Refused:
-    """Check a looped .ogg whose Commons page says `source` bytes and `duration`."""
-    reply = _reply("cc0", mime="application/ogg", size=source)
+    """Check a looped .ogg whose MP3 copy is `source` bytes and `duration` long."""
+    reply = _reply("cc0", mime="application/ogg", size=99_000_000)
     info = _saved("copy-mp3")
     info["query"]["pages"][0]["videoinfo"][0]["duration"] = duration
 
     def handler(request: httpx.Request) -> httpx.Response:
-        assert request.method == "GET"
+        if request.method == "HEAD":
+            return httpx.Response(200, headers={"Content-Length": str(source)})
         prop = request.url.params["prop"]
         return httpx.Response(200, json=info if prop == "videoinfo" else reply)
 
@@ -273,8 +289,8 @@ def test_a_loop_is_kept_with_the_cut_size_and_what_changed(tmp_path: Path) -> No
     assert isinstance(kept, Kept)
     assert kept.size == 412_000
     assert kept.changes == "Cut to a 25-second loop with faded ends"
-    assert kept.audio_url == UPLOAD + "Crowd_clapping.mp3"
-    assert cut.calls == [(UPLOAD + "Crowd_clapping.mp3", 8.0, 25.0)]
+    assert kept.audio_url == COPY  # Cut from Commons' MP3 copy, not the .ogg.
+    assert cut.calls == [(COPY, 8.0, 25.0)]
 
 
 def test_a_loop_source_may_be_8_mb_but_not_more(tmp_path: Path) -> None:
@@ -308,11 +324,13 @@ def test_ffmpeg_that_fails_refuses_the_sound_with_its_reason(tmp_path: Path) -> 
 
 
 def test_the_total_counts_cut_sizes_not_source_sizes(tmp_path: Path) -> None:
-    reply = _reply("cc0", mime="application/ogg", size=7_000_000)
+    reply = _reply("cc0", mime="application/ogg", size=99_000_000)
     info = _saved("copy-mp3")
     info["query"]["pages"][0]["videoinfo"][0]["duration"] = 120.0
 
     def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "HEAD":
+            return httpx.Response(200, headers={"Content-Length": "7000000"})
         return httpx.Response(
             200, json=info if request.url.params["prop"] == "videoinfo" else reply
         )
@@ -323,3 +341,18 @@ def test_the_total_counts_cut_sizes_not_source_sizes(tmp_path: Path) -> None:
         assert len(check_sounds(client, choices, Cutter(500_000)).kept) == 4
         with pytest.raises(SoundBudgetError, match="2000004"):
             check_sounds(client, choices, Cutter(500_001))
+
+
+def test_a_loop_whose_original_is_not_an_mp3_needs_an_mp3_copy(tmp_path: Path) -> None:
+    reply = _reply("cc0", mime="application/ogg")
+    info = _saved("copy-none")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "GET"
+        prop = request.url.params["prop"]
+        return httpx.Response(200, json=info if prop == "videoinfo" else reply)
+
+    transport = httpx.MockTransport(handler)
+    with PoliteClient(tmp_path, transport=transport, sleep=lambda _: None) as client:
+        refused = check_sound(client, _loop_choice(), Cutter())
+    assert refused == Refused("Boom.ogg", "has no MP3 copy")

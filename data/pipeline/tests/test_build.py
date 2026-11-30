@@ -1,5 +1,6 @@
 import io
 import json
+from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,9 @@ from soccer_cards_data.validate import ValidationError, validate
 
 FIXTURES = Path(__file__).parent / "fixtures"
 PHOTO = "photos/lionel-messi.webp"
+AUDIO = b"ID3" + b"s" * 997  # A fake MP3 of 1,000 bytes.
+LOOP = b"ID3" + b"L" * 99  # What the fake cutter returns.
+UPLOAD = "https://upload.wikimedia.org/wikipedia/commons/a/ab/"
 RENAME = Path.rename  # The real one, which the interrupted swap wraps.
 FIRST, LATER = "2026-11-21T09:00:00Z", "2026-11-22T10:30:00Z"
 KEEPER = ("diving", "handling", "kicking", "reflexes", "speed", "positioning")
@@ -37,8 +41,24 @@ class FakeWikimedia:
         self.labels = dict[str, str]()  # Replaces an item's English label.
         self.not_a_footballer = False  # Drops every occupation.
         self.clubs = dict[str, dict[str, Any]]()  # Club items a correction names.
+        self.audio = dict[str, bytes]()  # Sound files served, by Commons file name.
+        self.reported = dict[str, int]()  # Sizes Commons says, where not the real one.
         teams = [FIXTURES / f"wikidata/{q}-teams.json" for q in ("Q615", "Q107365")]
         self.teams = [_json(path) for path in teams]
+
+    def _sound(self, params: Any) -> dict[str, Any]:
+        """Answer the sound file's page, or its length, as Commons does."""
+        file = params["titles"].removeprefix("File:")
+        if params["prop"] == "videoinfo":
+            video = {"duration": 120.0}
+            return {"query": {"pages": [{"videoinfo": [video]}]}}
+        reply = _json(FIXTURES / "sounds/cc0.json")
+        info = reply["query"]["pages"][0]["imageinfo"][0]
+        slug = file.replace(" ", "_")
+        info["size"] = self.reported.get(file, len(self.audio[file]))
+        info["url"] = UPLOAD + slug
+        info["descriptionurl"] = f"https://commons.wikimedia.org/wiki/File:{slug}"
+        return reply
 
     def without_codes(self) -> "FakeWikimedia":
         """Drop every national team's FIFA code (P3441), and return self."""
@@ -49,6 +69,15 @@ class FakeWikimedia:
     def __call__(self, request: httpx.Request) -> httpx.Response:
         params = request.url.params
         self.asked.append(params.get("titles") or params.get("ids") or str(request.url))
+        if request.url.host == "upload.wikimedia.org" and request.url.path.endswith(
+            ".mp3"
+        ):
+            name = request.url.path.rsplit("/", 1)[1].replace("_", " ")
+            return httpx.Response(200, content=self.audio[name])
+        if request.url.host == "commons.wikimedia.org" and params.get(
+            "titles", ""
+        ).startswith("File:Sound"):
+            return httpx.Response(200, json=self._sound(params))
         if request.url.host == "upload.wikimedia.org":
             out = io.BytesIO()
             Image.new("RGB", (60, 80), (20, 120, 60)).save(out, "PNG")
@@ -120,12 +149,15 @@ def _run(
     net: FakeWikimedia | None = None,
     photos: str = "",
     clubs: str = "",
+    sounds: str = "",
+    cut: Callable[[str, float, float, bytes], bytes] | None = None,
 ) -> tuple[str, ...]:
     if not (tmp / "players.toml").exists():
         _grades(tmp / "players.toml")
     (tmp / "overrides.toml").touch()
     (tmp / "photos.toml").write_text(photos, encoding="utf-8")
     (tmp / "clubs.toml").write_text(clubs, encoding="utf-8")
+    (tmp / "sounds.toml").write_text(sounds, encoding="utf-8")
     fake = httpx.MockTransport(net or FakeWikimedia())
     with PoliteClient(tmp / "cache", transport=fake, sleep=lambda _: None) as client:
         return build.build(
@@ -136,7 +168,9 @@ def _run(
             overrides_file=tmp / "overrides.toml",
             photos_file=tmp / "photos.toml",
             clubs_file=tmp / "clubs.toml",
+            sounds_file=tmp / "sounds.toml",
             ids_file=tmp / "ids.toml",
+            **({"cut_bytes": cut} if cut else {}),
         )
 
 
@@ -151,7 +185,8 @@ def test_a_build_writes_every_file_valid_and_sorted(tmp_path: Path) -> None:
     api = tmp_path / "api/v1"
     files = _tree(api)
     players = ["players/lionel-messi.json", "players/manuel-neuer.json"]
-    lists = [f"{name}.json" for name in ("clubs", "credits", "index", "players")]
+    names = ("clubs", "credits", "index", "players", "sounds")
+    lists = [f"{name}.json" for name in names]
     assert set(files) == {*lists, *players, PHOTO}
     validate(api)
     for name in set(files) - {PHOTO}:
@@ -159,7 +194,14 @@ def test_a_build_writes_every_file_valid_and_sorted(tmp_path: Path) -> None:
     index = _json(api / "index.json")
     assert (index["formulaVersion"], index["dataVersion"]) == (FORMULA_VERSION, 1)
     assert index["generateTime"] == FIRST
-    assert [c["itemCount"] for c in index["collections"]] == [5, 1, 2]
+    assert [c["collectionId"] for c in index["collections"]] == [
+        "clubs",
+        "credits",
+        "players",
+        "sounds",
+    ]
+    assert [c["itemCount"] for c in index["collections"]] == [5, 1, 2, 0]
+    assert _json(api / "sounds.json") == {"sounds": []}
     clubs = [c["name"] for c in _json(api / "clubs.json")["clubs"]]
     assert clubs == [
         "clubs/fc-barcelona",
@@ -699,3 +741,93 @@ def test_a_correction_naming_a_missing_club_item_stops_the_build(
 
     with pytest.raises(BuildError, match=r"Q615: .*Q555"):
         _run(tmp_path, net=net, clubs=_correction())
+
+
+def _sound(role: str, file: str, loop: bool = False) -> str:
+    row = f'[[sound]]\nrole = "{role}"\nfile = "{file}"\nreason = "Test"\n'
+    row += 'checked = "2026-11-30"\n'
+    return row + ("loop_start = 8.0\nloop_seconds = 25.0\n" if loop else "")
+
+
+def _cutter(calls: list[tuple[str, float, float]]) -> Callable[..., bytes]:
+    def cut(source: str, start: float, seconds: float, audio: bytes) -> bytes:
+        assert audio == AUDIO  # The build downloaded the source itself.
+        calls.append((source, start, seconds))
+        return LOOP
+
+    return cut
+
+
+def test_a_kept_sound_is_downloaded_listed_and_credited(tmp_path: Path) -> None:
+    net = FakeWikimedia()
+    net.audio["Sound A.mp3"] = AUDIO
+
+    _run(tmp_path, net=net, sounds=_sound("kick", "Sound A.mp3"))
+
+    api = tmp_path / "api/v1"
+    validate(api)
+    assert (api / "sounds/kick.mp3").read_bytes() == AUDIO
+    [sound] = _json(api / "sounds.json")["sounds"]
+    assert (sound["role"], sound["uri"], sound["bytes"]) == (
+        "kick",
+        "sounds/kick.mp3",
+        1000,
+    )
+    assert sound["attribution"]["author"] == "Example Recorder"
+    assert sound["attribution"]["licenseCode"] == "CC0-1.0"
+    assert _json(api / "index.json")["collections"][-1]["itemCount"] == 1
+    before = _tree(api)
+    _run(tmp_path, LATER, net=net, sounds=_sound("kick", "Sound A.mp3"))
+    assert _tree(api) == before  # Twice gives the same files.
+
+
+def test_a_loop_is_cut_by_the_given_cutter_and_credited_with_its_change(
+    tmp_path: Path,
+) -> None:
+    net, calls = FakeWikimedia(), list[tuple[str, float, float]]()
+    net.audio["Sound Loop.mp3"] = AUDIO
+
+    loop = _sound("music-match", "Sound Loop.mp3", loop=True)
+    _run(tmp_path, net=net, sounds=loop, cut=_cutter(calls))
+
+    api = tmp_path / "api/v1"
+    validate(api)
+    [sound] = _json(api / "sounds.json")["sounds"]
+    assert (api / sound["uri"]).read_bytes() == LOOP
+    assert sound["attribution"]["changes"] == "Cut to a 25-second loop with faded ends"
+    assert set(calls) == {(UPLOAD + "Sound_Loop.mp3", 8.0, 25.0)}
+
+
+@pytest.mark.parametrize(
+    ("served", "reported", "reason"),
+    [
+        (AUDIO, 999, "is 1000 bytes, not the 999 Commons reported"),
+        (b"RIFF" + b"s" * 996, 1000, "does not start like an MP3"),
+    ],
+)
+def test_a_bad_download_stops_the_build_and_keeps_the_old_output(
+    tmp_path: Path, served: bytes, reported: int, reason: str
+) -> None:
+    net = FakeWikimedia()
+    net.audio["Sound A.mp3"] = served
+    net.reported["Sound A.mp3"] = reported
+    _run(tmp_path)
+    before = _tree(tmp_path / "api/v1")
+
+    with pytest.raises(BuildError, match=reason):
+        _run(tmp_path, LATER, net=net, sounds=_sound("kick", "Sound A.mp3"))
+
+    assert _tree(tmp_path / "api/v1") == before
+
+
+def test_a_sound_taken_off_the_list_leaves_no_file_or_entry(tmp_path: Path) -> None:
+    net = FakeWikimedia()
+    net.audio["Sound A.mp3"] = AUDIO
+    _run(tmp_path, net=net, sounds=_sound("kick", "Sound A.mp3"))
+    assert (tmp_path / "api/v1/sounds/kick.mp3").is_file()
+
+    _run(tmp_path, LATER, net=net, sounds="")
+
+    api = tmp_path / "api/v1"
+    assert not (api / "sounds/kick.mp3").exists()
+    assert _json(api / "sounds.json") == {"sounds": []}

@@ -22,6 +22,13 @@ _CHILD = re.compile(
 )
 
 
+# Authors whose credit asks for a name and a site, by Commons file page.
+CREDITED_NAMES = {
+    "https://commons.wikimedia.org/wiki/File:Jason_Shaw_-_Boom.ogg": (
+        "Jason Shaw, audionautix.com"
+    ),
+}
+
 Cutter = Callable[[str, float, float], int]  # Address, start, length -> bytes.
 
 
@@ -144,7 +151,7 @@ def _kept(
         choice.role,
         choice.file,
         decision.source_uri,
-        decision.author,
+        CREDITED_NAMES.get(decision.source_uri, decision.author),
         code,
         url,
         size,
@@ -163,7 +170,16 @@ def _looped(
     start, seconds = choice.loop_start, choice.loop_seconds
     if start is None or seconds is None:
         return Refused(choice.file, "loop_start and loop_seconds come as a pair")
-    source = info.get("size")
+    if choice.file.lower().endswith(".mp3"):
+        url, source = decision.image_url, info.get("size")
+    else:
+        # As for a single sound: the site's loop is cut from Commons' MP3 copy.
+        copy = _mp3_copy(client, choice.file)
+        if isinstance(copy, Refused):
+            return copy
+        url, source = copy, client.head(copy)
+        if source is None:
+            return Refused(choice.file, "MP3 copy is not ready: it has no size")
     if not isinstance(source, int) or not 0 < source <= MAX_LOOP_SOURCE_BYTES:
         reason = f"source size is not 1 to {MAX_LOOP_SOURCE_BYTES} bytes"
         return Refused(choice.file, reason)
@@ -175,7 +191,7 @@ def _looped(
         reason = f"loop needs {needed:g} seconds but the file has {duration:g}"
         return Refused(choice.file, reason)
     try:
-        size = cut(decision.image_url, start, seconds)
+        size = cut(url, start, seconds)
     except LoopError as exc:
         return Refused(choice.file, str(exc))
     if not 0 < size <= MAX_SOUND_BYTES:
@@ -183,7 +199,7 @@ def _looped(
             choice.file, f"loop is {size} bytes, over {MAX_SOUND_BYTES} bytes"
         )
     changes = f"Cut to a {seconds:g}-second loop with faded ends"
-    return _kept(choice, decision, decision.image_url, size, changes)
+    return _kept(choice, decision, url, size, changes)
 
 
 def _duration(client: PoliteClient, file: str) -> float | None:
