@@ -60,6 +60,20 @@ def cut_loop(
     """Cut the loop and return the size of the MP3 in bytes.
 
     Raises:
+        LoopError: As `cut_loop_bytes`.
+    """
+    return len(cut_loop_bytes(source, start, seconds, run))
+
+
+def cut_loop_bytes(
+    source: str,
+    start: float,
+    seconds: float,
+    run: Runner = subprocess.run,
+) -> bytes:
+    """Cut the loop and return the MP3.
+
+    Raises:
         LoopError: the source is not https, ffmpeg is missing, failed, timed out or wrote nothing.
     """
     if not source.startswith("https://"):
@@ -82,7 +96,7 @@ def cut_loop(
         if done.returncode != 0:
             detail = (done.stderr or "").strip()[:200]
             raise LoopError(f"ffmpeg failed with exit {done.returncode}: {detail}")
-        size = out.stat().st_size if out.exists() else 0
-        if size <= 0:
+        data = out.read_bytes() if out.exists() else b""
+        if not data:
             raise LoopError("ffmpeg wrote no sound")
-        return size
+        return data

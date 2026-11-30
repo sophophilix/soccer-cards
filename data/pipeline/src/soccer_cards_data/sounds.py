@@ -22,6 +22,13 @@ _CHILD = re.compile(
 )
 
 
+# Authors whose credit asks for a name and a site, by Commons file page.
+CREDITED_NAMES = {
+    "https://commons.wikimedia.org/wiki/File:Jason_Shaw_-_Boom.ogg": (
+        "Jason Shaw, audionautix.com"
+    ),
+}
+
 Cutter = Callable[[str, float, float], int]  # Address, start, length -> bytes.
 
 
@@ -144,7 +151,7 @@ def _kept(
         choice.role,
         choice.file,
         decision.source_uri,
-        decision.author,
+        CREDITED_NAMES.get(decision.source_uri, decision.author),
         code,
         url,
         size,
