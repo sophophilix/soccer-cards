@@ -51,6 +51,26 @@ test('falls back to webkitAudioContext', () => {
 	expect(makeContext()).toBeInstanceOf(Webkit);
 });
 
+test('the player fetches the sound list from a relative /api/v1/ path', async () => {
+	const requests: string[] = [];
+	vi.stubGlobal('fetch', (path: string) => {
+		requests.push(path);
+		return Promise.reject(new Error('offline'));
+	});
+	const AudioContext = class {
+		state = 'running';
+		decodeAudioData = vi.fn();
+	};
+	vi.stubGlobal('window', Object.assign(new EventTarget(), { AudioContext }));
+	vi.stubGlobal('document', Object.assign(new EventTarget(), { hidden: false }));
+	getSoundPlayer().listen();
+
+	window.dispatchEvent(new Event('pointerdown'));
+	await Promise.resolve();
+
+	expect(requests).toEqual(['/api/v1/sounds.json']);
+});
+
 test('makes no context where there is no Web Audio', () => {
 	vi.stubGlobal('window', {});
 

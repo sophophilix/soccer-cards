@@ -1,4 +1,12 @@
 import type { SoundSettings } from './settings.svelte.ts';
+import {
+	CALM_FILE_MUSIC_LEVEL,
+	EFFECT_ROLES,
+	FILE_MUSIC_LEVEL,
+	MUSIC_ROLE,
+	loadSounds
+} from './sound-files.ts';
+import type { FetchFile } from './sound-files.ts';
 import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES } from './tones.ts';
 import type { Note, SoundName, TuneName } from './tones.ts';
 
@@ -9,6 +17,15 @@ const FADE_FLOOR = 0.0001;
 export interface OscillatorLike {
 	type: OscillatorType;
 	readonly frequency: { setValueAtTime(value: number, time: number): unknown };
+	onended: ((event: Event) => void) | null;
+	connect(destination: object): unknown;
+	disconnect(): unknown;
+	start(when: number): void;
+	stop(when: number): void;
+}
+export interface BufferSourceLike {
+	buffer: object | null;
+	loop: boolean;
 	onended: ((event: Event) => void) | null;
 	connect(destination: object): unknown;
 	disconnect(): unknown;
@@ -30,6 +47,8 @@ export interface ContextLike {
 	resume(): Promise<void>;
 	createOscillator(): OscillatorLike;
 	createGain(): GainLike;
+	createBufferSource?(): BufferSourceLike;
+	decodeAudioData?(data: ArrayBuffer): Promise<object>;
 }
 
 /** What the module needs from the browser, so a test can pass fakes. */
@@ -37,6 +56,7 @@ export interface SoundDeps {
 	readonly settings: SoundSettings;
 	/** Makes the audio context, or returns nothing where there is no Web Audio. */
 	readonly createContext: () => ContextLike | undefined;
+	readonly fetchFile?: FetchFile;
 	/** Gets the first `pointerdown` or `keydown`. */
 	readonly input: EventTarget;
 	readonly page: { readonly isHidden: () => boolean; readonly events: EventTarget };
@@ -59,8 +79,8 @@ function createVoice(context: ContextLike, level: number) {
 	const bus = context.createGain();
 	bus.gain.setValueAtTime(level, context.currentTime);
 	bus.connect(context.destination);
-	let running: OscillatorLike[] = [];
-	const forget = (o: OscillatorLike): void => {
+	let running: (OscillatorLike | BufferSourceLike)[] = [];
+	const forget = (o: OscillatorLike | BufferSourceLike): void => {
 		running = running.filter((r) => r !== o);
 	};
 	const addOscillator = (hz: number, wave: Note['wave'], at: number, end: number, peak: number) => {
@@ -98,6 +118,18 @@ function createVoice(context: ContextLike, level: number) {
 				onEnd();
 			};
 		},
+		file(buffer: object, loop: boolean): void {
+			const source = context.createBufferSource?.();
+			if (source === undefined) return;
+			source.buffer = buffer;
+			source.loop = loop;
+			source.connect(bus);
+			running.push(source);
+			source.onended = () => {
+				forget(source);
+			};
+			source.start(context.currentTime);
+		},
 		stop(): void {
 			for (const oscillator of running) {
 				oscillator.onended = null;
@@ -119,6 +151,8 @@ export function createSound(deps: SoundDeps): Sound {
 	let context: ContextLike | undefined;
 	let tune: Voice | undefined;
 	let effects: Voice | undefined;
+	let tuneIsFile = false;
+	const files: Record<string, object | undefined> = {};
 
 	const stopTune = (): void => {
 		tune?.stop();
@@ -141,9 +175,23 @@ export function createSound(deps: SoundDeps): Sound {
 	const beginMusic = (): void => {
 		if (context === undefined || wantedTune === undefined || !settings.music) return;
 		if (tune !== undefined || deps.page.isHidden()) return;
-		tune = createVoice(context, MUSIC_LEVEL);
 		playingTune = wantedTune;
+		const musicFile = files[MUSIC_ROLE];
+		tuneIsFile = musicFile !== undefined;
+		if (musicFile !== undefined) {
+			tune = createVoice(context, wantedTune === 'calm' ? CALM_FILE_MUSIC_LEVEL : FILE_MUSIC_LEVEL);
+			tune.file(musicFile, true);
+			return;
+		}
+		tune = createVoice(context, MUSIC_LEVEL);
 		playBar(tune, wantedTune, context.currentTime);
+	};
+
+	const onDecoded = (role: string, buffer: object): void => {
+		files[role] = buffer;
+		if (role !== MUSIC_ROLE || tune === undefined || tuneIsFile) return;
+		stopTune();
+		beginMusic();
 	};
 
 	// Safari may leave a new context suspended. A refused resume is ignored: sound just stays off.
@@ -162,6 +210,11 @@ export function createSound(deps: SoundDeps): Sound {
 		}
 		wake();
 		beginMusic();
+		const ready = context;
+		const { fetchFile } = deps;
+		if (ready?.decodeAudioData === undefined || fetchFile === undefined) return;
+		const decode = ready.decodeAudioData.bind(ready);
+		void loadSounds(fetchFile, decode, onDecoded);
 	};
 
 	const onVisibility = (): void => {
@@ -199,6 +252,12 @@ export function createSound(deps: SoundDeps): Sound {
 		play(name) {
 			if (context === undefined || !settings.sounds || deps.page.isHidden()) return;
 			effects ??= createVoice(context, SOUND_LEVEL);
+			const role = EFFECT_ROLES[name];
+			const file = role === undefined ? undefined : files[role];
+			if (file !== undefined) {
+				effects.file(file, false);
+				return;
+			}
 			for (const n of SOUNDS[name]) effects.note(n, context.currentTime);
 		},
 		startMusic(name = 'match') {
