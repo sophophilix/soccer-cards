@@ -1,7 +1,7 @@
 # One [[sound]] per Commons .mp3, .ogg, .oga or .wav: role, reason, and the day
 # its page was read. The site serves Commons' MP3 copy of a non-MP3 file.
 # Each file still goes through the licence check. The tech lead chose these
-# five on 2026-11-30. loop_start and loop_seconds, as a pair, cut a seamless
+# four on 2026-11-30. loop_start and loop_seconds, as a pair, cut a seamless
 # loop from the file (ADR 0015 D4); the starting points are for tuning by ear.
 # clean = true, on a looped sound, also reduces its noise.
 [[sound]]
@@ -23,11 +23,6 @@ clean = true
 role = "whistle"
 file = "218318 splicesound referee-whistle-blow-gymnasium.wav"
 reason = "A referee's whistle blown once, public domain dedication; a short real whistle"
-checked = "2026-11-30"
-[[sound]]
-role = "goal-roar"
-file = "Hurray.ogg"
-reason = "A short cheer of hurray, public domain; stands in for a goal roar"
 checked = "2026-11-30"
 [[sound]]
 role = "kick"
