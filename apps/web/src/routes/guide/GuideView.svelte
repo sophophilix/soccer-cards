@@ -5,16 +5,18 @@
 	import CardDetail from '../../lib/collection/CardDetail.svelte';
 	import { cardViewProps, type KnownCard } from '../../lib/collection/owned-cards.ts';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
+	import { soundName, type SoundCredit } from './sound-credits.ts';
 
 	interface Props {
 		player: PlayerState;
 		cardSet: CheckedCardSet;
 		faces: ReadonlyMap<CardId, CardFace>;
+		sounds: readonly SoundCredit[];
 		/** Deletes every card. Returns false when this device wouldn't let it. */
 		onreset: () => boolean;
 	}
 
-	const { player, cardSet, faces, onreset }: Props = $props();
+	const { player, cardSet, faces, sounds, onreset }: Props = $props();
 	const GROUPS: readonly { readonly tier: Tier; readonly name: string }[] = [
 		{ tier: 'icon', name: 'Icons' },
 		{ tier: 'legend', name: 'Legends' },
@@ -125,6 +127,24 @@
 	its front: Legend is 88 or more, Rare is 84 to 87, and Base is 83 or less. Photos come from
 	Wikimedia Commons under free licences, and the back of each card names the photographer.
 </p>
+<section class="sound-credits">
+	<h2 class="group-name">Music and sounds</h2>
+	{#if sounds.length === 0}
+		<p class="muted">The game has no recorded sound.</p>
+	{:else}
+		<ul>
+			{#each sounds as sound (sound.role)}
+				<li>
+					<a href={sound.sourceUri}>{soundName(sound.role)}</a>
+					<span class="muted">{sound.author} · {sound.licenseCode}</span>
+					{#if sound.changes !== undefined}
+						<span class="muted">Changes: {sound.changes}</span>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+	{/if}
+</section>
 <div class="row">
 	<button class="btn small" type="button" onclick={reset}
 		>{resetArmed ? 'Tap again to delete all cards' : 'Start again'}</button
@@ -147,6 +167,18 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	.sound-credits li {
+		display: flex;
+		flex-direction: column;
+		padding-block: 8px;
+		overflow-wrap: anywhere;
+	}
+	.sound-credits a {
+		min-height: 44px;
+		display: inline-flex;
+		align-items: center;
+		width: fit-content;
 	}
 	/* A section's name is a heading for a screen reader, drawn as the prototype's small caps. */
 	.group-name {
