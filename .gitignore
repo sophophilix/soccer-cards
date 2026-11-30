@@ -58,5 +58,4 @@ data/pipeline/.hypothesis/
 # A build that stopped part way
 data/api/.v1-*
 
-# Spoken commentary takes, made on the team's computer (T-0265).
 /data/voice/takes/

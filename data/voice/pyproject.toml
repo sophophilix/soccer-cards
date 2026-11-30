@@ -1,7 +1,6 @@
 [project]
 name = "soccer-cards-voice"
 version = "0.1.0"
-description = "Makes the spoken commentary takes on the team's computer. Not part of the pipeline, the site or CI."
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "chatterbox-tts>=0.1.7",
@@ -11,10 +10,9 @@ dependencies = [
 
 [tool.uv]
 package = false
-# kokoro-onnx 0.4 reads the v1.0 voices file but needs numpy 2. Chatterbox pins
-# numpy 1 only as a precaution.
+# kokoro-onnx 0.4 needs numpy 2; Chatterbox pins numpy 1 only as a precaution.
 override-dependencies = ["numpy>=2.0.2"]
-# The Chatterbox watermark package needs pkg_resources, gone from setuptools 81.
+# The Chatterbox watermark package needs pkg_resources (gone in setuptools 81).
 constraint-dependencies = ["setuptools<81"]
 
 [tool.pytest.ini_options]
@@ -26,5 +24,5 @@ python_version = "3.11"
 strict = true
 
 [[tool.mypy.overrides]]
-module = ["kokoro_onnx", "chatterbox.*", "torch", "soundfile"]
+module = ["kokoro_onnx", "huggingface_hub", "chatterbox.*", "torch", "soundfile"]
 ignore_missing_imports = true

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sys
+import types
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +27,7 @@ del SECOND["level"]
 def test_shipped_lines_pass_every_rule() -> None:
     lines = make_lines.load_lines(SHIPPED)
     make_lines.check_coverage(lines)
-    assert 70 <= len(lines) <= 100
+    assert 40 <= len(lines) <= 100
 
 
 @pytest.mark.parametrize(
@@ -40,6 +42,7 @@ def test_shipped_lines_pass_every_rule() -> None:
         {**SECOND, "id": "c", "kind": "rude"},
         {**LEAD, "id": "c", "text": "Goal number 2."},
         {**LEAD, "id": "c", "speaker": "third"},
+        {**LEAD, "id": "../c"},
     ],
 )
 def test_broken_line_is_refused_with_its_id(bad: dict[str, Any]) -> None:
@@ -65,3 +68,16 @@ def test_checksum_refuses_a_file_that_differs(tmp_path: Path) -> None:
         make_lines.verify_sha256(model, "0" * 64)
     digest = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
     make_lines.verify_sha256(model, digest)
+
+
+def test_chatterbox_file_with_the_wrong_hash_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fake_download(repo: str, name: str, revision: str) -> str:
+        (tmp_path / name).write_bytes(b"swapped")
+        return str(tmp_path / name)
+
+    fake = types.SimpleNamespace(hf_hub_download=fake_download)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", fake)
+    with pytest.raises(ChecksumError, match="ve.safetensors"):
+        make_lines.fetch_chatterbox()

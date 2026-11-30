@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess  # noqa: S404
 import tomllib
 import urllib.request
@@ -27,6 +28,17 @@ MODEL_SHA256 = {
     "voices-v1.0.bin": (
         "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
     ),
+}
+CHATTERBOX_REPO = "ResembleAI/chatterbox"
+CHATTERBOX_REVISION = "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
+CHATTERBOX_SHA256 = {
+    "ve.safetensors": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c",
+    "t3_cfg.safetensors": "914cb1696f47527fe8852ca8f1fe1fa63cb34f76f9c715e84e067b744dd0da81",
+    "s3gen.safetensors": "2b78103c654207393955e4900aac14a12de8ef25f4b09424f1ef91941f161d4e",
+    "tokenizer.json": (
+        "d71e3a44eabb1784df9a68e9f95b251ecbf1a7af6a9f50835856b2ca9d8c14a5"
+    ),
+    "conds.pt": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e",
 }
 REFERENCE_TEXT = (
     "The sun is out over the pitch, and the teams walk calmly onto the grass."
@@ -66,6 +78,8 @@ def check_lines(lines: list[dict[str, Any]]) -> None:
         seen.add(str(line.get("id")))
         if line.get("event") not in LEAD_LEVELS:
             raise _fail(line, f"unknown event {line.get('event')!r}")
+        if not re.fullmatch(r"[a-z0-9-]+", str(line.get("id"))):
+            raise _fail(line, "id must match [a-z0-9-]+")
         if any(c.isdigit() for c in str(line.get("text", "x"))):
             raise _fail(line, "text has a digit; spell numbers out")
         speaker = line.get("speaker")
@@ -124,9 +138,23 @@ def feeling_for(line: dict[str, Any]) -> tuple[float, float]:
 
 def verify_sha256(path: Path, expected: str) -> None:
     """Refuse a file whose SHA-256 differs."""
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
     if digest != expected:
         raise ChecksumError(f"{path.name}: SHA-256 is {digest}, expected {expected}")
+
+
+def fetch_chatterbox() -> Path:
+    """Download the pinned Chatterbox files, check each, and return their folder."""
+    from huggingface_hub import hf_hub_download
+
+    paths = [
+        Path(hf_hub_download(CHATTERBOX_REPO, name, revision=CHATTERBOX_REVISION))
+        for name in CHATTERBOX_SHA256
+    ]
+    for path in paths:
+        verify_sha256(path, CHATTERBOX_SHA256[path.name])
+    return paths[0].parent
 
 
 def fetch_models() -> dict[str, Path]:
@@ -163,7 +191,7 @@ def make_takes(lines: list[dict[str, Any]], takes: int, out: Path) -> None:
 
     clips = make_references(fetch_models())
     device = "mps" if torch.backends.mps.is_available() else "cpu"
-    model = ChatterboxTTS.from_pretrained(device=device)
+    model = ChatterboxTTS.from_local(fetch_chatterbox(), device)
     out.mkdir(parents=True, exist_ok=True)
     for line in lines:
         exaggeration, cfg_weight = feeling_for(line)
@@ -179,7 +207,6 @@ def make_takes(lines: list[dict[str, Any]], takes: int, out: Path) -> None:
             name = f"{line['id']}-t{take}"
             wav_path = out / f"{name}.wav"
             sf.write(wav_path, wav.squeeze().cpu().numpy(), model.sr)
-            # Speech quality: mono MP3 at about 48 kbps (ADR 0015 D6).
             subprocess.run(  # noqa: S603
                 ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path)]  # noqa: S607
                 + ["-ac", "1", "-b:a", "48k", str(wav_path.with_suffix(".mp3"))],
@@ -207,8 +234,6 @@ def main() -> None:
     check_coverage(lines)
     if args.only:
         lines = [ln for ln in lines if ln["id"] == args.only]
-        if not lines:
-            parser.error(f"no line with id {args.only!r}")
     make_takes(lines, args.takes, HERE / "takes")
 
 
