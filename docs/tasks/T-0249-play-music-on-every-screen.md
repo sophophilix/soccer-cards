@@ -24,7 +24,7 @@ ADR 0015 Amendment 1, D1 and D2: music starts on the child's first tap on any
 screen, carries on across screens, and the mute button is in the same place on
 every screen.
 
-Start after T-0248 is merged.
+Start after T-0260 is merged.
 
 ## Context
 

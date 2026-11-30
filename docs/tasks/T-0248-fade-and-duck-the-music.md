@@ -1,22 +1,28 @@
 ---
 id: T-0248
-title: Fade the music in and out, and dip it under big sounds
+title: Fade the music in and out, and between levels
 component: web
 kind: feature
 agent: web-implementer
 paths:
-  - apps/web/src/lib/sound/**
+  - apps/web/src/lib/sound/fades.ts
+  - apps/web/src/lib/sound/sound.svelte.ts
+  - apps/web/src/lib/sound/sound-fakes.ts
+  - apps/web/src/lib/sound/music-fades.test.ts
+  - apps/web/src/lib/sound/sound.svelte.test.ts
+  - apps/web/src/lib/sound/sound-files.test.ts
 dependencies: []
-max_changed_lines: 300
+max_changed_lines: 350
 status: ready
 ---
 
 ## Goal
 
 ADR 0015 Amendment 1, D3a: the music never starts, stops or changes level with
-a jump, and it dips so the whistle, the goal cheer and recorded lines stand out.
+a jump. The dips under big sounds are T-0260.
 
-Start after T-0247 is merged.
+Start after T-0259 is merged. The first build is on branch `wip/T-0248-full`;
+start a new branch from `main` and take the fade parts from there.
 
 ## Context
 
@@ -30,16 +36,12 @@ Start after T-0247 is merged.
   page hidden. The source stops only after the fade.
 - Changing between `match` and `calm` changes the level over 1 s, without
   restarting the loop.
-- `play('whistle')` and `play('goal')` lower the music to 40 % of its level
-  over 0.15 s, and raise it back over 0.8 s after the sound ends.
-- A second dip during a dip extends it. It doesn't stack lower.
 - The fade times and the dip level are named constants in one place.
 
 ## Edge cases
 
 - `startMusic` during a fade-out: the music fades back in from where it is, and
   doesn't play twice.
-- Page hidden during a dip: the fade-out wins.
 - The page shown again: the music fades in.
 
 ## Tests
@@ -50,4 +52,4 @@ Start after T-0247 is merged.
 
 ## Out of scope
 
-- Which screen plays what (T-0249, T-0250).
+- Dips (T-0260). Which screen plays what (T-0249, T-0250).
