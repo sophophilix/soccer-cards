@@ -2,6 +2,17 @@
   "sounds": [
     {
       "attribution": {
+        "author": "eguobyte",
+        "changes": "Cut to a 18-second loop with faded ends",
+        "licenseCode": "CC0-1.0",
+        "sourceUri": "https://commons.wikimedia.org/wiki/File:360703_eguobyte_large-crowd-medium-distance-stereo.wav"
+      },
+      "bytes": 289410,
+      "role": "crowd",
+      "uri": "sounds/crowd.mp3"
+    },
+    {
+      "attribution": {
         "author": "starlite",
         "licenseCode": "CC-PDM-1.0",
         "sourceUri": "https://commons.wikimedia.org/wiki/File:Hurray.ogg"
