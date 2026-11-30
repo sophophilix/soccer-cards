@@ -29,7 +29,8 @@ CREDITED_NAMES = {
     ),
 }
 
-Cutter = Callable[[str, float, float], int]  # Address, start, length -> bytes.
+# Address, start, length, clean -> bytes.
+Cutter = Callable[[str, float, float, bool], int]
 
 
 class SoundBudgetError(Exception):
@@ -191,15 +192,23 @@ def _looped(
         reason = f"loop needs {needed:g} seconds but the file has {duration:g}"
         return Refused(choice.file, reason)
     try:
-        size = cut(url, start, seconds)
+        size = cut(url, start, seconds, choice.clean)
     except LoopError as exc:
         return Refused(choice.file, str(exc))
     if not 0 < size <= MAX_SOUND_BYTES:
         return Refused(
             choice.file, f"loop is {size} bytes, over {MAX_SOUND_BYTES} bytes"
         )
-    changes = f"Cut to a {seconds:g}-second loop with faded ends"
+    changes = _loop_changes(seconds, choice.clean)
     return _kept(choice, decision, url, size, changes)
+
+
+def _loop_changes(seconds: float, clean: bool) -> str:
+    """Say how a loop was cut, for its credit."""
+    length = f"{seconds:g}"
+    article = "an" if length.startswith("8") or length in {"11", "18"} else "a"
+    text = f"Cut to {article} {length}-second loop with faded ends"
+    return text + (", with noise reduced" if clean else "")
 
 
 def _duration(client: PoliteClient, file: str) -> float | None:

@@ -238,10 +238,10 @@ def test_share_alike_wav_is_refused_whatever_its_copy_says(tmp_path: Path) -> No
 
 
 def _loop_choice(
-    start: float | None = 8.0, seconds: float | None = 25.0
+    start: float | None = 8.0, seconds: float | None = 25.0, clean: bool = False
 ) -> SoundChoice:
     return SoundChoice(
-        "music-match", "Boom.ogg", "Upbeat", "2026-11-30", start, seconds
+        "music-match", "Boom.ogg", "Upbeat", "2026-11-30", start, seconds, clean
     )
 
 
@@ -251,9 +251,11 @@ class Cutter:
     def __init__(self, size: int = 400_000, error: str | None = None) -> None:
         self.size, self.error = size, error
         self.calls: list[tuple[str, float, float]] = []
+        self.cleans: list[bool] = []
 
-    def __call__(self, url: str, start: float, seconds: float) -> int:
+    def __call__(self, url: str, start: float, seconds: float, clean: bool) -> int:
         self.calls.append((url, start, seconds))
+        self.cleans.append(clean)
         if self.error:
             raise LoopError(self.error)
         return self.size
@@ -291,6 +293,25 @@ def test_a_loop_is_kept_with_the_cut_size_and_what_changed(tmp_path: Path) -> No
     assert kept.changes == "Cut to a 25-second loop with faded ends"
     assert kept.audio_url == COPY  # Cut from Commons' MP3 copy, not the .ogg.
     assert cut.calls == [(COPY, 8.0, 25.0)]
+
+
+@pytest.mark.parametrize(
+    ("seconds", "clean", "text"),
+    [
+        (25.0, False, "Cut to a 25-second loop with faded ends"),
+        (8.0, False, "Cut to an 8-second loop with faded ends"),
+        (11.0, False, "Cut to an 11-second loop with faded ends"),
+        (18.0, True, "Cut to an 18-second loop with faded ends, with noise reduced"),
+    ],
+)
+def test_the_changes_text_gives_the_real_length_and_any_cleaning(
+    tmp_path: Path, seconds: float, clean: bool, text: str
+) -> None:
+    cut = Cutter()
+    kept = _loop(tmp_path, cut, choice=_loop_choice(5.0, seconds, clean))
+    assert isinstance(kept, Kept)
+    assert kept.changes == text
+    assert cut.cleans == [clean]
 
 
 def test_a_loop_source_may_be_8_mb_but_not_more(tmp_path: Path) -> None:

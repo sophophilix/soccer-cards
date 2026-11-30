@@ -131,19 +131,23 @@ def test_the_real_photo_file_removes_schmeichels_photo() -> None:
     assert choices["Q182314"].file is None
 
 
-def _sound(**changes: str | float) -> str:
-    fields: dict[str, str | float] = {
+def _field(key: str, value: str | float | bool) -> str:
+    if isinstance(value, bool):
+        return f"{key} = {str(value).lower()}"
+    if isinstance(value, float):
+        return f"{key} = {value}"
+    return f'{key} = "{value}"'
+
+
+def _sound(**changes: str | float | bool) -> str:
+    fields: dict[str, str | float | bool] = {
         "role": "crowd",
         "file": "Crowd clapping.mp3",
         "reason": "Warm clapping for the match",
         "checked": "2026-11-30",
     }
     fields |= changes
-    body = [
-        f"{key} = {value}" if isinstance(value, float) else f'{key} = "{value}"'
-        for key, value in fields.items()
-        if value != "<none>"
-    ]
+    body = [_field(key, value) for key, value in fields.items() if value != "<none>"]
     return "\n".join(["[[sound]]", *body, ""])
 
 
@@ -274,10 +278,35 @@ def test_a_bad_loop_is_refused_with_the_file_name(
         load_sound_choices(write(tmp_path, "s.toml", text))
 
 
+def test_clean_is_read_on_a_looped_sound(tmp_path: Path) -> None:
+    loop = {"loop_start": 5.0, "loop_seconds": 18.0}
+    text = _sound(clean=True, **loop) + _sound(file="Kick.mp3", **loop)
+    first, second = load_sound_choices(write(tmp_path, "s.toml", text))
+    assert (first.clean, second.clean) == (True, False)
+
+
+def test_clean_without_a_loop_is_refused_with_the_file_name(tmp_path: Path) -> None:
+    text = _sound(clean=True)
+    with pytest.raises(
+        GradeFileError, match=r"Crowd clapping\.mp3: clean needs a loop"
+    ):
+        load_sound_choices(write(tmp_path, "s.toml", text))
+
+
+@pytest.mark.parametrize("value", ["yes", 1.0])
+def test_clean_that_is_not_a_bool_is_refused(
+    tmp_path: Path, value: str | float
+) -> None:
+    text = _sound(clean=value, loop_start=5.0, loop_seconds=18.0)
+    with pytest.raises(GradeFileError, match=r"Crowd clapping\.mp3: clean must be"):
+        load_sound_choices(write(tmp_path, "s.toml", text))
+
+
 def test_the_real_list_has_the_five_chosen_sounds() -> None:
     sounds = {s.role: s for s in load_sound_choices()}
     assert sorted(sounds) == ["crowd", "goal-roar", "kick", "music-match", "whistle"]
     music, crowd = sounds["music-match"], sounds["crowd"]
-    assert (music.loop_start, music.loop_seconds) == (8.0, 25.0)
+    assert (music.loop_start, music.loop_seconds) == (60.0, 25.0)
     assert (crowd.loop_start, crowd.loop_seconds) == (5.0, 18.0)
+    assert (music.clean, crowd.clean) == (False, True)
     assert sounds["kick"].file == "Hit (Gravity Sound).mp3"

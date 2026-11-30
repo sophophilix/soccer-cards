@@ -135,5 +135,8 @@ def test_the_published_credits_have_no_link_and_the_loops_say_what_changed() -> 
     ]
     assert by_role["music-match"]["author"] == "Jason Shaw, audionautix.com"
     assert "changes" in by_role["music-match"]
-    assert "changes" in by_role["crowd"]
+    assert by_role["music-match"]["changes"] == (
+        "Cut to a 25-second loop with faded ends"
+    )
+    assert "noise reduced" in by_role["crowd"]["changes"]
     assert "changes" not in by_role["kick"]

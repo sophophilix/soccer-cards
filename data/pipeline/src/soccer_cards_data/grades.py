@@ -110,6 +110,7 @@ class SoundChoice:
     checked: str
     loop_start: float | None = None  # Seconds into the file, with `loop_seconds`.
     loop_seconds: float | None = None
+    clean: bool = False  # Reduce the noise of the loop.
 
 
 def load_grades(path: Path = PLAYERS_FILE) -> dict[str, GradeEntry]:
@@ -227,7 +228,7 @@ def load_sound_choices(path: Path = SOUNDS_FILE) -> list[SoundChoice]:
 
 def _sound(place: str, line: Any) -> SoundChoice:
     required = {"role", "file", "reason", "checked"}
-    optional = {"loop_start", "loop_seconds"}
+    optional = {"loop_start", "loop_seconds", "clean"}
     match line:
         case {
             "role": str() as role,
@@ -247,7 +248,13 @@ def _sound(place: str, line: Any) -> SoundChoice:
     if not _is_day(checked):
         raise GradeFileError(f"{file}: checked must be a date such as 2026-11-29")
     start, seconds = _loop(file, line)
-    return SoundChoice(role, file, _check_reason(file, reason), checked, start, seconds)
+    clean = line.get("clean", False)
+    if not isinstance(clean, bool):
+        raise GradeFileError(f"{file}: clean must be true or false")
+    if clean and start is None:
+        raise GradeFileError(f"{file}: clean needs a loop")
+    reason = _check_reason(file, reason)
+    return SoundChoice(role, file, reason, checked, start, seconds, clean)
 
 
 def _loop(file: str, line: dict[str, Any]) -> tuple[float | None, float | None]:
