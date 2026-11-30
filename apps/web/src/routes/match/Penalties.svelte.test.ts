@@ -31,9 +31,9 @@ const after = (start: ShootOut, kicks: readonly Kick[]): ShootOut => ({ ...start
 const START = startShootOut({ player: 70, opponent: 80 });
 
 test.each([
-	['scored', 'goal', ['stopMusic', 'play:kick', 'play:goal']],
+	['scored', 'goal', ['stopMusic', 'play:kick']],
 	['saved', 'save', ['stopMusic', 'play:kick']]
-] as const)('the music stops, and a %s kick sounds %s', async (_name, outcome, heard) => {
+] as const)('the music stops, and a %s kick plays only the kick', async (_name, outcome, heard) => {
 	const sound = aFakeSound();
 	const screen = await render(Penalties, { shootOut: START, sound, onPick: () => undefined });
 

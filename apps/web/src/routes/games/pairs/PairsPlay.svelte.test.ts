@@ -232,9 +232,9 @@ test('the calm tune plays while the board is on and stops at its end or when the
 	await screen.getByRole('button', { name: 'Play again' }).click();
 	await screen.unmount();
 
-	// Five pairs sound right, the last one sounds the goal, and the music stops after it.
+	// Five pairs sound right, the last one sounds right too, and the music stops after it.
 	expect(board).toEqual([
-		...['startMusic:calm', ...Array<string>(5).fill('play:right'), 'play:goal', 'stopMusic']
+		...['startMusic:calm', ...Array<string>(6).fill('play:right'), 'stopMusic']
 	]);
 	expect(log.slice(board.length)).toEqual(['startMusic:calm', 'stopMusic']);
 });

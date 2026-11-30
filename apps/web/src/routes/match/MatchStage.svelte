@@ -96,7 +96,6 @@
 		if (shown >= moments.length || replaying) return;
 		const timer = setTimeout(
 			() => {
-				if (moments[shown]?.outcome === 'goal') sound.play('goal');
 				shown += 1;
 			},
 			reducedMotion ? REDUCED_MOTION_MOMENT_MS : MOMENT_MS

@@ -5,7 +5,7 @@ import { TUNES } from './tones.ts';
 test('plays nothing and makes no audio context before the first input', () => {
 	const s = setup();
 
-	s.sound.play('goal');
+	s.sound.play('whistle');
 	s.sound.startMusic();
 
 	expect(s.context.oscillators).toHaveLength(0);
@@ -36,7 +36,7 @@ test('plays no sound while Sounds is off, and none late when it is switched on',
 	const s = setup();
 	s.tap();
 	s.sound.setSounds(false);
-	s.sound.play('goal');
+	s.sound.play('whistle');
 
 	s.sound.setSounds(true);
 
@@ -59,7 +59,7 @@ test('turning Sounds off stops a sound at once and leaves the music', () => {
 	s.tap();
 	s.sound.startMusic();
 	const musicRunning = s.context.running.length;
-	s.sound.play('goal');
+	s.sound.play('whistle');
 
 	s.sound.setSounds(false);
 
@@ -92,7 +92,7 @@ test('a hidden page stops all sound and the music returns when shown', () => {
 	const s = setup();
 	s.tap();
 	s.sound.startMusic();
-	s.sound.play('goal');
+	s.sound.play('whistle');
 
 	s.setHidden(true);
 	s.elapse(1.5);
@@ -120,7 +120,7 @@ test('with no Web Audio every call does nothing and nothing throws', () => {
 	s.tap();
 
 	const calls = () => {
-		s.sound.play('goal');
+		s.sound.play('whistle');
 		s.sound.startMusic();
 		s.sound.stopMusic();
 		s.sound.setMusic(false);
@@ -136,7 +136,7 @@ test('a throwing context factory is treated as no Web Audio', () => {
 
 	const calls = () => {
 		s.tap();
-		s.sound.play('goal');
+		s.sound.play('whistle');
 		s.sound.startMusic();
 		s.sound.setMusic(false);
 		s.sound.setMusic(true);

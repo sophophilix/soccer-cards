@@ -103,7 +103,7 @@
 		if (next === board) return;
 		board = next;
 		if (next.isComplete) {
-			sound.play('goal');
+			sound.play('right');
 			status = { kind: 'match', name: nameAt(index) };
 			void pay(next);
 		} else if (next.mismatch !== null) {

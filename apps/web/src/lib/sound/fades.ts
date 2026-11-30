@@ -6,7 +6,7 @@ export const DUCK_LEVEL = 0.4;
 export const DUCK_DOWN_S = 0.15;
 export const DUCK_UP_S = 0.8;
 /** The sounds that dip the music. */
-export const DUCKING_SOUNDS: readonly string[] = ['whistle', 'goal'];
+export const DUCKING_SOUNDS: readonly string[] = ['whistle'];
 
 /** The part of an audio parameter a ramp uses. */
 export interface ParamLike {

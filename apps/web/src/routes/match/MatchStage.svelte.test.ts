@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { tick } from 'svelte';
 import { render } from 'vitest-browser-svelte';
 import { createRandom } from '@soccer-cards/game';
@@ -102,19 +102,14 @@ function stageProps(match: PlayedMatch, sound: Sound) {
 	};
 }
 
-test('a goal moment plays the goal sound when it is shown', async () => {
+test('a goal moment plays no cheer when it is shown', async () => {
 	const sound = aFakeSound();
 	const match = aMatchWith([aGoalFor('away', aMatchWith([]))]);
-	await render(MatchStage, stageProps(match, sound));
+	const screen = await render(MatchStage, stageProps(match, sound));
 
-	await vi.waitFor(
-		() => {
-			expect(sound.log).toContain('play:goal');
-		},
-		{ timeout: 5000 }
-	);
+	await expect.element(screen.getByTestId('score-ai'), { timeout: 5000 }).toHaveTextContent('1');
 
-	expect(sound.log.slice(0, 3)).toEqual(['play:whistle', 'startMusic', 'play:goal']);
+	expect(sound.log).toEqual(['play:whistle', 'startMusic', 'stopMusic', 'play:whistle']);
 });
 
 test('skip to full time stops the music and plays one whistle, with no goal sounds', async () => {

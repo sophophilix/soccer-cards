@@ -3,7 +3,7 @@ import { createSoundSettings } from './settings.svelte.ts';
 import { createSound } from './sound.svelte.ts';
 import type { BufferSourceLike, ContextLike, OscillatorLike } from './sound.svelte.ts';
 
-const ROLES = ['crowd', 'goal-roar', 'kick', 'music-match', 'whistle'] as const;
+const ROLES = ['crowd', 'kick', 'music-match', 'whistle'] as const;
 const LIST = { sounds: ROLES.map((role) => ({ role, uri: `sounds/${role}.mp3` })) };
 const LIST_PATH = '/api/v1/sounds.json';
 const pathOf = (role: string): string => `/api/v1/sounds/${role}.mp3`;
@@ -84,7 +84,7 @@ function setup(options: Options = {}) {
 	const page = { hidden: false, events: new EventTarget() };
 	const fetched: string[] = [];
 	const timers: { fn: () => void; cancelled: boolean }[] = [];
-	if (options.badDecode === true) context.badDecode.add(bytesOf('goal-roar'));
+	if (options.badDecode === true) context.badDecode.add(bytesOf('kick'));
 	const sound = createSound({
 		settings: createSoundSettings(none),
 		createContext: () => (options.noAudio === true ? undefined : context),
@@ -145,7 +145,7 @@ async function loaded(options: Options = {}) {
 
 test('fetches nothing before the first input or where there is no Web Audio', async () => {
 	const before = setup();
-	before.sound.play('goal');
+	before.sound.play('whistle');
 	before.sound.startMusic();
 	const silent = await loaded({ noAudio: true });
 
@@ -161,7 +161,6 @@ test('fetches the list once after the first input, then each file, from the site
 
 test.each([
 	['whistle', 'whistle'],
-	['goal', 'goal-roar'],
 	['kick', 'kick']
 ] as const)('play(%s) plays the %s file and no tone', async (name, role) => {
 	const s = await loaded();
@@ -198,7 +197,7 @@ test('while the files load, sounds and music are tones, and the music then moves
 	const s = setup();
 	s.sound.startMusic();
 	s.tap();
-	s.sound.play('goal');
+	s.sound.play('whistle');
 	const tonesBefore = s.context.tones;
 	await settle();
 
@@ -210,15 +209,25 @@ test.each([
 	['the list fails to load', { list: 'fail' }],
 	['the list is not JSON', { list: { json: () => Promise.reject(new Error('html')) } }],
 	['the list has the wrong shape', { list: { json: () => Promise.resolve({ sounds: 'no' }) } }],
-	['the file fails to load', { badFile: pathOf('goal-roar') }],
+	['the file fails to load', { badFile: pathOf('kick') }],
 	['the file will not decode', { badDecode: true }]
 ] as const)('plays the tone when %s', async (_reason, options) => {
 	const s = await loaded(options);
 
-	s.sound.play('goal');
+	s.sound.play('kick');
 
 	expect(s.context.tones).toBeGreaterThan(0);
 	expect(s.context.sources).toHaveLength(0);
+});
+
+test('a goal-roar file that is still listed is ignored and never fetched', async () => {
+	const sounds = [
+		{ role: 'goal-roar', uri: 'sounds/goal-roar.mp3' },
+		{ role: 'kick', uri: 'sounds/kick.mp3' }
+	];
+	const s = await loaded({ list: { json: () => Promise.resolve({ sounds }) } });
+
+	expect(s.fetched).toEqual([LIST_PATH, pathOf('kick')]);
 });
 
 test('a uri outside sounds/ is never fetched', async () => {
@@ -232,7 +241,7 @@ test('a uri outside sounds/ is never fetched', async () => {
 test('muting, switching off and a hidden page stop the files', async () => {
 	const s = await loaded();
 	s.sound.startMusic();
-	s.sound.play('goal');
+	s.sound.play('whistle');
 	s.sound.setSounds(false);
 	const afterSounds = s.context.playing.length;
 	s.setHidden(true);

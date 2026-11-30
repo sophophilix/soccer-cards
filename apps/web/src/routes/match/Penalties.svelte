@@ -54,7 +54,6 @@
 		// The sound module reads the switches. A flip must not replay a kick.
 		untrack(() => {
 			sound.play('kick');
-			if (latest.outcome === 'goal') sound.play('goal');
 		});
 	});
 

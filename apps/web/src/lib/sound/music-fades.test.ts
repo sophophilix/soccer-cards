@@ -91,7 +91,7 @@ test('a start during a fade-out fades back in from where it is and does not play
 	expect(s.context.ramps).toContainEqual({ value: 1, time: 3.5 });
 });
 
-test.each(['whistle', 'goal'] as const)('%s dips the music to 40% over 0.15 s', (name) => {
+test.each(['whistle'] as const)('%s dips the music to 40% over 0.15 s', (name) => {
 	const s = setup();
 	s.tap();
 	s.sound.startMusic();
@@ -132,12 +132,12 @@ test('a second dip during a dip extends it and does not go lower', () => {
 	s.tap();
 	s.sound.startMusic();
 	s.context.currentTime = 10;
-	s.sound.play('goal');
+	s.sound.play('whistle');
 	s.elapse(0.2);
 	s.context.events.length = 0;
 
-	s.sound.play('goal');
-	s.elapse(1.1);
+	s.sound.play('whistle');
+	s.elapse(0.65);
 	const early = s.context.ramps.filter((r) => r.value === 1).length;
 	s.elapse(0.05);
 
@@ -145,7 +145,7 @@ test('a second dip during a dip extends it and does not go lower', () => {
 	expect(s.context.ramps.filter((r) => r.value < 0.4)).toHaveLength(0);
 	expect(early).toBe(0);
 	expect(rises).toHaveLength(1);
-	expect(rises[0]?.time).toBeCloseTo(12.15, 5);
+	expect(rises[0]?.time).toBeCloseTo(11.7, 5);
 });
 
 test.each(['kick', 'right', 'wrong'] as const)('%s does not dip the music', (name) => {
@@ -163,7 +163,7 @@ test('a hidden page during a dip fades the music out and nothing rises after', (
 	s.tap();
 	s.sound.startMusic();
 	s.context.currentTime = 10;
-	s.sound.play('goal');
+	s.sound.play('whistle');
 	s.context.events.length = 0;
 
 	s.setHidden(true);
@@ -191,7 +191,7 @@ test('the music comes back to full level when the page is hidden in a dip and sh
 	s.tap();
 	s.sound.startMusic();
 	s.context.currentTime = 10;
-	s.sound.play('goal');
+	s.sound.play('whistle');
 	s.setHidden(true);
 	s.elapse(0.5);
 	s.context.events.length = 0;
