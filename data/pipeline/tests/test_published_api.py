@@ -48,7 +48,7 @@ def test_it_holds_a_photo_for_every_player_but_the_avatars() -> None:
         "Christiane Endler",
         "Emma Færge",
         "Ermedin Demirovi\u0107",
-        "Ferdi Kadio\u011flu",
+        "Ferdi Kad\u0131o\u011flu",
         "Giorgi Kochorashvili",
         "Irene Paredes",
         "Kenan Y\u0131ld\u0131z",
