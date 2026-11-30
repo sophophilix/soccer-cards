@@ -94,7 +94,7 @@
 					"type": "string",
 					"minLength": 1,
 					"maxLength": 30,
-					"pattern": "^[^\\s<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069][^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]*$"
+					"pattern": "^[^\\s<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069][^<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*$"
 				},
 				"cardNumber": {
 					"description": "The number printed on the card. Absent when the card has none.",
