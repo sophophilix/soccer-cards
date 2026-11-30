@@ -1,22 +1,23 @@
 ---
 id: T-0266
-title: Add about 40 more commentary lines for variety
+title: Add about 75 more commentary lines for variety
 component: data
 kind: feature
 agent: data-implementer
 paths:
   - data/voice/lines.toml
   - data/voice/tests/**
+  - data/voice/make_lines.py
 dependencies: []
-max_changed_lines: 120
+max_changed_lines: 160
 status: ready
 ---
 
 ## Goal
 
-T-0265 was split for the size limit, so its line list holds about 80
-lines. ADR 0015 Amendment 2 D5 plans about 120, because repetition is the
-biggest risk with recorded commentary. Add about 40 lines, mostly extra
+T-0265 was split for the size limit, so its line list holds the
+smallest set that covers every event and level, about 45 lines. ADR 0015 Amendment 2 D5 plans about 120, because repetition is the
+biggest risk with recorded commentary. Add about 75 lines, mostly extra
 versions of the moments a child hears most, so the same words come back
 less often.
 
@@ -26,8 +27,12 @@ less often.
 - `data/voice/lines.toml` and its rules in `data/voice/make_lines.py`
   (`check_lines`, `check_coverage`), from T-0265. Follow its fields:
   `id`, `speaker`, `event`, `level` (lead), `tags` and `kind` (second).
-- The lines T-0265 took out to fit its size limit: put them back first,
-  then write new ones.
+- The lines T-0265 took out to fit its size limit are listed in the
+  lead's note `.sdlc/notes/T-0266-lines-to-restore.md` in the main
+  checkout, which the lead pastes into the agent's prompt. Put them back
+  first, then write new ones. The second commentator needs half-time and
+  penalty answers again.
+- T-0265 also dropped the error when `--only` names an unknown id.
 
 ## Acceptance criteria
 
@@ -41,6 +46,8 @@ less often.
 - The same rules as T-0265: no player names, the opponent is "the AI", no
   digits, friendly words only, nothing that mocks a player or the child.
 - No two lines have the same text.
+- `make_lines.py --only <id>` with an unknown id stops with an error
+  that names the id. This is the only change to `make_lines.py`.
 
 ## Edge cases
 
@@ -55,5 +62,5 @@ less often.
 
 ## Out of scope
 
-- The voice script, its settings and its packages.
+- The voice script's settings, pins and packages.
 - Making or choosing takes, and publishing anything.
