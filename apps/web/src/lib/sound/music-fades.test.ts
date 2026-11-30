@@ -1,6 +1,10 @@
 import { expect, test } from 'vitest';
 import { setup } from './sound-fakes.ts';
 
+async function settle(): Promise<void> {
+	for (let turn = 0; turn < 30; turn += 1) await Promise.resolve();
+}
+
 test('music fades in over 2 seconds from silence', () => {
 	const s = setup();
 	s.tap();
@@ -56,7 +60,7 @@ test('a hidden page fades the music out and a shown page fades it in', () => {
 test('changing the tune changes the level over 1 second for a file without a restart', async () => {
 	const s = setup({ withFiles: true });
 	s.tap();
-	await new Promise((resolve) => setTimeout(resolve, 0));
+	await settle();
 	s.sound.startMusic('match');
 	s.context.currentTime = 5;
 	const starts = s.context.sources.length;
@@ -67,17 +71,22 @@ test('changing the tune changes the level over 1 second for a file without a res
 	expect(s.context.sources).toHaveLength(starts);
 });
 
-test('a start during a fade-out fades back in and does not play twice', () => {
+test('a start during a fade-out fades back in from where it is and does not play twice', () => {
 	const s = setup();
 	s.tap();
 	s.sound.startMusic();
 	const once = s.context.running.length;
+	s.elapse(1);
 	s.sound.stopMusic();
 	s.elapse(0.5);
+	s.context.events.length = 0;
 
 	s.sound.startMusic();
 	s.elapse(5);
 
+	const restart = s.context.events.find((e) => e.kind === 'set');
+	expect(restart?.time).toBe(1.5);
+	expect(restart?.value).toBeCloseTo(0.5 - 0.5 / 3, 5);
 	expect(s.context.running).toHaveLength(once);
-	expect(s.context.ramps).toContainEqual({ value: 1, time: 2.5 });
+	expect(s.context.ramps).toContainEqual({ value: 1, time: 3.5 });
 });
