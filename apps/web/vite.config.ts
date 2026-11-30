@@ -78,7 +78,9 @@ function withApiAndScriptHashes(inner: Adapter): Adapter {
 			await inner.adapt(builder);
 			await writeScriptHashesToHeaders();
 			for (const path of await copyApiEntry(API_SOURCE_FOLDER, API_BUILD_FOLDER, 'v1')) {
-				builder.log.warn(`Skipped ${path}: the site serves only folders, .json and .webp files.`);
+				builder.log.warn(
+					`Skipped ${path}: the site serves only folders, .json, .webp and .mp3 files.`
+				);
 			}
 		}
 	};

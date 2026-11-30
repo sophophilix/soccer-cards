@@ -8,8 +8,8 @@ export interface EntryStats {
 	isSymbolicLink(): boolean;
 }
 
-// JSON and photos only. An HTML or script file would run on the site's own origin.
-const SERVED_EXTENSIONS = ['.json', '.webp'] as const;
+// JSON, photos and sound files only. An HTML or script file would run on the site's own origin.
+const SERVED_EXTENSIONS = ['.json', '.webp', '.mp3'] as const;
 
 /** Names the kind of an entry from what `lstat` says about it. */
 export function apiEntryKind(stats: EntryStats): ApiEntryKind {
@@ -18,7 +18,7 @@ export function apiEntryKind(stats: EntryStats): ApiEntryKind {
 	return stats.isFile() ? 'file' : 'other';
 }
 
-/** Whether the build copies an entry of the API folder: a folder, or a `.json` or `.webp` file, never hidden. */
+/** Whether the build copies an entry of the API folder: a folder, or a `.json`, `.webp` or `.mp3` file, never hidden. */
 export function isServedApiEntry(name: string, kind: ApiEntryKind): boolean {
 	if (name.startsWith('.')) return false;
 	switch (kind) {
