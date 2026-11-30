@@ -1,0 +1,91 @@
+import subprocess
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from soccer_cards_data.loops import FFMPEG_TIMEOUT, LoopError, cut_loop, loop_command
+
+SOURCE = "https://upload.wikimedia.org/wikipedia/commons/a/ab/A (b) [c].ogg"
+
+
+def test_the_command_cuts_crossfades_and_encodes_as_one_argument_list() -> None:
+    args = loop_command(SOURCE, 8.0, 25.0, Path("/work/out.mp3"))
+    assert args == [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "8",
+        "-t",
+        "26.5",
+        "-i",
+        SOURCE,
+        "-filter_complex",
+        "[0:a]asplit=3[h][m][t];"
+        "[h]atrim=0:1.5,asetpts=PTS-STARTPTS[h1];"
+        "[m]atrim=1.5:25,asetpts=PTS-STARTPTS[m1];"
+        "[t]atrim=25:26.5,asetpts=PTS-STARTPTS[t1];"
+        "[t1][h1]acrossfade=d=1.5:c1=tri:c2=tri[x];"
+        "[x][m1]concat=n=2:v=0:a=1[out]",
+        "-map",
+        "[out]",
+        "-c:a",
+        "libmp3lame",
+        "-b:a",
+        "128k",
+        "-ar",
+        "44100",
+        "/work/out.mp3",
+    ]
+
+
+class Runner:
+    """A fake `subprocess.run` that writes `size` bytes to the output file."""
+
+    def __init__(
+        self, size: int = 400_000, code: int = 0, error: Exception | None = None
+    ) -> None:
+        self.size, self.code, self.error = size, code, error
+        self.calls: list[tuple[Sequence[str], dict[str, Any]]] = []
+
+    def __call__(
+        self, args: Sequence[str], **kwargs: Any
+    ) -> subprocess.CompletedProcess[str]:
+        self.calls.append((args, kwargs))
+        if self.error:
+            raise self.error
+        if self.code == 0:
+            Path(args[-1]).write_bytes(b"x" * self.size)
+        return subprocess.CompletedProcess(args, self.code, "", "bad filter")
+
+
+def test_cut_loop_returns_the_cut_size_and_runs_without_a_shell() -> None:
+    run = Runner(size=123_456)
+    assert cut_loop(SOURCE, 8.0, 25.0, run=run) == 123_456
+    ((args, kwargs),) = run.calls
+    assert args[0] == "ffmpeg"
+    assert SOURCE in args
+    assert kwargs["timeout"] == FFMPEG_TIMEOUT
+    assert not kwargs.get("shell")
+
+
+@pytest.mark.parametrize(
+    ("run", "reason"),
+    [
+        (Runner(error=FileNotFoundError("ffmpeg")), "ffmpeg is not installed"),
+        (Runner(code=1), "ffmpeg failed with exit 1: bad filter"),
+        (
+            Runner(error=subprocess.TimeoutExpired("ffmpeg", FFMPEG_TIMEOUT)),
+            "ffmpeg took more than",
+        ),
+        (Runner(size=0), "ffmpeg wrote no sound"),
+    ],
+)
+def test_ffmpeg_that_fails_raises_a_loop_error(run: Runner, reason: str) -> None:
+    with pytest.raises(LoopError, match=reason):
+        cut_loop(SOURCE, 8.0, 25.0, run=run)

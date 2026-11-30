@@ -131,15 +131,19 @@ def test_the_real_photo_file_removes_schmeichels_photo() -> None:
     assert choices["Q182314"].file is None
 
 
-def _sound(**changes: str) -> str:
-    fields = {
+def _sound(**changes: str | float) -> str:
+    fields: dict[str, str | float] = {
         "role": "crowd",
         "file": "Crowd clapping.mp3",
         "reason": "Warm clapping for the match",
         "checked": "2026-11-30",
     }
     fields |= changes
-    body = [f'{key} = "{value}"' for key, value in fields.items() if value != "<none>"]
+    body = [
+        f"{key} = {value}" if isinstance(value, float) else f'{key} = "{value}"'
+        for key, value in fields.items()
+        if value != "<none>"
+    ]
     return "\n".join(["[[sound]]", *body, ""])
 
 
@@ -241,3 +245,43 @@ def test_a_bad_club_correction_is_refused(
     players = load_grades(write(tmp_path, "p.toml", player()))
     with pytest.raises(GradeFileError, match=error):
         load_club_corrections(players, write(tmp_path, "c.toml", text))
+
+
+def test_loop_fields_are_read_as_a_pair(tmp_path: Path) -> None:
+    text = _sound(loop_start=8.0, loop_seconds=25.0) + _sound(file="Kick.mp3")
+    first, second = load_sound_choices(write(tmp_path, "s.toml", text))
+    assert (first.loop_start, first.loop_seconds) == (8.0, 25.0)
+    assert (second.loop_start, second.loop_seconds) == (None, None)
+
+
+def test_a_loop_may_start_at_zero(tmp_path: Path) -> None:
+    text = _sound(loop_start=0.0, loop_seconds=5.0)
+    (sound,) = load_sound_choices(write(tmp_path, "s.toml", text))
+    assert (sound.loop_start, sound.loop_seconds) == (0.0, 5.0)
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"loop_start": 8.0},
+        {"loop_seconds": 25.0},
+        {"loop_start": -1.0, "loop_seconds": 25.0},
+        {"loop_start": 8.0, "loop_seconds": 4.9},
+        {"loop_start": 8.0, "loop_seconds": 40.1},
+    ],
+)
+def test_a_bad_loop_is_refused_with_the_file_name(
+    tmp_path: Path, fields: dict[str, float]
+) -> None:
+    text = _sound(**fields)
+    with pytest.raises(GradeFileError, match="Crowd clapping.mp3: loop"):
+        load_sound_choices(write(tmp_path, "s.toml", text))
+
+
+def test_the_real_list_has_the_five_chosen_sounds() -> None:
+    sounds = {s.role: s for s in load_sound_choices()}
+    assert sorted(sounds) == ["crowd", "goal-roar", "kick", "music-match", "whistle"]
+    music, crowd = sounds["music-match"], sounds["crowd"]
+    assert (music.loop_start, music.loop_seconds) == (8.0, 25.0)
+    assert (crowd.loop_start, crowd.loop_seconds) == (5.0, 18.0)
+    assert sounds["kick"].file == "Hit (Gravity Sound).mp3"
