@@ -52,9 +52,15 @@ favour of this task's pull request.
   and `pnpm-lock.yaml`, written by `pnpm`.
 - Both workflows pin `mcr.microsoft.com/playwright:v1.65.1-noble` by its
   published digest, with the version in the trailing comment.
-- `knip` passes in the `schema`, `game` and `web` gates without ignoring
-  any finding other than the `.css` hint, and the config change is the
-  smallest that does it.
+- `knip` passes in the `schema`, `game` and `web` gates. The `apps/web`
+  project follows `.css` files, which clears the `.css` hint, and the
+  `ignoreDependencies` entries that knip then reports as unneeded are
+  removed. The one other finding allowed to be ignored is `$app` as an
+  unlisted dependency in `apps/web/tsconfig.json`: it is SvelteKit's
+  generated alias (`extends: "$app/tsconfig"`), not a package. Ignore it
+  with `ignoreIssues` for that one file and the `unlisted` type only, with
+  nothing wider. (Added 2026-11-30 after review; the tech lead approves it
+  by merging this brief change.)
 - `pnpm why minimatch -r` shows no version from 7.0.0 to 11.0.0; any
   override is in `pnpm-workspace.yaml` with a comment naming the alert.
 - `make check COMPONENT=web`, `game`, `schema` and `ci` pass.
