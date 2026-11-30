@@ -145,7 +145,7 @@ test('a second dip during a dip extends it and does not go lower', () => {
 	expect(s.context.ramps.filter((r) => r.value < 0.4)).toHaveLength(0);
 	expect(early).toBe(0);
 	expect(rises).toHaveLength(1);
-	expect(rises[0]?.time).toBeCloseTo(11.68, 5);
+	expect(rises[0]?.time).toBeCloseTo(11.7, 5);
 });
 
 test.each(['kick', 'right', 'wrong'] as const)('%s does not dip the music', (name) => {

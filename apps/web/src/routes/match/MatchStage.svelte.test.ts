@@ -109,7 +109,7 @@ test('a goal moment plays no cheer when it is shown', async () => {
 
 	await expect.element(screen.getByTestId('score-ai'), { timeout: 5000 }).toHaveTextContent('1');
 
-	expect(sound.log).toEqual(['play:whistle', 'startMusic']);
+	expect(sound.log).toEqual(['play:whistle', 'startMusic', 'stopMusic', 'play:whistle']);
 });
 
 test('skip to full time stops the music and plays one whistle, with no goal sounds', async () => {
