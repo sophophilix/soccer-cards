@@ -122,7 +122,6 @@ def test_the_published_sounds_pass_the_schema_and_stay_under_2_mb() -> None:
     sounds = _json("sounds.json")["sounds"]
     assert {s["role"] for s in sounds} == {
         "music-match",
-        "crowd",
         "whistle",
         "goal-roar",
         "kick",
@@ -142,5 +141,4 @@ def test_the_published_credits_have_no_link_and_the_loops_say_what_changed() -> 
         assert "http" not in credit["author"]
     assert by_role["music-match"]["author"] == "Jason Shaw, audionautix.com"
     assert "changes" in by_role["music-match"]
-    assert "changes" in by_role["crowd"]
     assert "changes" not in by_role["kick"]

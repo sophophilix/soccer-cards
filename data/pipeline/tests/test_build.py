@@ -150,7 +150,7 @@ def _run(
     photos: str = "",
     clubs: str = "",
     sounds: str = "",
-    cut: Callable[[str, float, float], bytes] | None = None,
+    cut: Callable[[str, float, float, bytes], bytes] | None = None,
 ) -> tuple[str, ...]:
     if not (tmp / "players.toml").exists():
         _grades(tmp / "players.toml")
@@ -750,7 +750,8 @@ def _sound(role: str, file: str, loop: bool = False) -> str:
 
 
 def _cutter(calls: list[tuple[str, float, float]]) -> Callable[..., bytes]:
-    def cut(source: str, start: float, seconds: float) -> bytes:
+    def cut(source: str, start: float, seconds: float, audio: bytes) -> bytes:
+        assert audio == AUDIO  # The build downloaded the source itself.
         calls.append((source, start, seconds))
         return LOOP
 

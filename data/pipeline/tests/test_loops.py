@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 
+from soccer_cards_data.http import USER_AGENT
 from soccer_cards_data.loops import (
     FFMPEG_TIMEOUT,
     LoopError,
@@ -18,7 +19,7 @@ SOURCE = "https://upload.wikimedia.org/wikipedia/commons/a/ab/A (b) [c].ogg"
 
 def test_the_command_cuts_crossfades_and_encodes_as_one_argument_list() -> None:
     args = loop_command(SOURCE, 8.0, 25.0, Path("/work/out.mp3"))
-    head = "ffmpeg -nostdin -hide_banner -loglevel error -y -protocol_whitelist https,tls,tcp,crypto -ss 8 -t 26.5 -i"
+    head = "ffmpeg -nostdin -hide_banner -loglevel error -y -protocol_whitelist https,tls,tcp,crypto -ss 8 -t 26.5 -user_agent"
     tail = "-map [out] -c:a libmp3lame -b:a 128k -ar 44100 /work/out.mp3"
     graph = (
         "[0:a]asplit=3[h][m][t];"
@@ -28,7 +29,15 @@ def test_the_command_cuts_crossfades_and_encodes_as_one_argument_list() -> None:
         "[t1][h1]acrossfade=d=1.5:c1=tri:c2=tri[x];"
         "[x][m1]concat=n=2:v=0:a=1[out]"
     )
-    assert args == [*head.split(), SOURCE, "-filter_complex", graph, *tail.split()]
+    assert args == [
+        *head.split(),
+        USER_AGENT,
+        "-i",
+        SOURCE,
+        "-filter_complex",
+        graph,
+        *tail.split(),
+    ]
 
 
 class Runner:
@@ -47,13 +56,13 @@ class Runner:
         if self.error:
             raise self.error
         if self.code == 0:
-            Path(args[-1]).write_bytes(b"ID3" + b"x" * (self.size - 3))
+            Path(args[-1]).write_bytes((b"ID3" + b"x" * self.size)[: self.size])
         return subprocess.CompletedProcess(args, self.code, "", "bad filter")
 
 
 def test_cut_loop_returns_the_cut_size_and_runs_without_a_shell() -> None:
-    run = Runner(size=123_456)
-    assert cut_loop(SOURCE, 8.0, 25.0, run=run) == 123_456
+    run = Runner(size=400_123)
+    assert cut_loop(SOURCE, 8.0, 25.0, run=run) == 400_123
     ((args, kwargs),) = run.calls
     assert args[0] == "ffmpeg"
     assert SOURCE in args
@@ -62,8 +71,15 @@ def test_cut_loop_returns_the_cut_size_and_runs_without_a_shell() -> None:
 
 
 def test_cut_loop_bytes_returns_the_cut_file_and_cut_loop_measures_it() -> None:
-    data = cut_loop_bytes(SOURCE, 8.0, 25.0, run=Runner(size=1_000))
-    assert data == b"ID3" + b"x" * 997
+    data = cut_loop_bytes(SOURCE, 8.0, 25.0, run=Runner(size=400_000))
+    assert data == b"ID3" + b"x" * 399_997
+
+
+def test_a_loop_that_ffmpeg_cut_short_is_refused() -> None:
+    cut = cut_loop_bytes(SOURCE, 8.0, 25.0, run=Runner(size=360_000))
+    assert len(cut) == 360_000  # 90 percent of 25 seconds at 128 kbps passes.
+    with pytest.raises(LoopError, match="only 359999 bytes for 25 s"):
+        cut_loop_bytes(SOURCE, 8.0, 25.0, run=Runner(size=359_999))
 
 
 @pytest.mark.parametrize(
@@ -92,3 +108,13 @@ def test_a_source_that_is_not_https_is_refused_before_ffmpeg_runs(source: str) -
     with pytest.raises(LoopError, match="https"):
         cut_loop(source, 8.0, 25.0, run=run)
     assert run.calls == []
+
+
+def test_given_bytes_ffmpeg_reads_a_local_file_and_makes_no_request() -> None:
+    run = Runner(size=400_000)
+    cut_loop_bytes(SOURCE, 8.0, 25.0, b"OggS", run=run)
+    ((args, _),) = run.calls
+    assert SOURCE not in args
+    assert args[args.index("-protocol_whitelist") + 1] == "file"
+    assert args[args.index("-i") + 1].endswith("source.bin")
+    assert "-user_agent" not in args  # ffmpeg refuses it for a file input.

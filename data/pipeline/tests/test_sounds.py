@@ -83,7 +83,7 @@ def test_a_credited_name_replaces_the_commons_author_by_file_page(
     tmp_path: Path,
 ) -> None:
     page = PAGE + "Jason_Shaw_-_Boom.ogg"
-    assert CREDITED_NAMES == {page: "Jason Shaw, audionautix.com"}
+    assert {page: "Jason Shaw, audionautix.com"} == CREDITED_NAMES
     reply = _reply("cc-by", descriptionurl=page)
     kept = _check(tmp_path, reply)
     assert isinstance(kept, Kept)
