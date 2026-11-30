@@ -26,7 +26,7 @@ function renderGuide(sounds: readonly SoundCredit[]): ReturnType<typeof render> 
 	});
 }
 
-test('lists each sound once with its author, licence and Commons link', async () => {
+test('lists each sound once with its author, licence and Commons file name', async () => {
 	const screen = await renderGuide([
 		aSound(),
 		aSound({ role: 'music-match', author: 'Bo Example', licenseCode: 'CC-BY-3.0-US' })
@@ -36,9 +36,9 @@ test('lists each sound once with its author, licence and Commons link', async ()
 	expect(screen.getByRole('listitem').elements()).toHaveLength(2);
 	await expect.element(screen.getByText('Ann Example')).toBeVisible();
 	await expect.element(screen.getByText('CC-BY-3.0-US')).toBeVisible();
-	await expect
-		.element(screen.getByRole('link', { name: /Crowd/ }))
-		.toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Crowd.wav');
+	await expect.element(screen.getByText('Crowd.wav')).toBeVisible();
+	await expect.element(screen.getByText(/^From Wikimedia Commons:/).first()).toBeVisible();
+	expect(document.querySelectorAll('.sound-credits a')).toHaveLength(0);
 });
 
 test('shows the changes only when the sound has some', async () => {
@@ -62,4 +62,12 @@ test('says there is no recorded sound when the list is empty', async () => {
 	const screen = await renderGuide([]);
 
 	await expect.element(screen.getByText('The game has no recorded sound.')).toBeVisible();
+});
+
+test('shows a Commons file name decoded, with spaces for underscores', async () => {
+	const screen = await renderGuide([
+		aSound({ sourceUri: 'https://commons.wikimedia.org/wiki/File:Hit_(Gravity_Sound)%C3%A9.mp3' })
+	]);
+
+	await expect.element(screen.getByText('Hit (Gravity Sound)é.mp3')).toBeVisible();
 });

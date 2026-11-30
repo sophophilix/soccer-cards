@@ -9,10 +9,8 @@ test('the guide credits the sounds and does not scroll sideways at 320 pixels', 
 	const heading = page.getByRole('heading', { name: 'Music and sounds' });
 	await heading.scrollIntoViewIfNeeded();
 	await expect(heading).toBeVisible();
-	await expect(page.getByRole('link', { name: /Music/ })).toHaveAttribute(
-		'href',
-		/^https:\/\/commons\.wikimedia\.org\//
-	);
+	await expect(page.getByText('From Wikimedia Commons:').first()).toBeVisible();
+	await expect(page.locator('.sound-credits a')).toHaveCount(0);
 	const overflow = await page.evaluate(
 		() => document.documentElement.scrollWidth - document.documentElement.clientWidth
 	);

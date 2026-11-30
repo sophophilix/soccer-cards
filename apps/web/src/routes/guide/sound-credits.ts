@@ -21,6 +21,17 @@ const NAMES: Readonly<Record<string, string>> = {
 export const soundName = (role: string): string =>
 	Object.hasOwn(NAMES, role) ? (NAMES[role] ?? role) : role;
 
+/** The file name in a Commons page address, as words. Anything else shows as it is written. */
+export function sourceFileName(sourceUri: string): string {
+	const name = sourceUri.split('/File:')[1];
+	if (name === undefined) return sourceUri;
+	try {
+		return decodeURIComponent(name).replaceAll('_', ' ');
+	} catch {
+		return name.replaceAll('_', ' ');
+	}
+}
+
 /** The credits of every published sound, read from `sounds.json` when the site is built. */
 export const SOUND_CREDITS: readonly SoundCredit[] = sounds.sounds.map((sound) => {
 	const { author, licenseCode, sourceUri } = sound.attribution;

@@ -5,7 +5,7 @@
 	import CardDetail from '../../lib/collection/CardDetail.svelte';
 	import { cardViewProps, type KnownCard } from '../../lib/collection/owned-cards.ts';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
-	import { soundName, type SoundCredit } from './sound-credits.ts';
+	import { soundName, sourceFileName, type SoundCredit } from './sound-credits.ts';
 
 	interface Props {
 		player: PlayerState;
@@ -135,9 +135,11 @@
 		<ul>
 			{#each sounds as sound (sound.role)}
 				<li>
-					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a Commons page, not a route of this site -->
-					<a href={sound.sourceUri}>{soundName(sound.role)}</a>
+					<strong>{soundName(sound.role)}</strong>
 					<span class="muted"><span>{sound.author}</span> · <span>{sound.licenseCode}</span></span>
+					<span class="muted"
+						>From Wikimedia Commons: <span>{sourceFileName(sound.sourceUri)}</span></span
+					>
 					{#if sound.changes !== undefined}
 						<span class="muted"><span>Changes:</span> <span>{sound.changes}</span></span>
 					{/if}
@@ -174,12 +176,6 @@
 		flex-direction: column;
 		padding-block: 8px;
 		overflow-wrap: anywhere;
-	}
-	.sound-credits a {
-		min-height: 44px;
-		display: inline-flex;
-		align-items: center;
-		width: fit-content;
 	}
 	/* A section's name is a heading for a screen reader, drawn as the prototype's small caps. */
 	.group-name {
