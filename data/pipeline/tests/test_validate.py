@@ -234,3 +234,136 @@ def test_a_repeated_credit_photo_fails(api: Path) -> None:
         ValidationError, match=r"credits\.json \$\.credits\[1\].*repeated"
     ):
         validate(api)
+
+
+def _sound(name: str, size: int) -> dict[str, Any]:
+    return {
+        "role": "crowd",
+        "uri": f"sounds/{name}",
+        "bytes": size,
+        "attribution": {
+            "author": "Invented Author",
+            "licenseCode": "CC0-1.0",
+            "sourceUri": "https://commons.wikimedia.org/wiki/File:Invented.ogg",
+        },
+    }
+
+
+def _add_sound(api: Path, name: str = "crowd.mp3", size: int = 4) -> None:
+    """Write one listed sound, replacing any list already there."""
+    (api / "sounds").mkdir(exist_ok=True)
+    (api / "sounds" / name).write_bytes(b"x" * size)
+    _write(api / "sounds.json", {"sounds": [_sound(name, size)]})
+
+
+def test_a_valid_sound_list_and_folder_pass(api: Path) -> None:
+    _add_sound(api)
+
+    validate(api)
+
+
+def test_an_empty_sound_list_without_a_folder_passes(api: Path) -> None:
+    _write(api / "sounds.json", {"sounds": []})
+
+    validate(api)
+
+
+def test_a_sound_list_that_breaks_the_schema_fails(api: Path) -> None:
+    _add_sound(api)
+    listed = _sound("crowd.mp3", 4)
+    listed["attribution"]["licenseCode"] = "CC-BY-SA-4.0"
+    _write(api / "sounds.json", {"sounds": [listed]})
+
+    with pytest.raises(ValidationError, match=r"sounds\.json \$\.sounds\[0\]"):
+        validate(api)
+
+
+def test_a_sound_folder_without_a_list_fails(api: Path) -> None:
+    (api / "sounds").mkdir()
+    (api / "sounds/crowd.mp3").write_bytes(b"xxxx")
+
+    with pytest.raises(ValidationError, match=r"sounds/crowd\.mp3 is not listed"):
+        validate(api)
+
+
+def test_a_sound_list_without_a_folder_fails(api: Path) -> None:
+    _write(api / "sounds.json", {"sounds": [_sound("crowd.mp3", 4)]})
+
+    with pytest.raises(ValidationError, match=r"sounds/crowd\.mp3 is missing"):
+        validate(api)
+
+
+def test_a_listed_sound_that_is_missing_fails(api: Path) -> None:
+    _add_sound(api)
+    (api / "sounds/crowd.mp3").unlink()
+
+    with pytest.raises(ValidationError, match=r"sounds/crowd\.mp3 is missing"):
+        validate(api)
+
+
+def test_an_unlisted_sound_fails(api: Path) -> None:
+    _add_sound(api)
+    (api / "sounds/kick.mp3").write_bytes(b"xxxx")
+
+    with pytest.raises(ValidationError, match=r"sounds/kick\.mp3 is not listed"):
+        validate(api)
+
+
+def test_a_sound_size_mismatch_fails(api: Path) -> None:
+    _add_sound(api)
+    (api / "sounds/crowd.mp3").write_bytes(b"xxxxx")
+
+    with pytest.raises(ValidationError, match=r"sounds/crowd\.mp3 is 5 bytes"):
+        validate(api)
+
+
+def test_an_ogg_in_sounds_fails(api: Path) -> None:
+    _add_sound(api)
+    (api / "sounds/crowd.ogg").write_bytes(b"xxxx")
+
+    with pytest.raises(ValidationError, match=r"sounds/crowd\.ogg is not an API"):
+        validate(api)
+
+
+def test_a_folder_in_sounds_fails(api: Path) -> None:
+    _add_sound(api)
+    (api / "sounds/extra").mkdir()
+
+    with pytest.raises(ValidationError, match=r"sounds/extra is not an API file"):
+        validate(api)
+
+
+def test_a_sound_file_name_outside_the_pattern_fails(api: Path) -> None:
+    _add_sound(api)
+    (api / "sounds/crowd_loud.mp3").write_bytes(b"xxxx")
+
+    with pytest.raises(ValidationError, match=r"sounds/crowd_loud\.mp3 is not an API"):
+        validate(api)
+
+
+def test_a_repeated_sound_uri_fails(api: Path) -> None:
+    _add_sound(api)
+    listed = _sound("crowd.mp3", 4)
+    _write(api / "sounds.json", {"sounds": [listed, listed]})
+
+    with pytest.raises(ValidationError, match=r"sounds/crowd\.mp3 is repeated"):
+        validate(api)
+
+
+def test_sounds_over_two_million_bytes_fail(api: Path) -> None:
+    names = ("crowd.mp3", "kick.mp3", "whistle.mp3")
+    (api / "sounds").mkdir()
+    listed = []
+    for name, size in zip(names, (1_000_000, 1_000_000, 1), strict=True):
+        (api / "sounds" / name).write_bytes(b"x" * size)
+        listed.append(_sound(name, size))
+    _write(api / "sounds.json", {"sounds": listed})
+
+    with pytest.raises(ValidationError, match=r"sounds total 2000001 bytes"):
+        validate(api)
+
+
+def test_sounds_at_two_million_bytes_pass(api: Path) -> None:
+    _add_sound(api, size=2_000_000)
+
+    validate(api)

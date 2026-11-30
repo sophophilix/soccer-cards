@@ -6,6 +6,7 @@ breaks its schema or a photo without a complete credit stops the run.
 """
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +16,15 @@ from referencing import Registry, Resource
 
 SCHEMA_DIR = Path(__file__).resolve().parents[4] / "packages/schema/schemas/v1"
 COLLECTIONS = ("index", "clubs", "credits", "players")
-ROOT_ENTRIES = {f"{name}.json" for name in COLLECTIONS} | {"players", "photos"}
+ROOT_ENTRIES = {f"{name}.json" for name in COLLECTIONS} | {
+    "players",
+    "photos",
+    "sounds.json",
+    "sounds",
+}
+# The `uri` pattern in sounds.schema.json, without its folder.
+SOUND_FILE = re.compile(r"[a-z0-9][a-z0-9-]{0,62}\.mp3")
+MAX_SOUND_BYTES = 2_000_000
 
 
 class ValidationError(Exception):
@@ -41,6 +50,8 @@ def validate(api_dir: Path, schema_dir: Path = SCHEMA_DIR) -> None:
         (f"players/{p.name}", "player.schema.json")
         for p in sorted((api_dir / "players").glob("*"))
     ]
+    if (api_dir / "sounds.json").exists():
+        files.append(("sounds.json", "sounds.schema.json"))
     for rel, schema in files:
         if not (api_dir / rel).is_file():
             raise ValidationError(f"{rel} is missing")
@@ -61,6 +72,7 @@ def validate(api_dir: Path, schema_dir: Path = SCHEMA_DIR) -> None:
     for photo in sorted((api_dir / "photos").glob("*")):
         if f"photos/{photo.name}" not in credited:
             raise ValidationError(f"photos/{photo.name} has no credit")
+    _check_sounds(api_dir)
     summary_fields = set(
         schemas["player.schema.json"]["$defs"]["playerSummary"]["properties"]
     )
@@ -117,6 +129,38 @@ def _check_across_files(
             raise ValidationError(f"{where}: photo {credit['uri']} is missing")
 
 
+def _check_sounds(api_dir: Path) -> None:
+    """Check the sound list against the files in `sounds/` (ADR 0015 D4, D6).
+
+    Both are optional. Every listed file must exist at its listed size, every
+    file must be listed once, and the folder stays within the size cap.
+    """
+    listing = api_dir / "sounds.json"
+    listed = _load(listing, "sounds.json")["sounds"] if listing.exists() else []
+    seen: dict[str, int] = {}
+    for index, sound in enumerate(listed):
+        if sound["uri"] in seen:
+            raise ValidationError(
+                f"sounds.json $.sounds[{index}]: {sound['uri']} is repeated"
+            )
+        seen[sound["uri"]] = sound["bytes"]
+    folder = api_dir / "sounds"
+    files = {f"sounds/{p.name}": p for p in sorted(folder.glob("*"))}
+    for uri in seen:
+        if uri not in files:
+            raise ValidationError(f"{uri} is missing")
+    total = 0
+    for uri, path in files.items():
+        if uri not in seen:
+            raise ValidationError(f"{uri} is not listed in sounds.json")
+        size = path.stat().st_size
+        if size != seen[uri]:
+            raise ValidationError(f"{uri} is {size} bytes, not {seen[uri]}")
+        total += size
+    if total > MAX_SOUND_BYTES:
+        raise ValidationError(f"sounds total {total} bytes, over {MAX_SOUND_BYTES}")
+
+
 def _unique_names(items: list[dict[str, Any]], label: str) -> set[str]:
     """Return the resource names in a list, failing on a repeat."""
     names: set[str] = set()
@@ -132,6 +176,9 @@ def _refuse_unknown_files(api_dir: Path) -> None:
     for entry in sorted(api_dir.iterdir()):
         if entry.name not in ROOT_ENTRIES:
             raise ValidationError(f"{entry.name} is not an API file")
+    for entry in sorted((api_dir / "sounds").glob("*")):
+        if not entry.is_file() or not SOUND_FILE.fullmatch(entry.name):
+            raise ValidationError(f"sounds/{entry.name} is not an API file")
     for folder, suffix in (("players", ".json"), ("photos", ".webp")):
         for entry in sorted((api_dir / folder).glob("*")):
             if not entry.is_file() or entry.suffix != suffix:
