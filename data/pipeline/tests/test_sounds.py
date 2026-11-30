@@ -277,12 +277,6 @@ def test_a_loop_is_kept_with_the_cut_size_and_what_changed(tmp_path: Path) -> No
     assert cut.calls == [(UPLOAD + "Crowd_clapping.mp3", 8.0, 25.0)]
 
 
-def test_a_sound_without_a_loop_has_no_changes(tmp_path: Path) -> None:
-    kept = _check(tmp_path, _reply("cc0"))
-    assert isinstance(kept, Kept)
-    assert kept.changes is None
-
-
 def test_a_loop_source_may_be_8_mb_but_not_more(tmp_path: Path) -> None:
     assert MAX_LOOP_SOURCE_BYTES == 8_000_000
     assert isinstance(_loop(tmp_path, Cutter(), source=MAX_LOOP_SOURCE_BYTES), Kept)

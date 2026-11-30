@@ -113,7 +113,6 @@ def check_sound(
     info: dict[str, Any] = reply["query"]["pages"][0]["imageinfo"][0]  # type: ignore[index]
     if _CHILD.search(f"{choice.file} {_page_text(info)}"):
         return Refused(choice.file, "page describes a child")
-    code = decision.license_code
     if choice.loop_start is not None and choice.loop_seconds is not None:
         return _looped(client, choice, decision, info, cut)
     if choice.file.lower().endswith(".mp3"):
@@ -130,8 +129,26 @@ def check_sound(
             return Refused(choice.file, "MP3 copy is not ready: it has no size")
     if not isinstance(size, int) or not 0 < size <= MAX_SOUND_BYTES:
         return Refused(choice.file, f"size is not 1 to {MAX_SOUND_BYTES} bytes")
+    return _kept(choice, decision, url, size)
+
+
+def _kept(
+    choice: SoundChoice,
+    decision: Publish,
+    url: str,
+    size: int,
+    changes: str | None = None,
+) -> Kept:
+    code = decision.license_code
     return Kept(
-        choice.role, choice.file, decision.source_uri, decision.author, code, url, size
+        choice.role,
+        choice.file,
+        decision.source_uri,
+        decision.author,
+        code,
+        url,
+        size,
+        changes,
     )
 
 
@@ -165,29 +182,13 @@ def _looped(
         return Refused(
             choice.file, f"loop is {size} bytes, over {MAX_SOUND_BYTES} bytes"
         )
-    return Kept(
-        choice.role,
-        choice.file,
-        decision.source_uri,
-        decision.author,
-        decision.license_code,
-        decision.image_url,
-        size,
-        f"Cut to a {seconds:g}-second loop with faded ends",
-    )
+    changes = f"Cut to a {seconds:g}-second loop with faded ends"
+    return _kept(choice, decision, decision.image_url, size, changes)
 
 
 def _duration(client: PoliteClient, file: str) -> float | None:
     """Return the length in seconds that Commons gives for `file`."""
-    params = {
-        "action": "query",
-        "format": "json",
-        "formatversion": "2",
-        "prop": "videoinfo",
-        "viprop": "derivatives|size|mime|url",
-        "titles": f"File:{file}",
-    }
-    reply = client.get_json(API_URL, params, check=mediawiki_error, cache=False)
+    reply = _videoinfo(client, file)
     try:
         value = reply["query"]["pages"][0]["videoinfo"][0]["duration"]  # type: ignore[index]
     except (KeyError, IndexError, TypeError):
@@ -196,8 +197,8 @@ def _duration(client: PoliteClient, file: str) -> float | None:
     return float(value) if ok else None
 
 
-def _mp3_copy(client: PoliteClient, file: str) -> str | Refused:
-    """Return the address of Commons' MP3 copy of `file`, or why there is none."""
+def _videoinfo(client: PoliteClient, file: str) -> object:
+    """Return Commons' `prop=videoinfo` reply for `File:<file>`."""
     params = {
         "action": "query",
         "format": "json",
@@ -206,7 +207,12 @@ def _mp3_copy(client: PoliteClient, file: str) -> str | Refused:
         "viprop": "derivatives|size|mime|url",
         "titles": f"File:{file}",
     }
-    reply = client.get_json(API_URL, params, check=mediawiki_error, cache=False)
+    return client.get_json(API_URL, params, check=mediawiki_error, cache=False)
+
+
+def _mp3_copy(client: PoliteClient, file: str) -> str | Refused:
+    """Return the address of Commons' MP3 copy of `file`, or why there is none."""
+    reply = _videoinfo(client, file)
     for source in _derivative_sources(reply):
         parts = urlsplit(source)
         if parts.scheme != "https" or parts.hostname != "upload.wikimedia.org":
