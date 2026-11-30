@@ -1,7 +1,12 @@
-/** How the music moves, in seconds (ADR 0015 D3a). */
+/** How the music moves, in seconds, and how far a big sound dips it (ADR 0015 D3a). */
 export const MUSIC_FADE_IN_S = 2;
 export const MUSIC_FADE_OUT_S = 1.5;
 export const MUSIC_LEVEL_CHANGE_S = 1;
+export const DUCK_LEVEL = 0.4;
+export const DUCK_DOWN_S = 0.15;
+export const DUCK_UP_S = 0.8;
+/** The sounds that dip the music. */
+export const DUCKING_SOUNDS: readonly string[] = ['whistle', 'goal'];
 
 /** The part of an audio parameter a ramp uses. */
 export interface ParamLike {
