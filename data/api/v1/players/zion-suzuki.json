@@ -1,0 +1,106 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q67498669&oldid=2575998561",
+        "value": 8
+      },
+      "club": "clubs/urawa-red-diamonds",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q67498669&oldid=2575998561",
+        "value": 0
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q67498669&oldid=2575998561",
+        "value": 32
+      },
+      "club": "clubs/sint-truidense-v-v",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q67498669&oldid=2575998561",
+        "value": 0
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q67498669&oldid=2575998561",
+        "value": 57
+      },
+      "club": "clubs/parma-calcio-1913",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q67498669&oldid=2575998561",
+        "value": 0
+      },
+      "startYear": 2024
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q67498669&oldid=2575998561",
+        "value": 0
+      },
+      "club": "clubs/aston-villa-f-c",
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q67498669&oldid=2575998561",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/aston-villa-f-c",
+  "clubGoalCount": {
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q67498669&oldid=2575998561",
+    "value": 0
+  },
+  "displayName": "Zion Suzuki",
+  "goalkeeperRatings": {
+    "diving": 75,
+    "handling": 75,
+    "kicking": 75,
+    "positioning": 75,
+    "reflexes": 75,
+    "speed": 75
+  },
+  "name": "players/zion-suzuki",
+  "nationalTeamCode": "JPN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q67498669&oldid=2575998561",
+    "value": 0
+  },
+  "photo": {
+    "attribution": {
+      "author": "RuinDig/Yuki Uchida",
+      "licenseCode": "CC-BY-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:ZION_SUZUKI_-_JPN_vs_THA_-_Friendly_Match_-_2024.01.01.jpg"
+    },
+    "heightPx": 655,
+    "mimeType": "image/webp",
+    "uri": "photos/zion-suzuki.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 75,
+    "overall": 76
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

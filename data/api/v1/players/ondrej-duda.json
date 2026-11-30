@@ -1,0 +1,166 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 33
+      },
+      "club": "clubs/fc-vss-kosice",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 5
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 67
+      },
+      "club": "clubs/legia-warsaw",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 10
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 59
+      },
+      "club": "clubs/hertha-bsc",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 12
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 10
+      },
+      "club": "clubs/norwich-city-f-c",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 0
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 76
+      },
+      "club": "clubs/fc-koln",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 9
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 15
+      },
+      "club": "clubs/hellas-verona-fc",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 0
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 60
+      },
+      "club": "clubs/hellas-verona-fc",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 2
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2025-11-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 7
+      },
+      "club": "clubs/al-ettifaq-fc",
+      "goalCount": {
+        "retrieveDate": "2025-11-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+        "value": 0
+      },
+      "startYear": 2025
+    }
+  ],
+  "club": "clubs/al-ettifaq-fc",
+  "clubGoalCount": {
+    "retrieveDate": "2025-11-18",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+    "value": 38
+  },
+  "displayName": "Ondrej Duda",
+  "name": "players/ondrej-duda",
+  "nationalTeamCode": "SVK",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2025-11-18",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q6643086&oldid=2574522153",
+    "value": 15
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Sandro Halank, Wikimedia Commons",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93291.jpg"
+    },
+    "heightPx": 505,
+    "mimeType": "image/webp",
+    "uri": "photos/ondrej-duda.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 70,
+    "overall": 76
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

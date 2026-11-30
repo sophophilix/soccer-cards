@@ -2,75 +2,75 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
         "value": 15
       },
       "club": "clubs/alemannia-aachen",
       "endYear": 2013,
       "goalCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
         "value": 0
       },
       "startYear": 2012
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
         "value": 25
       },
       "club": "clubs/spvgg-greuther-furth",
       "endYear": 2016,
       "goalCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
         "value": 0
       },
       "startYear": 2013
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
         "value": 68
       },
       "club": "clubs/msv-duisburg",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
         "value": 1
       },
       "startYear": 2016
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
         "value": 80
       },
       "club": "clubs/sc-freiburg",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
         "value": 0
       },
       "startYear": 2018
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
         "value": 67
       },
       "club": "clubs/brentford-f-c",
       "endYear": 2025,
       "goalCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
         "value": 0
       },
       "startYear": 2023
@@ -93,8 +93,8 @@
   "name": "players/mark-flekken",
   "nationalTeamCode": "NED",
   "nationalTeamGoalCount": {
-    "retrieveDate": "2026-10-18",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2558470667",
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5811691&oldid=2576001817",
     "value": 0
   },
   "photo": {
@@ -117,5 +117,5 @@
   "position": "GOALKEEPER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T21:28:33Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

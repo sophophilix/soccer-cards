@@ -2,75 +2,75 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 115
       },
       "club": "clubs/fc-viktoria-plzen",
       "endYear": 2025,
       "goalCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 36
       },
       "startYear": 2017
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 16
       },
       "club": "clubs/fc-vysocina-jihlava",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 3
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 15
       },
       "club": "clubs/sfc-opava",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 0
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 15
       },
       "club": "clubs/sk-dynamo-ceske-budejovice",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 3
       },
       "startYear": 2020
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 32
       },
       "club": "clubs/fk-jablonec",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-10-21",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 5
       },
       "startYear": 2022
@@ -78,13 +78,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 33
       },
       "club": "clubs/olympique-lyonnais",
       "goalCount": {
         "retrieveDate": "2026-10-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
         "value": 11
       },
       "startYear": 2025
@@ -93,7 +93,7 @@
   "club": "clubs/olympique-lyonnais",
   "clubGoalCount": {
     "retrieveDate": "2026-10-09",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
     "value": 58
   },
   "displayName": "Pavel Sulc",
@@ -101,7 +101,7 @@
   "nationalTeamCode": "CZE",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-08",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2559537523",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q60791524&oldid=2576166811",
     "value": 5
   },
   "outfieldRatings": {
@@ -132,5 +132,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T22:30:15Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

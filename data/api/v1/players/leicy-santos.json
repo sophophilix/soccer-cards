@@ -1,0 +1,81 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/independiente-santa-fe-femenino",
+      "endYear": 2020,
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19973693&oldid=2570202980",
+        "value": 20
+      },
+      "club": "clubs/atletico-de-madrid-femenino",
+      "endYear": 2020,
+      "goalCount": {
+        "retrieveDate": "2026-11-16",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19973693&oldid=2570202980",
+        "value": 5
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2023-05-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19973693&oldid=2570202980",
+        "value": 80
+      },
+      "club": "clubs/atletico-de-madrid-femenino",
+      "endYear": 2024,
+      "goalCount": {
+        "retrieveDate": "2023-05-22",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19973693&oldid=2570202980",
+        "value": 10
+      },
+      "startYear": 2020
+    },
+    {
+      "club": "clubs/washington-spirit",
+      "startYear": 2024
+    }
+  ],
+  "club": "clubs/washington-spirit",
+  "displayName": "Leicy Santos",
+  "name": "players/leicy-santos",
+  "nationalTeamCode": "COL",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-16",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19973693&oldid=2570202980",
+    "value": 10
+  },
+  "outfieldRatings": {
+    "defending": 65,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 85,
+    "physical": 75,
+    "shooting": 76
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Leicy_Santos_USWNT_v_Colombia_Mar_7_2026-117_(cropped).jpg"
+    },
+    "heightPx": 640,
+    "mimeType": "image/webp",
+    "uri": "photos/leicy-santos.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 76,
+    "control": 79,
+    "defence": 71,
+    "overall": 77
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

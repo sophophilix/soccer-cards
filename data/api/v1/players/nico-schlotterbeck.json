@@ -2,30 +2,30 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2567057911",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2576000539",
         "value": 49
       },
       "club": "clubs/sc-freiburg",
       "endYear": 2022,
       "goalCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2567057911",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2576000539",
         "value": 4
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2567057911",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2576000539",
         "value": 16
       },
       "club": "clubs/fc-union-berlin",
       "endYear": 2021,
       "goalCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2567057911",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2576000539",
         "value": 1
       },
       "startYear": 2020
@@ -33,13 +33,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2567057911",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2576000539",
         "value": 115
       },
       "club": "clubs/borussia-dortmund",
       "goalCount": {
         "retrieveDate": "2026-10-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2567057911",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2576000539",
         "value": 12
       },
       "startYear": 2022
@@ -48,7 +48,7 @@
   "club": "clubs/borussia-dortmund",
   "clubGoalCount": {
     "retrieveDate": "2026-10-09",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2567057911",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2576000539",
     "value": 17
   },
   "displayName": "Nico Schlotterbeck",
@@ -56,7 +56,7 @@
   "nationalTeamCode": "GER",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-09-25",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2567057911",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q62015814&oldid=2576000539",
     "value": 1
   },
   "outfieldRatings": {
@@ -87,5 +87,5 @@
   "position": "DEFENDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T21:28:33Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

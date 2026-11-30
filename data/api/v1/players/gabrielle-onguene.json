@@ -1,0 +1,51 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/canon-yaounde",
+      "endYear": 2011,
+      "startYear": 2010
+    },
+    {
+      "club": "clubs/wfc-rossiyanka",
+      "endYear": 2016,
+      "startYear": 2015
+    },
+    {
+      "club": "clubs/cska-moscow",
+      "startYear": 2017
+    }
+  ],
+  "club": "clubs/cska-moscow",
+  "displayName": "Gabrielle Onguene",
+  "name": "players/gabrielle-onguene",
+  "nationalTeamCode": "CMR",
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 72,
+    "passing": 75,
+    "physical": 82,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Happiraphael",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Gabrielle_Ongu%C3%A9n%C3%A9_AboudiOnguene.jpg"
+    },
+    "heightPx": 725,
+    "mimeType": "image/webp",
+    "uri": "photos/gabrielle-onguene.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 74,
+    "control": 75,
+    "defence": 82,
+    "overall": 76
+  },
+  "position": "FORWARD",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

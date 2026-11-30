@@ -1,0 +1,56 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-23",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5103385&oldid=2573930635",
+        "value": 33
+      },
+      "club": "clubs/suwon-fcw",
+      "endYear": 2010,
+      "goalCount": {
+        "retrieveDate": "2026-11-23",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q5103385&oldid=2573930635",
+        "value": 0
+      },
+      "startYear": 2009
+    },
+    {
+      "club": "clubs/incheon-hyundai-steel-red-angels-wfc",
+      "startYear": 2011
+    }
+  ],
+  "club": "clubs/incheon-hyundai-steel-red-angels-wfc",
+  "displayName": "Cho So-hyun",
+  "name": "players/cho-so-hyun",
+  "nationalTeamCode": "KOR",
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 72,
+    "passing": 75,
+    "physical": 72,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Dafea23",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:ChoIrons.jpg"
+    },
+    "heightPx": 607,
+    "mimeType": "image/webp",
+    "uri": "photos/cho-so-hyun.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 74,
+    "control": 74,
+    "defence": 74,
+    "overall": 74
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

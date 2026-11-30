@@ -2,15 +2,15 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2568726194",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2576007460",
         "value": 23
       },
       "club": "clubs/lb-chateauroux",
       "endYear": 2016,
       "goalCount": {
-        "retrieveDate": "2026-11-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2568726194",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2576007460",
         "value": 7
       },
       "startYear": 2015
@@ -22,15 +22,15 @@
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2568726194",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2576007460",
         "value": 15
       },
       "club": "clubs/stade-lavallois",
       "endYear": 2017,
       "goalCount": {
-        "retrieveDate": "2026-11-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2568726194",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2576007460",
         "value": 2
       },
       "startYear": 2017
@@ -42,30 +42,30 @@
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2568726194",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2576007460",
         "value": 117
       },
       "club": "clubs/f-c-lorient",
       "endYear": 2021,
       "goalCount": {
-        "retrieveDate": "2026-11-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2568726194",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2576007460",
         "value": 35
       },
       "startYear": 2018
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2568726194",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2576007460",
         "value": 137
       },
       "club": "clubs/brentford-f-c",
       "endYear": 2025,
       "goalCount": {
-        "retrieveDate": "2026-11-13",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2568726194",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2576007460",
         "value": 45
       },
       "startYear": 2021
@@ -80,8 +80,8 @@
   "name": "players/yoane-wissa",
   "nationalTeamCode": "COD",
   "nationalTeamGoalCount": {
-    "retrieveDate": "2026-11-13",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2568726194",
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q28101965&oldid=2576007460",
     "value": 6
   },
   "outfieldRatings": {
@@ -112,5 +112,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T06:44:11Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

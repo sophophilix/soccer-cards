@@ -1,0 +1,151 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 77
+      },
+      "club": "clubs/msk-zilina",
+      "endYear": 2016,
+      "goalCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 12
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 7
+      },
+      "club": "clubs/fc-zlate-moravce",
+      "endYear": 2013,
+      "goalCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 0
+      },
+      "startYear": 2013
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 38
+      },
+      "club": "clubs/u-c-sampdoria",
+      "endYear": 2017,
+      "goalCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 0
+      },
+      "startYear": 2016
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 193
+      },
+      "club": "clubs/inter-milan",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 10
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 29
+      },
+      "club": "clubs/paris-saint-germain-fc",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 0
+      },
+      "startYear": 2023
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 16
+      },
+      "club": "clubs/fenerbahce-istanbul",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 3
+      },
+      "startYear": 2025
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 24
+      },
+      "club": "clubs/fenerbahce-istanbul",
+      "goalCount": {
+        "retrieveDate": "2026-09-15",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+        "value": 2
+      },
+      "startYear": 2025
+    }
+  ],
+  "club": "clubs/fenerbahce-istanbul",
+  "clubGoalCount": {
+    "retrieveDate": "2026-09-15",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+    "value": 27
+  },
+  "displayName": "Milan Škriniar",
+  "name": "players/milan-skriniar",
+  "nationalTeamCode": "SVK",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-09-15",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q891520&oldid=2546422084",
+    "value": 3
+  },
+  "outfieldRatings": {
+    "defending": 95,
+    "dribbling": 75,
+    "pace": 74,
+    "passing": 75,
+    "physical": 85,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "User:Zafer",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Milan_%C5%A0kriniar_37_Fenerbah%C3%A7e_20260805_(8)_(cropped).JPG"
+    },
+    "heightPx": 630,
+    "mimeType": "image/webp",
+    "uri": "photos/milan-skriniar.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 76,
+    "defence": 88,
+    "overall": 87
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

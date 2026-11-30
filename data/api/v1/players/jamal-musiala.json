@@ -3,13 +3,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-05-16",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96072055&oldid=2573775748",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96072055&oldid=2576000741",
         "value": 154
       },
       "club": "clubs/fc-bayern-munich",
       "goalCount": {
         "retrieveDate": "2026-05-16",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96072055&oldid=2573775748",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96072055&oldid=2576000741",
         "value": 48
       },
       "startYear": 2020
@@ -18,7 +18,7 @@
   "club": "clubs/fc-bayern-munich",
   "clubGoalCount": {
     "retrieveDate": "2026-05-16",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96072055&oldid=2573775748",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96072055&oldid=2576000741",
     "value": 48
   },
   "displayName": "Jamal Musiala",
@@ -26,7 +26,7 @@
   "nationalTeamCode": "GER",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-06-06",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96072055&oldid=2573775748",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q96072055&oldid=2576000741",
     "value": 9
   },
   "outfieldRatings": {
@@ -57,5 +57,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-22T17:33:08Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

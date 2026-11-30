@@ -2,60 +2,60 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+        "retrieveDate": "2026-11-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
         "value": 34
       },
       "club": "clubs/avai-futebol-clube",
       "endYear": 2017,
       "goalCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+        "retrieveDate": "2026-11-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
         "value": 2
       },
       "startYear": 2016
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+        "retrieveDate": "2026-11-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
         "value": 1
       },
       "club": "clubs/es-troyes-ac",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+        "retrieveDate": "2026-11-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
         "value": 0
       },
       "startYear": 2017
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+        "retrieveDate": "2026-11-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
         "value": 39
       },
       "club": "clubs/lille-osc",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+        "retrieveDate": "2026-11-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
         "value": 2
       },
       "startYear": 2017
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+        "retrieveDate": "2026-11-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
         "value": 1
       },
       "club": "clubs/gnk-dinamo-zagreb",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+        "retrieveDate": "2026-11-30",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
         "value": 0
       },
       "startYear": 2018
@@ -63,13 +63,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
         "value": 198
       },
       "club": "clubs/arsenal-f-c",
       "goalCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
         "value": 20
       },
       "startYear": 2020
@@ -78,7 +78,7 @@
   "club": "clubs/arsenal-f-c",
   "clubGoalCount": {
     "retrieveDate": "2026-10-10",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
     "value": 24
   },
   "displayName": "Gabriel Magalhães",
@@ -86,7 +86,7 @@
   "nationalTeamCode": "BRA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-07-05",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2575839402",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q25175970&oldid=2576280461",
     "value": 1
   },
   "outfieldRatings": {
@@ -117,5 +117,5 @@
   "position": "DEFENDER",
   "state": "ACTIVE",
   "tier": "RARE",
-  "updateTime": "2026-11-28T21:28:33Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

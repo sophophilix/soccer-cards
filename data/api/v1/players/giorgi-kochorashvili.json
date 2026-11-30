@@ -1,0 +1,140 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 2
+      },
+      "club": "clubs/fc-iberia-1999",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 0
+      },
+      "startYear": 2017
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 28
+      },
+      "club": "clubs/cf-peralada",
+      "endYear": 2019,
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 0
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 44
+      },
+      "club": "clubs/atletico-levante-ud",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 3
+      },
+      "startYear": 2019
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 63
+      },
+      "club": "clubs/levante-ud",
+      "endYear": 2025,
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 8
+      },
+      "startYear": 2020
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 40
+      },
+      "club": "clubs/cd-castellon",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 4
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 18
+      },
+      "club": "clubs/sporting-cp",
+      "endYear": 2026,
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 0
+      },
+      "startYear": 2025
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 0
+      },
+      "club": "clubs/sevilla-fc",
+      "goalCount": {
+        "retrieveDate": "2026-09-19",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+        "value": 0
+      },
+      "startYear": 2026
+    }
+  ],
+  "club": "clubs/sevilla-fc",
+  "clubGoalCount": {
+    "retrieveDate": "2026-09-19",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+    "value": 15
+  },
+  "displayName": "Giorgi Kochorashvili",
+  "name": "players/giorgi-kochorashvili",
+  "nationalTeamCode": "GEO",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2025-11-18",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q97303836&oldid=2547723947",
+    "value": 4
+  },
+  "outfieldRatings": {
+    "defending": 75,
+    "dribbling": 75,
+    "pace": 75,
+    "passing": 75,
+    "physical": 75,
+    "shooting": 74
+  },
+  "playStats": {
+    "attack": 75,
+    "control": 75,
+    "defence": 75,
+    "overall": 76
+  },
+  "position": "MIDFIELDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

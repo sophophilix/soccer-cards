@@ -2,59 +2,59 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2567326429",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2576002060",
         "value": 25
       },
       "club": "clubs/jong-az",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2567326429",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2576002060",
         "value": 3
       },
       "startYear": 2016
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2567326429",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2576002060",
         "value": 117
       },
       "club": "clubs/az-alkmaar",
       "endYear": 2021,
       "goalCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2567326429",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2576002060",
         "value": 35
       },
       "startYear": 2017
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2567326429",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2576002060",
         "value": 97
       },
       "club": "clubs/atalanta-bc",
       "endYear": 2024,
       "goalCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2567326429",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2576002060",
         "value": 26
       },
       "startYear": 2021
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2567326429",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2576002060",
         "value": 61
       },
       "club": "clubs/juventus-fc",
       "goalCount": {
-        "retrieveDate": "2026-11-09",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2567326429",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2576002060",
         "value": 3
       },
       "startYear": 2024
@@ -62,16 +62,16 @@
   ],
   "club": "clubs/juventus-fc",
   "clubGoalCount": {
-    "retrieveDate": "2026-11-09",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2567326429",
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2576002060",
     "value": 67
   },
   "displayName": "Teun Koopmeiners",
   "name": "players/teun-koopmeiners",
   "nationalTeamCode": "NED",
   "nationalTeamGoalCount": {
-    "retrieveDate": "2026-11-09",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2567326429",
+    "retrieveDate": "2026-11-29",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q39498277&oldid=2576002060",
     "value": 3
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T11:42:50Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

@@ -2,15 +2,15 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2576171155",
         "value": 178
       },
       "club": "clubs/manchester-united-f-c",
       "endYear": 2024,
       "goalCount": {
-        "retrieveDate": "2026-11-11",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2576171155",
         "value": 19
       },
       "startYear": 2017
@@ -18,13 +18,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2576171155",
         "value": 70
       },
       "club": "clubs/ssc-napoli",
       "goalCount": {
         "retrieveDate": "2026-10-10",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2576171155",
         "value": 22
       },
       "startYear": 2024
@@ -33,7 +33,7 @@
   "club": "clubs/ssc-napoli",
   "clubGoalCount": {
     "retrieveDate": "2026-10-10",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2576171155",
     "value": 41
   },
   "displayName": "Scott McTominay",
@@ -41,7 +41,7 @@
   "nationalTeamCode": "SCO",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-06-25",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2567988603",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q29624459&oldid=2576171155",
     "value": 15
   },
   "outfieldRatings": {
@@ -72,5 +72,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T11:42:50Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

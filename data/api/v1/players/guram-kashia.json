@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+        "value": 91
+      },
+      "club": "clubs/fc-dinamo-tbilisi",
+      "endYear": 2010,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+        "value": 12
+      },
+      "startYear": 2006
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+        "value": 258
+      },
+      "club": "clubs/sbv-vitesse",
+      "endYear": 2018,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+        "value": 22
+      },
+      "startYear": 2010
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+        "value": 43
+      },
+      "club": "clubs/san-jose-earthquakes",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+        "value": 0
+      },
+      "startYear": 2018
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+        "value": 16
+      },
+      "club": "clubs/fc-lokomotivi-tbilisi",
+      "endYear": 2021,
+      "goalCount": {
+        "retrieveDate": "2026-11-24",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+        "value": 4
+      },
+      "startYear": 2021
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2024-05-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+        "value": 70
+      },
+      "club": "clubs/sk-slovan-bratislava",
+      "goalCount": {
+        "retrieveDate": "2024-05-18",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+        "value": 6
+      },
+      "startYear": 2021
+    }
+  ],
+  "club": "clubs/sk-slovan-bratislava",
+  "clubGoalCount": {
+    "retrieveDate": "2024-05-18",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+    "value": 44
+  },
+  "displayName": "Guram Kashia",
+  "name": "players/guram-kashia",
+  "nationalTeamCode": "GEO",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2024-06-18",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q889419&oldid=2574366259",
+    "value": 3
+  },
+  "outfieldRatings": {
+    "defending": 85,
+    "dribbling": 75,
+    "pace": 72,
+    "passing": 75,
+    "physical": 72,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "UNHCR Georgia",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Guram_Kashia_2019.png"
+    },
+    "heightPx": 568,
+    "mimeType": "image/webp",
+    "uri": "photos/guram-kashia.webp",
+    "widthPx": 400
+  },
+  "playStats": {
+    "attack": 74,
+    "control": 74,
+    "defence": 79,
+    "overall": 81
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "BASE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

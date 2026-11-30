@@ -578,6 +578,40 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/chicago-stars-fc",
+      "displayName": "Alyssa Naeher",
+      "goalkeeperRatings": {
+        "diving": 95,
+        "handling": 85,
+        "kicking": 75,
+        "positioning": 85,
+        "reflexes": 85,
+        "speed": 75
+      },
+      "name": "players/alyssa-naeher",
+      "nationalTeamCode": "USA",
+      "photo": {
+        "attribution": {
+          "author": "Hameltion",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:NC_Courage_vs_Chicago_Red_Stars_(Jun_2024)_141.jpg"
+        },
+        "heightPx": 747,
+        "mimeType": "image/webp",
+        "uri": "photos/alyssa-naeher.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 80,
+        "defence": 88,
+        "overall": 86
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
       "club": "clubs/ssc-napoli",
       "displayName": "André-Frank Zambo Anguissa",
       "name": "players/andre-frank-zambo-anguissa",
@@ -746,6 +780,40 @@
       "tier": "LEGEND"
     },
     {
+      "club": "clubs/tottenham-hotspur-f-c",
+      "displayName": "Andy Robertson",
+      "name": "players/andy-robertson",
+      "nationalTeamCode": "SCO",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 83,
+        "passing": 95,
+        "physical": 85,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Andy_Robertson_Scotland_v_Bolivia_6_June_2026-43.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/andy-robertson.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 79,
+        "control": 85,
+        "defence": 86,
+        "overall": 89
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "LEGEND"
+    },
+    {
       "club": "clubs/olympique-de-marseille",
       "displayName": "Angel Gomes",
       "name": "players/angel-gomes",
@@ -776,6 +844,40 @@
         "overall": 78
       },
       "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/san-jose-earthquakes",
+      "displayName": "Angus Gunn",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/angus-gunn",
+      "nationalTeamCode": "SCO",
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Angus_Gunn_Scotland_v_Bolivia_6_June_2026-42.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/angus-gunn.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "GOALKEEPER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -912,6 +1014,63 @@
         "overall": 77
       },
       "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/bay-fc",
+      "displayName": "Asisat Oshoala",
+      "name": "players/asisat-oshoala",
+      "nationalTeamCode": "NGA",
+      "outfieldRatings": {
+        "defending": 55,
+        "dribbling": 75,
+        "pace": 83,
+        "passing": 65,
+        "physical": 75,
+        "shooting": 95
+      },
+      "photo": {
+        "attribution": {
+          "author": "Steffen Prößdorf",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Asisat_Oshoala_2019_Champions_League.jpg"
+        },
+        "heightPx": 661,
+        "mimeType": "image/webp",
+        "uri": "photos/asisat-oshoala.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 86,
+        "control": 72,
+        "defence": 65,
+        "overall": 80
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/cs-sfaxien",
+      "displayName": "Aymen Dahmen",
+      "goalkeeperRatings": {
+        "diving": 85,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/aymen-dahmen",
+      "nationalTeamCode": "TUN",
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 78,
+        "overall": 77
+      },
+      "position": "GOALKEEPER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -1256,6 +1415,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/argentinos-juniors",
+      "displayName": "Camilo Vargas",
+      "goalkeeperRatings": {
+        "diving": 85,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/camilo-vargas",
+      "nationalTeamCode": "COL",
+      "photo": {
+        "attribution": {
+          "author": "jmmuguerza",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Camilo_Vargas_2022.jpeg"
+        },
+        "heightPx": 1042,
+        "mimeType": "image/webp",
+        "uri": "photos/camilo-vargas.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 78,
+        "overall": 77
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/eintracht-frankfurt-2",
       "displayName": "Can Uzun",
       "name": "players/can-uzun",
@@ -1434,6 +1627,74 @@
         "overall": 77
       },
       "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/paris-fc-women",
+      "displayName": "Chiamaka Cynthia Nnadozie",
+      "goalkeeperRatings": {
+        "diving": 95,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 85,
+        "reflexes": 95,
+        "speed": 75
+      },
+      "name": "players/chiamaka-cynthia-nnadozie",
+      "nationalTeamCode": "NGA",
+      "photo": {
+        "attribution": {
+          "author": "Happiraphael",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Chiamaka_Nnadozie.jpg"
+        },
+        "heightPx": 541,
+        "mimeType": "image/webp",
+        "uri": "photos/chiamaka-cynthia-nnadozie.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 76,
+        "defence": 89,
+        "overall": 87
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
+      "club": "clubs/incheon-hyundai-steel-red-angels-wfc",
+      "displayName": "Cho So-hyun",
+      "name": "players/cho-so-hyun",
+      "nationalTeamCode": "KOR",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 72,
+        "passing": 75,
+        "physical": 72,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Dafea23",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:ChoIrons.jpg"
+        },
+        "heightPx": 607,
+        "mimeType": "image/webp",
+        "uri": "photos/cho-so-hyun.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 74,
+        "control": 74,
+        "defence": 74,
+        "overall": 74
+      },
+      "position": "MIDFIELDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -1869,6 +2130,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/inter-miami-cf",
+      "displayName": "Dayne St. Clair",
+      "goalkeeperRatings": {
+        "diving": 85,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 85,
+        "speed": 75
+      },
+      "name": "players/dayne-st-clair",
+      "nationalTeamCode": "CAN",
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Dayne_St._Clair_Canada_v_Qatar_18_June_2026-082.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/dayne-st-clair.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 81,
+        "overall": 81
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-bayern-munich",
       "displayName": "Dayot Upamecano",
       "name": "players/dayot-upamecano",
@@ -1933,6 +2228,40 @@
         "overall": 81
       },
       "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/ferencvarosi-tc",
+      "displayName": "Dénes Dibusz",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/denes-dibusz",
+      "nationalTeamCode": "HUN",
+      "photo": {
+        "attribution": {
+          "author": "Rakeck",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:D%C3%A9nes_Dibusz.jpg"
+        },
+        "heightPx": 721,
+        "mimeType": "image/webp",
+        "uri": "photos/denes-dibusz.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "GOALKEEPER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -2003,6 +2332,74 @@
       "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "BASE"
+    },
+    {
+      "club": "clubs/fc-dinamo-bucharest",
+      "displayName": "Devis Epassy",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/devis-epassy",
+      "nationalTeamCode": "CMR",
+      "photo": {
+        "attribution": {
+          "author": "Happiraphael",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:EPASSSY,_gardien_de_but_(cropped).jpg"
+        },
+        "heightPx": 854,
+        "mimeType": "image/webp",
+        "uri": "photos/devis-epassy.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/fc-porto",
+      "displayName": "Diogo Costa",
+      "goalkeeperRatings": {
+        "diving": 95,
+        "handling": 85,
+        "kicking": 85,
+        "positioning": 75,
+        "reflexes": 85,
+        "speed": 75
+      },
+      "name": "players/diogo-costa",
+      "nationalTeamCode": "POR",
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Diogo_Costa_Croatia_v_Portugal_2_July_2026-188_(cropped).jpg"
+        },
+        "heightPx": 680,
+        "mimeType": "image/webp",
+        "uri": "photos/diogo-costa.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 83,
+        "control": 83,
+        "defence": 86,
+        "overall": 85
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "RARE"
     },
     {
       "club": "clubs/olympique-lyonnais",
@@ -2173,6 +2570,40 @@
       "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "BASE"
+    },
+    {
+      "club": "clubs/al-ahli-fc",
+      "displayName": "Édouard Mendy",
+      "goalkeeperRatings": {
+        "diving": 85,
+        "handling": 85,
+        "kicking": 75,
+        "positioning": 95,
+        "reflexes": 95,
+        "speed": 75
+      },
+      "name": "players/edouard-mendy",
+      "nationalTeamCode": "SEN",
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Edouard_Mendy_France_v_Senegal_16_June_2026-375_(cropped).jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/edouard-mendy.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 81,
+        "defence": 90,
+        "overall": 91
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "LEGEND"
     },
     {
       "club": "clubs/real-madrid-club-de-futbol",
@@ -2493,6 +2924,29 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/brighton-hove-albion-f-c",
+      "displayName": "Ferdi Kadıoğlu",
+      "name": "players/ferdi-kadioglu",
+      "nationalTeamCode": "TUR",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 85,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "playStats": {
+        "attack": 77,
+        "control": 76,
+        "defence": 76,
+        "overall": 77
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/real-madrid-club-de-futbol",
       "displayName": "Ferland Mendy",
       "name": "players/ferland-mendy",
@@ -2729,6 +3183,40 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/cska-moscow",
+      "displayName": "Gabrielle Onguene",
+      "name": "players/gabrielle-onguene",
+      "nationalTeamCode": "CMR",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 72,
+        "passing": 75,
+        "physical": 82,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Happiraphael",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Gabrielle_Ongu%C3%A9n%C3%A9_AboudiOnguene.jpg"
+        },
+        "heightPx": 725,
+        "mimeType": "image/webp",
+        "uri": "photos/gabrielle-onguene.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 74,
+        "control": 75,
+        "defence": 82,
+        "overall": 76
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-barcelona",
       "displayName": "Gavi",
       "name": "players/gavi",
@@ -2932,6 +3420,29 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/sevilla-fc",
+      "displayName": "Giorgi Kochorashvili",
+      "name": "players/giorgi-kochorashvili",
+      "nationalTeamCode": "GEO",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 74
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 76
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/liverpool-f-c",
       "displayName": "Giorgi Mamardashvili",
       "goalkeeperRatings": {
@@ -3000,6 +3511,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/sk-slovan-bratislava",
+      "displayName": "Guram Kashia",
+      "name": "players/guram-kashia",
+      "nationalTeamCode": "GEO",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 72,
+        "passing": 75,
+        "physical": 72,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "UNHCR Georgia",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Guram_Kashia_2019.png"
+        },
+        "heightPx": 568,
+        "mimeType": "image/webp",
+        "uri": "photos/guram-kashia.webp",
+        "widthPx": 400
+      },
+      "playStats": {
+        "attack": 74,
+        "control": 74,
+        "defence": 79,
+        "overall": 81
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/inter-milan",
       "displayName": "Hakan Çalhanoğlu",
       "name": "players/hakan-calhanoglu",
@@ -3028,6 +3573,40 @@
         "control": 79,
         "defence": 76,
         "overall": 82
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/manchester-united-f-c",
+      "displayName": "Hannibal Mejbri",
+      "name": "players/hannibal-mejbri",
+      "nationalTeamCode": "TUN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Timmy96",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Hannibal_Mejbri_26042025_(1).jpg"
+        },
+        "heightPx": 742,
+        "mimeType": "image/webp",
+        "uri": "photos/hannibal-mejbri.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 77,
+        "control": 79,
+        "defence": 70,
+        "overall": 75
       },
       "position": "MIDFIELDER",
       "state": "ACTIVE",
@@ -3169,6 +3748,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/fc-zurich",
+      "displayName": "Heinz Lindner",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/heinz-lindner",
+      "nationalTeamCode": "AUT",
+      "photo": {
+        "attribution": {
+          "author": "Ailura",
+          "licenseCode": "CC-BY-SA-3.0-AT",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Heinz_Lindner_9035.JPG"
+        },
+        "heightPx": 721,
+        "mimeType": "image/webp",
+        "uri": "photos/heinz-lindner.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-barcelona-femeni",
       "displayName": "Irene Paredes",
       "name": "players/irene-paredes",
@@ -3188,6 +3801,40 @@
         "overall": 78
       },
       "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/al-gharafa-sc",
+      "displayName": "Ismaël Bennacer",
+      "name": "players/ismael-bennacer",
+      "nationalTeamCode": "ALG",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 85,
+        "pace": 75,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Werner100359",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:BennacerLeB2022.jpg"
+        },
+        "heightPx": 507,
+        "mimeType": "image/webp",
+        "uri": "photos/ismael-bennacer.webp",
+        "widthPx": 458
+      },
+      "playStats": {
+        "attack": 78,
+        "control": 83,
+        "defence": 81,
+        "overall": 82
+      },
+      "position": "MIDFIELDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -3460,6 +4107,40 @@
         "overall": 81
       },
       "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/suwon-fc",
+      "displayName": "Ji So-Yun",
+      "name": "players/ji-so-yun",
+      "nationalTeamCode": "KOR",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 72,
+        "passing": 95,
+        "physical": 73,
+        "shooting": 85
+      },
+      "photo": {
+        "attribution": {
+          "author": "Hameltion",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:NC_Courage_vs_Seattle_Reign_(Apr_2024)_094.jpg"
+        },
+        "heightPx": 716,
+        "mimeType": "image/webp",
+        "uri": "photos/ji-so-yun.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 83,
+        "control": 87,
+        "defence": 71,
+        "overall": 80
+      },
+      "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -3872,6 +4553,40 @@
       "tier": "RARE"
     },
     {
+      "club": "clubs/sk-slovan-bratislava",
+      "displayName": "Juraj Kucka",
+      "name": "players/juraj-kucka",
+      "nationalTeamCode": "SVK",
+      "outfieldRatings": {
+        "defending": 75,
+        "dribbling": 75,
+        "pace": 72,
+        "passing": 75,
+        "physical": 82,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Илья Хохлов",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Ukrain-Slovakia_(5).jpg"
+        },
+        "heightPx": 499,
+        "mimeType": "image/webp",
+        "uri": "photos/juraj-kucka.webp",
+        "widthPx": 268
+      },
+      "playStats": {
+        "attack": 74,
+        "control": 75,
+        "defence": 77,
+        "overall": 78
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/arsenal-f-c",
       "displayName": "Jurriën Timber",
       "name": "players/jurrien-timber",
@@ -3972,6 +4687,40 @@
       "position": "MIDFIELDER",
       "state": "ACTIVE",
       "tier": "BASE"
+    },
+    {
+      "club": "clubs/al-hilal-sfc",
+      "displayName": "Kalidou Koulibaly",
+      "name": "players/kalidou-koulibaly",
+      "nationalTeamCode": "SEN",
+      "outfieldRatings": {
+        "defending": 95,
+        "dribbling": 75,
+        "pace": 72,
+        "passing": 75,
+        "physical": 93,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Kalidou_Koulibaly_France_v_Senegal_16_June_2026-370_(cropped).jpg"
+        },
+        "heightPx": 645,
+        "mimeType": "image/webp",
+        "uri": "photos/kalidou-koulibaly.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 74,
+        "control": 77,
+        "defence": 90,
+        "overall": 87
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "RARE"
     },
     {
       "displayName": "Karim Benzema",
@@ -4200,6 +4949,74 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/paris-saint-germain-fc",
+      "displayName": "Khvicha Kvaratskhelia",
+      "name": "players/khvicha-kvaratskhelia",
+      "nationalTeamCode": "GEO",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 95,
+        "pace": 95,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 84
+      },
+      "photo": {
+        "attribution": {
+          "author": "Paté kroute",
+          "licenseCode": "CC0-1.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Kvaratskhelia_asse_psg_2425.png"
+        },
+        "heightPx": 678,
+        "mimeType": "image/webp",
+        "uri": "photos/khvicha-kvaratskhelia.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 89,
+        "control": 89,
+        "defence": 73,
+        "overall": 88
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "LEGEND"
+    },
+    {
+      "club": "clubs/real-sociedad-women",
+      "displayName": "Kieran Tierney",
+      "name": "players/kieran-tierney",
+      "nationalTeamCode": "SCO",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Kieran_Tierney_Scotland_v_Bolivia_6_June_2026-6.jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/kieran-tierney.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 80,
+        "overall": 79
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-bayern-munich",
       "displayName": "Kim Min-jae",
       "name": "players/kim-min-jae",
@@ -4232,6 +5049,40 @@
       "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "RARE"
+    },
+    {
+      "club": "clubs/fc-tokyo",
+      "displayName": "Kim Seung-gyu",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/kim-seung-gyu",
+      "nationalTeamCode": "KOR",
+      "photo": {
+        "attribution": {
+          "author": "Manri Cheon",
+          "licenseCode": "CC-BY-2.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Kim_Seung-Gyu.jpg"
+        },
+        "heightPx": 570,
+        "mimeType": "image/webp",
+        "uri": "photos/kim-seung-gyu.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "club": "clubs/fc-bayern-munich-women",
@@ -4472,6 +5323,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/washington-spirit",
+      "displayName": "Leicy Santos",
+      "name": "players/leicy-santos",
+      "nationalTeamCode": "COL",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 85,
+        "physical": 75,
+        "shooting": 76
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Leicy_Santos_USWNT_v_Colombia_Mar_7_2026-117_(cropped).jpg"
+        },
+        "heightPx": 640,
+        "mimeType": "image/webp",
+        "uri": "photos/leicy-santos.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 79,
+        "defence": 71,
+        "overall": 77
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-bayern-munich-women",
       "displayName": "Lena Oberdorf",
       "name": "players/lena-oberdorf",
@@ -4629,6 +5514,40 @@
       "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "RARE"
+    },
+    {
+      "club": "clubs/cd-leganes",
+      "displayName": "Luca Zidane",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/luca-zidane",
+      "nationalTeamCode": "ALG",
+      "photo": {
+        "attribution": {
+          "author": "Антон Зайцев",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Real_Madrid_C.F._the_Winner_Of_The_Champions_League_in_2018_(1)_(Luca).jpg"
+        },
+        "heightPx": 107,
+        "mimeType": "image/webp",
+        "uri": "photos/luca-zidane.webp",
+        "widthPx": 88
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 76
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "displayName": "Lucy Bronze",
@@ -5445,6 +6364,74 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/levante-ud-women",
+      "displayName": "Mayra Ramírez",
+      "name": "players/mayra-ramirez",
+      "nationalTeamCode": "COL",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 85,
+        "shooting": 86
+      },
+      "photo": {
+        "attribution": {
+          "author": "Futbolero",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Mayra_Ramirez_colombian_striker_2023.jpg"
+        },
+        "heightPx": 736,
+        "mimeType": "image/webp",
+        "uri": "photos/mayra-ramirez.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 81,
+        "control": 76,
+        "defence": 73,
+        "overall": 75
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/fenerbahce-istanbul",
+      "displayName": "Mert Günok",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/mert-gunok",
+      "nationalTeamCode": "TUR",
+      "photo": {
+        "attribution": {
+          "author": "User:Zafer",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Mert_G%C3%BCnok_34_Fenerbah%C3%A7e_20260805_(6)_(cropped).JPG"
+        },
+        "heightPx": 654,
+        "mimeType": "image/webp",
+        "uri": "photos/mert-gunok.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 77
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-bayern-munich",
       "displayName": "Michael Olise",
       "name": "players/michael-olise",
@@ -5613,6 +6600,40 @@
       "position": "FORWARD",
       "state": "ACTIVE",
       "tier": "BASE"
+    },
+    {
+      "club": "clubs/fenerbahce-istanbul",
+      "displayName": "Milan Škriniar",
+      "name": "players/milan-skriniar",
+      "nationalTeamCode": "SVK",
+      "outfieldRatings": {
+        "defending": 95,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 85,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "User:Zafer",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Milan_%C5%A0kriniar_37_Fenerbah%C3%A7e_20260805_(8)_(cropped).JPG"
+        },
+        "heightPx": 630,
+        "mimeType": "image/webp",
+        "uri": "photos/milan-skriniar.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 76,
+        "defence": 88,
+        "overall": 87
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "RARE"
     },
     {
       "displayName": "Mile Jedinak",
@@ -5784,6 +6805,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/f-c-lorient",
+      "displayName": "Montassar Talbi",
+      "name": "players/montassar-talbi",
+      "nationalTeamCode": "TUN",
+      "outfieldRatings": {
+        "defending": 85,
+        "dribbling": 75,
+        "pace": 75,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Антон Зайцев",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Montassar_Talbi_2022.jpg"
+        },
+        "heightPx": 777,
+        "mimeType": "image/webp",
+        "uri": "photos/montassar-talbi.webp",
+        "widthPx": 472
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 80,
+        "overall": 81
+      },
+      "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/atletico-madrid",
       "displayName": "Morten Hjulmand",
       "name": "players/morten-hjulmand",
@@ -5893,7 +6948,7 @@
       "outfieldRatings": {
         "defending": 75,
         "dribbling": 75,
-        "pace": 74,
+        "pace": 73,
         "passing": 75,
         "physical": 75,
         "shooting": 85
@@ -6154,6 +7209,40 @@
         "overall": 80
       },
       "position": "DEFENDER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/al-ettifaq-fc",
+      "displayName": "Ondrej Duda",
+      "name": "players/ondrej-duda",
+      "nationalTeamCode": "SVK",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 74,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 75
+      },
+      "photo": {
+        "attribution": {
+          "author": "Sandro Halank, Wikimedia Commons",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93291.jpg"
+        },
+        "heightPx": 505,
+        "mimeType": "image/webp",
+        "uri": "photos/ondrej-duda.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 70,
+        "overall": 76
+      },
+      "position": "MIDFIELDER",
       "state": "ACTIVE",
       "tier": "BASE"
     },
@@ -6824,6 +7913,74 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/al-shamal-sports-club",
+      "displayName": "Riyad Mahrez",
+      "name": "players/riyad-mahrez",
+      "nationalTeamCode": "ALG",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 95,
+        "pace": 72,
+        "passing": 85,
+        "physical": 73,
+        "shooting": 86
+      },
+      "photo": {
+        "attribution": {
+          "author": "Jeanpierrekepseu",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Mahrez_2021.jpg"
+        },
+        "heightPx": 873,
+        "mimeType": "image/webp",
+        "uri": "photos/riyad-mahrez.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 85,
+        "control": 87,
+        "defence": 70,
+        "overall": 84
+      },
+      "position": "MIDFIELDER",
+      "state": "ACTIVE",
+      "tier": "RARE"
+    },
+    {
+      "club": "clubs/bk-olympic",
+      "displayName": "Robin Olsen",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/robin-olsen",
+      "nationalTeamCode": "SWE",
+      "photo": {
+        "attribution": {
+          "author": "Елена Рыбакова",
+          "licenseCode": "CC-BY-SA-3.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Loco-Kopenhagen_(10).jpg"
+        },
+        "heightPx": 506,
+        "mimeType": "image/webp",
+        "uri": "photos/robin-olsen.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 75
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
       "club": "clubs/fc-barcelona",
       "displayName": "Rodri",
       "name": "players/rodri",
@@ -6886,6 +8043,29 @@
         "control": 79,
         "defence": 70,
         "overall": 80
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "BASE"
+    },
+    {
+      "club": "clubs/galatasaray-s-k",
+      "displayName": "Roland Sallai",
+      "name": "players/roland-sallai",
+      "nationalTeamCode": "HUN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 75,
+        "pace": 85,
+        "passing": 75,
+        "physical": 75,
+        "shooting": 73
+      },
+      "playStats": {
+        "attack": 76,
+        "control": 76,
+        "defence": 71,
+        "overall": 77
       },
       "position": "FORWARD",
       "state": "ACTIVE",
@@ -6992,6 +8172,40 @@
       "position": "DEFENDER",
       "state": "ACTIVE",
       "tier": "BASE"
+    },
+    {
+      "club": "clubs/al-nassr",
+      "displayName": "Sadio Mané",
+      "name": "players/sadio-mane",
+      "nationalTeamCode": "SEN",
+      "outfieldRatings": {
+        "defending": 65,
+        "dribbling": 85,
+        "pace": 92,
+        "passing": 75,
+        "physical": 74,
+        "shooting": 95
+      },
+      "photo": {
+        "attribution": {
+          "author": "Bryan Berlin",
+          "licenseCode": "CC-BY-SA-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Sadio_Mane_France_v_Senegal_16_June_2026-450.jpg"
+        },
+        "heightPx": 720,
+        "mimeType": "image/webp",
+        "uri": "photos/sadio-mane.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 90,
+        "control": 81,
+        "defence": 71,
+        "overall": 88
+      },
+      "position": "FORWARD",
+      "state": "ACTIVE",
+      "tier": "LEGEND"
     },
     {
       "club": "clubs/paris-saint-germain-feminine",
@@ -8279,6 +9493,40 @@
       "tier": "BASE"
     },
     {
+      "club": "clubs/al-hilal-sfc",
+      "displayName": "Yassine Bounou",
+      "goalkeeperRatings": {
+        "diving": 95,
+        "handling": 85,
+        "kicking": 75,
+        "positioning": 85,
+        "reflexes": 85,
+        "speed": 75
+      },
+      "name": "players/yassine-bounou",
+      "nationalTeamCode": "MAR",
+      "photo": {
+        "attribution": {
+          "author": "Laloumance",
+          "licenseCode": "CC-BY-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:Yassine_Bono_(cropped).jpg"
+        },
+        "heightPx": 645,
+        "mimeType": "image/webp",
+        "uri": "photos/yassine-bounou.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 80,
+        "defence": 88,
+        "overall": 89
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "LEGEND"
+    },
+    {
       "club": "clubs/cagliari-calcio",
       "displayName": "Yerry Mina",
       "name": "players/yerry-mina",
@@ -8412,6 +9660,40 @@
       "position": "MIDFIELDER",
       "state": "RETIRED",
       "tier": "ICON"
+    },
+    {
+      "club": "clubs/aston-villa-f-c",
+      "displayName": "Zion Suzuki",
+      "goalkeeperRatings": {
+        "diving": 75,
+        "handling": 75,
+        "kicking": 75,
+        "positioning": 75,
+        "reflexes": 75,
+        "speed": 75
+      },
+      "name": "players/zion-suzuki",
+      "nationalTeamCode": "JPN",
+      "photo": {
+        "attribution": {
+          "author": "RuinDig/Yuki Uchida",
+          "licenseCode": "CC-BY-4.0",
+          "sourceUri": "https://commons.wikimedia.org/wiki/File:ZION_SUZUKI_-_JPN_vs_THA_-_Friendly_Match_-_2024.01.01.jpg"
+        },
+        "heightPx": 655,
+        "mimeType": "image/webp",
+        "uri": "photos/zion-suzuki.webp",
+        "widthPx": 480
+      },
+      "playStats": {
+        "attack": 75,
+        "control": 75,
+        "defence": 75,
+        "overall": 76
+      },
+      "position": "GOALKEEPER",
+      "state": "ACTIVE",
+      "tier": "BASE"
     },
     {
       "displayName": "Zlatan Ibrahimović",

@@ -1,0 +1,61 @@
+{
+  "careerSpells": [
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q26255578&oldid=2575842785",
+        "value": 168
+      },
+      "club": "clubs/fc-porto",
+      "goalCount": {
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q26255578&oldid=2575842785",
+        "value": 0
+      },
+      "startYear": 2021
+    }
+  ],
+  "club": "clubs/fc-porto",
+  "clubGoalCount": {
+    "retrieveDate": "2026-11-28",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q26255578&oldid=2575842785",
+    "value": 0
+  },
+  "displayName": "Diogo Costa",
+  "goalkeeperRatings": {
+    "diving": 95,
+    "handling": 85,
+    "kicking": 85,
+    "positioning": 75,
+    "reflexes": 85,
+    "speed": 75
+  },
+  "name": "players/diogo-costa",
+  "nationalTeamCode": "POR",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-11-28",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q26255578&oldid=2575842785",
+    "value": 0
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Diogo_Costa_Croatia_v_Portugal_2_July_2026-188_(cropped).jpg"
+    },
+    "heightPx": 680,
+    "mimeType": "image/webp",
+    "uri": "photos/diogo-costa.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 83,
+    "control": 83,
+    "defence": 86,
+    "overall": 85
+  },
+  "position": "GOALKEEPER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

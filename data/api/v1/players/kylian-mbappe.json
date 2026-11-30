@@ -2,76 +2,76 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2575788798",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2576124534",
         "value": 41
       },
       "club": "clubs/as-monaco-fc",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2575788798",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2576124534",
         "value": 16
       },
       "startYear": 2015
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2575788798",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2576124534",
         "value": 27
       },
       "club": "clubs/paris-saint-germain-fc",
       "endYear": 2018,
       "goalCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2575788798",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2576124534",
         "value": 13
       },
       "startYear": 2017
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2575788798",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2576124534",
         "value": 178
       },
       "club": "clubs/paris-saint-germain-fc",
       "endYear": 2024,
       "goalCount": {
-        "retrieveDate": "2026-11-28",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2575788798",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2576124534",
         "value": 162
       },
       "startYear": 2018
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2575788798",
-        "value": 74
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2576124534",
+        "value": 79
       },
       "club": "clubs/real-madrid-club-de-futbol",
       "goalCount": {
-        "retrieveDate": "2026-10-18",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2575788798",
-        "value": 65
+        "retrieveDate": "2026-11-28",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2576124534",
+        "value": 70
       },
       "startYear": 2024
     }
   ],
   "club": "clubs/real-madrid-club-de-futbol",
   "clubGoalCount": {
-    "retrieveDate": "2026-10-18",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2575788798",
-    "value": 256
+    "retrieveDate": "2026-11-28",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2576124534",
+    "value": 261
   },
   "displayName": "Kylian Mbappé",
   "name": "players/kylian-mbappe",
   "nationalTeamCode": "FRA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-09-25",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2575788798",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q21621995&oldid=2576124534",
     "value": 67
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "FORWARD",
   "state": "ACTIVE",
   "tier": "LEGEND",
-  "updateTime": "2026-11-28T21:28:33Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

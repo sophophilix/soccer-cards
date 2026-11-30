@@ -2,45 +2,45 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-14",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2569122182",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2576019299",
         "value": 13
       },
       "club": "clubs/gnk-dinamo-zagreb",
       "endYear": 2020,
       "goalCount": {
-        "retrieveDate": "2026-11-14",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2569122182",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2576019299",
         "value": 1
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-14",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2569122182",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2576019299",
         "value": 23
       },
       "club": "clubs/gnk-dinamo-zagreb",
       "endYear": 2021,
       "goalCount": {
-        "retrieveDate": "2026-11-14",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2569122182",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2576019299",
         "value": 2
       },
       "startYear": 2020
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-11-14",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2569122182",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2576019299",
         "value": 59
       },
       "club": "clubs/rb-leipzig",
       "endYear": 2023,
       "goalCount": {
-        "retrieveDate": "2026-11-14",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2569122182",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2576019299",
         "value": 3
       },
       "startYear": 2020
@@ -48,13 +48,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-09-20",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2569122182",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2576019299",
         "value": 88
       },
       "club": "clubs/manchester-city-f-c",
       "goalCount": {
         "retrieveDate": "2026-09-20",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2569122182",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2576019299",
         "value": 12
       },
       "startYear": 2023
@@ -63,7 +63,7 @@
   "club": "clubs/manchester-city-f-c",
   "clubGoalCount": {
     "retrieveDate": "2026-09-20",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2569122182",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2576019299",
     "value": 18
   },
   "displayName": "Joško Gvardiol",
@@ -71,7 +71,7 @@
   "nationalTeamCode": "CRO",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-10-07",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2569122182",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q73400656&oldid=2576019299",
     "value": 4
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "DEFENDER",
   "state": "ACTIVE",
   "tier": "RARE",
-  "updateTime": "2026-11-28T06:44:11Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

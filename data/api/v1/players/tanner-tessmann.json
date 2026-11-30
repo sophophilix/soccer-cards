@@ -2,45 +2,45 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2575995805",
         "value": 14
       },
       "club": "clubs/north-texas-sc",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2575995805",
         "value": 1
       },
       "startYear": 2019
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2575995805",
         "value": 26
       },
       "club": "clubs/fc-dallas",
       "endYear": 2021,
       "goalCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2575995805",
         "value": 0
       },
       "startYear": 2020
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2575995805",
         "value": 94
       },
       "club": "clubs/venezia-f-c",
       "endYear": 2024,
       "goalCount": {
-        "retrieveDate": "2026-10-30",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2575995805",
         "value": 10
       },
       "startYear": 2021
@@ -48,13 +48,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-05-17",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2575995805",
         "value": 54
       },
       "club": "clubs/olympique-lyonnais",
       "goalCount": {
         "retrieveDate": "2026-05-17",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2575995805",
         "value": 2
       },
       "startYear": 2024
@@ -63,7 +63,7 @@
   "club": "clubs/olympique-lyonnais",
   "clubGoalCount": {
     "retrieveDate": "2026-05-17",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2575995805",
     "value": 13
   },
   "displayName": "Tanner Tessmann",
@@ -71,7 +71,7 @@
   "nationalTeamCode": "USA",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-04-01",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2562514284",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q64009852&oldid=2575995805",
     "value": 1
   },
   "outfieldRatings": {
@@ -102,5 +102,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T22:30:15Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }

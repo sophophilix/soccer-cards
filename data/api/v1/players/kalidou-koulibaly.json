@@ -1,0 +1,121 @@
+{
+  "careerSpells": [
+    {
+      "club": "clubs/sr-saint-die",
+      "endYear": 2009,
+      "startYear": 2006
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+        "value": 41
+      },
+      "club": "clubs/fc-metz",
+      "endYear": 2012,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+        "value": 1
+      },
+      "startYear": 2010
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+        "value": 64
+      },
+      "club": "clubs/k-r-c-genk",
+      "endYear": 2014,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+        "value": 3
+      },
+      "startYear": 2012
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+        "value": 236
+      },
+      "club": "clubs/ssc-napoli",
+      "endYear": 2022,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+        "value": 13
+      },
+      "startYear": 2014
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+        "value": 23
+      },
+      "club": "clubs/chelsea-f-c",
+      "endYear": 2023,
+      "goalCount": {
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+        "value": 2
+      },
+      "startYear": 2022
+    },
+    {
+      "appearanceCount": {
+        "retrieveDate": "2026-04-08",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+        "value": 78
+      },
+      "club": "clubs/al-hilal-sfc",
+      "goalCount": {
+        "retrieveDate": "2026-04-08",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+        "value": 5
+      },
+      "startYear": 2023
+    }
+  ],
+  "club": "clubs/al-hilal-sfc",
+  "displayName": "Kalidou Koulibaly",
+  "name": "players/kalidou-koulibaly",
+  "nationalTeamCode": "SEN",
+  "nationalTeamGoalCount": {
+    "retrieveDate": "2026-01-18",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q3192187&oldid=2576012971",
+    "value": 2
+  },
+  "outfieldRatings": {
+    "defending": 95,
+    "dribbling": 75,
+    "pace": 72,
+    "passing": 75,
+    "physical": 93,
+    "shooting": 75
+  },
+  "photo": {
+    "attribution": {
+      "author": "Bryan Berlin",
+      "licenseCode": "CC-BY-SA-4.0",
+      "sourceUri": "https://commons.wikimedia.org/wiki/File:Kalidou_Koulibaly_France_v_Senegal_16_June_2026-370_(cropped).jpg"
+    },
+    "heightPx": 645,
+    "mimeType": "image/webp",
+    "uri": "photos/kalidou-koulibaly.webp",
+    "widthPx": 480
+  },
+  "playStats": {
+    "attack": 74,
+    "control": 77,
+    "defence": 90,
+    "overall": 87
+  },
+  "position": "DEFENDER",
+  "state": "ACTIVE",
+  "tier": "RARE",
+  "updateTime": "2026-11-30T13:02:12Z"
+}

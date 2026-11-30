@@ -2,30 +2,30 @@
   "careerSpells": [
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2561158910",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2576001536",
         "value": 46
       },
       "club": "clubs/jong-ajax",
       "endYear": 2016,
       "goalCount": {
-        "retrieveDate": "2026-10-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2561158910",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2576001536",
         "value": 8
       },
       "startYear": 2015
     },
     {
       "appearanceCount": {
-        "retrieveDate": "2026-10-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2561158910",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2576001536",
         "value": 57
       },
       "club": "clubs/afc-ajax",
       "endYear": 2019,
       "goalCount": {
-        "retrieveDate": "2026-10-26",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2561158910",
+        "retrieveDate": "2026-11-29",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2576001536",
         "value": 4
       },
       "startYear": 2016
@@ -33,13 +33,13 @@
     {
       "appearanceCount": {
         "retrieveDate": "2026-05-23",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2561158910",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2576001536",
         "value": 202
       },
       "club": "clubs/fc-barcelona",
       "goalCount": {
         "retrieveDate": "2026-05-23",
-        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2561158910",
+        "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2576001536",
         "value": 15
       },
       "startYear": 2019
@@ -48,7 +48,7 @@
   "club": "clubs/fc-barcelona",
   "clubGoalCount": {
     "retrieveDate": "2026-05-23",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2561158910",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2576001536",
     "value": 27
   },
   "displayName": "Frenkie de Jong",
@@ -56,7 +56,7 @@
   "nationalTeamCode": "NED",
   "nationalTeamGoalCount": {
     "retrieveDate": "2026-06-30",
-    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2561158910",
+    "sourceUri": "https://www.wikidata.org/w/index.php?title=Q19898898&oldid=2576001536",
     "value": 2
   },
   "outfieldRatings": {
@@ -87,5 +87,5 @@
   "position": "MIDFIELDER",
   "state": "ACTIVE",
   "tier": "BASE",
-  "updateTime": "2026-11-28T08:03:04Z"
+  "updateTime": "2026-11-30T13:02:12Z"
 }
