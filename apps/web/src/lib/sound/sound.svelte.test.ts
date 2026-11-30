@@ -43,12 +43,24 @@ class FakeContext implements ContextLike {
 		this.oscillators.push(oscillator);
 		return oscillator;
 	}
+	readonly events: { kind: string; value: number; time: number }[] = [];
 	createGain() {
+		const log = (kind: string) => (value: number, time: number) => {
+			this.events.push({ kind, value, time });
+		};
 		return {
-			gain: { setValueAtTime: () => undefined, linearRampToValueAtTime: () => undefined },
+			gain: {
+				setValueAtTime: log('set'),
+				linearRampToValueAtTime: log('ramp'),
+				cancelScheduledValues: () => undefined
+			},
 			connect: () => undefined,
 			disconnect: () => undefined
 		};
+	}
+	/** Ramps of the music and dip gains. A note's own envelope ramps to the floor, so it is left out. */
+	get ramps(): { value: number; time: number }[] {
+		return this.events.filter((e) => e.kind === 'ramp' && e.value > 0.001);
 	}
 	get running(): FakeOscillator[] {
 		return this.oscillators.filter((o) => o.started && !o.stopped);
@@ -61,6 +73,7 @@ function setup(
 	const context = new FakeContext();
 	if (options.suspended === true) context.state = 'suspended';
 	const input = new EventTarget();
+	const timers: { fn: () => void; due: number; cancelled: boolean }[] = [];
 	const page = { hidden: options.hidden ?? false, events: new EventTarget() };
 	let contexts = 0;
 	const sound = createSound({
@@ -71,6 +84,13 @@ function setup(
 			return options.noAudio === true ? undefined : context;
 		},
 		input,
+		later: (fn, ms) => {
+			const timer = { fn, due: context.currentTime + ms / 1000, cancelled: false };
+			timers.push(timer);
+			return () => {
+				timer.cancelled = true;
+			};
+		},
 		page: { isHidden: () => page.hidden, events: page.events }
 	});
 	sound.listen();
@@ -79,6 +99,15 @@ function setup(
 		input,
 		sound,
 		contexts: () => contexts,
+		/** Moves the clock on and runs the timers that fall due. */
+		elapse(seconds: number) {
+			context.currentTime += seconds;
+			for (const t of timers) {
+				if (t.cancelled || t.due > context.currentTime) continue;
+				t.cancelled = true;
+				t.fn();
+			}
+		},
 		key: () => input.dispatchEvent(new Event('keydown')),
 		tap: () => input.dispatchEvent(new Event('pointerdown')),
 		setHidden(hidden: boolean) {
@@ -135,6 +164,7 @@ test('turning Music off stops the music at once', () => {
 	s.sound.startMusic();
 
 	s.sound.setMusic(false);
+	s.elapse(1.5);
 
 	expect(s.context.running).toHaveLength(0);
 });
@@ -180,6 +210,7 @@ test('a hidden page stops all sound and the music returns when shown', () => {
 	s.sound.play('goal');
 
 	s.setHidden(true);
+	s.elapse(1.5);
 	const whileHidden = s.context.running.length;
 	s.setHidden(false);
 
@@ -246,6 +277,7 @@ test('stopMusic stops a playing tune', () => {
 	s.sound.startMusic();
 
 	s.sound.stopMusic();
+	s.elapse(1.5);
 
 	expect(s.context.running).toHaveLength(0);
 });
@@ -257,6 +289,7 @@ test('Music off stays off when the page is shown again', () => {
 	s.sound.setMusic(false);
 
 	s.setHidden(true);
+	s.elapse(1.5);
 	s.setHidden(false);
 
 	expect(s.context.running).toHaveLength(0);
@@ -267,6 +300,7 @@ test('turning Music back on resumes the tune', () => {
 	s.tap();
 	s.sound.startMusic();
 	s.sound.setMusic(false);
+	s.elapse(1.5);
 
 	s.sound.setMusic(true);
 
@@ -331,4 +365,132 @@ test('a second startMusic of the same tune leaves one tune playing', () => {
 	s.sound.startMusic('calm');
 
 	expect(s.context.running).toHaveLength(TUNES.calm.notes.length + 1);
+});
+
+test('music fades in over 2 seconds from silence', () => {
+	const s = setup();
+	s.tap();
+	s.context.currentTime = 10;
+
+	s.sound.startMusic();
+
+	expect(s.context.events).toContainEqual({ kind: 'set', value: 0, time: 10 });
+	expect(s.context.ramps).toContainEqual({ value: 1, time: 12 });
+});
+
+test('stopMusic fades out over 1.5 seconds and stops the source after the fade', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	const playing = s.context.running.length;
+	s.context.currentTime = 5;
+
+	s.sound.stopMusic();
+	const during = s.context.running.length;
+	s.elapse(1.5);
+
+	expect(s.context.ramps).toContainEqual({ value: 0, time: 6.5 });
+	expect(during).toBe(playing);
+	expect(s.context.running).toHaveLength(0);
+});
+
+test('switching Music off fades out over 1.5 seconds', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	s.context.currentTime = 5;
+
+	s.sound.setMusic(false);
+
+	expect(s.context.ramps).toContainEqual({ value: 0, time: 6.5 });
+});
+
+test('a hidden page fades the music out and a shown page fades it in', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	s.context.currentTime = 5;
+
+	s.setHidden(true);
+	s.elapse(1.5);
+	s.setHidden(false);
+
+	expect(s.context.ramps).toContainEqual({ value: 0, time: 6.5 });
+	expect(s.context.ramps).toContainEqual({ value: 1, time: 8.5 });
+});
+
+test('changing the tune changes the level over 1 second for a file without a restart', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic('match');
+	s.context.currentTime = 5;
+	s.context.events.length = 0;
+
+	s.sound.startMusic('calm');
+
+	expect(s.context.ramps.some((r) => r.time === 6)).toBe(true);
+});
+
+test('a start during a fade-out fades back in and does not play twice', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	const once = s.context.running.length;
+	s.sound.stopMusic();
+	s.elapse(0.5);
+
+	s.sound.startMusic();
+	s.elapse(5);
+
+	expect(s.context.running).toHaveLength(once);
+	expect(s.context.ramps).toContainEqual({ value: 1, time: 2.5 });
+});
+
+test.each(['whistle', 'goal'] as const)('%s dips the music to 40% over 0.15 s', (name) => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	s.context.currentTime = 10;
+
+	s.sound.play(name);
+
+	expect(s.context.ramps).toContainEqual({ value: 0.4, time: 10.15 });
+});
+
+test('the music rises back over 0.8 s after the sound ends', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	s.context.currentTime = 10;
+	s.sound.play('whistle');
+
+	s.elapse(30);
+
+	expect(s.context.ramps).toContainEqual({ value: 1, time: 40.8 });
+});
+
+test('a second dip during a dip extends it and does not go lower', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+	s.context.currentTime = 10;
+	s.sound.play('goal');
+	s.elapse(0.2);
+	s.context.events.length = 0;
+
+	s.sound.play('goal');
+	s.elapse(30);
+
+	expect(s.context.ramps.filter((r) => r.value < 0.4)).toHaveLength(0);
+	expect(s.context.ramps.filter((r) => r.value === 1)).toHaveLength(1);
+});
+
+test('a sound that is not a big one does not dip the music', () => {
+	const s = setup();
+	s.tap();
+	s.sound.startMusic();
+
+	s.sound.play('tap');
+
+	expect(s.context.ramps.some((r) => r.value === 0.4)).toBe(false);
 });
