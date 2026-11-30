@@ -155,7 +155,7 @@ export function createSound(deps: SoundDeps): Sound {
 	let tune: Voice | undefined;
 	let effects: Voice | undefined;
 	let tuneIsFile = false;
-	const files = new Map<string, object>();
+	const files: Record<string, object | undefined> = {};
 
 	const stopTune = (): void => {
 		tune?.stop();
@@ -179,7 +179,7 @@ export function createSound(deps: SoundDeps): Sound {
 		if (context === undefined || wantedTune === undefined || !settings.music) return;
 		if (tune !== undefined || deps.page.isHidden()) return;
 		playingTune = wantedTune;
-		const musicFile = files.get(MUSIC_ROLE);
+		const musicFile = files[MUSIC_ROLE];
 		tuneIsFile = musicFile !== undefined;
 		if (musicFile !== undefined) {
 			tune = createVoice(context, wantedTune === 'calm' ? CALM_FILE_MUSIC_LEVEL : FILE_MUSIC_LEVEL);
@@ -191,7 +191,7 @@ export function createSound(deps: SoundDeps): Sound {
 	};
 
 	const onDecoded = (role: string, buffer: object): void => {
-		files.set(role, buffer);
+		files[role] = buffer;
 		if (role !== MUSIC_ROLE || tune === undefined || tuneIsFile) return;
 		stopTune();
 		beginMusic();
@@ -256,7 +256,7 @@ export function createSound(deps: SoundDeps): Sound {
 			if (context === undefined || !settings.sounds || deps.page.isHidden()) return;
 			effects ??= createVoice(context, SOUND_LEVEL);
 			const role = EFFECT_ROLES[name];
-			const file = role === undefined ? undefined : files.get(role);
+			const file = role === undefined ? undefined : files[role];
 			if (file !== undefined) {
 				effects.file(file, false);
 				return;

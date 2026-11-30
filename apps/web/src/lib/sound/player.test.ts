@@ -63,6 +63,7 @@ test('the player fetches the sound list from a relative /api/v1/ path', async ()
 			AudioContext: class {
 				state = 'running';
 				resume = () => Promise.resolve();
+				decodeAudioData = () => Promise.reject(new Error('unused'));
 			}
 		})
 	);

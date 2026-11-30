@@ -43,9 +43,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 /** Narrows data from outside to the listed sounds that are safe to fetch. */
 function listedSounds(data: unknown): readonly ListedSound[] {
-	if (!isRecord(data) || !Array.isArray(data['sounds'])) return [];
+	if (!isRecord(data)) return [];
+	const { sounds } = data;
+	if (!Array.isArray(sounds)) return [];
 	const listed: ListedSound[] = [];
-	for (const item of data['sounds'] as unknown[]) {
+	for (const item of sounds as unknown[]) {
 		if (!isRecord(item)) continue;
 		const { role, uri } = item;
 		if (typeof role === 'string' && typeof uri === 'string' && SOUND_URI.test(uri)) {
