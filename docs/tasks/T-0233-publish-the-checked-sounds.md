@@ -24,7 +24,7 @@ ADR 0015 D4 and D6, and Amendment 1: the build downloads each sound T-0232,
 T-0236 and T-0246 checked, cuts the listed loops, and publishes each file with
 its credit, so the site can serve it from its own domain.
 
-Start after T-0245 and T-0246 are merged.
+Start after T-0245 and T-0252 are merged.
 
 ## Context
 
