@@ -23,7 +23,6 @@ export interface OscillatorLike {
 	start(when: number): void;
 	stop(when: number): void;
 }
-/** The part of a buffer source the module uses. The browser's own source fits it. */
 export interface BufferSourceLike {
 	buffer: object | null;
 	loop: boolean;
@@ -48,7 +47,6 @@ export interface ContextLike {
 	resume(): Promise<void>;
 	createOscillator(): OscillatorLike;
 	createGain(): GainLike;
-	/** Both are missing from a context that can't play files. The tones play instead. */
 	createBufferSource?(): BufferSourceLike;
 	decodeAudioData?(data: ArrayBuffer): Promise<object>;
 }
@@ -58,7 +56,6 @@ export interface SoundDeps {
 	readonly settings: SoundSettings;
 	/** Makes the audio context, or returns nothing where there is no Web Audio. */
 	readonly createContext: () => ContextLike | undefined;
-	/** Fetches a path from the site's own origin, for the sound files. */
 	readonly fetchFile?: FetchFile;
 	/** Gets the first `pointerdown` or `keydown`. */
 	readonly input: EventTarget;

@@ -57,16 +57,11 @@ test('the player fetches the sound list from a relative /api/v1/ path', async ()
 		requests.push(path);
 		return Promise.reject(new Error('offline'));
 	});
-	vi.stubGlobal(
-		'window',
-		Object.assign(new EventTarget(), {
-			AudioContext: class {
-				state = 'running';
-				resume = () => Promise.resolve();
-				decodeAudioData = () => Promise.reject(new Error('unused'));
-			}
-		})
-	);
+	const AudioContext = class {
+		state = 'running';
+		decodeAudioData = vi.fn();
+	};
+	vi.stubGlobal('window', Object.assign(new EventTarget(), { AudioContext }));
 	vi.stubGlobal('document', Object.assign(new EventTarget(), { hidden: false }));
 	getSoundPlayer().listen();
 

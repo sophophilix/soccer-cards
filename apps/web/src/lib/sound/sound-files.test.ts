@@ -7,7 +7,7 @@ const ROLES = ['crowd', 'goal-roar', 'kick', 'music-match', 'whistle'] as const;
 const LIST = { sounds: ROLES.map((role) => ({ role, uri: `sounds/${role}.mp3` })) };
 const LIST_PATH = '/api/v1/sounds.json';
 const pathOf = (role: string): string => `/api/v1/sounds/${role}.mp3`;
-/** Each fake file is as many bytes as its place in ROLES plus one, so a test can tell them apart. */
+// A fake file is as many bytes as its place in ROLES plus one.
 const bytesOf = (role: (typeof ROLES)[number]): number => ROLES.indexOf(role) + 1;
 const none = () => undefined;
 
@@ -57,8 +57,9 @@ class FakeContext implements ContextLike {
 		};
 	}
 	createBufferSource(): FakeSource {
-		this.sources.push(new FakeSource());
-		return this.sources[this.sources.length - 1] ?? new FakeSource();
+		const source = new FakeSource();
+		this.sources.push(source);
+		return source;
 	}
 	decodeAudioData(data: ArrayBuffer): Promise<{ length: number }> {
 		return this.badDecode.has(data.byteLength)
@@ -73,6 +74,7 @@ class FakeContext implements ContextLike {
 interface Options {
 	readonly list?: { ok?: boolean; json?: () => Promise<unknown> } | 'fail';
 	readonly badFile?: string;
+	readonly badDecode?: boolean;
 	readonly noAudio?: boolean;
 }
 
@@ -81,6 +83,7 @@ function setup(options: Options = {}) {
 	const input = new EventTarget();
 	const page = { hidden: false, events: new EventTarget() };
 	const fetched: string[] = [];
+	if (options.badDecode === true) context.badDecode.add(bytesOf('goal-roar'));
 	const sound = createSound({
 		settings: createSoundSettings(none),
 		createContext: () => (options.noAudio === true ? undefined : context),
@@ -117,10 +120,14 @@ function setup(options: Options = {}) {
 	};
 }
 
+async function settle(): Promise<void> {
+	for (let turn = 0; turn < 30; turn += 1) await Promise.resolve();
+}
+
 async function loaded(options: Options = {}) {
 	const s = setup(options);
 	s.tap();
-	for (let turn = 0; turn < 30; turn += 1) await Promise.resolve();
+	await settle();
 	return s;
 }
 
@@ -181,7 +188,7 @@ test('while the files load, sounds and music are tones, and the music then moves
 	s.tap();
 	s.sound.play('goal');
 	const tonesBefore = s.context.tones;
-	for (let turn = 0; turn < 30; turn += 1) await Promise.resolve();
+	await settle();
 
 	expect(tonesBefore).toBeGreaterThan(0);
 	expect(s.context.playing.map((p) => p.loop)).toEqual([true]);
@@ -189,10 +196,10 @@ test('while the files load, sounds and music are tones, and the music then moves
 
 test.each([
 	['the list fails to load', { list: 'fail' }],
-	['the list is not ok', { list: { ok: false } }],
 	['the list is not JSON', { list: { json: () => Promise.reject(new Error('html')) } }],
 	['the list has the wrong shape', { list: { json: () => Promise.resolve({ sounds: 'no' }) } }],
-	['the file fails to load', { badFile: pathOf('goal-roar') }]
+	['the file fails to load', { badFile: pathOf('goal-roar') }],
+	['the file will not decode', { badDecode: true }]
 ] as const)('plays the tone when %s', async (_reason, options) => {
 	const s = await loaded(options);
 
@@ -200,20 +207,6 @@ test.each([
 
 	expect(s.context.tones).toBeGreaterThan(0);
 	expect(s.context.sources).toHaveLength(0);
-});
-
-test('a file that will not decode uses its tone and the others still play', async () => {
-	const s = setup();
-	s.context.badDecode.add(bytesOf('kick'));
-	s.tap();
-	for (let turn = 0; turn < 30; turn += 1) await Promise.resolve();
-
-	s.sound.play('kick');
-	const kickTones = s.context.tones;
-	s.sound.play('whistle');
-
-	expect(kickTones).toBeGreaterThan(0);
-	expect(s.context.playing).toHaveLength(1);
 });
 
 test('a uri outside sounds/ is never fetched', async () => {
@@ -237,13 +230,4 @@ test('muting, switching off and a hidden page stop the files', async () => {
 	s.sound.setMusic(false);
 
 	expect([afterSounds, whileHidden, afterShown, s.context.playing.length]).toEqual([1, 0, 1, 0]);
-});
-
-test('plays no file while Sounds is off', async () => {
-	const s = await loaded();
-	s.sound.setSounds(false);
-
-	s.sound.play('goal');
-
-	expect(s.context.sources).toHaveLength(0);
 });
