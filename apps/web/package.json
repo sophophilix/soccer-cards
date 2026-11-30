@@ -19,7 +19,7 @@
 		"@fontsource/bowlby-one": "^5.3.0",
 		"@fontsource/saira-condensed": "^5.3.0",
 		"@soccer-cards/game": "workspace:*",
-		"@sveltejs/kit": "^3.1.1",
+		"@sveltejs/kit": "^3.2.0",
 		"gsap": "^3.15.1",
 		"svelte": "^5.57.3"
 	},
@@ -28,6 +28,6 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.5",
 		"tailwindcss": "^4.3.5",
-		"vite": "^8.3.7"
+		"vite": "^8.3.8"
 	}
 }
