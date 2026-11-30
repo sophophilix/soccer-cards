@@ -25,7 +25,7 @@ class FakeOscillator implements OscillatorLike {
 }
 
 /** A fake audio context that records every oscillator it makes. */
-export class FakeContext implements ContextLike {
+class FakeContext implements ContextLike {
 	currentTime = 0;
 	destination = {};
 	state: ContextLike['state'] = 'running';
