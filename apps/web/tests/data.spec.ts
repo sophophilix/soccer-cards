@@ -5,6 +5,7 @@ const OK_STATUS = 200;
 const NOT_FOUND_STATUS = 404;
 // Playwright runs from apps/web. The build copies this folder to /api/v1/ (vite.config.ts).
 const PUBLISHED_PLAYERS_FILE = '../../data/api/v1/players.json';
+const PUBLISHED_SOUNDS_FILE = '../../data/api/v1/sounds.json';
 const NOT_PUBLISHED = 'T-0084 publishes data/api/v1/. Until then the site has no API files.';
 const PUBLISHED = 'data/api/v1/ is published (T-0084), so the API files are served.';
 
@@ -46,4 +47,18 @@ test('the site builds without the API and answers not found for it', async ({ re
 
 	expect(response.status()).toBe(NOT_FOUND_STATUS);
 	expect(response.headers()['content-security-policy']).toContain("default-src 'self'");
+});
+
+test('the site serves every sound that sounds.json lists, at its listed size', async ({
+	request
+}) => {
+	const published = await readFile(PUBLISHED_SOUNDS_FILE, 'utf8').catch(() => undefined);
+	test.skip(published === undefined, NOT_PUBLISHED);
+
+	const list = JSON.parse(published ?? '{}') as { sounds: { uri: string; bytes: number }[] };
+	for (const sound of list.sounds) {
+		const response = await request.get(`/api/v1/${sound.uri}`);
+		expect(response.status(), sound.uri).toBe(OK_STATUS);
+		expect((await response.body()).length, sound.uri).toBe(sound.bytes);
+	}
 });

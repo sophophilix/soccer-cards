@@ -25,6 +25,7 @@ describe('isServedApiEntry', () => {
 	it.each([
 		['players.json', 'file'],
 		['tavi-brightwell.webp', 'file'],
+		['crowd.mp3', 'file'],
 		['photos', 'folder']
 	] as const)('serves %s, a %s', (name, kind) => {
 		expect(isServedApiEntry(name, kind)).toBe(true);
@@ -36,6 +37,9 @@ describe('isServedApiEntry', () => {
 		['notes.txt', 'file'],
 		['players.json.html', 'file'],
 		['.hidden.json', 'file'],
+		['sound.MP3', 'file'],
+		['x.mp3.html', 'file'],
+		['.x.mp3', 'file'],
 		['.cache', 'folder'],
 		['players.json', 'link'],
 		['photos', 'link'],
