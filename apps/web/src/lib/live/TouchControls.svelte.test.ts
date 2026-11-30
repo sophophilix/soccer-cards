@@ -9,12 +9,13 @@ async function aRender() {
 	const screen = await render(TouchControls, { onMove, onAction, onPause });
 	const stick = screen.getByRole('group', { name: 'Move stick' }).element();
 	/** Fires a pointer event `fx` and `fy` stick-radii from the stick's centre. */
-	const touch = (type: string, fx: number, fy: number): void => {
+	const touch = (type: string, fx: number, fy: number, buttons = 0): void => {
 		const box = stick.getBoundingClientRect();
 		stick.dispatchEvent(
 			new PointerEvent(type, {
 				bubbles: true,
 				pointerId: 1,
+				buttons,
 				clientX: box.left + box.width / 2 + (fx * box.width) / 2,
 				clientY: box.top + box.height / 2 + (fy * box.height) / 2
 			})
@@ -72,4 +73,29 @@ test.each(['pointerup', 'pointercancel'])('%s stops the move', async (type) => {
 	touch(type, 1, 0);
 
 	expect(onMove).toHaveBeenLastCalledWith({ x: 0, y: 0 });
+});
+
+test('dragging with a button held changes the direction', async () => {
+	const { onMove, touch } = await aRender();
+	touch('pointerdown', 1, 0, 1);
+	touch('pointermove', 0, -1, 1);
+
+	expect(onMove).toHaveBeenLastCalledWith({ x: 0, y: -1 });
+});
+
+test('a move with no button held gives no move', async () => {
+	const { onMove, touch } = await aRender();
+	touch('pointermove', 1, 0);
+
+	expect(onMove).not.toHaveBeenCalled();
+});
+
+test('a move after the pointer is released gives no move', async () => {
+	const { onMove, touch } = await aRender();
+	touch('pointerdown', 1, 0, 1);
+	touch('pointerup', 1, 0);
+	const calls = onMove.mock.calls.length;
+	touch('pointermove', 0, 1);
+
+	expect(onMove.mock.calls).toHaveLength(calls);
 });
