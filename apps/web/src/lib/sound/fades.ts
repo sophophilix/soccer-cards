@@ -12,7 +12,7 @@ export const DUCKING_SOUNDS: readonly string[] = ['whistle', 'goal'];
 export interface ParamLike {
 	setValueAtTime(value: number, time: number): unknown;
 	linearRampToValueAtTime(value: number, time: number): unknown;
-	cancelScheduledValues(time: number): unknown;
+	cancelScheduledValues?(time: number): unknown;
 }
 
 /** A parameter that ramps from wherever it is, so a new ramp never jumps. */
@@ -37,7 +37,7 @@ export function createRamp(param: ParamLike, now: () => number, initial: number)
 		to(next, seconds) {
 			const t = now();
 			from = valueAt(t);
-			param.cancelScheduledValues(t);
+			param.cancelScheduledValues?.(t);
 			param.setValueAtTime(from, t);
 			param.linearRampToValueAtTime(next, t + seconds);
 			target = next;
