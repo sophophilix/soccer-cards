@@ -1,4 +1,13 @@
-import { MUSIC_FADE_IN_S, MUSIC_FADE_OUT_S, MUSIC_LEVEL_CHANGE_S, createRamp } from './fades.ts';
+import {
+	DUCKING_SOUNDS,
+	DUCK_DOWN_S,
+	DUCK_LEVEL,
+	DUCK_UP_S,
+	MUSIC_FADE_IN_S,
+	MUSIC_FADE_OUT_S,
+	MUSIC_LEVEL_CHANGE_S,
+	createRamp
+} from './fades.ts';
 import type { ParamLike, Ramp } from './fades.ts';
 import type { SoundSettings } from './settings.svelte.ts';
 import {
@@ -9,7 +18,7 @@ import {
 	loadSounds
 } from './sound-files.ts';
 import type { FetchFile } from './sound-files.ts';
-import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES } from './tones.ts';
+import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES, soundLengthMs } from './tones.ts';
 import type { Note, SoundName, TuneName } from './tones.ts';
 
 const MS_PER_SECOND = 1000;
@@ -145,12 +154,13 @@ function createVoice(context: ContextLike, level: number, destination: object) {
 
 type Voice = ReturnType<typeof createVoice>;
 
-/** The music: a voice behind a fade gain. */
+/** The music: a voice behind a fade gain and a dip gain. */
 interface Music {
 	name: TuneName;
 	readonly isFile: boolean;
 	readonly voice: Voice;
 	readonly fade: Ramp;
+	readonly duck: Ramp;
 	readonly gains: readonly { disconnect(): unknown }[];
 	done: boolean;
 	cancelStop: (() => void) | undefined;
@@ -166,6 +176,14 @@ const defaultLater = (fn: () => void, ms: number): (() => void) => {
 	};
 };
 
+/** How long a sound lasts, in seconds: the decoded file's length, or the tone's. */
+function soundSeconds(name: SoundName, file: object | undefined): number {
+	if (file !== undefined && 'duration' in file && typeof file.duration === 'number') {
+		return file.duration;
+	}
+	return soundLengthMs(name) / MS_PER_SECOND;
+}
+
 /** Creates a sound module. Nothing touches the browser until `listen` is called. */
 export function createSound(deps: SoundDeps): Sound {
 	const { settings } = deps;
@@ -173,10 +191,15 @@ export function createSound(deps: SoundDeps): Sound {
 	let context: ContextLike | undefined;
 	let tune: Music | undefined;
 	let effects: Voice | undefined;
+	let dip: { until: number; cancel: () => void } | undefined;
 	let leaving: Music[] = [];
 	const files: Record<string, object | undefined> = {};
 	const later = deps.later ?? defaultLater;
 
+	const clearDip = (): void => {
+		dip?.cancel();
+		dip = undefined;
+	};
 	const finish = (music: Music): void => {
 		music.done = true;
 		music.voice.stop();
@@ -188,6 +211,7 @@ export function createSound(deps: SoundDeps): Sound {
 		const music = tune;
 		if (music === undefined) return;
 		tune = undefined;
+		clearDip();
 		music.fade.to(0, MUSIC_FADE_OUT_S);
 		leaving.push(music);
 		music.cancelStop = later(() => {
@@ -209,15 +233,18 @@ export function createSound(deps: SoundDeps): Sound {
 
 	const createMusic = (ctx: ContextLike, name: TuneName, isFile: boolean): Music => {
 		const now = (): number => ctx.currentTime;
+		const duckGain = ctx.createGain();
 		const fadeGain = ctx.createGain();
-		fadeGain.connect(ctx.destination);
+		duckGain.connect(ctx.destination);
+		fadeGain.connect(duckGain);
 		const level = isFile ? fileLevel(name) : MUSIC_LEVEL;
 		const music: Music = {
 			name,
 			isFile,
 			voice: createVoice(ctx, level, fadeGain),
 			fade: createRamp(fadeGain.gain, now, 0),
-			gains: [fadeGain],
+			duck: createRamp(duckGain.gain, now, 1),
+			gains: [fadeGain, duckGain],
 			done: false,
 			cancelStop: undefined
 		};
@@ -257,6 +284,24 @@ export function createSound(deps: SoundDeps): Sound {
 		if (role !== MUSIC_ROLE || tune === undefined || tune.isFile) return;
 		stopTune();
 		beginMusic();
+	};
+
+	/** Dips the music for a big sound, and raises it again after the sound ends. */
+	const dipMusic = (name: SoundName, file: object | undefined): void => {
+		const music = tune;
+		if (context === undefined || music === undefined || !DUCKING_SOUNDS.includes(name)) return;
+		const until = context.currentTime + soundSeconds(name, file);
+		if (dip !== undefined && dip.until >= until) return;
+		clearDip();
+		if (music.duck.target !== DUCK_LEVEL) music.duck.to(DUCK_LEVEL, DUCK_DOWN_S);
+		const cancel = later(
+			() => {
+				dip = undefined;
+				music.duck.to(1, DUCK_UP_S);
+			},
+			(until - context.currentTime) * MS_PER_SECOND
+		);
+		dip = { until, cancel };
 	};
 
 	// Safari may leave a new context suspended. A refused resume is ignored: sound just stays off.
@@ -319,6 +364,7 @@ export function createSound(deps: SoundDeps): Sound {
 			effects ??= createVoice(context, SOUND_LEVEL, context.destination);
 			const role = EFFECT_ROLES[name];
 			const file = role === undefined ? undefined : files[role];
+			dipMusic(name, file);
 			if (file !== undefined) {
 				effects.file(file, false);
 				return;
