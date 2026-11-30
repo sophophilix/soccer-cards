@@ -15,6 +15,7 @@ from typing import Any
 FFMPEG = "ffmpeg"
 FADE_SECONDS = 1.5
 FFMPEG_TIMEOUT = 120  # Seconds.
+CLEAN_FILTER = "afftdn=nr=12,highpass=f=120,lowpass=f=3500,volume=0.8"
 BIT_RATE = "128k"
 BYTES_PER_SECOND = 16_000  # BIT_RATE, as bytes.
 SHORTEST = 0.9  # A loop under this share of its length was cut short.
@@ -39,11 +40,13 @@ def loop_command(
     seconds: float,
     out: Path,
     protocols: str = PROTOCOLS,
+    clean: bool = False,
 ) -> list[str]:
     """Return the ffmpeg arguments for a loop of `seconds` from `start`.
 
     It cuts `seconds + 1.5` and crossfades the last 1.5 seconds into the
-    first 1.5, so the end of the loop runs on into its start.
+    first 1.5, so the end of the loop runs on into its start. With `clean`,
+    the noise filter runs on the joined loop, in the same ffmpeg run.
     """
     total = seconds + FADE_SECONDS
     fade = _num(FADE_SECONDS)
@@ -55,6 +58,8 @@ def loop_command(
         f"[t1][h1]acrossfade=d={fade}:c1=tri:c2=tri[x];"
         "[x][m1]concat=n=2:v=0:a=1[out]"
     )
+    if clean:
+        graph = graph.removesuffix("[out]") + f"[c];[c]{CLEAN_FILTER}[out]"
     quiet = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
     quiet += ["-protocol_whitelist", protocols]
     encode = f"-map [out] -c:a libmp3lame -b:a {BIT_RATE} -ar {SAMPLE_RATE}".split()
@@ -66,6 +71,7 @@ def cut_loop(
     source: str,
     start: float,
     seconds: float,
+    clean: bool = False,
     run: Runner = subprocess.run,
 ) -> int:
     """Cut the loop and return the size of the MP3 in bytes.
@@ -73,7 +79,7 @@ def cut_loop(
     Raises:
         LoopError: As `cut_loop_bytes`.
     """
-    return len(cut_loop_bytes(source, start, seconds, run=run))
+    return len(cut_loop_bytes(source, start, seconds, clean=clean, run=run))
 
 
 def cut_loop_bytes(
@@ -81,6 +87,7 @@ def cut_loop_bytes(
     start: float,
     seconds: float,
     audio: bytes | None = None,
+    clean: bool = False,
     run: Runner = subprocess.run,
 ) -> bytes:
     """Cut the loop and return the MP3.
@@ -96,11 +103,13 @@ def cut_loop_bytes(
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder) / "loop.mp3"
         if audio is None:
-            args = loop_command(source, start, seconds, out)
+            args = loop_command(source, start, seconds, out, clean=clean)
         else:
             local = Path(folder) / "source.bin"
             local.write_bytes(audio)
-            args = loop_command(str(local), start, seconds, out, LOCAL_PROTOCOLS)
+            args = loop_command(
+                str(local), start, seconds, out, LOCAL_PROTOCOLS, clean
+            )
         try:
             done: Any = run(
                 args,

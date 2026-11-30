@@ -39,7 +39,7 @@ IDS_FILE = Path(__file__).resolve().parents[2] / "ids.toml"
 IDS_HEADER = "# Stable ids (ADR 0005 D2), written by `scdata build`. Never reuse one."
 KINDS = ("players", "clubs")
 # Address, start, length, the file's bytes -> MP3.
-ByteCutter = Callable[[str, float, float, bytes], bytes]
+ByteCutter = Callable[[str, float, float, bytes, bool], bytes]
 _CLUB_PARAMS = {
     "action": "wbgetentities",
     "languages": "en|mul",
@@ -255,23 +255,24 @@ def _sounds(
     cut_bytes: ByteCutter,
 ) -> tuple[list[dict[str, object]], list[str]]:
     """Write each kept sound and return its entries. A refused one is reported."""
-    cuts: dict[tuple[str, float, float], bytes] = {}
+    cuts: dict[tuple[str, float, float, bool], bytes] = {}
 
-    def cut(source: str, start: float, seconds: float) -> int:
+    def cut(source: str, start: float, seconds: float, clean: bool) -> int:
         audio = client.get_bytes(source, max_bytes=MAX_LOOP_SOURCE_BYTES)
-        data = cuts[source, start, seconds] = cut_bytes(source, start, seconds, audio)
+        data = cut_bytes(source, start, seconds, audio, clean)
+        cuts[source, start, seconds, clean] = data
         return len(data)
 
     try:
         report = check_sounds(client, choices, cut)
     except SoundBudgetError as exc:
         raise BuildError(str(exc)) from exc
-    loops = {c.file: (c.loop_start, c.loop_seconds) for c in choices}
+    loops = {c.file: (c.loop_start, c.loop_seconds, c.clean) for c in choices}
     entries = []
     for sound in report.kept:
-        start, seconds = loops[sound.file]
+        start, seconds, clean = loops[sound.file]
         if start is not None and seconds is not None:
-            data = cuts[sound.audio_url, start, seconds]
+            data = cuts[sound.audio_url, start, seconds, clean]
         else:
             data = client.get_bytes(sound.audio_url, max_bytes=MAX_SOUND_BYTES)
         _check_mp3(sound, data)

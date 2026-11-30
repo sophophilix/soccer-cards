@@ -131,7 +131,7 @@ def test_the_real_photo_file_removes_schmeichels_photo() -> None:
     assert choices["Q182314"].file is None
 
 
-def _line(key: str, value: str | float | bool) -> str:
+def _field(key: str, value: str | float | bool) -> str:
     if isinstance(value, bool):
         return f"{key} = {str(value).lower()}"
     if isinstance(value, float):
@@ -148,7 +148,7 @@ def _sound(**changes: str | float | bool) -> str:
     }
     fields |= changes
     body = [
-        _line(key, value)
+        _field(key, value)
         for key, value in fields.items()
         if value != "<none>"
     ]
