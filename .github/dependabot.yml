@@ -80,3 +80,21 @@ updates:
     commit-message:
       prefix: build
       include: scope
+
+  # The commentary voice tool's uv project. It runs only on the tech lead's
+  # computer, so it is watched here but not scanned in CI (waiver in #449,
+  # review by 2027-03-01). Same terms as the player API.
+  - package-ecosystem: uv
+    directory: /data/voice
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 14
+    groups:
+      uv-minor-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+    commit-message:
+      prefix: build
+      include: scope
