@@ -172,6 +172,8 @@ def _looped(
     if start is None or seconds is None:
         return Refused(choice.file, "loop_start and loop_seconds come as a pair")
     if choice.file.lower().endswith(".mp3"):
+        if info.get("mime") != "audio/mpeg":
+            return Refused(choice.file, "is not an MP3 file")
         url, source = decision.image_url, info.get("size")
     else:
         # As for a single sound: the site's loop is cut from Commons' MP3 copy.

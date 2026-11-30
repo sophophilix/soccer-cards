@@ -176,6 +176,8 @@ def _refuse_unknown_files(api_dir: Path) -> None:
     for entry in sorted(api_dir.iterdir()):
         if entry.name not in ROOT_ENTRIES:
             raise ValidationError(f"{entry.name} is not an API file")
+    if (api_dir / "sounds").exists() and not (api_dir / "sounds").is_dir():
+        raise ValidationError("sounds is not a folder")
     for entry in sorted((api_dir / "sounds").glob("*")):
         if not entry.is_file() or not SOUND_FILE.fullmatch(entry.name):
             raise ValidationError(f"sounds/{entry.name} is not an API file")

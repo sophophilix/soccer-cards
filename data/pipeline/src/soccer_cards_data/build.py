@@ -20,7 +20,7 @@ from typing import Any
 from soccer_cards_data import grades, names, normalise, photos, wikidata
 from soccer_cards_data.commons import Avatar, check_photo
 from soccer_cards_data.http import PoliteClient, mediawiki_error
-from soccer_cards_data.loops import cut_loop_bytes
+from soccer_cards_data.loops import cut_loop_bytes, looks_like_mp3
 from soccer_cards_data.ratings import FORMULA_VERSION
 from soccer_cards_data.sounds import (
     MAX_LOOP_SOURCE_BYTES,
@@ -290,7 +290,7 @@ def _check_mp3(sound: Kept, data: bytes) -> None:
             f"sound {sound.file} is {len(data)} bytes, "
             f"not the {sound.size} Commons reported"
         )
-    if not (data[:3] == b"ID3" or (data[0] == 0xFF and data[1] & 0xE0 == 0xE0)):
+    if not looks_like_mp3(data):
         raise BuildError(f"sound {sound.file} does not start like an MP3")
 
 

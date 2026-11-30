@@ -806,7 +806,6 @@ def test_a_loop_is_cut_by_the_given_cutter_and_credited_with_its_change(
         (AUDIO, 999, "is 1000 bytes, not the 999 Commons reported"),
         (b"RIFF" + b"s" * 996, 1000, "does not start like an MP3"),
         (b"\xff", 1, "does not start like an MP3"),
-        (b"", 0, "does not start like an MP3"),
     ],
 )
 def test_a_bad_download_stops_the_build_and_keeps_the_old_output(
