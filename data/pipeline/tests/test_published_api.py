@@ -42,15 +42,19 @@ def test_it_holds_a_photo_for_every_player_but_the_avatars() -> None:
     players = _json("players.json")["players"]
     avatars = [p["displayName"] for p in players if "photo" not in p]
     assert avatars == [
+        "Aymen Dahmen",
         "Can Uzun",
         "Cecilie Fløe",
         "Christiane Endler",
         "Emma Færge",
         "Ermedin Demirovi\u0107",
+        "Ferdi Kadio\u011flu",
+        "Giorgi Kochorashvili",
         "Irene Paredes",
         "Kenan Y\u0131ld\u0131z",
         "Lennart Karl",
         "Peter Schmeichel",
+        "Roland Sallai",
         "Salma Paralluelo",
         "Vicki Becho",
         "Vincenzo Grifo",
