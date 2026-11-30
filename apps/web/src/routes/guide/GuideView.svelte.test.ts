@@ -29,7 +29,12 @@ function renderGuide(sounds: readonly SoundCredit[]): ReturnType<typeof render> 
 test('lists each sound once with its author, licence and Commons file name', async () => {
 	const screen = await renderGuide([
 		aSound(),
-		aSound({ role: 'music-match', author: 'Bo Example', licenseCode: 'CC-BY-3.0-US' })
+		aSound({
+			role: 'music-match',
+			author: 'Bo Example',
+			licenseCode: 'CC-BY-3.0-US',
+			sourceUri: 'https://commons.wikimedia.org/wiki/File:Boom.ogg'
+		})
 	]);
 
 	await expect.element(screen.getByRole('heading', { name: 'Music and sounds' })).toBeVisible();
