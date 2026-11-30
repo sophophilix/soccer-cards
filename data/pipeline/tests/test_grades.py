@@ -262,6 +262,8 @@ def test_loop_fields_are_read_as_a_pair(tmp_path: Path) -> None:
         {"loop_start": -1.0, "loop_seconds": 25.0},
         {"loop_start": 8.0, "loop_seconds": 4.9},
         {"loop_start": 8.0, "loop_seconds": 40.1},
+        {"loop_start": float("inf"), "loop_seconds": 25.0},
+        {"loop_start": float("nan"), "loop_seconds": 25.0},
     ],
 )
 def test_a_bad_loop_is_refused_with_the_file_name(

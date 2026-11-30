@@ -12,7 +12,7 @@ SOURCE = "https://upload.wikimedia.org/wikipedia/commons/a/ab/A (b) [c].ogg"
 
 def test_the_command_cuts_crossfades_and_encodes_as_one_argument_list() -> None:
     args = loop_command(SOURCE, 8.0, 25.0, Path("/work/out.mp3"))
-    head = "ffmpeg -nostdin -hide_banner -loglevel error -y -ss 8 -t 26.5 -i"
+    head = "ffmpeg -nostdin -hide_banner -loglevel error -y -protocol_whitelist https,tls,tcp,crypto -ss 8 -t 26.5 -i"
     tail = "-map [out] -c:a libmp3lame -b:a 128k -ar 44100 /work/out.mp3"
     graph = (
         "[0:a]asplit=3[h][m][t];"
@@ -70,3 +70,13 @@ def test_cut_loop_returns_the_cut_size_and_runs_without_a_shell() -> None:
 def test_ffmpeg_that_fails_raises_a_loop_error(run: Runner, reason: str) -> None:
     with pytest.raises(LoopError, match=reason):
         cut_loop(SOURCE, 8.0, 25.0, run=run)
+
+
+@pytest.mark.parametrize(
+    "source", ["file:/etc/passwd", "concat:a|b", "http://example.org/a.ogg", "/tmp/a"]
+)
+def test_a_source_that_is_not_https_is_refused_before_ffmpeg_runs(source: str) -> None:
+    run = Runner()
+    with pytest.raises(LoopError, match="https"):
+        cut_loop(source, 8.0, 25.0, run=run)
+    assert run.calls == []
