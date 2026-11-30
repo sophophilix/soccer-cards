@@ -18,7 +18,6 @@ export const MUSIC_ROLE = 'music-match';
 export const FILE_MUSIC_LEVEL = 0.15;
 export const CALM_FILE_MUSIC_LEVEL = 0.07;
 
-/** The effects that have a file. `right` and `wrong` stay tones. */
 export const EFFECT_ROLES: Partial<Record<SoundName, string>> = {
 	whistle: 'whistle',
 	goal: 'goal-roar',
