@@ -1,5 +1,6 @@
 """Load and check the hand-set skill grades and tier overrides (ADR 0006 D2, D4)."""
 
+import math
 import re
 import tomllib
 from collections.abc import Mapping
@@ -25,6 +26,7 @@ GROUPS = {
 OVERRIDE_TIERS = ("BASE", "RARE", "LEGEND", "ICON")
 GRADE_RANGE = range(ratings.MIN_GRADE, ratings.MAX_GRADE + 1)
 MAX_REASON_LENGTH = 160
+LOOP_SECONDS = (5.0, 40.0)  # The shortest and longest loop (ADR 0015 D4).
 
 # Copies `$defs/sound/properties/role` in `packages/schema`; a test keeps them equal.
 SOUND_ROLE = re.compile(
@@ -106,6 +108,8 @@ class SoundChoice:
     file: str
     reason: str
     checked: str
+    loop_start: float | None = None  # Seconds into the file, with `loop_seconds`.
+    loop_seconds: float | None = None
 
 
 def load_grades(path: Path = PLAYERS_FILE) -> dict[str, GradeEntry]:
@@ -222,17 +226,19 @@ def load_sound_choices(path: Path = SOUNDS_FILE) -> list[SoundChoice]:
 
 
 def _sound(place: str, line: Any) -> SoundChoice:
+    required = {"role", "file", "reason", "checked"}
+    optional = {"loop_start", "loop_seconds"}
     match line:
         case {
             "role": str() as role,
             "file": str() as file,
             "reason": str() as reason,
             "checked": str() as checked,
-        } if len(line) == 4:
+        } if required <= set(line) <= required | optional:
             pass
         case _:
             name = line.get("file") if isinstance(line, dict) else ""
-            fields = "role, file, reason and checked"
+            fields = "role, file, reason and checked, and optionally a loop"
             raise GradeFileError(f"{name or place}: must have just {fields}")
     if not SOUND_ROLE.fullmatch(role):
         raise GradeFileError(f"{file}: role must be a job such as crowd or kick")
@@ -240,7 +246,28 @@ def _sound(place: str, line: Any) -> SoundChoice:
         raise GradeFileError(f"{file}: file must be an .mp3, .ogg, .oga or .wav name")
     if not _is_day(checked):
         raise GradeFileError(f"{file}: checked must be a date such as 2026-11-29")
-    return SoundChoice(role, file, _check_reason(file, reason), checked)
+    start, seconds = _loop(file, line)
+    return SoundChoice(role, file, _check_reason(file, reason), checked, start, seconds)
+
+
+def _loop(file: str, line: dict[str, Any]) -> tuple[float | None, float | None]:
+    """Return the loop's start and length, both or neither."""
+    start, seconds = line.get("loop_start"), line.get("loop_seconds")
+    if start is None and seconds is None:
+        return None, None
+    if start is None or seconds is None:
+        raise GradeFileError(f"{file}: loop_start and loop_seconds come as a pair")
+    numbers = (start, seconds)
+    if not all(isinstance(n, int | float) and not isinstance(n, bool) for n in numbers):
+        raise GradeFileError(f"{file}: loop_start and loop_seconds must be numbers")
+    low, high = LOOP_SECONDS
+    if not (math.isfinite(start) and math.isfinite(seconds)):
+        raise GradeFileError(f"{file}: loop_start and loop_seconds must be finite")
+    if start < 0 or not low <= seconds <= high:
+        raise GradeFileError(
+            f"{file}: loop_start must be 0 or more and loop_seconds {low:g} to {high:g}"
+        )
+    return float(start), float(seconds)
 
 
 def _is_day(text: str) -> bool:

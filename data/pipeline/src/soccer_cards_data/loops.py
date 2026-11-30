@@ -1,0 +1,88 @@
+"""Cut a seamless loop from a checked sound with ffmpeg (ADR 0015 D4, D6).
+
+ffmpeg runs at build time only. The cut reads the Commons file by address and
+writes a temporary MP3 that is measured and then thrown away.
+"""
+
+import subprocess  # nosec B404 - ffmpeg only, with an argument list
+import tempfile
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+FFMPEG = "ffmpeg"
+FADE_SECONDS = 1.5
+FFMPEG_TIMEOUT = 120  # Seconds.
+BIT_RATE = "128k"
+SAMPLE_RATE = "44100"
+PROTOCOLS = "https,tls,tcp,crypto"  # Never file:, concat: or a playlist.
+
+Runner = Callable[..., "subprocess.CompletedProcess[str]"]
+
+
+class LoopError(Exception):
+    """ffmpeg could not cut the loop. The message is the reason."""
+
+
+def _num(value: float) -> str:
+    return f"{value:g}"
+
+
+def loop_command(source: str, start: float, seconds: float, out: Path) -> list[str]:
+    """Return the ffmpeg arguments for a loop of `seconds` from `start`.
+
+    It cuts `seconds + 1.5` and crossfades the last 1.5 seconds into the
+    first 1.5, so the end of the loop runs on into its start.
+    """
+    total = seconds + FADE_SECONDS
+    fade = _num(FADE_SECONDS)
+    graph = (
+        "[0:a]asplit=3[h][m][t];"
+        f"[h]atrim=0:{fade},asetpts=PTS-STARTPTS[h1];"
+        f"[m]atrim={fade}:{_num(seconds)},asetpts=PTS-STARTPTS[m1];"
+        f"[t]atrim={_num(seconds)}:{_num(total)},asetpts=PTS-STARTPTS[t1];"
+        f"[t1][h1]acrossfade=d={fade}:c1=tri:c2=tri[x];"
+        "[x][m1]concat=n=2:v=0:a=1[out]"
+    )
+    quiet = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
+    quiet += ["-protocol_whitelist", PROTOCOLS]
+    encode = f"-map [out] -c:a libmp3lame -b:a {BIT_RATE} -ar {SAMPLE_RATE}".split()
+    cut = ["-ss", _num(start), "-t", _num(total), "-i", source]
+    return [FFMPEG, *quiet, *cut, "-filter_complex", graph, *encode, str(out)]
+
+
+def cut_loop(
+    source: str,
+    start: float,
+    seconds: float,
+    run: Runner = subprocess.run,
+) -> int:
+    """Cut the loop and return the size of the MP3 in bytes.
+
+    Raises:
+        LoopError: the source is not https, ffmpeg is missing, failed, timed out or wrote nothing.
+    """
+    if not source.startswith("https://"):
+        raise LoopError("the sound source must be an https:// address")
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder) / "loop.mp3"
+        args = loop_command(source, start, seconds, out)
+        try:
+            done: Any = run(
+                args,
+                capture_output=True,
+                text=True,
+                timeout=FFMPEG_TIMEOUT,
+                check=False,
+            )
+        except FileNotFoundError as exc:
+            raise LoopError("ffmpeg is not installed") from exc
+        except subprocess.TimeoutExpired as exc:
+            raise LoopError(f"ffmpeg took more than {FFMPEG_TIMEOUT} seconds") from exc
+        if done.returncode != 0:
+            detail = (done.stderr or "").strip()[:200]
+            raise LoopError(f"ffmpeg failed with exit {done.returncode}: {detail}")
+        size = out.stat().st_size if out.exists() else 0
+        if size <= 0:
+            raise LoopError("ffmpeg wrote no sound")
+        return size
