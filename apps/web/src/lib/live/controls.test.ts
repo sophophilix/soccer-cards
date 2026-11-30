@@ -162,3 +162,11 @@ test('ignores a keydown that has no key', () => {
 
 	expect(controls.take().pause).toBe(false);
 });
+
+test('a key-up with no key is ignored and keeps the held keys', () => {
+	const { target, controls, press } = aSetup();
+	press('ArrowUp');
+
+	expect(() => target.dispatchEvent(new Event('keyup'))).not.toThrow();
+	expect(controls.take().input.direction).toEqual({ x: 0, y: -1 });
+});
