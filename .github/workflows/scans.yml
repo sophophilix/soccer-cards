@@ -127,4 +127,43 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The merge commit and its first parent, the base, for the diff.
+          fetch-depth: 2
+      # The tech lead accepted the advisories in data/voice/uv.lock, a tool
+      # that runs only on their computer (waiver in #449, review by
+      # 2027-03-01). The action cannot skip one path, so it only warns when
+      # the pull request changes dependency files under data/voice/ and
+      # nowhere else. Dependabot watches that project. Any other pull request
+      # fails on findings. A failed diff fails this step, never warns.
+      - name: Choose warn-only for the voice tool
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=$(mktemp)
+          git diff --name-only -z HEAD^1 HEAD > "$files"
+          voice=0
+          other=0
+          while IFS= read -r -d '' f; do
+            base=${f##*/}
+            case "$base" in
+              package.json | pnpm-lock.yaml | pnpm-workspace.yaml | pyproject.toml | uv.lock | requirements*.txt) dep=1 ;;
+              *) dep=0 ;;
+            esac
+            case "$f" in
+              .github/*) dep=1 ;;
+            esac
+            [ "$dep" = 1 ] || continue
+            case "$f" in
+              data/voice/*) voice=1 ;;
+              *) other=1 ;;
+            esac
+          done < "$files"
+          if [ "$voice" = 1 ] && [ "$other" = 0 ]; then
+            echo "warn_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "warn_only=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          warn-only: ${{ steps.scope.outputs.warn_only }}
