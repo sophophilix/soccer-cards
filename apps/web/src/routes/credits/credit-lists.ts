@@ -42,7 +42,4 @@ export const VOICE_CREDIT: VoiceCredit | undefined =
 	'credit' in commentary ? commentary.credit : undefined;
 
 /** Every photo credit, read from the published data when the site is built. */
-export const PHOTO_CREDITS: readonly PhotoCredit[] = photoCreditsOf(
-	credits.credits,
-	players.players
-);
+export const PHOTO_CREDITS = photoCreditsOf(credits.credits, players.players);
