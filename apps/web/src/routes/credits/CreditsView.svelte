@@ -14,8 +14,7 @@
 
 <h1>Credits and licences</h1>
 <p class="muted">
-	This page is for grown-ups. It names the people and programs behind the voices, music, sounds and
-	photos, and the licence each one asks us to show.
+	This page is for grown-ups. It names who made the voices, music, sounds and photos.
 </p>
 
 <section>
