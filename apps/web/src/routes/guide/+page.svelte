@@ -7,7 +7,6 @@
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
 	import { SAVED_EVENT, browserStorage, clearPlayerStorage } from '../../lib/state/player-store.ts';
 	import GuideView from './GuideView.svelte';
-	import { SOUND_CREDITS } from './sound-credits.ts';
 
 	// Loading reads storage and the API, so it runs in the browser, never while prerendering.
 	let status = $state<'loading' | 'ready' | 'no-cards'>('loading');
@@ -52,7 +51,7 @@
 	{:else if status === 'no-cards' || cardSet === undefined}
 		<div class="empty"><p>We can't show the cards right now. Try again in a moment.</p></div>
 	{:else}
-		<GuideView {player} {cardSet} {faces} sounds={SOUND_CREDITS} onreset={reset} />
+		<GuideView {player} {cardSet} {faces} onreset={reset} />
 	{/if}
 </main>
 
