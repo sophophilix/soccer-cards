@@ -6,11 +6,6 @@
 				"title": "Kokoro",
 				"licenseCode": "Apache-2.0",
 				"sourceUri": "https://github.com/example/kokoro"
-			},
-			{
-				"title": "Chatterbox",
-				"licenseCode": "MIT",
-				"sourceUri": "https://github.com/example/chatterbox"
 			}
 		]
 	},

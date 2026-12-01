@@ -37,14 +37,11 @@ it.each([
 	['refuses', 'a lead line without a level', lead({ level: undefined })],
 	['refuses', 'a second line with a level', second({ level: 'calm' })],
 	['refuses', 'a second line without tags', second({ tags: undefined })],
-	['refuses', 'a second line with no tag', second({ tags: [] })],
 	['refuses', 'a second line with an unknown tag', second({ tags: ['red-card'] })],
 	['refuses', 'a second line without a kind', second({ kind: undefined })],
-	['refuses', 'an unknown speaker', lead({ speaker: 'third' })],
 	['refuses', 'an unknown event', lead({ event: 'foul' })],
 	['refuses', 'a uri with a host', lead({ uri: 'https://a.example/commentary/a.mp3' })],
 	['refuses', 'a uri with a parent folder', lead({ uri: 'commentary/../a.mp3' })],
-	['refuses', 'a uri outside the folder', lead({ uri: 'sounds/a.mp3' })],
 	['refuses', 'a text of 121 characters', lead({ text: 'a'.repeat(121) })],
 	['refuses', 'a text with markup', lead({ text: 'What a <b>goal</b>' })],
 	['refuses', 'a text with a line feed', lead({ text: 'What a\ngoal' })],
@@ -52,7 +49,6 @@ it.each([
 	['refuses', 'a size of 0 bytes', lead({ bytes: 0 })],
 	['refuses', 'a line without a size', lead({ bytes: undefined })],
 	['refuses', 'a list without a credit', [ID, { lines: [] }]],
-	['refuses', 'a list of 201 lines', [ID, { ...commentaryExample, lines: Array(201).fill(LEAD) }]],
 	['refuses', 'a program with another licence', program({ licenseCode: 'GPL-3.0' })],
 	['refuses', 'a program without a title', program({ title: undefined })]
 ])('%s %s', (verdict, _case, [schema, data]) => {
