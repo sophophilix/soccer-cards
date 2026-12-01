@@ -1,0 +1,161 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "commentary.schema.json",
+	"title": "CommentaryList",
+	"description": "The spoken match commentary, as served at commentary.json: the credit for the voice programs and every recorded line. Two lines must not share an id or a uri; the pipeline checks that.",
+	"type": "object",
+	"properties": {
+		"credit": {
+			"description": "The credit for the programs that made the voices.",
+			"$ref": "#/$defs/commentaryCredit"
+		},
+		"lines": {
+			"description": "Each recorded line. The list is one file, so it is capped.",
+			"type": "array",
+			"maxItems": 200,
+			"items": { "$ref": "#/$defs/commentaryLine" }
+		}
+	},
+	"required": ["credit", "lines"],
+	"$defs": {
+		"commentaryCredit": {
+			"title": "CommentaryCredit",
+			"type": "object",
+			"properties": {
+				"voices": {
+					"description": "Who speaks, as plain text, such as Computer voices made with Kokoro and Chatterbox.",
+					"$ref": "#/$defs/plainText"
+				},
+				"programs": {
+					"description": "The open source programs that made the voices.",
+					"type": "array",
+					"minItems": 1,
+					"maxItems": 10,
+					"items": { "$ref": "#/$defs/commentaryProgram" }
+				}
+			},
+			"required": ["voices", "programs"]
+		},
+		"commentaryProgram": {
+			"title": "CommentaryProgram",
+			"type": "object",
+			"properties": {
+				"name": {
+					"description": "The program's name, as plain text.",
+					"$ref": "#/$defs/plainText"
+				},
+				"licenseCode": {
+					"description": "The program's licence, as an SPDX id.",
+					"type": "string",
+					"enum": ["Apache-2.0", "MIT"]
+				},
+				"sourceUri": {
+					"description": "Where the program's source is, as an https address.",
+					"type": "string",
+					"maxLength": 2048,
+					"pattern": "^https://[^\\s<>\"]+$"
+				}
+			},
+			"required": ["name", "licenseCode", "sourceUri"]
+		},
+		"plainText": {
+			"description": "Plain text with no markup, control character or direction override.",
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 200,
+			"pattern": "^[^\\s<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069][^<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*$"
+		},
+		"commentaryLine": {
+			"title": "CommentaryLine",
+			"description": "A lead line has a level. A second line has tags and a kind.",
+			"oneOf": [{ "$ref": "#/$defs/leadLine" }, { "$ref": "#/$defs/secondLine" }]
+		},
+		"leadLine": {
+			"title": "LeadLine",
+			"type": "object",
+			"properties": {
+				"id": { "$ref": "#/$defs/lineId" },
+				"speaker": { "const": "lead" },
+				"event": { "$ref": "#/$defs/lineEvent" },
+				"level": {
+					"description": "How big the moment is.",
+					"enum": ["calm", "building", "huge"]
+				},
+				"text": { "$ref": "#/$defs/lineText" },
+				"uri": { "$ref": "#/$defs/lineUri" },
+				"bytes": { "$ref": "#/$defs/lineBytes" }
+			},
+			"required": ["id", "speaker", "event", "level", "text", "uri", "bytes"],
+			"additionalProperties": false
+		},
+		"secondLine": {
+			"title": "SecondLine",
+			"type": "object",
+			"properties": {
+				"id": { "$ref": "#/$defs/lineId" },
+				"speaker": { "const": "second" },
+				"event": { "$ref": "#/$defs/lineEvent" },
+				"tags": {
+					"description": "When the line fits.",
+					"type": "array",
+					"minItems": 1,
+					"maxItems": 6,
+					"uniqueItems": true,
+					"items": {
+						"enum": ["any", "late-goal", "equaliser", "second-miss", "big-lead", "first-goal"]
+					}
+				},
+				"kind": {
+					"description": "Whether the line is a feeling or a view.",
+					"enum": ["feeling", "view"]
+				},
+				"text": { "$ref": "#/$defs/lineText" },
+				"uri": { "$ref": "#/$defs/lineUri" },
+				"bytes": { "$ref": "#/$defs/lineBytes" }
+			},
+			"required": ["id", "speaker", "event", "tags", "kind", "text", "uri", "bytes"],
+			"additionalProperties": false
+		},
+		"lineId": {
+			"description": "The line's name, a lowercase slug.",
+			"type": "string",
+			"maxLength": 63,
+			"pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+		},
+		"lineEvent": {
+			"description": "The match moment the line is for.",
+			"enum": [
+				"shot",
+				"goal",
+				"save",
+				"wide",
+				"fulltime",
+				"pk-goal",
+				"pk-save",
+				"pk-miss",
+				"kickoff",
+				"ball-won",
+				"halftime"
+			]
+		},
+		"lineText": {
+			"description": "What is said, as plain text of at most 120 characters.",
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 120,
+			"pattern": "^[^\\s<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069][^<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*$"
+		},
+		"lineUri": {
+			"description": "The sound file, as a path inside the API with no host.",
+			"type": "string",
+			"maxLength": 2048,
+			"pattern": "^commentary/[a-z0-9][a-z0-9-]{0,62}\\.mp3$"
+		},
+		"lineBytes": {
+			"description": "The size of the file in bytes.",
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 60000
+		}
+	}
+}
