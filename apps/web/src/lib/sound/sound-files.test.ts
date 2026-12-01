@@ -10,6 +10,8 @@ const pathOf = (role: string): string => `/api/v1/sounds/${role}.mp3`;
 // A fake file is as many bytes as its place in ROLES plus one.
 const bytesOf = (role: (typeof ROLES)[number]): number => ROLES.indexOf(role) + 1;
 const none = () => undefined;
+const COMMENTARY_PATH = '/api/v1/commentary.json';
+const commentaryClip = (name: string): string => `/api/v1/commentary/${name}.mp3`;
 
 class FakeSource implements BufferSourceLike {
 	buffer: { length: number } | null = null;
@@ -76,6 +78,7 @@ interface Options {
 	readonly badFile?: string;
 	readonly badDecode?: boolean;
 	readonly noAudio?: boolean;
+	readonly commentary?: { ok?: boolean; json?: () => Promise<unknown> } | 'fail';
 }
 
 function setup(options: Options = {}) {
@@ -83,12 +86,25 @@ function setup(options: Options = {}) {
 	const input = new EventTarget();
 	const page = { hidden: false, events: new EventTarget() };
 	const fetched: string[] = [];
+	const commentaryFetched: string[] = [];
 	const timers: { fn: () => void; cancelled: boolean }[] = [];
 	if (options.badDecode === true) context.badDecode.add(bytesOf('kick'));
 	const sound = createSound({
 		settings: createSoundSettings(none),
 		createContext: () => (options.noAudio === true ? undefined : context),
 		fetchFile: (path) => {
+			if (path.startsWith('/api/v1/commentary')) {
+				commentaryFetched.push(path);
+				const base = { ok: true, arrayBuffer: () => Promise.resolve(new ArrayBuffer(1)) };
+				if (path !== COMMENTARY_PATH) return Promise.resolve({ ...base, json: () => Promise.resolve({}) });
+				return options.commentary === 'fail'
+					? Promise.reject(new Error('offline'))
+					: Promise.resolve({
+							...base,
+							json: () => Promise.resolve({ lines: [] }),
+							...options.commentary
+						});
+			}
 			fetched.push(path);
 			const role = ROLES.find((r) => path === pathOf(r));
 			const reply = {
@@ -120,6 +136,7 @@ function setup(options: Options = {}) {
 		context,
 		sound,
 		fetched,
+		commentaryFetched,
 		/** Lets the fades end, so the sources they were holding stop. */
 		finishFades() {
 			for (const t of timers) if (!t.cancelled) t.fn();
@@ -253,4 +270,43 @@ test('muting, switching off and a hidden page stop the files', async () => {
 	s.finishFades();
 
 	expect([afterSounds, whileHidden, afterShown, s.context.playing.length]).toEqual([1, 0, 1, 0]);
+});
+
+const commentaryLines = (uris: readonly string[]) => ({
+	lines: uris.map((uri, i) => ({ id: `line-${String(i)}`, uri }))
+});
+
+test('fetches the commentary list once after the first input, and only commentary clips', async () => {
+	const uris = [
+		'commentary/goal-1.mp3',
+		'commentary/save-2.mp3',
+		'https://example.com/x.mp3',
+		'../players.json',
+		'sounds/kick.mp3',
+		'commentary/sub/dir.mp3',
+		'commentary/loud.wav',
+		'/commentary/abs.mp3'
+	];
+	const s = await loaded({ commentary: { json: () => Promise.resolve(commentaryLines(uris)) } });
+	s.tap();
+
+	expect(s.commentaryFetched).toEqual([
+		COMMENTARY_PATH,
+		commentaryClip('goal-1'),
+		commentaryClip('save-2')
+	]);
+});
+
+test.each([
+	['the list fails to load', { commentary: 'fail' }],
+	['the list is not JSON', { commentary: { json: () => Promise.reject(new Error('html')) } }],
+	['the list has the wrong shape', { commentary: { json: () => Promise.resolve({ lines: 7 }) } }],
+	['the list is not ok', { commentary: { ok: false } }]
+] as const)('fetches no clip and keeps the other sounds when %s', async (_reason, options) => {
+	const s = await loaded(options);
+
+	s.sound.play('kick');
+
+	expect(s.commentaryFetched).toEqual([COMMENTARY_PATH]);
+	expect(s.context.playing).toHaveLength(1);
 });
