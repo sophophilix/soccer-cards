@@ -23,15 +23,9 @@
       "itemCount": 4,
       "schemaId": "sounds.schema.json",
       "uri": "sounds.json"
-    },
-    {
-      "collectionId": "commentary",
-      "itemCount": 116,
-      "schemaId": "commentary.schema.json",
-      "uri": "commentary.json"
     }
   ],
-  "dataVersion": 29,
+  "dataVersion": 28,
   "formulaVersion": 1,
-  "generateTime": "2026-12-01T13:27:47Z"
+  "generateTime": "2026-11-30T14:06:54Z"
 }
