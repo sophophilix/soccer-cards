@@ -60,70 +60,8 @@ export interface CommentaryCredit {
 	 * The open source programs that made the voices.
 	 *
 	 * @minItems 1
-	 * @maxItems 10
 	 */
-	programs:
-		| [CommentaryProgram]
-		| [CommentaryProgram, CommentaryProgram]
-		| [CommentaryProgram, CommentaryProgram, CommentaryProgram]
-		| [CommentaryProgram, CommentaryProgram, CommentaryProgram, CommentaryProgram]
-		| [
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram
-		  ]
-		| [
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram
-		  ]
-		| [
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram
-		  ]
-		| [
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram
-		  ]
-		| [
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram
-		  ]
-		| [
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram,
-				CommentaryProgram
-		  ];
+	programs: [CommentaryProgram, ...CommentaryProgram[]];
 }
 export interface CommentaryProgram {
 	/**
@@ -159,40 +97,11 @@ export interface SecondLine {
 	 * When the line fits.
 	 *
 	 * @minItems 1
-	 * @maxItems 6
 	 */
-	tags:
-		| ['any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal']
-		| [
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal'
-		  ]
-		| [
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal'
-		  ]
-		| [
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal'
-		  ]
-		| [
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal'
-		  ]
-		| [
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-				'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal'
-		  ];
+	tags: [
+		'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
+		...('any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal')[]
+	];
 	/**
 	 * Whether the line is a feeling or a view.
 	 */

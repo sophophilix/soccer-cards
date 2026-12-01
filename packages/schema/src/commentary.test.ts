@@ -4,10 +4,10 @@ import commentaryExample from '../schemas/v1/examples/commentary.example.json' w
 import commentarySchema from '../schemas/v1/commentary.schema.json' with { type: 'json' };
 import committedCommentaryTypes from './generated/commentary.schema.d.ts?raw';
 import { compileSchemaTypes } from './generate-types.ts';
-import { SCHEMA_PATHS, type CommentaryList } from './index.ts';
+import { SCHEMA_PATHS } from './index.ts';
 
 const ajv = new Ajv2020({ allErrors: true }).addSchema([commentarySchema]);
-const [LEAD, SECOND] = (commentaryExample satisfies CommentaryList).lines;
+const [LEAD, SECOND] = commentaryExample.lines;
 const PROGRAM = commentaryExample.credit.programs[0];
 const ID = 'commentary.schema.json';
 /** A list of one copy of a line, changed by the overrides. */
