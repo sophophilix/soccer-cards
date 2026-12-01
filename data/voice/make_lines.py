@@ -224,14 +224,63 @@ def make_takes(lines: list[dict[str, Any]], takes: int, out: Path) -> None:
             (out / f"{name}.json").write_text(json.dumps(record, indent=1) + "\n")
 
 
+def load_picks(path: Path) -> list[dict[str, Any]]:
+    """Read the lead's picks: one `{ id, take, seed }` per line."""
+    picks: list[dict[str, Any]] = tomllib.loads(path.read_text("utf-8"))["picks"]
+    return picks
+
+
+def check_picks(lines: list[dict[str, Any]], picks: list[dict[str, Any]]) -> None:
+    """Check the picks name each line once, each with a take from 1 to 3."""
+    known = {ln["id"] for ln in lines}
+    seen: set[str] = set()
+    for pick in picks:
+        pick_id = str(pick.get("id"))
+        if pick_id in seen:
+            raise LineError(f"{pick_id}: picked twice")
+        seen.add(pick_id)
+        if pick_id not in known:
+            raise LineError(f"{pick_id}: no such line")
+        if pick.get("take") not in (1, 2, 3):
+            raise LineError(f"{pick_id}: take {pick.get('take')!r} is not 1 to 3")
+    for missing in sorted(known - seen):
+        raise LineError(f"{missing}: no pick")
+
+
+def keep_takes(picks: list[dict[str, Any]], takes: Path, out: Path) -> None:
+    """Write each chosen take as a mono 32 kbps MP3 without tags."""
+    out.mkdir(parents=True, exist_ok=True)
+    for pick in picks:
+        name = f"{pick['id']}-t{pick['take']}"
+        mp3, record = takes / f"{name}.mp3", takes / f"{name}.json"
+        if not mp3.is_file() or not record.is_file():
+            raise LineError(f"{pick['id']}: take file {name} is missing")
+        if json.loads(record.read_text("utf-8")).get("seed") != pick["seed"]:
+            raise LineError(f"{pick['id']}: seed in {name}.json differs from picks")
+        subprocess.run(  # noqa: S603
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3)]  # noqa: S607
+            + ["-map_metadata", "-1", "-write_xing", "0", "-id3v2_version", "0"]
+            + ["-ac", "1", "-b:a", "32k", str(out / f"{pick['id']}.mp3")],
+            check=True,
+            timeout=120,
+        )
+
+
 def main() -> None:
-    """Check the line list, then make the takes."""
+    """Check the line list, then make the takes or keep the chosen ones."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--keep", action="store_true", help="keep the picked takes")
+    parser.add_argument("--from-dir", type=Path, default=HERE / "takes")
     parser.add_argument("--takes", type=int, default=3)
     parser.add_argument("--only", help="make the takes of one line id again")
     args = parser.parse_args()
     lines = load_lines(HERE / "lines.toml")
     check_coverage(lines)
+    if args.keep:
+        picks = load_picks(HERE / "picks.toml")
+        check_picks(lines, picks)
+        keep_takes(picks, args.from_dir, HERE / "chosen")
+        return
     if args.only:
         lines = [ln for ln in lines if ln["id"] == args.only]
         if not lines:
