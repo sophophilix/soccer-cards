@@ -47,7 +47,8 @@ export function photoCreditsOf(
 }
 
 /** The voice credit, read from `commentary.json` when the site is built. None when unpublished. */
-export const VOICE_CREDIT = (commentary as { credit?: VoiceCredit }).credit;
+export const VOICE_CREDIT: VoiceCredit | undefined =
+	'credit' in commentary ? commentary.credit : undefined;
 
 /** Every photo credit, read from the published data when the site is built. */
 export const PHOTO_CREDITS: readonly PhotoCredit[] = photoCreditsOf(
