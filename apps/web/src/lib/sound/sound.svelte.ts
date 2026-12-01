@@ -8,7 +8,10 @@ import {
 	MUSIC_LEVEL_CHANGE_S,
 	createRamp
 } from './fades.ts';
-import type { ParamLike, Ramp } from './fades.ts';
+import type { Ramp } from './fades.ts';
+import type { BufferSourceLike, ContextLike, OscillatorLike } from './audio-types.ts';
+
+export type { BufferSourceLike, ContextLike, OscillatorLike };
 import type { SoundSettings } from './settings.svelte.ts';
 import {
 	CALM_FILE_MUSIC_LEVEL,
@@ -23,41 +26,6 @@ import type { Note, SoundName, TuneName } from './tones.ts';
 
 const MS_PER_SECOND = 1000;
 const FADE_FLOOR = 0.0001;
-
-/** The part of an oscillator the module uses. The browser's own oscillator fits it. */
-export interface OscillatorLike {
-	type: OscillatorType;
-	readonly frequency: { setValueAtTime(value: number, time: number): unknown };
-	onended: ((event: Event) => void) | null;
-	connect(destination: object): unknown;
-	disconnect(): unknown;
-	start(when: number): void;
-	stop(when: number): void;
-}
-export interface BufferSourceLike {
-	buffer: object | null;
-	loop: boolean;
-	onended: ((event: Event) => void) | null;
-	connect(destination: object): unknown;
-	disconnect(): unknown;
-	start(when: number): void;
-	stop(when: number): void;
-}
-interface GainLike {
-	readonly gain: ParamLike;
-	connect(destination: object): unknown;
-	disconnect(): unknown;
-}
-export interface ContextLike {
-	readonly currentTime: number;
-	readonly destination: object;
-	readonly state: string;
-	resume(): Promise<void>;
-	createOscillator(): OscillatorLike;
-	createGain(): GainLike;
-	createBufferSource?(): BufferSourceLike;
-	decodeAudioData?(data: ArrayBuffer): Promise<object>;
-}
 
 /** What the module needs from the browser, so a test can pass fakes. */
 export interface SoundDeps {
