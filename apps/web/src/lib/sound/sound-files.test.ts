@@ -326,10 +326,10 @@ describe('loadCommentary', () => {
 	});
 
 	test('skips a clip that fails to fetch or decode and loads the others', async () => {
-		const lines = ['a', 'b', 'c'].map((n) => line(n, `commentary/${n}.mp3`));
+		const lines = ['a', 'bb', 'c'].map((n) => line(n, `commentary/${n}.mp3`));
 		const { fetchFile } = files(() => Promise.resolve({ lines }), { bad: clipUrl('a') });
 		const decodeSome = (data: ArrayBuffer): Promise<object> =>
-			data.byteLength === clipUrl('b').length ? Promise.reject(new Error('bad')) : decode(data);
+			data.byteLength === clipUrl('bb').length ? Promise.reject(new Error('bad')) : decode(data);
 
 		const clips = await loadCommentary(fetchFile, decodeSome);
 
