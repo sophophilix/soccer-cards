@@ -2,8 +2,8 @@
 
 > Status: Accepted
 > Created: 2026-11-28T20:40:36Z
-> Last reviewed: 2026-11-30T12:39:05Z
-> Amended: 2026-11-30, D1, D3, D4 and D6 (see "Amendment 1"); D3, D4, D5, D6 and D7 (see "Amendment 2")
+> Last reviewed: 2026-12-01T21:40:00Z
+> Amended: 2026-11-30, D1, D3, D4 and D6 (see "Amendment 1"); D3, D4, D5, D6 and D7 (see "Amendment 2"); 2026-12-01, D4, D5 and D6 (see "Amendment 3")
 > Next review: Not scheduled
 
 ## Review guide
@@ -210,6 +210,32 @@ Later, each needing the tech lead's choice: a build-up before kick-off
 (the weather and the line-ups), and spoken player names. Names would need
 a pronunciation check with each new batch of players.
 
+## Amendment 3 (2026-12-01)
+
+The voice tool made 3 takes of each of the 116 lines. The browser could
+not play them from disk, so the tech lead asked the lead to pick: "i
+think its ok for you to pick on my behalf". The lead transcribed every
+take with a local speech recogniser and chose, for each line, the take
+whose words matched the script, then the one closest to the middle
+length. No line needed a new take. The chosen takes come to 235 seconds
+of speech, 1.6 MB at 48 kbps, so the 700 KB estimate in D6 was too low,
+and with the music and crowd (736 KB) the sound would pass the 2 MB
+limit. The tech lead chose 32 kbps ("ok"). This replaces the matching
+part of D6.
+
+**D6, amended.** Commentary is saved as mono MP3 at 32 kbps, about 1 MB
+for the whole set. All sound together stays under 2 MB, and the pipeline
+checks that limit over the sounds and the commentary together.
+
+**D4, added to.** The chosen take of each line, with its seed, is kept
+in the repository with the line list. The published clips are made
+from those takes; the site never runs the voice programs.
+
+**D5, added to.** The commentary is published as its own list,
+`commentary.json`, beside `sounds.json`. Each clip carries its line's
+speaker, event, level or tags and kind, and its words, so the site can
+choose a line and show its text (D7) from one file.
+
 ## Consequences
 
 - The data pipeline gains a sound source with a licence check and credits,
@@ -256,3 +282,4 @@ a pronunciation check with each new batch of players.
 | 2026-11-28T20:43:37Z | Accepted | Approved by the tech lead in the main session: "approved ADR 0014 and 0015".                                                                                             |
 | 2026-11-30T01:15:10Z | Amended  | Amendment 1 from the tech lead's listening session in the main session; the tech lead approves it by merging the plan pull request.                                      |
 | 2026-11-30T12:39:05Z | Amended  | Amendment 2: two commentators and no goal cheer, from the tech lead's listening session in the main session; the tech lead approves it by merging the plan pull request. |
+| 2026-12-01T21:40:00Z | Amended  | Amendment 3: 32 kbps commentary and its own published list, after the lead picked takes for the tech lead; the tech lead approves it by merging the plan pull request. |
