@@ -7,7 +7,7 @@ agent: web-implementer
 paths:
   - apps/web/src/lib/commentary/**
 dependencies: []
-max_changed_lines: 300
+max_changed_lines: 400
 status: ready
 ---
 

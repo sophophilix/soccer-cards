@@ -1,9 +1,6 @@
 import type { Random } from '@soccer-cards/game';
 
-/**
- * The part of a commentary line the choice reads. The schema package's `CommentaryLine` fits it.
- * The web app does not depend on the schema package yet, so the shape is written here.
- */
+/** The part of a schema `CommentaryLine` the choice reads (the web app has no schema dependency yet). */
 export interface CommentaryLine {
 	readonly id: string;
 	readonly speaker: string;
@@ -30,7 +27,6 @@ export interface Call {
 	readonly before: Score;
 	readonly after: Score;
 	readonly side: 'child' | 'ai';
-	/** True for the kick that settles a shoot-out. */
 	readonly deciding: boolean;
 }
 
@@ -47,121 +43,66 @@ export interface Chosen {
 	readonly memory: Memory;
 }
 
-/** The part of the generator the choice needs. */
 type Chooser = Pick<Random, 'chance' | 'nextInt'>;
 
-type Level = 'calm' | 'building' | 'huge';
-
-const LEVELS: readonly Level[] = ['calm', 'building', 'huge'];
-const TAG_ORDER = [
-	'equaliser',
-	'late-goal',
-	'first-goal',
-	'second-miss',
-	'big-lead',
-	'any'
-] as const;
-type Tag = (typeof TAG_ORDER)[number];
+const LEVELS = ['calm', 'building', 'huge'] as const;
+type Level = (typeof LEVELS)[number];
+const TAG_ORDER = ['equaliser', 'late-goal', 'first-goal', 'second-miss', 'big-lead', 'any'];
 
 const REPEAT_GAP = 6;
 const MEMORY_LIMIT = 100;
 const SECOND_CHANCE = 1 / 3;
-const SECOND_ALWAYS_EVENTS: readonly string[] = ['goal', 'fulltime'];
-const MISS_EVENTS: readonly string[] = ['save', 'wide', 'pk-save', 'pk-miss'];
-const GOAL_EVENTS: readonly string[] = ['goal', 'pk-goal'];
-const SHOOT_OUT_EVENTS: readonly string[] = ['pk-goal', 'pk-save', 'pk-miss'];
-const BUILDING_FROM_MINUTE = 45;
-const HUGE_CLOSE_FROM_MINUTE = 80;
-const HUGE_TURN_FROM_MINUTE = 70;
-const LATE_GOAL_MINUTE = 80;
+const MISSES = ['save', 'wide', 'pk-save', 'pk-miss'];
+const GOALS = ['goal', 'pk-goal'];
+const KICKS = ['pk-goal', ...MISSES.slice(2)];
 const BIG_LEAD_GOALS = 3;
-const CLOSE_GAP = 1;
+const LATE_MINUTE = 80;
 
 const gap = (score: Score): number => Math.abs(score.child - score.ai);
-const total = (score: Score): number => score.child + score.ai;
-
-function isHuge(call: Call): boolean {
-	const { event, minute, before, after, side } = call;
-	if (event === 'fulltime') return after.child > after.ai;
-	if (SHOOT_OUT_EVENTS.includes(event)) return call.deciding;
-	const close = gap(after) <= CLOSE_GAP;
-	if (
-		minute >= HUGE_CLOSE_FROM_MINUTE &&
-		close &&
-		(event === 'goal' || MISS_EVENTS.includes(event))
-	) {
-		return true;
-	}
-	const own = (score: Score): number => score[side] - score[side === 'child' ? 'ai' : 'child'];
-	return event === 'goal' && minute >= HUGE_TURN_FROM_MINUTE && own(before) <= 0 && own(after) >= 0;
-}
-
-function isBuilding(call: Call): boolean {
-	if (SHOOT_OUT_EVENTS.includes(call.event)) return true;
-	if (call.event === 'fulltime' && call.after.child === call.after.ai) return true;
-	return call.minute >= BUILDING_FROM_MINUTE && gap(call.after) <= CLOSE_GAP;
-}
+const lead = (score: Score, side: Call['side']): number =>
+	side === 'child' ? score.child - score.ai : score.ai - score.child;
 
 function levelOf(call: Call): Level {
-	if (isHuge(call)) return 'huge';
-	return isBuilding(call) ? 'building' : 'calm';
+	const { event, minute, before, after, side, deciding } = call;
+	const close = gap(after) <= 1;
+	const turned = lead(before, side) <= 0 && lead(after, side) >= 0;
+	const huge: Record<string, boolean> = {
+		fulltime: after.child > after.ai,
+		goal: (minute >= 80 && close) || (minute >= 70 && turned),
+		save: minute >= 80 && close,
+		wide: minute >= 80 && close
+	};
+	if (huge[event] ?? (KICKS.includes(event) && deciding)) return 'huge';
+	const building = event === 'fulltime' ? after.child === after.ai : KICKS.includes(event);
+	return building || (minute >= 45 && close) ? 'building' : 'calm';
 }
 
-function fits(tag: Tag, call: Call, memory: Memory): boolean {
-	const { event, before, after, side, minute } = call;
-	const isGoal = GOAL_EVENTS.includes(event);
-	switch (tag) {
-		case 'equaliser':
-			return isGoal && before.child !== before.ai && after.child === after.ai;
-		case 'late-goal':
-			return isGoal && minute >= LATE_GOAL_MINUTE;
-		case 'first-goal':
-			return isGoal && total(before) === 0;
-		case 'second-miss':
-			return MISS_EVENTS.includes(event) && memory.misses[side] === 1;
-		case 'big-lead':
-			return after.child - after.ai >= BIG_LEAD_GOALS;
-		case 'any':
-			return true;
-		default: {
-			const unreachable: never = tag;
-			return unreachable;
-		}
-	}
-}
+const FITS: Record<string, (call: Call, memory: Memory) => boolean> = {
+	equaliser: ({ before, after, event }) =>
+		GOALS.includes(event) && before.child !== before.ai && after.child === after.ai,
+	'late-goal': ({ event, minute }) => GOALS.includes(event) && minute >= LATE_MINUTE,
+	'first-goal': ({ event, before }) => GOALS.includes(event) && before.child + before.ai === 0,
+	'second-miss': ({ event, side }, memory) => MISSES.includes(event) && memory.misses[side] === 1,
+	'big-lead': ({ after }) => after.child - after.ai >= BIG_LEAD_GOALS,
+	any: () => true
+};
 
-/** Picks from lines that were not said lately, or the one said longest ago when all were. */
-function pick(
-	pool: readonly CommentaryLine[],
-	memory: Memory,
-	random: Chooser
-): CommentaryLine | undefined {
-	if (pool.length === 0) return undefined;
-	const recent = memory.said.slice(-REPEAT_GAP);
-	const fresh = pool.filter((line) => !recent.includes(line.id));
+/** Picks from lines not said lately, or the one said longest ago when all were. */
+function pick(pool: readonly CommentaryLine[], memory: Memory, random: Chooser) {
+	const fresh = pool.filter((line) => !memory.said.slice(-REPEAT_GAP).includes(line.id));
 	if (fresh.length > 0) return fresh[random.nextInt(0, fresh.length - 1)];
 	const age = (line: CommentaryLine): number => memory.said.lastIndexOf(line.id);
-	return pool.reduce((oldest, line) => (age(line) < age(oldest) ? line : oldest));
+	return pool.reduce<CommentaryLine | undefined>(
+		(oldest, line) => (oldest && age(oldest) <= age(line) ? oldest : line),
+		undefined
+	);
 }
 
-function chooseLead(
-	lines: readonly CommentaryLine[],
-	call: Call,
-	memory: Memory,
-	random: Chooser
-): CommentaryLine | undefined {
-	const leads = lines.filter((line) => line.speaker === 'lead' && line.event === call.event);
+function chooseLead(lines: readonly CommentaryLine[], call: Call, memory: Memory, random: Chooser) {
 	const wanted = LEVELS.indexOf(levelOf(call));
 	const order = [...LEVELS.slice(0, wanted + 1).reverse(), ...LEVELS.slice(wanted + 1)];
-	for (const level of order) {
-		const chosen = pick(
-			leads.filter((line) => line.level === level),
-			memory,
-			random
-		);
-		if (chosen) return chosen;
-	}
-	return undefined;
+	const pools = order.map((level) => lines.filter((line) => line.level === level));
+	return pick(pools.find((pool) => pool.length > 0) ?? [], memory, random);
 }
 
 function chooseSecond(
@@ -169,22 +110,14 @@ function chooseSecond(
 	call: Call,
 	memory: Memory,
 	random: Chooser
-): CommentaryLine | undefined {
-	if (!SECOND_ALWAYS_EVENTS.includes(call.event) && !random.chance(SECOND_CHANCE)) return undefined;
-	const seconds = lines.filter((line) => line.speaker === 'second' && line.event === call.event);
+) {
+	if (!['goal', 'fulltime'].includes(call.event) && !random.chance(SECOND_CHANCE)) return undefined;
 	const recent = memory.said.slice(-REPEAT_GAP);
-	const fitting = TAG_ORDER.filter((tag) => fits(tag, call, memory));
-	const withTag = (tag: Tag): CommentaryLine[] =>
-		seconds.filter((line) => line.tags?.includes(tag) === true);
-	for (const tag of fitting) {
-		const fresh = withTag(tag).filter((line) => !recent.includes(line.id));
-		if (fresh.length > 0) return pick(fresh, memory, random);
-	}
-	return pick(
-		fitting.flatMap((tag) => withTag(tag)),
-		memory,
-		random
+	const pools = TAG_ORDER.filter((tag) => FITS[tag]?.(call, memory) === true).map((tag) =>
+		lines.filter((line) => line.tags?.includes(tag) === true)
 	);
+	const fresh = pools.find((pool) => pool.some((line) => !recent.includes(line.id)));
+	return pick(fresh ?? pools.flat(), memory, random);
 }
 
 function remember(
@@ -192,14 +125,11 @@ function remember(
 	call: Call,
 	said: readonly (CommentaryLine | undefined)[]
 ): Memory {
-	const ids = said.flatMap((line) => (line ? [line.id] : []));
 	const { event, side } = call;
-	let own = memory.misses[side];
-	if (GOAL_EVENTS.includes(event)) own = 0;
-	else if (MISS_EVENTS.includes(event)) own += 1;
+	const run = GOALS.includes(event) ? 0 : memory.misses[side] + (MISSES.includes(event) ? 1 : 0);
 	return {
-		said: [...memory.said, ...ids].slice(-MEMORY_LIMIT),
-		misses: side === 'child' ? { ...memory.misses, child: own } : { ...memory.misses, ai: own }
+		said: [...memory.said, ...said.flatMap((line) => (line ? [line.id] : []))].slice(-MEMORY_LIMIT),
+		misses: { ...memory.misses, [side]: run }
 	};
 }
 
@@ -210,12 +140,10 @@ export function chooseLines(
 	memory: Memory,
 	random: Chooser
 ): Chosen {
-	const lead = chooseLead(list.lines, call, memory, random);
-	const second = chooseSecond(
-		list.lines,
-		call,
-		{ ...memory, said: [...memory.said, ...(lead ? [lead.id] : [])] },
-		random
-	);
-	return { lead, second, memory: remember(memory, call, [lead, second]) };
+	const ofEvent = (speaker: string): CommentaryLine[] =>
+		list.lines.filter((line) => line.speaker === speaker && line.event === call.event);
+	const first = chooseLead(ofEvent('lead'), call, memory, random);
+	const heard = { ...memory, said: [...memory.said, ...(first ? [first.id] : [])] };
+	const second = chooseSecond(ofEvent('second'), call, heard, random);
+	return { lead: first, second, memory: remember(memory, call, [first, second]) };
 }
