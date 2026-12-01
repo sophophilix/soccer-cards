@@ -42,21 +42,11 @@ test('shows three sections in order, each credit with its details and a safe lin
 	const headings = [...document.querySelectorAll('h1, h2')].map((h) => h.textContent);
 	expect(headings).toEqual(['Credits and licences', 'Voices', 'Music and sounds', 'Photos']);
 	expect(document.querySelectorAll('ul[aria-label="Photo credits"] > li')).toHaveLength(2);
-	for (const words of [
-		'Computer voices made with Kokoro',
-		'Apache-2.0',
-		'Ann Example',
-		'Granada'
-	]) {
-		expect(text()).toContain(words);
-	}
+	expect(text()).toMatch(/Kokoro.*Apache-2\.0.*Ann Example.*Granada/s);
 	const links = [...document.querySelectorAll('a')];
-	expect(links.map((a) => a.textContent)).toEqual([
-		'Kokoro v1.0',
-		'Crowd.wav',
-		'Mooy 850.jpg',
-		'Mooy 850.jpg'
-	]);
+	expect(links.map((a) => a.textContent).join()).toBe(
+		'Kokoro v1.0,Crowd.wav,Mooy 850.jpg,Mooy 850.jpg'
+	);
 	expect(links[2]?.getAttribute('href')).toBe(aPhoto().sourceUri);
 	expect(links.map((a) => [a.rel, a.getAttribute('target')])).toEqual(
 		links.map(() => ['noopener noreferrer', null])

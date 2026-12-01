@@ -31,15 +31,10 @@ interface ListedPhoto {
 	};
 }
 
-interface ListedPlayer {
-	readonly name: string;
-	readonly displayName: string;
-}
-
 /** One row per photo, sorted by player name. A player we can't name shows by path. */
 export function photoCreditsOf(
 	listed: readonly ListedPhoto[],
-	known: readonly ListedPlayer[]
+	known: readonly { readonly name: string; readonly displayName: string }[]
 ): readonly PhotoCredit[] {
 	const names = new Map(known.map((player) => [player.name, player.displayName]));
 	return listed
