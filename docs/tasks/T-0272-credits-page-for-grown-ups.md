@@ -24,7 +24,7 @@ stay on the card backs too.
 
 ## Context
 
-- Run after T-0271, which publishes `data/api/v1/commentary.json` with
+- Run after T-0277, which publishes `data/api/v1/commentary.json` with
   its `credit` (the voice programs, their licences and links).
 - `data/api/v1/credits.json`: one entry per photo, with the player's
   path and the photo's `attribution` (author, licence, Commons page).

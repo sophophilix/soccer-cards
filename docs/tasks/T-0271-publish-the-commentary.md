@@ -1,18 +1,13 @@
 ---
 id: T-0271
-title: Publish the commentary list and clips
+title: Load the commentary list and check its sound budget
 component: data
 kind: feature
 agent: data-implementer
 paths:
-  - data/pipeline/src/soccer_cards_data/build.py
   - data/pipeline/src/soccer_cards_data/commentary.py
   - data/pipeline/src/soccer_cards_data/sounds.py
-  - data/pipeline/src/soccer_cards_data/validate.py
-  - data/pipeline/tests/**
-  - data/api/v1/commentary.json
-  - data/api/v1/commentary/**
-  - data/api/v1/index.json
+  - data/pipeline/tests/test_commentary.py
 dependencies: []
 max_changed_lines: 400
 status: ready
@@ -21,11 +16,13 @@ status: ready
 ## Goal
 
 ADR 0015 Amendments 2 and 3: publish the spoken commentary so the site
-can play it. The pipeline writes `commentary.json` and one clip per line
+can play it. This first half builds the commentary list and its credit
 from the kept takes, and checks the sound budget over the sounds and the
-commentary together.
+commentary together. T-0277 writes the list into the published API.
+The work was split because together it came to 609 lines.
 
 ## Context
+
 
 - ADR 0015, Amendment 2 (D4, D5, D7) and Amendment 3 (D4, D5, D6).
 - Run after T-0269 (the contract) and T-0270 (`data/voice/picks.toml`
@@ -42,47 +39,32 @@ commentary together.
 
 ## Acceptance criteria
 
-- The build writes `data/api/v1/commentary.json`, valid against
-  `commentary.schema.json`, with one line per entry in `lines.toml`, in
-  its order, and `commentary/<id>.mp3` copied byte for byte from
-  `data/voice/chosen/<id>.mp3`.
-- `index.json` lists `commentary` after `sounds`, in the same form as
-  the other lists. The data version moves as for any change.
-- The budget check counts the kept sounds and the commentary clips
-  together against 2,000,000 bytes and refuses the build when over,
-  naming both totals.
-- A line with no chosen file, or a chosen file with no line, stops the
-  build with the id.
-- The validate stage (`validate.py`) accepts `commentary.json` and the
-  `commentary/` folder, checks the list against its schema, checks that
-  ids and `uri`s are unique, that every listed clip exists at its listed
-  size and that no clip is unlisted, and applies the 2,000,000 byte
-  limit to sounds and commentary together.
-- `make check COMPONENT=data` passes, and the published files match
-  what the pipeline builds.
+- `commentary.py` loads `data/voice/lines.toml` and the chosen clips and
+  returns the list for `commentary.json`: one entry per line, in its
+  order, valid against `commentary.schema.json`, with each clip's
+  `uri` (`commentary/<id>.mp3`) and size, and the credit.
+- A line with no chosen file, or a chosen file with no line, is refused
+  with the id.
+- `check_budget` in `sounds.py` counts the kept sounds and the
+  commentary clips together against 2,000,000 bytes and refuses when
+  over, naming both totals.
+- `make check COMPONENT=data` passes.
 
 ## Edge cases
 
 - A chosen file over 60,000 bytes: refused with the id.
-- A line text the schema refuses: the build stops with the id.
-- No commentary at all: the build stops; commentary is not optional
-  once published.
+- A line text the schema refuses: refused with the id.
+- No lines at all: refused.
 
 ## Tests
 
 - unit: `data/pipeline/tests/test_commentary.py`: entries follow
-  `lines.toml`; a missing clip, an extra clip, an oversize clip and a
-  bad text are each refused with the id.
-- unit: the budget check refuses sounds plus commentary over 2,000,000
-  bytes and accepts them at the limit.
-- unit: the validate stage refuses an unlisted clip, a clip at the wrong
-  size and a repeated id or `uri`.
-- unit: `data/pipeline/tests/test_published_api.py`: the published
-  commentary list is valid, every clip exists, and sounds plus
-  commentary are under 2,000,000 bytes.
+  `lines.toml`; a missing clip, an extra clip, an oversize clip, a bad
+  text and no lines are each refused; the budget refuses sounds plus
+  commentary over 2,000,000 bytes and accepts them at the limit.
 
 ## Out of scope
 
-- Any web code: choosing, playing or showing lines, and the credits
-  page.
+- Writing the files, the index and the validate stage (T-0277).
+- Any web code.
 - Changing a line or a take.

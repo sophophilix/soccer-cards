@@ -20,7 +20,7 @@ choose lines (T-0274) or touch a screen (T-0276).
 
 ## Context
 
-- Run after T-0271, which publishes `/api/v1/commentary.json` and the
+- Run after T-0277, which publishes `/api/v1/commentary.json` and the
   clips under `/api/v1/commentary/`, and after T-0269 for the
   `CommentaryList` type.
 - `sound-files.ts` loads `sounds.json` after the first input and fetches
