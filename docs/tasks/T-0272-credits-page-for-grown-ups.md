@@ -8,7 +8,7 @@ paths:
   - apps/web/src/routes/credits/**
   - apps/web/src/routes/guide/**
 dependencies: []
-max_changed_lines: 350
+max_changed_lines: 400
 status: ready
 ---
 
