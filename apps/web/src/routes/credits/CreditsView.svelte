@@ -18,7 +18,7 @@
 </p>
 
 <section>
-	<h2 class="group-name">Voices</h2>
+	<h2>Voices</h2>
 	{#if voices === undefined}
 		<p class="muted">The game uses no voices.</p>
 	{:else}
@@ -35,7 +35,7 @@
 </section>
 
 <section>
-	<h2 class="group-name">Music and sounds</h2>
+	<h2>Music and sounds</h2>
 	{#if sounds.length === 0}
 		<p class="muted">The game has no recorded sound.</p>
 	{:else}
@@ -58,7 +58,7 @@
 </section>
 
 <section>
-	<h2 class="group-name">Photos</h2>
+	<h2>Photos</h2>
 	<ul aria-label="Photo credits">
 		{#each photos as photo (photo.sourceUri + photo.playerName)}
 			<li>
@@ -86,11 +86,5 @@
 		flex-direction: column;
 		padding-block: 8px;
 		overflow-wrap: anywhere;
-	}
-	.group-name {
-		color: var(--muted);
-		font: 800 15px/1.2 var(--font-data);
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
 	}
 </style>

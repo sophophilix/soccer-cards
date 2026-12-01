@@ -23,12 +23,7 @@ export interface PhotoCredit {
 
 interface ListedPhoto {
 	readonly player: string;
-	readonly attribution: {
-		readonly author: string;
-		readonly licenseCode: string;
-		readonly sourceUri: string;
-		readonly changes?: string;
-	};
+	readonly attribution: Omit<PhotoCredit, 'playerName'>;
 }
 
 /** One row per photo, sorted by player name. A player we can't name shows by path. */
@@ -38,11 +33,7 @@ export function photoCreditsOf(
 ): readonly PhotoCredit[] {
 	const names = new Map(known.map((player) => [player.name, player.displayName]));
 	return listed
-		.map(({ player, attribution }): PhotoCredit => {
-			const { author, licenseCode, sourceUri, changes } = attribution;
-			const base = { playerName: names.get(player) ?? player, author, licenseCode, sourceUri };
-			return changes === undefined ? base : { ...base, changes };
-		})
+		.map(({ player, attribution }) => ({ ...attribution, playerName: names.get(player) ?? player }))
 		.sort((a, b) => a.playerName.localeCompare(b.playerName));
 }
 
