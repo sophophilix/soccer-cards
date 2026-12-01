@@ -8,6 +8,7 @@ paths:
   - data/pipeline/src/soccer_cards_data/build.py
   - data/pipeline/src/soccer_cards_data/commentary.py
   - data/pipeline/src/soccer_cards_data/sounds.py
+  - data/pipeline/src/soccer_cards_data/validate.py
   - data/pipeline/tests/**
   - data/api/v1/commentary.json
   - data/api/v1/commentary/**
@@ -52,6 +53,11 @@ commentary together.
   naming both totals.
 - A line with no chosen file, or a chosen file with no line, stops the
   build with the id.
+- The validate stage (`validate.py`) accepts `commentary.json` and the
+  `commentary/` folder, checks the list against its schema, checks that
+  ids and `uri`s are unique, that every listed clip exists at its listed
+  size and that no clip is unlisted, and applies the 2,000,000 byte
+  limit to sounds and commentary together.
 - `make check COMPONENT=data` passes, and the published files match
   what the pipeline builds.
 
@@ -69,6 +75,8 @@ commentary together.
   bad text are each refused with the id.
 - unit: the budget check refuses sounds plus commentary over 2,000,000
   bytes and accepts them at the limit.
+- unit: the validate stage refuses an unlisted clip, a clip at the wrong
+  size and a repeated id or `uri`.
 - unit: `data/pipeline/tests/test_published_api.py`: the published
   commentary list is valid, every clip exists, and sounds plus
   commentary are under 2,000,000 bytes.
