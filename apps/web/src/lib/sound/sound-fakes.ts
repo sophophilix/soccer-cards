@@ -125,7 +125,8 @@ export function setup(
 		...((options.withFiles === true || options.commentary === true) && {
 			fetchFile: (path: string) => {
 				const clip = CLIP_IDS.findIndex((id) => path === `/api/v1/commentary/${id}.mp3`);
-				if (clip >= 0 && CLIP_IDS[clip] === options.missingClip) return Promise.reject(new Error('404'));
+				if (clip >= 0 && CLIP_IDS[clip] === options.missingClip)
+					return Promise.reject(new Error('404'));
 				const lines = CLIP_IDS.map((id) => ({ id, uri: `commentary/${id}.mp3` }));
 				return Promise.resolve({
 					ok: true,

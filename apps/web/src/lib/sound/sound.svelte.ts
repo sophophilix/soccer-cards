@@ -22,7 +22,7 @@ import {
 	loadSounds
 } from './sound-files.ts';
 import type { FetchFile } from './sound-files.ts';
-import { createSpeech } from './speech.ts';
+import { clipSeconds, createSpeech } from './speech.ts';
 import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES, soundLengthMs } from './tones.ts';
 import type { Note, SoundName, TuneName } from './tones.ts';
 
@@ -150,12 +150,6 @@ const defaultLater = (fn: () => void, ms: number): (() => void) => {
 	};
 };
 
-const CLIP_FALLBACK_S = 2;
-
-/** How long a decoded clip lasts, in seconds. */
-const clipSeconds = (buffer: object): number =>
-	'duration' in buffer && typeof buffer.duration === 'number' ? buffer.duration : CLIP_FALLBACK_S;
-
 /** How long a sound lasts, in seconds: the decoded file's length, or the tone's. */
 function soundSeconds(name: SoundName, file: object | undefined): number {
 	if (file !== undefined && 'duration' in file && typeof file.duration === 'number') {
@@ -174,6 +168,7 @@ export function createSound(deps: SoundDeps): Sound {
 	let dip: { until: number; cancel: () => void } | undefined;
 	let leaving: Music[] = [];
 	const files: Record<string, object | undefined> = {};
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- a plain lookup of decoded clips, not state
 	const clips = new Map<string, object>();
 	const later = deps.later ?? defaultLater;
 
@@ -207,7 +202,12 @@ export function createSound(deps: SoundDeps): Sound {
 			if (context === undefined || buffer === undefined) return undefined;
 			const voice = createVoice(context, SOUND_LEVEL, context.destination);
 			voice.file(buffer, false);
-			return { seconds: clipSeconds(buffer), stop: voice.stop };
+			return {
+				seconds: clipSeconds(buffer),
+				stop: () => {
+					voice.stop();
+				}
+			};
 		},
 		onSpeaking(on) {
 			clearDip();

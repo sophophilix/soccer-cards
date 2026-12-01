@@ -20,6 +20,11 @@ export interface Speech {
 }
 
 const MS_PER_SECOND = 1000;
+const CLIP_FALLBACK_S = 2;
+
+/** How long a decoded clip lasts, in seconds. */
+export const clipSeconds = (buffer: object): number =>
+	'duration' in buffer && typeof buffer.duration === 'number' ? buffer.duration : CLIP_FALLBACK_S;
 
 /**
  * Plays commentary lines one at a time. One call can wait behind the clip that is playing, and a
