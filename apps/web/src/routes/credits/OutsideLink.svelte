@@ -2,7 +2,6 @@
 	import type { Snippet } from 'svelte';
 
 	interface Props {
-		/** An `https` address from the published data. */
 		href: string;
 		children: Snippet;
 	}

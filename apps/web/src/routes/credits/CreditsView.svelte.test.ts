@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'svelte';
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import CreditsView from './CreditsView.svelte';
@@ -22,17 +23,8 @@ const aPhoto = (o: Partial<PhotoCredit> = {}): PhotoCredit => ({
 	sourceUri: 'https://commons.wikimedia.org/wiki/File:Mooy_850.jpg',
 	...o
 });
-interface Options {
-	voices?: VoiceCredit | undefined;
-	sounds?: SoundCredit[];
-	photos?: PhotoCredit[];
-}
-const show = async (o: Options = {}): Promise<void> => {
-	await render(CreditsView, {
-		voices: 'voices' in o ? o.voices : voices,
-		sounds: o.sounds ?? [aSound()],
-		photos: o.photos ?? [aPhoto()]
-	});
+const show = async (o: Partial<ComponentProps<typeof CreditsView>> = {}): Promise<void> => {
+	await render(CreditsView, { voices, sounds: [aSound()], photos: [aPhoto()], ...o });
 };
 const text = (): string => document.body.textContent;
 
