@@ -96,7 +96,8 @@ function setup(options: Options = {}) {
 			if (path.startsWith('/api/v1/commentary')) {
 				commentaryFetched.push(path);
 				const base = { ok: true, arrayBuffer: () => Promise.resolve(new ArrayBuffer(1)) };
-				if (path !== COMMENTARY_PATH) return Promise.resolve({ ...base, json: () => Promise.resolve({}) });
+				if (path !== COMMENTARY_PATH)
+					return Promise.resolve({ ...base, json: () => Promise.resolve({}) });
 				return options.commentary === 'fail'
 					? Promise.reject(new Error('offline'))
 					: Promise.resolve({
