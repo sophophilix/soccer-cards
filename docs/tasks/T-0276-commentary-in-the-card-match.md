@@ -21,7 +21,7 @@ nothing (ADR 0015 D5, D7).
 ## Context
 
 - Run after T-0274 (`chooseLines` in `apps/web/src/lib/commentary/`)
-  and T-0275 (`sound.say` and `sound.hush`).
+  and T-0279 (`sound.say` and `sound.hush`).
 - `MatchStage.svelte` reveals one moment every 2.2 seconds, plays the
   whistle at kick-off and full time, and has Skip. `Penalties.svelte`
   plays a kick sound for each kick. `commentary.ts` writes each
@@ -75,5 +75,5 @@ nothing (ADR 0015 D5, D7).
 ## Out of scope
 
 - The live match (ADR 0014) and the `ball-won` and `shot` lines.
-- Choosing lines (T-0274) and playing clips (T-0275).
+- Choosing lines (T-0274) and playing clips (T-0275, T-0279).
 - Spoken player names and a build-up before kick-off.
