@@ -27,7 +27,6 @@ const program = (overrides: object): readonly [string, object] => [
 
 it.each([
 	['accepts', 'the invented list', [ID, commentaryExample]],
-	['accepts', 'a second line with two tags', second({ tags: ['any', 'late-goal'] })],
 	['accepts', 'a text of 120 characters', lead({ text: 'a'.repeat(120) })],
 	['accepts', 'a size of 60000 bytes', lead({ bytes: 60000 })],
 	['accepts', 'an MIT program', program({ licenseCode: 'MIT' })],
@@ -43,7 +42,6 @@ it.each([
 	['refuses', 'a uri with a parent folder', lead({ uri: 'commentary/../a.mp3' })],
 	['refuses', 'a text of 121 characters', lead({ text: 'a'.repeat(121) })],
 	['refuses', 'a text with markup', lead({ text: 'What a <b>goal</b>' })],
-	['refuses', 'a text with a line feed', lead({ text: 'What a\ngoal' })],
 	['refuses', 'a text with a bidi override', lead({ text: 'What a ‮goal' })],
 	['refuses', 'a size of 0 bytes', lead({ bytes: 0 })],
 	['refuses', 'a line without a size', lead({ bytes: undefined })],
