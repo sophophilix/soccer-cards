@@ -234,6 +234,8 @@ def main() -> None:
     check_coverage(lines)
     if args.only:
         lines = [ln for ln in lines if ln["id"] == args.only]
+        if not lines:
+            parser.error(f"--only: no line has the id {args.only!r}")
     make_takes(lines, args.takes, HERE / "takes")
 
 
