@@ -57,3 +57,5 @@ data/pipeline/.hypothesis/
 
 # A build that stopped part way
 data/api/.v1-*
+
+/data/voice/takes/
