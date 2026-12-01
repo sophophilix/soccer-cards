@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { photoCreditsOf, voiceCreditOf } from './credit-lists.ts';
+import { photoCreditsOf } from './credit-lists.ts';
 
 type Listed = Parameters<typeof photoCreditsOf>[0][number];
 
@@ -36,14 +36,4 @@ test('keeps changes only when the photo has them', () => {
 
 	expect(rows[0]?.changes).toBe('Cropped');
 	expect(rows[1] !== undefined && 'changes' in rows[1]).toBe(false);
-});
-
-test('gives no voice credit when the commentary has none', () => {
-	expect(voiceCreditOf(undefined)).toBeUndefined();
-});
-
-test('passes a published voice credit through', () => {
-	const credit = { voices: 'v', programs: [] };
-
-	expect(voiceCreditOf(credit)).toEqual(credit);
 });

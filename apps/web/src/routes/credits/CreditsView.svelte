@@ -1,4 +1,5 @@
 <script lang="ts">
+	import OutsideLink from './OutsideLink.svelte';
 	import type { PhotoCredit, VoiceCredit } from './credit-lists.ts';
 	import { soundName, sourceFileName, type SoundCredit } from './sound-credits.ts';
 
@@ -26,7 +27,7 @@
 		<ul>
 			{#each voices.programs as program (program.sourceUri)}
 				<li>
-					<a href={program.sourceUri} rel="noopener noreferrer">{program.title}</a>
+					<OutsideLink href={program.sourceUri}>{program.title}</OutsideLink>
 					<span class="muted">{program.licenseCode}</span>
 				</li>
 			{/each}
@@ -46,9 +47,7 @@
 					<span class="muted"><span>{sound.author}</span> · <span>{sound.licenseCode}</span></span>
 					<span class="muted">
 						From Wikimedia Commons:
-						<a href={sound.sourceUri} rel="noopener noreferrer"
-							>{sourceFileName(sound.sourceUri)}</a
-						>
+						<OutsideLink href={sound.sourceUri}>{sourceFileName(sound.sourceUri)}</OutsideLink>
 					</span>
 					{#if sound.changes !== undefined}
 						<span class="muted"><span>Changes:</span> <span>{sound.changes}</span></span>
@@ -67,7 +66,7 @@
 				<strong>{photo.playerName}</strong>
 				<span class="muted"><span>{photo.author}</span> · <span>{photo.licenseCode}</span></span>
 				<span class="muted">
-					<a href={photo.sourceUri} rel="noopener noreferrer">{sourceFileName(photo.sourceUri)}</a>
+					<OutsideLink href={photo.sourceUri}>{sourceFileName(photo.sourceUri)}</OutsideLink>
 				</span>
 				{#if photo.changes !== undefined}
 					<span class="muted"><span>Changes:</span> <span>{photo.changes}</span></span>

@@ -36,9 +36,6 @@ interface ListedPlayer {
 	readonly displayName: string;
 }
 
-/** The voice credit, or nothing when the commentary publishes none. */
-export const voiceCreditOf = (credit: VoiceCredit | undefined): VoiceCredit | undefined => credit;
-
 /** One row per photo, sorted by player name. A player we can't name shows by path. */
 export function photoCreditsOf(
 	listed: readonly ListedPhoto[],
@@ -54,10 +51,8 @@ export function photoCreditsOf(
 		.sort((a, b) => a.playerName.localeCompare(b.playerName));
 }
 
-/** The voice credit, read from `commentary.json` when the site is built. */
-export const VOICE_CREDIT: VoiceCredit | undefined = voiceCreditOf(
-	(commentary as { credit?: VoiceCredit }).credit
-);
+/** The voice credit, read from `commentary.json` when the site is built. None when unpublished. */
+export const VOICE_CREDIT = (commentary as { credit?: VoiceCredit }).credit;
 
 /** Every photo credit, read from the published data when the site is built. */
 export const PHOTO_CREDITS: readonly PhotoCredit[] = photoCreditsOf(
