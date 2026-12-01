@@ -52,7 +52,12 @@ describe('chooseLines level', () => {
 		['the deciding kick', aCall({ event: 'pk-goal', minute: 120, deciding: true }), 'pk-huge'],
 		[
 			'full time when the child won',
-			aCall({ event: 'fulltime', minute: 90, before: { child: 2, ai: 0 }, after: { child: 2, ai: 0 } }),
+			aCall({
+				event: 'fulltime',
+				minute: 90,
+				before: { child: 2, ai: 0 },
+				after: { child: 2, ai: 0 }
+			}),
 			'full-huge'
 		]
 	])('is huge for %s', (_name, call, id) => {
@@ -68,7 +73,12 @@ describe('chooseLines level', () => {
 		['a kick that is not deciding', aCall({ event: 'pk-goal', minute: 120 }), 'pk-building'],
 		[
 			'full time when level',
-			aCall({ event: 'fulltime', minute: 90, before: { child: 1, ai: 1 }, after: { child: 1, ai: 1 } }),
+			aCall({
+				event: 'fulltime',
+				minute: 90,
+				before: { child: 1, ai: 1 },
+				after: { child: 1, ai: 1 }
+			}),
 			'full-building'
 		]
 	])('is building for %s', (_name, call, id) => {
@@ -192,7 +202,7 @@ describe('chooseLines second commentator', () => {
 
 	it('uses second-miss when the same side misses twice in a row', () => {
 		const memory = anEmptyMemory({ misses: { child: 1, ai: 0 } });
-		expect(second(aSave(), memory)).toBe('miss2-1');
+		expect(chooseLines(list, aSave(), memory, ALWAYS).second?.id).toBe('miss2-1');
 	});
 
 	it('falls to any on the first miss', () => {

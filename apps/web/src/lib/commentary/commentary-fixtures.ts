@@ -1,22 +1,13 @@
-import type { CommentaryLine, CommentaryList } from '@soccer-cards/schema';
-import type { Call, Memory } from './choose.ts';
+import type { Call, CommentaryLine, CommentaryList, Memory } from './choose.ts';
 
-/** A list holding the given lines and an invented credit. */
+/** A list holding the given lines. */
 export function aList(lines: readonly CommentaryLine[]): CommentaryList {
-	return {
-		credit: {
-			voices: 'Invented voices',
-			programs: [
-				{ title: 'Invented', licenseCode: 'MIT', sourceUri: 'https://example.com/invented' }
-			]
-		},
-		lines: [...lines]
-	};
+	return { lines: [...lines] };
 }
 
 /** A lead line for one event at one level. */
 export function aLead(id: string, event: string, level: string): CommentaryLine {
-	return { id, speaker: 'lead', event, level, text: id, uri: `commentary/${id}.mp3`, bytes: 100 };
+	return { id, speaker: 'lead', event, level };
 }
 
 /** A second line for one event with the given tags. */
@@ -25,11 +16,7 @@ export function aSecond(id: string, event: string, tags: [string, ...string[]]):
 		id,
 		speaker: 'second',
 		event,
-		tags,
-		kind: 'feeling',
-		text: id,
-		uri: `commentary/${id}.mp3`,
-		bytes: 100
+		tags
 	};
 }
 
