@@ -36,23 +36,26 @@ class FakeContext implements ContextLike {
 		return this.rejectResume ? Promise.reject(new Error('blocked')) : Promise.resolve();
 	}
 	readonly oscillators: FakeOscillator[] = [];
-	readonly sources: { started: number; loop: boolean }[] = [];
+	readonly sources: { loop: boolean; buffer: { size: number }; stopped: boolean }[] = [];
 	createBufferSource() {
 		const source = {
 			buffer: null,
 			loop: false,
 			onended: null,
+			stopped: false,
 			connect: () => undefined,
 			disconnect: () => undefined,
-			stop: () => undefined,
+			stop: (when: number) => {
+				if (when <= 0) source.stopped = true;
+			},
 			start: () => {
 				this.sources.push(source as never);
 			}
 		};
 		return source as never;
 	}
-	decodeAudioData(): Promise<object> {
-		return Promise.resolve({ duration: 3 });
+	decodeAudioData(data: ArrayBuffer): Promise<object> {
+		return Promise.resolve({ duration: 3, size: data.byteLength });
 	}
 	createOscillator(): FakeOscillator {
 		const oscillator = new FakeOscillator();
@@ -85,6 +88,15 @@ class FakeContext implements ContextLike {
 	}
 }
 
+const COMMENTARY_LIST_PATH = '/api/v1/commentary.json';
+/** The fake lines. A clip's fake file is `CLIP_BASE` bytes plus its place here. */
+export const CLIP_IDS = ['lead-a', 'second-a', 'lead-b', 'second-b', 'goal-call'] as const;
+const CLIP_BASE = 1000;
+
+export async function settle(): Promise<void> {
+	for (let turn = 0; turn < 30; turn += 1) await Promise.resolve();
+}
+
 export function setup(
 	options: {
 		noAudio?: boolean;
@@ -92,6 +104,8 @@ export function setup(
 		throws?: boolean;
 		suspended?: boolean;
 		withFiles?: boolean;
+		commentary?: boolean;
+		missingClip?: string;
 	} = {}
 ) {
 	const context = new FakeContext();
@@ -108,13 +122,23 @@ export function setup(
 			return options.noAudio === true ? undefined : context;
 		},
 		input,
-		...(options.withFiles === true && {
-			fetchFile: (path: string) =>
-				Promise.resolve({
+		...((options.withFiles === true || options.commentary === true) && {
+			fetchFile: (path: string) => {
+				const clip = CLIP_IDS.findIndex((id) => path === `/api/v1/commentary/${id}.mp3`);
+				if (CLIP_IDS[clip] === options.missingClip) return Promise.reject(new Error('404'));
+				const lines = CLIP_IDS.map((id) => ({ id, uri: `commentary/${id}.mp3` }));
+				return Promise.resolve({
 					ok: true,
-					json: () => Promise.resolve({ sounds: [{ role: 'music-match', uri: 'sounds/m.mp3' }] }),
-					arrayBuffer: () => Promise.resolve(new ArrayBuffer(path.length))
-				})
+					json: () =>
+						Promise.resolve(
+							path === COMMENTARY_LIST_PATH
+								? { lines }
+								: { sounds: [{ role: 'music-match', uri: 'sounds/m.mp3' }] }
+						),
+					arrayBuffer: () =>
+						Promise.resolve(new ArrayBuffer(clip >= 0 ? CLIP_BASE + clip : path.length))
+				});
+			}
 		}),
 		later: (fn, ms) => {
 			const timer = { fn, due: context.currentTime + ms / 1000, cancelled: false };
@@ -140,6 +164,16 @@ export function setup(
 				t.fn();
 			}
 		},
+		/** The lines that have started, in order. */
+		heard: () =>
+			context.sources
+				.filter((p) => p.buffer.size >= CLIP_BASE)
+				.map((p) => CLIP_IDS[p.buffer.size - CLIP_BASE]),
+		/** The lines that were stopped before they ended. */
+		cut: () =>
+			context.sources
+				.filter((p) => p.buffer.size >= CLIP_BASE && p.stopped)
+				.map((p) => CLIP_IDS[p.buffer.size - CLIP_BASE]),
 		key: () => input.dispatchEvent(new Event('keydown')),
 		tap: () => input.dispatchEvent(new Event('pointerdown')),
 		setHidden(hidden: boolean) {
