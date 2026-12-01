@@ -10,8 +10,10 @@ paths:
   - packages/schema/src/generated/commentary.schema.d.ts
   - packages/schema/src/index.ts
   - packages/schema/src/commentary.test.ts
+  - packages/schema/src/examples.test.ts
+  - packages/schema/src/design-lint.test.ts
 dependencies: []
-max_changed_lines: 260
+max_changed_lines: 400
 status: ready
 ---
 
@@ -36,7 +38,8 @@ the pipeline and the site share one contract.
   `CommentaryList`) describes `{ "credit": ..., "lines": [...] }`.
 - `credit` names the voice programs: `voices` (plain text, such as
   "Computer voices made with Kokoro and Chatterbox") and `programs`, a
-  list of `{ name, licenseCode, sourceUri }` where `licenseCode` is
+  list of `{ title, licenseCode, sourceUri }` (`title`, not `name`:
+  ADR 0005 D2's design lint keeps `name` for resource names) where `licenseCode` is
   `Apache-2.0` or `MIT` and `sourceUri` is an `https` address.
 - Each line has:
   - `id` (pattern `^[a-z0-9][a-z0-9-]{0,62}$`)
@@ -57,6 +60,15 @@ the pipeline and the site share one contract.
 - `SCHEMA_PATHS` lists the schema, and `index.ts` exports
   `CommentaryList`, `CommentaryLine` and `CommentaryCredit`. The
   generated types match the schema (the existing generate-types test).
+
+- A new schema needs one entry each in `examples.test.ts` (`VALIDATORS`)
+  and `design-lint.test.ts` (the list of schema files), and passes every
+  design lint rule; no lint exception.
+- The change, generated types included, stays within 400 lines. Share
+  the common line fields between the lead and second shapes (for example
+  with `allOf` and `unevaluatedProperties: false`) rather than repeating
+  them. If it still can't fit, stop and tell the lead.
+  (Added 2026-12-01 after the first attempt came to 442 lines.)
 
 ## Edge cases
 
