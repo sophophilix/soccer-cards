@@ -104,7 +104,8 @@
 				},
 				"text": {
 					"description": "What is said, as plain text.",
-					"$ref": "#/$defs/lineText"
+					"$ref": "#/$defs/plainText",
+					"maxLength": 120
 				},
 				"uri": {
 					"description": "The sound file, as a path inside the API with no host.",
@@ -166,13 +167,6 @@
 			"description": "The match moment the line is for.",
 			"type": "string",
 			"pattern": "^(shot|goal|save|wide|fulltime|pk-goal|pk-save|pk-miss|kickoff|ball-won|halftime)$"
-		},
-		"lineText": {
-			"description": "What is said, as plain text of at most 120 characters.",
-			"type": "string",
-			"minLength": 1,
-			"maxLength": 120,
-			"pattern": "^[^\\s<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069][^<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*$"
 		},
 		"lineUri": {
 			"description": "The sound file, as a path inside the API with no host.",
