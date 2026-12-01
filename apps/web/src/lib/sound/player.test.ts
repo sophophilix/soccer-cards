@@ -68,7 +68,7 @@ test('the player fetches the sound list from a relative /api/v1/ path', async ()
 	window.dispatchEvent(new Event('pointerdown'));
 	await Promise.resolve();
 
-	expect(requests).toEqual(['/api/v1/sounds.json', '/api/v1/commentary.json']);
+	expect(requests).toEqual(['/api/v1/sounds.json']);
 });
 
 test('makes no context where there is no Web Audio', () => {

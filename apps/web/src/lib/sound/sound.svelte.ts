@@ -8,26 +8,56 @@ import {
 	MUSIC_LEVEL_CHANGE_S,
 	createRamp
 } from './fades.ts';
-import type { BufferSourceLike, ContextLike, OscillatorLike } from './audio-types.ts';
-import type { Ramp } from './fades.ts';
+import type { ParamLike, Ramp } from './fades.ts';
 import type { SoundSettings } from './settings.svelte.ts';
 import {
 	CALM_FILE_MUSIC_LEVEL,
 	EFFECT_ROLES,
 	FILE_MUSIC_LEVEL,
 	MUSIC_ROLE,
-	loadCommentary,
 	loadSounds
 } from './sound-files.ts';
 import type { FetchFile } from './sound-files.ts';
-import { clipSeconds, createSpeech } from './speech.ts';
 import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES, soundLengthMs } from './tones.ts';
 import type { Note, SoundName, TuneName } from './tones.ts';
 
-export type { BufferSourceLike, ContextLike, OscillatorLike } from './audio-types.ts';
-
 const MS_PER_SECOND = 1000;
 const FADE_FLOOR = 0.0001;
+
+/** The part of an oscillator the module uses. The browser's own oscillator fits it. */
+export interface OscillatorLike {
+	type: OscillatorType;
+	readonly frequency: { setValueAtTime(value: number, time: number): unknown };
+	onended: ((event: Event) => void) | null;
+	connect(destination: object): unknown;
+	disconnect(): unknown;
+	start(when: number): void;
+	stop(when: number): void;
+}
+export interface BufferSourceLike {
+	buffer: object | null;
+	loop: boolean;
+	onended: ((event: Event) => void) | null;
+	connect(destination: object): unknown;
+	disconnect(): unknown;
+	start(when: number): void;
+	stop(when: number): void;
+}
+interface GainLike {
+	readonly gain: ParamLike;
+	connect(destination: object): unknown;
+	disconnect(): unknown;
+}
+export interface ContextLike {
+	readonly currentTime: number;
+	readonly destination: object;
+	readonly state: string;
+	resume(): Promise<void>;
+	createOscillator(): OscillatorLike;
+	createGain(): GainLike;
+	createBufferSource?(): BufferSourceLike;
+	decodeAudioData?(data: ArrayBuffer): Promise<object>;
+}
 
 /** What the module needs from the browser, so a test can pass fakes. */
 export interface SoundDeps {
@@ -52,10 +82,6 @@ export interface Sound {
 	readonly play: (name: SoundName) => void;
 	readonly startMusic: (name?: TuneName) => void;
 	readonly stopMusic: () => void;
-	/** Says a lead line, then a second line. `cutIn` stops what is said and starts at once. */
-	readonly say: (lead: string, second?: string, options?: { readonly cutIn?: boolean }) => void;
-	/** Stops what is said and drops what waits. */
-	readonly hush: () => void;
 }
 
 /** Plays notes through a bus and remembers the oscillators, so they can all be stopped at once. */
@@ -168,8 +194,6 @@ export function createSound(deps: SoundDeps): Sound {
 	let dip: { until: number; cancel: () => void } | undefined;
 	let leaving: Music[] = [];
 	const files: Record<string, object | undefined> = {};
-	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- a plain lookup of decoded clips, not state
-	const clips = new Map<string, object>();
 	const later = deps.later ?? defaultLater;
 
 	const clearDip = (): void => {
@@ -194,29 +218,7 @@ export function createSound(deps: SoundDeps): Sound {
 			finish(music);
 		}, MUSIC_FADE_OUT_S * MS_PER_SECOND);
 	};
-	/** Plays the commentary. The music dips while a commentator speaks and rises when it ends. */
-	const speech = createSpeech({
-		later,
-		start(id) {
-			const buffer = clips.get(id);
-			if (context === undefined || buffer === undefined) return undefined;
-			const voice = createVoice(context, SOUND_LEVEL, context.destination);
-			voice.file(buffer, false);
-			return {
-				seconds: clipSeconds(buffer),
-				stop: () => {
-					voice.stop();
-				}
-			};
-		},
-		onSpeaking(on) {
-			clearDip();
-			if (tune === undefined || tune.duck.target === (on ? DUCK_LEVEL : 1)) return;
-			tune.duck.to(on ? DUCK_LEVEL : 1, on ? DUCK_DOWN_S : DUCK_UP_S);
-		}
-	});
 	const stopEffects = (): void => {
-		speech.hush();
 		effects?.stop();
 		effects = undefined;
 	};
@@ -324,7 +326,6 @@ export function createSound(deps: SoundDeps): Sound {
 		if (ready?.decodeAudioData === undefined || fetchFile === undefined) return;
 		const decode = ready.decodeAudioData.bind(ready);
 		void loadSounds(fetchFile, decode, onDecoded);
-		void loadCommentary(fetchFile, decode, (id, buffer) => clips.set(id, buffer));
 	};
 
 	const onVisibility = (): void => {
@@ -385,13 +386,6 @@ export function createSound(deps: SoundDeps): Sound {
 		stopMusic() {
 			wantedTune = undefined;
 			stopTune();
-		},
-		say(lead, second, options) {
-			if (context === undefined || !settings.sounds || deps.page.isHidden()) return;
-			speech.say(lead, second, options?.cutIn === true);
-		},
-		hush() {
-			speech.hush();
 		}
 	};
 }

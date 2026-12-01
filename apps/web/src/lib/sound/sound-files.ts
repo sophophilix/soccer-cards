@@ -102,12 +102,15 @@ export function loadSounds(
 	return loadListed(fetchFile, SOUND_LIST_PATH, parse, decode, onDecoded);
 }
 
-/** Loads the commentary list and its clips, calling `onDecoded` with a line's id. It never rejects. */
-export function loadCommentary(
+/** Loads the commentary list and its clips and returns the decoded clips by line id. It never rejects. */
+export async function loadCommentary(
 	fetchFile: FetchFile,
-	decode: (data: ArrayBuffer) => Promise<object>,
-	onDecoded: (id: string, buffer: object) => void
-): Promise<void> {
+	decode: (data: ArrayBuffer) => Promise<object>
+): Promise<Readonly<Record<string, object>>> {
+	const clips: (readonly [string, object])[] = [];
 	const parse = (data: unknown) => listed(data, 'lines', 'id', CLIP_URI);
-	return loadListed(fetchFile, COMMENTARY_LIST_PATH, parse, decode, onDecoded);
+	await loadListed(fetchFile, COMMENTARY_LIST_PATH, parse, decode, (id, buffer) => {
+		clips.push([id, buffer]);
+	});
+	return Object.fromEntries(clips);
 }
