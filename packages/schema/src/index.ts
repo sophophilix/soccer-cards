@@ -8,7 +8,8 @@ export const SCHEMA_PATHS = {
 	edition: 'schemas/v1/edition.schema.json',
 	index: 'schemas/v1/index.schema.json',
 	credits: 'schemas/v1/credits.schema.json',
-	sounds: 'schemas/v1/sounds.schema.json'
+	sounds: 'schemas/v1/sounds.schema.json',
+	commentary: 'schemas/v1/commentary.schema.json'
 } as const;
 
 export type { PlayerList } from './generated/players.schema.d.ts';
@@ -20,3 +21,8 @@ export type { Edition } from './generated/edition.schema.d.ts';
 export type { Discovery, DiscoveryCollection } from './generated/index.schema.d.ts';
 export type { Credit, CreditList } from './generated/credits.schema.d.ts';
 export type { Sound, SoundAttribution, SoundList } from './generated/sounds.schema.d.ts';
+export type {
+	CommentaryCredit,
+	CommentaryLine,
+	CommentaryList
+} from './generated/commentary.schema.d.ts';

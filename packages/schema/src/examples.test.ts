@@ -5,6 +5,7 @@ import creditsSchema from '../schemas/v1/credits.schema.json' with { type: 'json
 import editionSchema from '../schemas/v1/edition.schema.json' with { type: 'json' };
 import indexSchema from '../schemas/v1/index.schema.json' with { type: 'json' };
 import playerSchema from '../schemas/v1/player.schema.json' with { type: 'json' };
+import commentarySchema from '../schemas/v1/commentary.schema.json' with { type: 'json' };
 import soundsSchema from '../schemas/v1/sounds.schema.json' with { type: 'json' };
 
 // Every file in the folder, as text, so a new example is checked without a change here.
@@ -19,7 +20,8 @@ const VALIDATORS = new Map([
 	['edition', ajv.compile(editionSchema)],
 	['index', ajv.compile(indexSchema)],
 	['credits', ajv.compile(creditsSchema)],
-	['sounds', ajv.compile(soundsSchema)]
+	['sounds', ajv.compile(soundsSchema)],
+	['commentary', ajv.compile(commentarySchema)]
 ]);
 const kindOf = (file: string): string => file.split('/').at(-1)?.split('.')[0] ?? '';
 const CLUB = '../schemas/v1/examples/club.example.json';

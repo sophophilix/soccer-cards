@@ -1,0 +1,33 @@
+{
+	"credit": {
+		"voices": "Computer voices made with Kokoro and Chatterbox",
+		"programs": [
+			{
+				"title": "Kokoro",
+				"licenseCode": "Apache-2.0",
+				"sourceUri": "https://github.com/example/kokoro"
+			}
+		]
+	},
+	"lines": [
+		{
+			"id": "goal-huge-1",
+			"speaker": "lead",
+			"event": "goal",
+			"level": "huge",
+			"text": "What a strike, and the crowd goes wild!",
+			"uri": "commentary/goal-huge-1.mp3",
+			"bytes": 28400
+		},
+		{
+			"id": "goal-feeling-1",
+			"speaker": "second",
+			"event": "goal",
+			"tags": ["any"],
+			"kind": "feeling",
+			"text": "That was lovely to watch.",
+			"uri": "commentary/goal-feeling-1.mp3",
+			"bytes": 19800
+		}
+	]
+}

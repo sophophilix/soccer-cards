@@ -1,0 +1,182 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "commentary.schema.json",
+	"title": "CommentaryList",
+	"description": "The spoken match commentary, as served at commentary.json: the credit for the voice programs and every recorded line. Two lines must not share an id or a uri; the pipeline checks that.",
+	"type": "object",
+	"properties": {
+		"credit": {
+			"description": "The credit for the programs that made the voices.",
+			"$ref": "#/$defs/commentaryCredit"
+		},
+		"lines": {
+			"description": "Each recorded line. The list is one file, so it is capped.",
+			"type": "array",
+			"maxItems": 200,
+			"items": {
+				"$ref": "#/$defs/commentaryLine"
+			}
+		}
+	},
+	"required": ["credit", "lines"],
+	"$defs": {
+		"commentaryCredit": {
+			"title": "CommentaryCredit",
+			"type": "object",
+			"properties": {
+				"voices": {
+					"description": "Who speaks, as plain text, such as Computer voices made with Kokoro and Chatterbox.",
+					"$ref": "#/$defs/plainText"
+				},
+				"programs": {
+					"description": "The open source programs that made the voices.",
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"$ref": "#/$defs/commentaryProgram"
+					}
+				}
+			},
+			"required": ["voices", "programs"]
+		},
+		"commentaryProgram": {
+			"title": "CommentaryProgram",
+			"type": "object",
+			"properties": {
+				"licenseCode": {
+					"description": "The program's licence, as an SPDX id: Apache-2.0 or MIT.",
+					"type": "string",
+					"pattern": "^(Apache-2\\.0|MIT)$"
+				},
+				"sourceUri": {
+					"description": "Where the program's source is, as an https address.",
+					"$ref": "player.schema.json#/$defs/httpsUri"
+				},
+				"title": {
+					"description": "The program's name, as plain text.",
+					"$ref": "#/$defs/plainText"
+				}
+			},
+			"required": ["title", "licenseCode", "sourceUri"]
+		},
+		"plainText": {
+			"description": "Plain text with no markup, control character or direction override.",
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 200,
+			"pattern": "^[^\\s<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069][^<>\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*$"
+		},
+		"commentaryLine": {
+			"title": "CommentaryLine",
+			"description": "A lead line has a level and no tags or kind. A second line has tags and a kind and no level.",
+			"type": "object",
+			"properties": {
+				"id": {
+					"description": "The line's name.",
+					"$ref": "#/$defs/lineId"
+				},
+				"speaker": {
+					"description": "Who says the line: lead or second.",
+					"type": "string",
+					"pattern": "^(lead|second)$"
+				},
+				"event": {
+					"description": "The match moment the line is for.",
+					"$ref": "#/$defs/lineEvent"
+				},
+				"tags": {
+					"description": "Second lines only. When the line fits.",
+					"type": "array",
+					"minItems": 1,
+					"uniqueItems": true,
+					"items": {
+						"description": "A moment the line fits.",
+						"type": "string",
+						"pattern": "^(any|late-goal|equaliser|second-miss|big-lead|first-goal)$"
+					}
+				},
+				"kind": {
+					"description": "Second lines only. Whether the line is a feeling or a view.",
+					"type": "string",
+					"pattern": "^(feeling|view)$"
+				},
+				"text": {
+					"description": "What is said, as plain text.",
+					"$ref": "#/$defs/plainText",
+					"maxLength": 120
+				},
+				"uri": {
+					"description": "The sound file, as a path inside the API with no host.",
+					"$ref": "#/$defs/lineUri"
+				},
+				"bytes": {
+					"description": "The size of the file in bytes.",
+					"$ref": "#/$defs/lineBytes"
+				},
+				"level": {
+					"description": "Lead lines only. How big the moment is: calm, building or huge.",
+					"type": "string",
+					"pattern": "^(calm|building|huge)$"
+				}
+			},
+			"required": ["id", "speaker", "event", "text", "uri", "bytes"],
+			"additionalProperties": false,
+			"oneOf": [
+				{
+					"properties": {
+						"speaker": {
+							"description": "A lead line.",
+							"const": "lead"
+						}
+					},
+					"required": ["level"],
+					"not": {
+						"anyOf": [
+							{
+								"required": ["tags"]
+							},
+							{
+								"required": ["kind"]
+							}
+						]
+					}
+				},
+				{
+					"properties": {
+						"speaker": {
+							"description": "A second line.",
+							"const": "second"
+						}
+					},
+					"required": ["tags", "kind"],
+					"not": {
+						"required": ["level"]
+					}
+				}
+			]
+		},
+		"lineId": {
+			"description": "The line's name, a lowercase slug.",
+			"type": "string",
+			"maxLength": 63,
+			"pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+		},
+		"lineEvent": {
+			"description": "The match moment the line is for.",
+			"type": "string",
+			"pattern": "^(shot|goal|save|wide|fulltime|pk-goal|pk-save|pk-miss|kickoff|ball-won|halftime)$"
+		},
+		"lineUri": {
+			"description": "The sound file, as a path inside the API with no host.",
+			"type": "string",
+			"maxLength": 2048,
+			"pattern": "^commentary/[a-z0-9][a-z0-9-]{0,62}\\.mp3$"
+		},
+		"lineBytes": {
+			"description": "The size of the file in bytes.",
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 60000
+		}
+	}
+}
