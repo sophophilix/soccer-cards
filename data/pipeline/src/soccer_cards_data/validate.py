@@ -21,9 +21,11 @@ ROOT_ENTRIES = {f"{name}.json" for name in COLLECTIONS} | {
     "photos",
     "sounds.json",
     "sounds",
+    "commentary.json",
+    "commentary",
 }
 # The `uri` pattern in sounds.schema.json, without its folder.
-SOUND_FILE = re.compile(r"[a-z0-9][a-z0-9-]{0,62}\.mp3")
+SOUND_FILE = re.compile(r"[a-z0-9][a-z0-9-]{0,62}\.mp3")  # Clips use it too.
 MAX_SOUND_BYTES = 2_000_000
 
 
@@ -52,6 +54,8 @@ def validate(api_dir: Path, schema_dir: Path = SCHEMA_DIR) -> None:
     ]
     if (api_dir / "sounds.json").exists():
         files.append(("sounds.json", "sounds.schema.json"))
+    if (api_dir / "commentary.json").exists():
+        files.append(("commentary.json", "commentary.schema.json"))
     for rel, schema in files:
         if not (api_dir / rel).is_file():
             raise ValidationError(f"{rel} is missing")
@@ -72,7 +76,13 @@ def validate(api_dir: Path, schema_dir: Path = SCHEMA_DIR) -> None:
     for photo in sorted((api_dir / "photos").glob("*")):
         if f"photos/{photo.name}" not in credited:
             raise ValidationError(f"photos/{photo.name} has no credit")
-    _check_sounds(api_dir)
+    sound_total = _check_sounds(api_dir)
+    clip_total = _check_commentary(api_dir)
+    if sound_total + clip_total > MAX_SOUND_BYTES:
+        raise ValidationError(
+            f"sounds total {sound_total} bytes and commentary total "
+            f"{clip_total} bytes, over {MAX_SOUND_BYTES} together"
+        )
     summary_fields = set(
         schemas["player.schema.json"]["$defs"]["playerSummary"]["properties"]
     )
@@ -129,11 +139,11 @@ def _check_across_files(
             raise ValidationError(f"{where}: photo {credit['uri']} is missing")
 
 
-def _check_sounds(api_dir: Path) -> None:
+def _check_sounds(api_dir: Path) -> int:
     """Check the sound list against the files in `sounds/` (ADR 0015 D4, D6).
 
     Both are optional. Every listed file must exist at its listed size, every
-    file must be listed once, and the folder stays within the size cap.
+    file must be listed once. Returns the folder's size, for the shared cap.
     """
     listing = api_dir / "sounds.json"
     listed = _load(listing, "sounds.json")["sounds"] if listing.exists() else []
@@ -157,8 +167,42 @@ def _check_sounds(api_dir: Path) -> None:
         if size != seen[uri]:
             raise ValidationError(f"{uri} is {size} bytes, not {seen[uri]}")
         total += size
-    if total > MAX_SOUND_BYTES:
-        raise ValidationError(f"sounds total {total} bytes, over {MAX_SOUND_BYTES}")
+    return total
+
+
+def _check_commentary(api_dir: Path) -> int:
+    """Check the commentary list against `commentary/` and return the clips' size.
+
+    The list and folder are optional here. Every id and `uri` is listed once,
+    every listed clip exists at its listed size, and no clip is unlisted.
+    """
+    listing = api_dir / "commentary.json"
+    lines = _load(listing, "commentary.json")["lines"] if listing.exists() else []
+    sizes: dict[str, int] = {}
+    ids: set[str] = set()
+    for index, line in enumerate(lines):
+        where = f"commentary.json $.lines[{index}]"
+        if line["id"] in ids:
+            raise ValidationError(f"{where}: id {line['id']} is repeated")
+        ids.add(line["id"])
+        if line["uri"] in sizes:
+            raise ValidationError(f"{where}: {line['uri']} is repeated")
+        sizes[line["uri"]] = line["bytes"]
+    files = {
+        f"commentary/{p.name}": p for p in sorted((api_dir / "commentary").glob("*"))
+    }
+    for uri in sizes:
+        if uri not in files:
+            raise ValidationError(f"{uri} is missing")
+    total = 0
+    for uri, path in files.items():
+        if uri not in sizes:
+            raise ValidationError(f"{uri} is not listed in commentary.json")
+        size = path.stat().st_size
+        if size != sizes[uri]:
+            raise ValidationError(f"{uri} is {size} bytes, not {sizes[uri]}")
+        total += size
+    return total
 
 
 def _unique_names(items: list[dict[str, Any]], label: str) -> set[str]:
@@ -181,6 +225,11 @@ def _refuse_unknown_files(api_dir: Path) -> None:
     for entry in sorted((api_dir / "sounds").glob("*")):
         if not entry.is_file() or not SOUND_FILE.fullmatch(entry.name):
             raise ValidationError(f"sounds/{entry.name} is not an API file")
+    if (api_dir / "commentary").exists() and not (api_dir / "commentary").is_dir():
+        raise ValidationError("commentary is not a folder")
+    for entry in sorted((api_dir / "commentary").glob("*")):
+        if not entry.is_file() or not SOUND_FILE.fullmatch(entry.name):
+            raise ValidationError(f"commentary/{entry.name} is not an API file")
     for folder, suffix in (("players", ".json"), ("photos", ".webp")):
         for entry in sorted((api_dir / folder).glob("*")):
             if not entry.is_file() or entry.suffix != suffix:
