@@ -50,9 +50,7 @@
 				},
 				"sourceUri": {
 					"description": "Where the program's source is, as an https address.",
-					"type": "string",
-					"maxLength": 2048,
-					"pattern": "^https://[^\\s<>\"]+$"
+					"$ref": "player.schema.json#/$defs/httpsUri"
 				},
 				"title": {
 					"description": "The program's name, as plain text.",

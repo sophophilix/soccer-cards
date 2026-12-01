@@ -2,11 +2,12 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import { expect, it } from 'vitest';
 import commentaryExample from '../schemas/v1/examples/commentary.example.json' with { type: 'json' };
 import commentarySchema from '../schemas/v1/commentary.schema.json' with { type: 'json' };
+import playerSchema from '../schemas/v1/player.schema.json' with { type: 'json' };
 import committedCommentaryTypes from './generated/commentary.schema.d.ts?raw';
 import { compileSchemaTypes } from './generate-types.ts';
 import { SCHEMA_PATHS } from './index.ts';
 
-const ajv = new Ajv2020({ allErrors: true }).addSchema([commentarySchema]);
+const ajv = new Ajv2020({ allErrors: true }).addSchema([playerSchema, commentarySchema]);
 const [LEAD, SECOND] = commentaryExample.lines;
 const PROGRAM = commentaryExample.credit.programs[0];
 const ID = 'commentary.schema.json';
@@ -30,6 +31,13 @@ it.each([
 	['accepts', 'a text of 120 characters', lead({ text: 'a'.repeat(120) })],
 	['accepts', 'a size of 60000 bytes', lead({ bytes: 60000 })],
 	['accepts', 'an MIT program', program({ licenseCode: 'MIT' })],
+	['accepts', 'a list of 200 lines', [ID, { ...commentaryExample, lines: Array(200).fill(LEAD) }]],
+	['refuses', 'a list of 201 lines', [ID, { ...commentaryExample, lines: Array(201).fill(LEAD) }]],
+	['refuses', 'a source on http', program({ sourceUri: 'http://a.example/x' })],
+	['refuses', 'a source with userinfo', program({ sourceUri: 'https://a.example@evil.example/x' })],
+	['refuses', 'a source that is an IP', program({ sourceUri: 'https://127.0.0.1/' })],
+	['refuses', 'a source with an override', program({ sourceUri: 'https://a.example/‮x' })],
+	['refuses', 'a source with a zero-width space', program({ sourceUri: 'https://a.example/​x' })],
 	['refuses', 'a lead line with tags', lead({ tags: ['any'] })],
 	['refuses', 'a lead line with a kind', lead({ kind: 'view' })],
 	['refuses', 'a lead line without a level', lead({ level: undefined })],
