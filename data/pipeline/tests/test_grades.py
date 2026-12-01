@@ -302,9 +302,9 @@ def test_clean_that_is_not_a_bool_is_refused(
         load_sound_choices(write(tmp_path, "s.toml", text))
 
 
-def test_the_real_list_has_the_five_chosen_sounds() -> None:
+def test_the_real_list_has_the_four_chosen_sounds() -> None:
     sounds = {s.role: s for s in load_sound_choices()}
-    assert sorted(sounds) == ["crowd", "goal-roar", "kick", "music-match", "whistle"]
+    assert sorted(sounds) == ["crowd", "kick", "music-match", "whistle"]
     music, crowd = sounds["music-match"], sounds["crowd"]
     assert (music.loop_start, music.loop_seconds) == (60.0, 25.0)
     assert (crowd.loop_start, crowd.loop_seconds) == (5.0, 18.0)

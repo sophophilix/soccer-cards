@@ -124,7 +124,7 @@ def test_the_corrected_players_show_their_new_clubs() -> None:
 
 def test_the_published_sounds_pass_the_schema_and_stay_under_2_mb() -> None:
     sounds = _json("sounds.json")["sounds"]
-    roles = {"music-match", "crowd", "whistle", "goal-roar", "kick"}
+    roles = {"music-match", "crowd", "whistle", "kick"}
     assert {s["role"] for s in sounds} == roles
     for sound in sounds:
         assert (API / sound["uri"]).stat().st_size == sound["bytes"]
