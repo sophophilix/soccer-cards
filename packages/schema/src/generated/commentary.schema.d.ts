@@ -4,37 +4,6 @@
  * A lead line has a level. A second line has tags and a kind.
  */
 export type CommentaryLine = LeadLine | SecondLine;
-/**
- * The line's name, a lowercase slug.
- */
-export type LineId = string;
-/**
- * The match moment the line is for.
- */
-export type LineEvent =
-	| 'shot'
-	| 'goal'
-	| 'save'
-	| 'wide'
-	| 'fulltime'
-	| 'pk-goal'
-	| 'pk-save'
-	| 'pk-miss'
-	| 'kickoff'
-	| 'ball-won'
-	| 'halftime';
-/**
- * What is said, as plain text of at most 120 characters.
- */
-export type LineText = string;
-/**
- * The sound file, as a path inside the API with no host.
- */
-export type LineUri = string;
-/**
- * The size of the file in bytes.
- */
-export type LineBytes = number;
 
 /**
  * The spoken match commentary, as served at commentary.json: the credit for the voice programs and every recorded line. Two lines must not share an id or a uri; the pipeline checks that.
@@ -69,44 +38,79 @@ export interface CommentaryProgram {
 	 */
 	name: string;
 	/**
-	 * The program's licence, as an SPDX id.
+	 * The program's licence, as an SPDX id: Apache-2.0 or MIT.
 	 */
-	licenseCode: 'Apache-2.0' | 'MIT';
+	licenseCode: string;
 	/**
 	 * Where the program's source is, as an https address.
 	 */
 	sourceUri: string;
 }
 export interface LeadLine {
-	id: LineId;
-	speaker: 'lead';
-	event: LineEvent;
 	/**
-	 * How big the moment is.
+	 * The line's name.
 	 */
-	level: 'calm' | 'building' | 'huge';
-	text: LineText;
-	uri: LineUri;
-	bytes: LineBytes;
+	id: string;
+	/**
+	 * Who says the line.
+	 */
+	speaker: 'lead';
+	/**
+	 * The match moment the line is for.
+	 */
+	event: string;
+	/**
+	 * How big the moment is: calm, building or huge.
+	 */
+	level: string;
+	/**
+	 * What is said, as plain text.
+	 */
+	text: string;
+	/**
+	 * The sound file, as a path inside the API with no host.
+	 */
+	uri: string;
+	/**
+	 * The size of the file in bytes.
+	 */
+	bytes: number;
 }
 export interface SecondLine {
-	id: LineId;
+	/**
+	 * The line's name.
+	 */
+	id: string;
+	/**
+	 * Who says the line.
+	 */
 	speaker: 'second';
-	event: LineEvent;
+	/**
+	 * The match moment the line is for.
+	 */
+	event: string;
 	/**
 	 * When the line fits.
 	 *
 	 * @minItems 1
+	 *
+	 * Items: A moment the line fits.
 	 */
-	tags: [
-		'any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal',
-		...('any' | 'late-goal' | 'equaliser' | 'second-miss' | 'big-lead' | 'first-goal')[]
-	];
+	tags: [string, ...string[]];
 	/**
 	 * Whether the line is a feeling or a view.
 	 */
-	kind: 'feeling' | 'view';
-	text: LineText;
-	uri: LineUri;
-	bytes: LineBytes;
+	kind: string;
+	/**
+	 * What is said, as plain text.
+	 */
+	text: string;
+	/**
+	 * The sound file, as a path inside the API with no host.
+	 */
+	uri: string;
+	/**
+	 * The size of the file in bytes.
+	 */
+	bytes: number;
 }
