@@ -474,18 +474,33 @@ def test_a_clip_with_a_name_outside_the_pattern_fails(api: Path) -> None:
         validate(api)
 
 
+def _fill(api: Path, last_clip: int) -> None:
+    """List 3 sounds of 600,000 bytes and 4 clips: three of 50,000 and the last."""
+    (api / "sounds").mkdir()
+    sounds = []
+    for name in ("crowd.mp3", "kick.mp3", "whistle.mp3"):
+        (api / "sounds" / name).write_bytes(b"x" * 600_000)
+        sounds.append(_sound(name, 600_000))
+    _write(api / "sounds.json", {"sounds": sounds})
+    (api / "commentary").mkdir()
+    lines = []
+    for number, size in enumerate((50_000, 50_000, 50_000, last_clip), start=1):
+        name = f"lead-goal-calm-{number}.mp3"
+        (api / "commentary" / name).write_bytes(b"x" * size)
+        lines.append(_line(name, size))
+    _write(api / "commentary.json", {"credit": _credit(), "lines": lines})
+
+
 def test_sounds_and_commentary_over_two_million_bytes_fail_together(
     api: Path,
 ) -> None:
-    _add_sound(api, size=1_000_000)
-    _add_line(api, size=1_000_001)
+    _fill(api, last_clip=50_001)
 
-    with pytest.raises(ValidationError, match=r"sounds total 1000000 bytes.*1000001"):
+    with pytest.raises(ValidationError, match=r"sounds total 1800000 bytes.*200001"):
         validate(api)
 
 
 def test_sounds_and_commentary_at_two_million_bytes_pass_together(api: Path) -> None:
-    _add_sound(api, size=1_000_000)
-    _add_line(api, size=1_000_000)
+    _fill(api, last_clip=50_000)
 
     validate(api)

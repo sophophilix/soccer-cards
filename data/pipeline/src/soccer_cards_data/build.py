@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from soccer_cards_data import grades, names, normalise, photos, wikidata
+from soccer_cards_data import commentary, grades, names, normalise, photos, wikidata
 from soccer_cards_data.commons import Avatar, check_photo
 from soccer_cards_data.http import PoliteClient, mediawiki_error
 from soccer_cards_data.loops import cut_loop_bytes, looks_like_mp3
@@ -27,6 +27,7 @@ from soccer_cards_data.sounds import (
     MAX_SOUND_BYTES,
     Kept,
     SoundBudgetError,
+    check_budget,
     check_sounds,
 )
 from soccer_cards_data.validate import ValidationError, validate
@@ -34,7 +35,8 @@ from soccer_cards_data.wikidata import WikidataError
 
 API_DIR = Path(__file__).resolve().parents[3] / "api" / "v1"
 MAX_PHOTO_BYTES = 25_000_000  # The largest original photo downloaded.
-LISTS = ("clubs", "credits", "players", "sounds")  # In the order the index lists them.
+# In the order the index lists them.
+LISTS = ("clubs", "credits", "players", "sounds", "commentary")
 IDS_FILE = Path(__file__).resolve().parents[2] / "ids.toml"
 IDS_HEADER = "# Stable ids (ADR 0005 D2), written by `scdata build`. Never reuse one."
 KINDS = ("players", "clubs")
@@ -69,6 +71,8 @@ def build(
     clubs_file: Path = grades.CLUBS_FILE,
     sounds_file: Path = grades.SOUNDS_FILE,
     ids_file: Path = IDS_FILE,
+    lines_file: Path = commentary.LINES_FILE,
+    chosen_dir: Path = commentary.CHOSEN_DIR,
     cut_bytes: ByteCutter = cut_loop_bytes,
 ) -> tuple[str, ...]:
     """Build the API at `now`, an RFC 3339 moment, and return what was dropped.
@@ -84,6 +88,7 @@ def build(
     chosen = grades.load_photo_choices(entries, photos_file)
     corrections = grades.load_club_corrections(entries, clubs_file)
     sound_choices = grades.load_sound_choices(sounds_file)
+    voice = _commentary(lines_file, chosen_dir)  # Before any download.
     facts = {qid: wikidata.fetch_player(client, qid) for qid in sorted(entries)}
     corrected = _corrected_clubs(client, corrections, facts)  # Before any download.
     years = {q: y for q, f in facts.items() if (y := names.birth_year(f)) is not None}
@@ -108,6 +113,7 @@ def build(
         # First, while Wikimedia has seen few requests: ffmpeg's own are not paced.
         sound_list, sound_problems = _sounds(client, sound_choices, work, cut_bytes)
         problems += sound_problems
+        _write_commentary(work, voice, sound_list)
         records = []
         for qid, fact in facts.items():
             photo = _photo(client, fact, chosen.get(qid), slugs[qid], work)
@@ -127,7 +133,9 @@ def build(
             problems += record.problems
         problems += _career_report(records)
         problems += _left_out_report(facts.values())
-        problems += _write_all(work, api_dir, records, ids["clubs"], now, sound_list)
+        problems += _write_all(
+            work, api_dir, records, ids["clubs"], now, sound_list, voice
+        )
         try:
             validate(work)
         except ValidationError as exc:
@@ -282,6 +290,27 @@ def _sounds(
         entries.append(entry)
     problems = [f"sound {r.file}: refused, {r.reason!a}" for r in report.refused]
     return entries, problems
+
+
+def _commentary(lines_file: Path, chosen_dir: Path) -> commentary.Commentary:
+    try:
+        return commentary.load_commentary(lines_file, chosen_dir)
+    except commentary.CommentaryError as exc:
+        raise BuildError(str(exc)) from exc
+
+
+def _write_commentary(
+    work: Path, voice: commentary.Commentary, sounds: list[dict[str, object]]
+) -> None:
+    """Write each clip, once the sounds and the clips fit the budget together."""
+    sound_bytes = sum(int(str(s["bytes"])) for s in sounds)
+    try:
+        check_budget(sound_bytes, sum(len(data) for data in voice.clips.values()))
+    except SoundBudgetError as exc:
+        raise BuildError(str(exc)) from exc
+    (work / "commentary").mkdir(exist_ok=True)
+    for uri, data in voice.clips.items():
+        (work / uri).write_bytes(data)
 
 
 def _check_mp3(sound: Kept, data: bytes) -> None:
@@ -451,6 +480,7 @@ def _write_all(
     club_slugs: dict[str, str],
     now: str,
     sounds: list[dict[str, object]],
+    voice: commentary.Commentary,
 ) -> list[str]:
     """Write every file into `work`, keeping the times of what didn't change.
 
@@ -500,11 +530,12 @@ def _write_all(
     for name, items in bodies.items():
         key = {"credits": "player", "sounds": "uri"}.get(name, "name")
         _write(work / f"{name}.json", {name: sorted(items, key=lambda i: str(i[key]))})
+    _write(work / "commentary.json", {"credit": voice.credit, "lines": voice.lines})
     index: dict[str, object] = {
         "formulaVersion": FORMULA_VERSION,
         "collections": [
             {"collectionId": c, "uri": f"{c}.json", "schemaId": f"{c}.schema.json"}
-            | {"itemCount": len(bodies[c])}
+            | {"itemCount": len(bodies[c]) if c in bodies else len(voice.lines)}
             for c in LISTS
         ],
     }
