@@ -64,7 +64,7 @@ it.each([
 	['refuses', 'a list of 201 lines', [ID, { ...commentaryExample, lines: Array(201).fill(LEAD) }]],
 	['refuses', 'a program with another licence', program({ licenseCode: 'GPL-3.0' })],
 	['refuses', 'a program on a plain http address', program({ sourceUri: 'http://a.example/x' })],
-	['refuses', 'a program without a name', program({ name: undefined })]
+	['refuses', 'a program without a title', program({ title: undefined })]
 ])('%s %s', (verdict, _case, [schema, data]) => {
 	expect(ajv.validate(schema, data)).toBe(verdict === 'accepts');
 });

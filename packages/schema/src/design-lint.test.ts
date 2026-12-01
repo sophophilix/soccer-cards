@@ -152,10 +152,11 @@ describe('lintSchemaDesign', () => {
 });
 
 describe('the schemas in schemas/v1', () => {
-	it('include the club, the edition, the player, their lists, the index, the credits and the sounds', () => {
+	it('include the club, the edition, the player, their lists, the index, the credits, the sounds and the commentary', () => {
 		expect(Object.keys(SCHEMAS)).toEqual([
 			'../schemas/v1/club.schema.json',
 			'../schemas/v1/clubs.schema.json',
+			'../schemas/v1/commentary.schema.json',
 			'../schemas/v1/credits.schema.json',
 			'../schemas/v1/edition.schema.json',
 			'../schemas/v1/editions.schema.json',

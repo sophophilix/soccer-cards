@@ -43,10 +43,6 @@
 			"title": "CommentaryProgram",
 			"type": "object",
 			"properties": {
-				"name": {
-					"description": "The program's name, as plain text.",
-					"$ref": "#/$defs/plainText"
-				},
 				"licenseCode": {
 					"description": "The program's licence, as an SPDX id: Apache-2.0 or MIT.",
 					"type": "string",
@@ -57,9 +53,13 @@
 					"type": "string",
 					"maxLength": 2048,
 					"pattern": "^https://[^\\s<>\"]+$"
+				},
+				"title": {
+					"description": "The program's name, as plain text.",
+					"$ref": "#/$defs/plainText"
 				}
 			},
-			"required": ["name", "licenseCode", "sourceUri"]
+			"required": ["title", "licenseCode", "sourceUri"]
 		},
 		"plainText": {
 			"description": "Plain text with no markup, control character or direction override.",
@@ -70,18 +70,7 @@
 		},
 		"commentaryLine": {
 			"title": "CommentaryLine",
-			"description": "A lead line has a level. A second line has tags and a kind.",
-			"oneOf": [
-				{
-					"$ref": "#/$defs/leadLine"
-				},
-				{
-					"$ref": "#/$defs/secondLine"
-				}
-			]
-		},
-		"leadLine": {
-			"title": "LeadLine",
+			"description": "A lead line has a level and no tags or kind. A second line has tags and a kind and no level.",
 			"type": "object",
 			"properties": {
 				"id": {
@@ -89,52 +78,16 @@
 					"$ref": "#/$defs/lineId"
 				},
 				"speaker": {
-					"description": "Who says the line.",
-					"const": "lead"
-				},
-				"event": {
-					"description": "The match moment the line is for.",
-					"$ref": "#/$defs/lineEvent"
-				},
-				"level": {
-					"description": "How big the moment is: calm, building or huge.",
+					"description": "Who says the line: lead or second.",
 					"type": "string",
-					"pattern": "^(calm|building|huge)$"
-				},
-				"text": {
-					"description": "What is said, as plain text.",
-					"$ref": "#/$defs/lineText"
-				},
-				"uri": {
-					"description": "The sound file, as a path inside the API with no host.",
-					"$ref": "#/$defs/lineUri"
-				},
-				"bytes": {
-					"description": "The size of the file in bytes.",
-					"$ref": "#/$defs/lineBytes"
-				}
-			},
-			"required": ["id", "speaker", "event", "level", "text", "uri", "bytes"],
-			"additionalProperties": false
-		},
-		"secondLine": {
-			"title": "SecondLine",
-			"type": "object",
-			"properties": {
-				"id": {
-					"description": "The line's name.",
-					"$ref": "#/$defs/lineId"
-				},
-				"speaker": {
-					"description": "Who says the line.",
-					"const": "second"
+					"pattern": "^(lead|second)$"
 				},
 				"event": {
 					"description": "The match moment the line is for.",
 					"$ref": "#/$defs/lineEvent"
 				},
 				"tags": {
-					"description": "When the line fits.",
+					"description": "Second lines only. When the line fits.",
 					"type": "array",
 					"minItems": 1,
 					"uniqueItems": true,
@@ -145,7 +98,7 @@
 					}
 				},
 				"kind": {
-					"description": "Whether the line is a feeling or a view.",
+					"description": "Second lines only. Whether the line is a feeling or a view.",
 					"type": "string",
 					"pattern": "^(feeling|view)$"
 				},
@@ -160,10 +113,48 @@
 				"bytes": {
 					"description": "The size of the file in bytes.",
 					"$ref": "#/$defs/lineBytes"
+				},
+				"level": {
+					"description": "Lead lines only. How big the moment is: calm, building or huge.",
+					"type": "string",
+					"pattern": "^(calm|building|huge)$"
 				}
 			},
-			"required": ["id", "speaker", "event", "tags", "kind", "text", "uri", "bytes"],
-			"additionalProperties": false
+			"required": ["id", "speaker", "event", "text", "uri", "bytes"],
+			"additionalProperties": false,
+			"oneOf": [
+				{
+					"properties": {
+						"speaker": {
+							"description": "A lead line.",
+							"const": "lead"
+						}
+					},
+					"required": ["level"],
+					"not": {
+						"anyOf": [
+							{
+								"required": ["tags"]
+							},
+							{
+								"required": ["kind"]
+							}
+						]
+					}
+				},
+				{
+					"properties": {
+						"speaker": {
+							"description": "A second line.",
+							"const": "second"
+						}
+					},
+					"required": ["tags", "kind"],
+					"not": {
+						"required": ["level"]
+					}
+				}
+			]
 		},
 		"lineId": {
 			"description": "The line's name, a lowercase slug.",

@@ -1,9 +1,22 @@
 // Generated from schemas/v1 by `pnpm run generate`. Do not edit by hand.
 
 /**
- * A lead line has a level. A second line has tags and a kind.
+ * A lead line has a level and no tags or kind. A second line has tags and a kind and no level.
  */
-export type CommentaryLine = LeadLine | SecondLine;
+export type CommentaryLine = CommentaryLine1 & CommentaryLine2;
+export type CommentaryLine1 =
+	| {
+			/**
+			 * A lead line.
+			 */
+			speaker?: 'lead';
+	  }
+	| {
+			/**
+			 * A second line.
+			 */
+			speaker?: 'second';
+	  };
 
 /**
  * The spoken match commentary, as served at commentary.json: the credit for the voice programs and every recorded line. Two lines must not share an id or a uri; the pipeline checks that.
@@ -34,10 +47,6 @@ export interface CommentaryCredit {
 }
 export interface CommentaryProgram {
 	/**
-	 * The program's name, as plain text.
-	 */
-	name: string;
-	/**
 	 * The program's licence, as an SPDX id: Apache-2.0 or MIT.
 	 */
 	licenseCode: string;
@@ -45,62 +54,36 @@ export interface CommentaryProgram {
 	 * Where the program's source is, as an https address.
 	 */
 	sourceUri: string;
+	/**
+	 * The program's name, as plain text.
+	 */
+	title: string;
 }
-export interface LeadLine {
+export interface CommentaryLine2 {
 	/**
 	 * The line's name.
 	 */
 	id: string;
 	/**
-	 * Who says the line.
+	 * Who says the line: lead or second.
 	 */
-	speaker: 'lead';
+	speaker: string;
 	/**
 	 * The match moment the line is for.
 	 */
 	event: string;
 	/**
-	 * How big the moment is: calm, building or huge.
-	 */
-	level: string;
-	/**
-	 * What is said, as plain text.
-	 */
-	text: string;
-	/**
-	 * The sound file, as a path inside the API with no host.
-	 */
-	uri: string;
-	/**
-	 * The size of the file in bytes.
-	 */
-	bytes: number;
-}
-export interface SecondLine {
-	/**
-	 * The line's name.
-	 */
-	id: string;
-	/**
-	 * Who says the line.
-	 */
-	speaker: 'second';
-	/**
-	 * The match moment the line is for.
-	 */
-	event: string;
-	/**
-	 * When the line fits.
+	 * Second lines only. When the line fits.
 	 *
 	 * @minItems 1
 	 *
 	 * Items: A moment the line fits.
 	 */
-	tags: [string, ...string[]];
+	tags?: [string, ...string[]];
 	/**
-	 * Whether the line is a feeling or a view.
+	 * Second lines only. Whether the line is a feeling or a view.
 	 */
-	kind: string;
+	kind?: string;
 	/**
 	 * What is said, as plain text.
 	 */
@@ -113,4 +96,8 @@ export interface SecondLine {
 	 * The size of the file in bytes.
 	 */
 	bytes: number;
+	/**
+	 * Lead lines only. How big the moment is: calm, building or huge.
+	 */
+	level?: string;
 }

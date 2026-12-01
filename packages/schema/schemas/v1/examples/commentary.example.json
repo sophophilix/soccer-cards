@@ -3,12 +3,12 @@
 		"voices": "Computer voices made with Kokoro and Chatterbox",
 		"programs": [
 			{
-				"name": "Kokoro",
+				"title": "Kokoro",
 				"licenseCode": "Apache-2.0",
 				"sourceUri": "https://github.com/example/kokoro"
 			},
 			{
-				"name": "Chatterbox",
+				"title": "Chatterbox",
 				"licenseCode": "MIT",
 				"sourceUri": "https://github.com/example/chatterbox"
 			}
