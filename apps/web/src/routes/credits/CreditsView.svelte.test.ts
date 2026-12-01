@@ -62,7 +62,7 @@ test.each([
 });
 
 test('shows a photo row as a list item with name, author, licence and file link', async () => {
-	const screen = await show({ photos: [aPhoto(), aPhoto({ playerName: 'Bo Example' })] });
+	const screen = await show({ photos: [aPhoto(), aPhoto({ playerName: 'Bo Example', author: 'Other' })] });
 
 	const list = screen.getByRole('list', { name: 'Photo credits' });
 	expect(list.getByRole('listitem').elements()).toHaveLength(2);
