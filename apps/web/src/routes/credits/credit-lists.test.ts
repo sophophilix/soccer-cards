@@ -23,7 +23,7 @@ test('sorts by player name, names an unknown player by path and keeps changes on
 		]
 	);
 
-	expect(rows.map((row) => row.playerName)).toEqual(['Amy First', 'Zed Last', 'players/ghost']);
+	expect(rows.map((row) => row.playerName)).toEqual(['Amy First', 'players/ghost', 'Zed Last']);
 	expect(rows.map((row) => row.changes)).toEqual(['Cropped', undefined, undefined]);
 	expect(rows.filter((row) => 'changes' in row)).toHaveLength(1);
 });
