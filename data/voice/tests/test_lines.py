@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 import types
 from pathlib import Path
@@ -27,7 +28,7 @@ del SECOND["level"]
 def test_shipped_lines_pass_every_rule() -> None:
     lines = make_lines.load_lines(SHIPPED)
     make_lines.check_coverage(lines)
-    assert 40 <= len(lines) <= 100
+    assert 115 <= len(lines) <= 125
 
 
 @pytest.mark.parametrize(
@@ -81,3 +82,22 @@ def test_chatterbox_file_with_the_wrong_hash_is_refused(
     monkeypatch.setitem(sys.modules, "huggingface_hub", fake)
     with pytest.raises(ChecksumError, match="ve.safetensors"):
         make_lines.fetch_chatterbox()
+
+
+def test_no_two_lines_share_a_text_once_case_and_punctuation_are_ignored() -> None:
+    seen: dict[str, str] = {}
+    for line in make_lines.load_lines(SHIPPED):
+        key = re.sub(r"[^a-z ]", "", line["text"].lower())
+        key = " ".join(key.split())
+        assert key not in seen, f"{seen[key]} and {line['id']} share a text"
+        seen[key] = line["id"]
+
+
+def test_only_with_an_unknown_id_stops_and_names_the_id(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(sys, "argv", ["make_lines.py", "--only", "no-such-line"])
+    with pytest.raises(SystemExit) as stopped:
+        make_lines.main()
+    assert stopped.value.code != 0
+    assert "no-such-line" in capsys.readouterr().err
