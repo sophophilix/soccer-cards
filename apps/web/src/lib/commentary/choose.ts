@@ -18,7 +18,7 @@ export interface CommentaryList {
 }
 
 /** The score of a match, from the child's side. */
-export interface Score {
+interface Score {
 	readonly child: number;
 	readonly ai: number;
 }
