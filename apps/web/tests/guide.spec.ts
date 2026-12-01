@@ -3,9 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 const overflowOf = (page: Page): Promise<number> =>
 	page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
-test('the guide links to the credits, which do not scroll sideways at 320 pixels', async ({
-	page
-}) => {
+test('the guide and credits fit 320 pixels, and the guide links on', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 700 });
 	await page.goto('/guide');
 
