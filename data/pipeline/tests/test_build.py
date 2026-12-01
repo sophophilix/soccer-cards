@@ -19,6 +19,12 @@ FIXTURES = Path(__file__).parent / "fixtures"
 PHOTO = "photos/lionel-messi.webp"
 AUDIO = b"ID3" + b"s" * 997  # A fake MP3 of 1,000 bytes.
 LOOP = b"ID3" + b"L" * 99  # What the fake cutter returns.
+CLIP = b"ID3" + b"c" * 57  # A fake commentary clip of 60 bytes.
+LINE = (
+    '{ id = "lead-goal-calm-1", speaker = "lead", event = "goal", '
+    'level = "calm", text = "That one is in." },'
+)
+CLIP_FILES = {"lead-goal-calm-1": CLIP}
 UPLOAD = "https://upload.wikimedia.org/wikipedia/commons/a/ab/"
 RENAME = Path.rename  # The real one, which the interrupted swap wraps.
 FIRST, LATER = "2026-11-21T09:00:00Z", "2026-11-22T10:30:00Z"
@@ -151,7 +157,13 @@ def _run(
     clubs: str = "",
     sounds: str = "",
     cut: Callable[[str, float, float, bytes, bool], bytes] | None = None,
+    lines: str = LINE,
+    clips: dict[str, bytes] | None = None,
 ) -> tuple[str, ...]:
+    (tmp / "chosen").mkdir(exist_ok=True)
+    (tmp / "lines.toml").write_text(f"lines = [\n{lines}\n]\n", encoding="utf-8")
+    for name, data in (CLIP_FILES if clips is None else clips).items():
+        (tmp / "chosen" / f"{name}.mp3").write_bytes(data)
     if not (tmp / "players.toml").exists():
         _grades(tmp / "players.toml")
     (tmp / "overrides.toml").touch()
@@ -170,6 +182,8 @@ def _run(
             clubs_file=tmp / "clubs.toml",
             sounds_file=tmp / "sounds.toml",
             ids_file=tmp / "ids.toml",
+            lines_file=tmp / "lines.toml",
+            chosen_dir=tmp / "chosen",
             **({"cut_bytes": cut} if cut else {}),
         )
 
@@ -185,11 +199,13 @@ def test_a_build_writes_every_file_valid_and_sorted(tmp_path: Path) -> None:
     api = tmp_path / "api/v1"
     files = _tree(api)
     players = ["players/lionel-messi.json", "players/manuel-neuer.json"]
-    names = ("clubs", "credits", "index", "players", "sounds")
+    names = ("clubs", "commentary", "credits", "index", "players", "sounds")
     lists = [f"{name}.json" for name in names]
-    assert set(files) == {*lists, *players, PHOTO}
+    clip = "commentary/lead-goal-calm-1.mp3"
+    assert set(files) == {*lists, *players, PHOTO, clip}
+    assert files[clip] == CLIP
     validate(api)
-    for name in set(files) - {PHOTO}:
+    for name in set(files) - {PHOTO, clip}:
         assert files[name].decode() == _dump(_json(api / name)) + "\n", name
     index = _json(api / "index.json")
     assert (index["formulaVersion"], index["dataVersion"]) == (FORMULA_VERSION, 1)
@@ -199,9 +215,16 @@ def test_a_build_writes_every_file_valid_and_sorted(tmp_path: Path) -> None:
         "credits",
         "players",
         "sounds",
+        "commentary",
     ]
-    assert [c["itemCount"] for c in index["collections"]] == [5, 1, 2, 0]
+    assert [c["itemCount"] for c in index["collections"]] == [5, 1, 2, 0, 1]
     assert _json(api / "sounds.json") == {"sounds": []}
+    [line] = _json(api / "commentary.json")["lines"]
+    assert (line["id"], line["uri"], line["bytes"]) == (
+        "lead-goal-calm-1",
+        clip,
+        len(CLIP),
+    )
     clubs = [c["name"] for c in _json(api / "clubs.json")["clubs"]]
     assert clubs == [
         "clubs/fc-barcelona",
@@ -315,6 +338,41 @@ def test_a_failure_keeps_the_old_output(
         _run(tmp_path, now=LATER, net=net)
 
     assert _tree(tmp_path / "api") == before
+
+
+def test_a_line_without_a_clip_stops_the_build_and_keeps_the_old_output(
+    tmp_path: Path,
+) -> None:
+    _run(tmp_path)
+    before = _tree(tmp_path / "api")
+    (tmp_path / "chosen/lead-goal-calm-1.mp3").unlink()
+
+    with pytest.raises(BuildError, match="lead-goal-calm-1"):
+        _run(tmp_path, now=LATER, clips={})
+
+    assert _tree(tmp_path / "api") == before
+
+
+def test_a_clip_without_a_line_stops_the_build_with_its_id(tmp_path: Path) -> None:
+    with pytest.raises(BuildError, match="lead-extra-1"):
+        _run(tmp_path, clips=CLIP_FILES | {"lead-extra-1": CLIP})
+
+
+def test_no_lines_at_all_stops_the_build(tmp_path: Path) -> None:
+    with pytest.raises(BuildError, match="no lines"):
+        _run(tmp_path, lines="", clips={})
+
+
+def test_a_changed_clip_moves_the_data_version(tmp_path: Path) -> None:
+    _run(tmp_path)
+
+    _run(tmp_path, now=LATER, clips={"lead-goal-calm-1": CLIP + b"z"})
+
+    index = _json(tmp_path / "api/v1/index.json")
+    assert index["dataVersion"] == 2
+    assert (tmp_path / "api/v1/commentary/lead-goal-calm-1.mp3").read_bytes() == (
+        CLIP + b"z"
+    )
 
 
 def test_an_empty_grades_file_fails_before_anything_is_written(tmp_path: Path) -> None:
