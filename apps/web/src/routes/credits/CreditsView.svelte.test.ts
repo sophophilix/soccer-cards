@@ -22,7 +22,9 @@ const aPhoto = (o: Partial<PhotoCredit> = {}): PhotoCredit => ({
 	sourceUri: 'https://commons.wikimedia.org/wiki/File:Mooy_850.jpg',
 	...o
 });
-const show = (o: { voices?: VoiceCredit; sounds?: SoundCredit[]; photos?: PhotoCredit[] } = {}) =>
+const show = (
+	o: { voices?: VoiceCredit | undefined; sounds?: SoundCredit[]; photos?: PhotoCredit[] } = {}
+) =>
 	render(CreditsView, {
 		voices: 'voices' in o ? o.voices : voices,
 		sounds: o.sounds ?? [aSound()],

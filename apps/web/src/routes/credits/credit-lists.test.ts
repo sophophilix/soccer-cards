@@ -1,9 +1,10 @@
 import { expect, test } from 'vitest';
 import { photoCreditsOf } from './credit-lists.ts';
 
-type Listed = Parameters<typeof photoCreditsOf>[0][number];
-
-const aPhoto = (player: string, changes?: string): Listed => ({
+const aPhoto = (
+	player: string,
+	changes?: string
+): Parameters<typeof photoCreditsOf>[0][number] => ({
 	player,
 	attribution: {
 		author: 'Someone',
@@ -13,27 +14,16 @@ const aPhoto = (player: string, changes?: string): Listed => ({
 	}
 });
 
-test('sorts photo credits by player name', () => {
+test('sorts by player name, names an unknown player by path and keeps changes only when given', () => {
 	const rows = photoCreditsOf(
-		[aPhoto('players/b'), aPhoto('players/a')],
+		[aPhoto('players/z', 'Cropped'), aPhoto('players/a'), aPhoto('players/ghost')],
 		[
-			{ name: 'players/a', displayName: 'Zed Last' },
-			{ name: 'players/b', displayName: 'Amy First' }
+			{ name: 'players/z', displayName: 'Amy First' },
+			{ name: 'players/a', displayName: 'Zed Last' }
 		]
 	);
 
-	expect(rows.map((row) => row.playerName)).toEqual(['Amy First', 'Zed Last']);
-});
-
-test('falls back to the player path when the player is unknown', () => {
-	const rows = photoCreditsOf([aPhoto('players/ghost')], []);
-
-	expect(rows[0]?.playerName).toBe('players/ghost');
-});
-
-test('keeps changes only when the photo has them', () => {
-	const rows = photoCreditsOf([aPhoto('players/a', 'Cropped'), aPhoto('players/b')], []);
-
-	expect(rows[0]?.changes).toBe('Cropped');
-	expect(rows[1] !== undefined && 'changes' in rows[1]).toBe(false);
+	expect(rows.map((row) => row.playerName)).toEqual(['Amy First', 'Zed Last', 'players/ghost']);
+	expect(rows.map((row) => row.changes)).toEqual(['Cropped', undefined, undefined]);
+	expect(rows.filter((row) => 'changes' in row)).toHaveLength(1);
 });
