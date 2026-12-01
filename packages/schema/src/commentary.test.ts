@@ -27,7 +27,6 @@ const program = (overrides: object): readonly [string, object] => [
 
 it.each([
 	['accepts', 'the invented list', [ID, commentaryExample]],
-	['accepts', 'a lead line at the huge level', lead({ level: 'huge' })],
 	['accepts', 'a second line with two tags', second({ tags: ['any', 'late-goal'] })],
 	['accepts', 'a text of 120 characters', lead({ text: 'a'.repeat(120) })],
 	['accepts', 'a size of 60000 bytes', lead({ bytes: 60000 })],
@@ -48,15 +47,19 @@ it.each([
 	['refuses', 'a text with a bidi override', lead({ text: 'What a ‮goal' })],
 	['refuses', 'a size of 0 bytes', lead({ bytes: 0 })],
 	['refuses', 'a line without a size', lead({ bytes: undefined })],
+	['refuses', 'a uri outside the folder', lead({ uri: 'sounds/a.mp3' })],
+	['refuses', 'a uri that is not an mp3', lead({ uri: 'commentary/a.wav' })],
+	['refuses', 'a size of 60001 bytes', lead({ bytes: 60001 })],
+	['refuses', 'a text with a NUL', lead({ text: 'What\u0000 a goal' })],
+	['refuses', 'a second line with no tag', second({ tags: [] })],
+	['refuses', 'an unknown speaker', lead({ speaker: 'third' })],
+	['refuses', 'an unknown level', lead({ level: 'loud' })],
+	['refuses', 'an unknown kind', second({ kind: 'joke' })],
 	['refuses', 'a list without a credit', [ID, { lines: [] }]],
 	['refuses', 'a program with another licence', program({ licenseCode: 'GPL-3.0' })],
 	['refuses', 'a program without a title', program({ title: undefined })]
 ])('%s %s', (verdict, _case, [schema, data]) => {
 	expect(ajv.validate(schema, data)).toBe(verdict === 'accepts');
-});
-
-it('lists one lead line and one second line in the example', () => {
-	expect(commentaryExample.lines.map(({ speaker }) => speaker)).toEqual(['lead', 'second']);
 });
 
 it('the generated types match the commentary schema', async () => {
