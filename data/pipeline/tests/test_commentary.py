@@ -25,7 +25,8 @@ SECOND = (
 
 def _voice(tmp: Path, rows: list[str], clips: dict[str, bytes]) -> tuple[Path, Path]:
     lines = tmp / "lines.toml"
-    lines.write_text("lines = [\n" + ",\n".join(rows) + ",\n]\n", encoding="utf-8")
+    body = "".join(f"{row},\n" for row in rows)
+    lines.write_text(f"lines = [\n{body}]\n", encoding="utf-8")
     chosen = tmp / "chosen"
     chosen.mkdir(exist_ok=True)
     for name, data in clips.items():

@@ -89,6 +89,21 @@ def check_sounds(
     return SoundReport(kept, refused)
 
 
+def check_budget(sound_bytes: int, commentary_bytes: int) -> None:
+    """Check the kept sounds and the commentary clips together (ADR 0015 A3 D6).
+
+    Raises:
+        SoundBudgetError: Together they are over `MAX_TOTAL_BYTES`. The message
+            names both totals.
+    """
+    if sound_bytes + commentary_bytes > MAX_TOTAL_BYTES:
+        raise SoundBudgetError(
+            f"sounds {sound_bytes} bytes and commentary {commentary_bytes} bytes "
+            f"are {sound_bytes + commentary_bytes} bytes together, "
+            f"over the {MAX_TOTAL_BYTES} byte limit"
+        )
+
+
 def check_sound(
     client: PoliteClient, choice: SoundChoice, cut: Cutter = cut_loop
 ) -> Kept | Refused:
