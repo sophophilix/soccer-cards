@@ -2,7 +2,7 @@
 
 > Status: Draft
 > Created: 2026-11-16T20:49:05Z
-> Last reviewed: 2026-11-18T03:35:33Z
+> Last reviewed: 2026-12-01T03:55:38Z
 > Next review: 2026-11-23
 
 Only the tech lead accepts a security risk (AGENTS.md rule 1). This page
@@ -19,6 +19,7 @@ reviewed.
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), moderate | `minimatch` 10.2.6, through ESLint and typescript-eslint                     | Development tool. The globs come from this repository.                                                           | 2026-11-16, extended 2026-11-18 | "accept the minimatch advisory until 20 Nov", then "yes" to the lead's "extend the acceptance 30 days and have me write a task to upgrade ESLint" | 2026-12-18. T-0030 upgrades ESLint and typescript-eslint to releases that use `minimatch` 11.0.1 or later. |
 | [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf), high     | `picomatch` 4.0.7, through `fdir`, `knip`, `tinyglobby`, `vite` and `vitest` | Development and build tools. The patterns come from this repository, and the package is not sent to the browser. | 2026-11-18                      | "yes to all your recommendations", in reply to the lead's "accept picomatch for 30 days"                                                          | 2026-12-18. Upgrade when a fixed release exists. None existed on 2026-11-18.                               |
+| [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), critical | `cross-spawn` 7.0.6, through ESLint | Development tool. The site never runs it, and CI runs on Linux while the flaw is on Windows. | 2026-12-01 | "Waive until 6 Dec (Recommended)": "Add a waiver for this one advisory to osv-scanner.toml, set to expire on 2026-12-06 so it can't be forgotten. The 7-day rule stays as it is. When 7.1.0 is old enough on 5 Dec, T-0268 applies the real fix and removes the waiver." | 2026-12-06. A follow-up task upgrades to `cross-spawn` 7.1.0 or later once it is seven days old on 2026-12-05. |
 | Release age under seven days                                                       | `pnpm` 12.21.0, published 2026-11-13                                         | The package manager pin                                                                                          | 2026-11-16                      | "keep pnpm 12.21.0"                                                                                                                               | Closes by itself on 2026-11-20, when the release is seven days old.                                        |
 
 ## Closed
