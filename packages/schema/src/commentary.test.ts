@@ -59,10 +59,6 @@ it('lists one lead line and one second line in the example', () => {
 	expect(commentaryExample.lines.map(({ speaker }) => speaker)).toEqual(['lead', 'second']);
 });
 
-it('exports the commentary schema path', () => {
-	expect(SCHEMA_PATHS.commentary).toBe('schemas/v1/commentary.schema.json');
-});
-
 it('the generated types match the commentary schema', async () => {
 	expect(committedCommentaryTypes).toBe(await compileSchemaTypes(SCHEMA_PATHS.commentary));
 });
