@@ -12,6 +12,7 @@ from soccer_cards_data.validate import validate
 
 PIPELINE = Path(__file__).resolve().parents[1]
 API = Path(__file__).resolve().parents[2] / "api/v1"
+VOICE = Path(__file__).resolve().parents[2] / "voice"
 PLAYER_COUNT = 292
 
 
@@ -129,7 +130,38 @@ def test_the_published_sounds_pass_the_schema_and_stay_under_2_mb() -> None:
     for sound in sounds:
         assert (API / sound["uri"]).stat().st_size == sound["bytes"]
     assert sum(s["bytes"] for s in sounds) <= 2_000_000
-    assert _json("index.json")["collections"][-1]["itemCount"] == len(sounds)
+    index = {c["collectionId"]: c for c in _json("index.json")["collections"]}
+    assert index["sounds"]["itemCount"] == len(sounds)
+
+
+def test_the_published_commentary_matches_the_voice_files() -> None:
+    listing = _json("commentary.json")
+    lines = tomllib.loads((VOICE / "lines.toml").read_text(encoding="utf-8"))["lines"]
+    assert [e["id"] for e in listing["lines"]] == [line["id"] for line in lines]
+    assert [e["text"] for e in listing["lines"]] == [line["text"] for line in lines]
+    for entry in listing["lines"]:
+        clip = API / entry["uri"]
+        assert clip.stat().st_size == entry["bytes"] <= 60_000
+        assert clip.read_bytes() == (VOICE / f"chosen/{entry['id']}.mp3").read_bytes()
+    assert len(list((API / "commentary").glob("*"))) == len(lines)
+    index = {c["collectionId"]: c for c in _json("index.json")["collections"]}
+    assert index["commentary"]["itemCount"] == len(lines)
+    assert [c["collectionId"] for c in _json("index.json")["collections"]][-2:] == [
+        "sounds",
+        "commentary",
+    ]
+
+
+def test_the_published_sounds_and_commentary_stay_under_2_mb_together() -> None:
+    sounds = sum(s["bytes"] for s in _json("sounds.json")["sounds"])
+    clips = sum(e["bytes"] for e in _json("commentary.json")["lines"])
+    assert sounds + clips <= 2_000_000
+
+
+def test_the_commentary_credit_names_both_programs() -> None:
+    credit = _json("commentary.json")["credit"]
+    assert credit["voices"] == "Computer voices made with Kokoro and Chatterbox"
+    assert {p["licenseCode"] for p in credit["programs"]} == {"Apache-2.0", "MIT"}
 
 
 def test_the_published_credits_have_no_link_and_the_loops_say_what_changed() -> None:

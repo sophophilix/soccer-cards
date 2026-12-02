@@ -1,0 +1,45 @@
+import commentary from '../../../../../data/api/v1/commentary.json';
+import credits from '../../../../../data/api/v1/credits.json';
+import players from '../../../../../data/api/v1/players.json';
+
+/** The voice programs the commentary names. */
+export interface VoiceCredit {
+	readonly voices: string;
+	readonly programs: readonly {
+		readonly title: string;
+		readonly licenseCode: string;
+		readonly sourceUri: string;
+	}[];
+}
+
+/** What the credits page shows about one photo. */
+export interface PhotoCredit {
+	readonly playerName: string;
+	readonly author: string;
+	readonly licenseCode: string;
+	readonly sourceUri: string;
+	readonly changes?: string;
+}
+
+interface ListedPhoto {
+	readonly player: string;
+	readonly attribution: Omit<PhotoCredit, 'playerName'>;
+}
+
+/** One row per photo, sorted by player name. A player we can't name shows by path. */
+export function photoCreditsOf(
+	listed: readonly ListedPhoto[],
+	known: readonly { readonly name: string; readonly displayName: string }[]
+): readonly PhotoCredit[] {
+	const names = new Map(known.map((player) => [player.name, player.displayName]));
+	return listed
+		.map(({ player, attribution }) => ({ ...attribution, playerName: names.get(player) ?? player }))
+		.sort((a, b) => a.playerName.localeCompare(b.playerName));
+}
+
+/** The voice credit, read from `commentary.json` when the site is built. None when unpublished. */
+export const VOICE_CREDIT: VoiceCredit | undefined =
+	'credit' in commentary ? commentary.credit : undefined;
+
+/** Every photo credit, read from the published data when the site is built. */
+export const PHOTO_CREDITS = photoCreditsOf(credits.credits, players.players);

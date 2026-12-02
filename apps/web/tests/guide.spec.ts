@@ -1,18 +1,15 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-test('the guide credits the sounds and does not scroll sideways at 320 pixels', async ({
-	page
-}) => {
+const overflowOf = (page: Page): Promise<number> =>
+	page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+test('the guide and credits fit 320 pixels, and the guide links on', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 700 });
 	await page.goto('/guide');
-
-	const heading = page.getByRole('heading', { name: 'Music and sounds' });
-	await heading.scrollIntoViewIfNeeded();
-	await expect(heading).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Credits and licences' })).toBeVisible();
+	expect(await overflowOf(page)).toBeLessThanOrEqual(0);
+	await page.goto('/credits');
+	await expect(page.getByRole('heading', { name: 'Music and sounds' })).toBeVisible();
 	await expect(page.getByText('From Wikimedia Commons:').first()).toBeVisible();
-	await expect(page.locator('.sound-credits a')).toHaveCount(0);
-	const overflow = await page.evaluate(
-		() => document.documentElement.scrollWidth - document.documentElement.clientWidth
-	);
-	expect(overflow).toBeLessThanOrEqual(0);
+	expect(await overflowOf(page)).toBeLessThanOrEqual(0);
 });
