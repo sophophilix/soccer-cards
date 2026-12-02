@@ -7,8 +7,10 @@ agent: web-implementer
 paths:
   - apps/web/src/routes/credits/**
   - apps/web/src/routes/guide/**
+  - apps/web/tests/guide.spec.ts
+  - apps/web/tests/a11y/home.spec.ts
 dependencies: []
-max_changed_lines: 350
+max_changed_lines: 400
 status: ready
 ---
 

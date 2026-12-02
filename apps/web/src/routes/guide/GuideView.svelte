@@ -1,22 +1,21 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { LUCKY_ODDS, PACK_CONTENTS } from '@soccer-cards/game';
 	import type { CardId, CheckedCardSet, PlayerState, Tier } from '@soccer-cards/game';
 	import CardSlot from '../../lib/cards/CardSlot.svelte';
 	import CardDetail from '../../lib/collection/CardDetail.svelte';
 	import { cardViewProps, type KnownCard } from '../../lib/collection/owned-cards.ts';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
-	import { soundName, sourceFileName, type SoundCredit } from './sound-credits.ts';
 
 	interface Props {
 		player: PlayerState;
 		cardSet: CheckedCardSet;
 		faces: ReadonlyMap<CardId, CardFace>;
-		sounds: readonly SoundCredit[];
 		/** Deletes every card. Returns false when this device wouldn't let it. */
 		onreset: () => boolean;
 	}
 
-	const { player, cardSet, faces, sounds, onreset }: Props = $props();
+	const { player, cardSet, faces, onreset }: Props = $props();
 	const GROUPS: readonly { readonly tier: Tier; readonly name: string }[] = [
 		{ tier: 'icon', name: 'Icons' },
 		{ tier: 'legend', name: 'Legends' },
@@ -127,27 +126,7 @@
 	its front: Legend is 88 or more, Rare is 84 to 87, and Base is 83 or less. Photos come from
 	Wikimedia Commons under free licences, and the back of each card names the photographer.
 </p>
-<section class="sound-credits">
-	<h2 class="group-name">Music and sounds</h2>
-	{#if sounds.length === 0}
-		<p class="muted">The game has no recorded sound.</p>
-	{:else}
-		<ul>
-			{#each sounds as sound (sound.role)}
-				<li>
-					<strong>{soundName(sound.role)}</strong>
-					<span class="muted"><span>{sound.author}</span> · <span>{sound.licenseCode}</span></span>
-					<span class="muted"
-						>From Wikimedia Commons: <span>{sourceFileName(sound.sourceUri)}</span></span
-					>
-					{#if sound.changes !== undefined}
-						<span class="muted"><span>Changes:</span> <span>{sound.changes}</span></span>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-	{/if}
-</section>
+<p><a href={resolve('/credits')}>Credits and licences</a></p>
 <div class="row">
 	<button class="btn small" type="button" onclick={reset}
 		>{resetArmed ? 'Tap again to delete all cards' : 'Start again'}</button
@@ -170,12 +149,6 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-	.sound-credits li {
-		display: flex;
-		flex-direction: column;
-		padding-block: 8px;
-		overflow-wrap: anywhere;
 	}
 	/* A section's name is a heading for a screen reader, drawn as the prototype's small caps. */
 	.group-name {
