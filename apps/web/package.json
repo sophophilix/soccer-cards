@@ -19,7 +19,7 @@
 		"@fontsource/bowlby-one": "^5.3.0",
 		"@fontsource/saira-condensed": "^5.3.0",
 		"@soccer-cards/game": "workspace:*",
-		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/kit": "^3.3.1",
 		"gsap": "^3.15.1",
 		"svelte": "^5.57.3"
 	},
