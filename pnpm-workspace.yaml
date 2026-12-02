@@ -29,3 +29,7 @@ allowBuilds:
 # asks for 10.x, so lift it. Drop this when it asks for 11.0.1 or later.
 overrides:
   minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  # GHSA-37g9-w4hg-h9qr: ws below 8.23.0 has a denial of service (high). Both
+  # copies come from dev tools (wrangler through miniflare, @vitest/browser).
+  # Drop this when both ask for 8.23.0 or later.
+  ws@>=8.0.0 <8.23.0: ^8.23.0
