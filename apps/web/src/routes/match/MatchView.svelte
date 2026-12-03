@@ -1,6 +1,7 @@
 <!-- The Match view: loads the cards and the player, then shows the screen for what the player has. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import commentary from '../../../../../data/api/v1/commentary.json';
 	import {
 		DIVISIONS,
 		createRandom,
@@ -53,6 +54,7 @@
 	let team = $state.raw<readonly CardId[]>();
 	let sound = $state.raw<Sound>();
 	let match = $state.raw<PlayedMatch>();
+	let commentarySeed = $state(0);
 	let finished = $state.raw<FinishedMatch>();
 	const store = createPlayerStore(browserStorage);
 
@@ -87,14 +89,17 @@
 		// A second tap starts nothing.
 		if (match !== undefined || data.status !== 'ready' || player === undefined) return;
 		team = picked;
+		// One seed plays the match and chooses its commentary, so a replay of it says the same lines.
+		const seed = randomSeed();
 		const started = startMatch(
 			player,
 			data.cardSet,
 			{ formation, tactic, team: picked },
-			createRandom(randomSeed())
+			createRandom(seed)
 		);
 		if (started.ok) {
 			match = started.value;
+			commentarySeed = seed;
 			finished = undefined;
 		} else {
 			notice = "We couldn't start the match. Check your team and try again.";
@@ -161,6 +166,8 @@
 			coins={player.coins}
 			{finished}
 			{sound}
+			{commentary}
+			{commentarySeed}
 			onFullTime={fullTime}
 			onAgain={playAgain}
 		/>

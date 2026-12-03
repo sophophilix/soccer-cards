@@ -11,7 +11,8 @@
 	import { randomSeed } from '../../lib/packs/pack-session.ts';
 	import type { Sound } from '../../lib/sound/sound.svelte.ts';
 	import { cardPropsOf } from '../packs/card-props.ts';
-	import { edgeBanner, kickLine, momentLine } from './commentary.ts';
+	import { commentaryScript, edgeBanner, kickLine, momentLine } from './commentary.ts';
+	import type { SaidLine, SpokenList } from './commentary.ts';
 	import { DIVISION_NAMES, LINES, LINE_NAMES, TACTIC_WORDS } from './match-words.ts';
 	import MomentScene from './MomentScene.svelte';
 	import Penalties from './Penalties.svelte';
@@ -25,10 +26,24 @@
 		readonly coins: number;
 		readonly finished: FinishedMatch | undefined;
 		readonly sound: Sound;
+		/** The spoken commentary. Without it the match plays with no spoken or written lines. */
+		readonly commentary?: SpokenList | undefined;
+		readonly commentarySeed?: number;
 		readonly onFullTime: (won: boolean) => void;
 		readonly onAgain: () => void;
 	}
-	const { match, cardSet, faces, coins, finished, sound, onFullTime, onAgain }: Props = $props();
+	const {
+		match,
+		cardSet,
+		faces,
+		coins,
+		finished,
+		sound,
+		commentary,
+		commentarySeed = 0,
+		onFullTime,
+		onAgain
+	}: Props = $props();
 
 	// Long enough for the goal scene to play a shot and the scorer to celebrate.
 	const MOMENT_MS = 2200;
@@ -41,6 +56,8 @@
 	const nameOf = (id: CardId): string => faces.get(id)?.displayName ?? id;
 
 	let shown = $state(0);
+	// Half time has its own step, so its lines are heard before the next moment cuts in.
+	let isHalfTime = $state(false);
 	let hasReported = false;
 	// A replay of a save holds the match until it ends.
 	let replaying = $state(false);
@@ -59,10 +76,29 @@
 	const penaltyWinner = $derived(
 		shootOut?.status.kind === 'over' ? shootOut.status.winner : undefined
 	);
+	// Every spoken line is chosen up front, so the same seed says the same match.
+	const script = $derived(
+		commentary === undefined
+			? undefined
+			: commentaryScript(commentary, moments, createRandom(commentarySeed))
+	);
 	const lines = $derived(
 		[
-			...revealed.map((each) => momentLine(each, nameOf)),
-			...(shootOut?.kicks ?? []).map((kick) => kickLine(kick))
+			...moments.flatMap((each, index) => {
+				const halftime = script?.moments[index]?.halftime ?? [];
+				const hasHalfTime =
+					halftime.length > 0 && (index < shown || (index === shown && isHalfTime));
+				return [
+					...(hasHalfTime ? [{ text: 'Half time!', isGoal: false, said: halftime }] : []),
+					...(index < shown
+						? [{ ...momentLine(each, nameOf), said: script?.moments[index]?.lines ?? [] }]
+						: [])
+				];
+			}),
+			...(isOver && script !== undefined
+				? [{ text: 'Full time!', isGoal: false, said: script.fulltime }]
+				: []),
+			...(shootOut?.kicks ?? []).map((kick) => ({ ...kickLine(kick), said: [] }))
 		]
 			.map((line, id) => ({ id, ...line }))
 			.toReversed()
@@ -93,10 +129,18 @@
 
 	$effect(() => {
 		// Reading `shown` here sets the next moment's timer each time one is shown.
+		// Reading `isHalfTime` too sets the timer again once half time has had its step.
+		const hasHadHalfTime = isHalfTime;
 		if (shown >= moments.length || replaying) return;
 		const timer = setTimeout(
 			() => {
-				shown += 1;
+				const speech = script?.moments[shown];
+				if (!hasHadHalfTime && (speech?.halftime.length ?? 0) > 0) {
+					isHalfTime = true;
+					say(speech?.halftime);
+				} else {
+					shown += 1;
+				}
 			},
 			reducedMotion ? REDUCED_MOTION_MOMENT_MS : MOMENT_MS
 		);
@@ -124,16 +168,38 @@
 		onFullTime(won);
 	});
 
-	// The whistle and the tune start at kick-off. Leaving the screen stops the tune.
+	function say(spoken: readonly SaidLine[] | undefined, cutIn = false): void {
+		const [lead, second] = spoken ?? [];
+		if (lead !== undefined) sound.say(lead.id, second?.id, { cutIn });
+	}
+
+	// The whistle and the tune start at kick-off, then the commentators. Leaving the screen stops both.
 	$effect(() => {
 		// The sound module reads the Music and Sounds switches. This must not re-run when they flip.
 		untrack(() => {
 			sound.play('whistle');
 			sound.startMusic();
+			say(script?.kickoff);
 		});
 		return () => {
 			sound.stopMusic();
+			sound.hush();
 		};
+	});
+
+	// Each moment is spoken when it is shown. A jump by Skip speaks none of the ones it passes.
+	let spokenMoments = 0;
+	let hasSkipped = false;
+	$effect(() => {
+		const count = shown;
+		untrack(() => {
+			if (!hasSkipped && count === spokenMoments + 1) {
+				const speech = script?.moments[count - 1];
+				const isGoal = moments[count - 1]?.outcome === 'goal';
+				say(speech?.lines, isGoal);
+			}
+			spokenMoments = count;
+		});
 	});
 
 	// Full time, reached by the clock or by Skip, whistles once.
@@ -144,6 +210,7 @@
 		untrack(() => {
 			sound.stopMusic();
 			sound.play('whistle');
+			say(script?.fulltime);
 		});
 	});
 
@@ -236,16 +303,26 @@
 			type="button"
 			class="btn small"
 			onclick={() => {
+				hasSkipped = true;
+				sound.hush();
 				shown = moments.length;
 			}}>Skip to full time</button
 		>
 	</div>
 {/if}
+{#snippet said(spoken: readonly SaidLine[])}
+	{#each spoken as line, index (`${String(index)}-${line.id}`)}
+		<span class="said">{line.label} {line.text}</span>
+	{/each}
+{/snippet}
 <ol class="log" aria-live="polite" aria-label="Commentary">
 	{#each lines as line (line.id)}
-		<li class:goal={line.isGoal}>{line.text}</li>
+		<li class:goal={line.isGoal}>
+			{line.text}
+			{@render said(line.said)}
+		</li>
 	{/each}
-	<li>Kick-off!</li>
+	<li>Kick-off! {@render said(script?.kickoff ?? [])}</li>
 </ol>
 <div class="teams">
 	<div class="teambox">
