@@ -1,6 +1,7 @@
 <!-- The Match view: loads the cards and the player, then shows the screen for what the player has. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import commentary from '../../../../../data/api/v1/commentary.json';
 	import {
 		DIVISIONS,
 		createRandom,
@@ -161,6 +162,7 @@
 			coins={player.coins}
 			{finished}
 			{sound}
+			{commentary}
 			onFullTime={fullTime}
 			onAgain={playAgain}
 		/>
