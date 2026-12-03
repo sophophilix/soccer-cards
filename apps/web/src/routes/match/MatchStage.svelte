@@ -135,6 +135,7 @@
 				const speech = script?.moments[shown];
 				if (!isHalfTime && (speech?.halftime.length ?? 0) > 0) {
 					isHalfTime = true;
+					say(speech?.halftime);
 				} else {
 					shown += 1;
 				}
