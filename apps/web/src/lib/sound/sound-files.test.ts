@@ -91,7 +91,8 @@ function setup(options: Options = {}) {
 		settings: createSoundSettings(none),
 		createContext: () => (options.noAudio === true ? undefined : context),
 		fetchFile: (path) => {
-			fetched.push(path);
+			// The commentary has its own tests. This list holds the sound files only.
+			if (!path.includes('commentary')) fetched.push(path);
 			const role = ROLES.find((r) => path === pathOf(r));
 			const reply = {
 				ok: true,
