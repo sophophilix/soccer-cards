@@ -1,5 +1,7 @@
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import { createSoundSettings } from './settings.svelte.ts';
+import { loadCommentary } from './sound-files.ts';
+import type { FetchFile } from './sound-files.ts';
 import { createSound } from './sound.svelte.ts';
 import type { BufferSourceLike, ContextLike, OscillatorLike } from './sound.svelte.ts';
 
@@ -253,4 +255,84 @@ test('muting, switching off and a hidden page stop the files', async () => {
 	s.finishFades();
 
 	expect([afterSounds, whileHidden, afterShown, s.context.playing.length]).toEqual([1, 0, 1, 0]);
+});
+
+describe('loadCommentary', () => {
+	const LIST_URL = '/api/v1/commentary.json';
+	const clipUrl = (name: string): string => `/api/v1/commentary/${name}.mp3`;
+	const line = (id: string, uri: string) => ({ id, uri });
+	const decode = (data: ArrayBuffer): Promise<object> => Promise.resolve({ size: data.byteLength });
+
+	function files(
+		list: () => Promise<unknown>,
+		options: { ok?: boolean; bad?: string } = {}
+	): { fetchFile: FetchFile; fetched: string[] } {
+		const fetched: string[] = [];
+		const fetchFile: FetchFile = (path) => {
+			fetched.push(path);
+			if (path === options.bad) return Promise.reject(new Error('404'));
+			return Promise.resolve({
+				ok: path === LIST_URL ? (options.ok ?? true) : true,
+				json: list,
+				arrayBuffer: () => Promise.resolve(new ArrayBuffer(path.length))
+			});
+		};
+		return { fetchFile, fetched };
+	}
+
+	test('fetches the list and each clip from the site itself and returns them by line id', async () => {
+		const lines = [
+			line('goal-1', 'commentary/goal-1.mp3'),
+			line('save-2', 'commentary/save-2.mp3')
+		];
+		const { fetchFile, fetched } = files(() => Promise.resolve({ lines }));
+
+		const clips = await loadCommentary(fetchFile, decode);
+
+		expect(fetched).toEqual([LIST_URL, clipUrl('goal-1'), clipUrl('save-2')]);
+		expect(clips).toEqual({
+			'goal-1': { size: clipUrl('goal-1').length },
+			'save-2': { size: clipUrl('save-2').length }
+		});
+	});
+
+	test('skips a uri that is not directly under commentary/ and never fetches it', async () => {
+		const uris = [
+			'https://example.com/x.mp3',
+			'../players.json',
+			'sounds/kick.mp3',
+			'commentary/sub/dir.mp3',
+			'commentary/loud.wav',
+			'/commentary/abs.mp3',
+			'commentary/ok.mp3'
+		];
+		const lines = uris.map((uri, i) => line(`line-${String(i)}`, uri));
+		const { fetchFile, fetched } = files(() => Promise.resolve({ lines }));
+
+		await loadCommentary(fetchFile, decode);
+
+		expect(fetched).toEqual([LIST_URL, clipUrl('ok')]);
+	});
+
+	test.each([
+		['the list is not JSON', files(() => Promise.reject(new Error('html')))],
+		['the list has the wrong shape', files(() => Promise.resolve({ lines: 7 }))],
+		['the list is not ok', files(() => Promise.resolve({ lines: [] }), { ok: false })],
+		['the list is missing', files(() => Promise.resolve({}), { bad: LIST_URL })]
+	])('gives no clips when %s', async (_reason, { fetchFile, fetched }) => {
+		const clips = await loadCommentary(fetchFile, decode);
+
+		expect([clips, fetched]).toEqual([{}, [LIST_URL]]);
+	});
+
+	test('skips a clip that fails to fetch or decode and loads the others', async () => {
+		const lines = ['a', 'bb', 'c'].map((n) => line(n, `commentary/${n}.mp3`));
+		const { fetchFile } = files(() => Promise.resolve({ lines }), { bad: clipUrl('a') });
+		const decodeSome = (data: ArrayBuffer): Promise<object> =>
+			data.byteLength === clipUrl('bb').length ? Promise.reject(new Error('bad')) : decode(data);
+
+		const clips = await loadCommentary(fetchFile, decodeSome);
+
+		expect(Object.keys(clips)).toEqual(['c']);
+	});
 });
