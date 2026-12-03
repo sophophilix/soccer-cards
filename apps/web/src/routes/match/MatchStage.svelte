@@ -56,6 +56,8 @@
 	const nameOf = (id: CardId): string => faces.get(id)?.displayName ?? id;
 
 	let shown = $state(0);
+	// Half time has its own step, so its lines are heard before the next moment cuts in.
+	let isHalfTime = $state(false);
 	let hasReported = false;
 	// A replay of a save holds the match until it ends.
 	let replaying = $state(false);
@@ -82,13 +84,17 @@
 	);
 	const lines = $derived(
 		[
-			...revealed.map((each, index) => ({
-				...momentLine(each, nameOf),
-				said: [
-					...(script?.moments[index]?.halftime ?? []),
-					...(script?.moments[index]?.lines ?? [])
-				]
-			})),
+			...moments.flatMap((each, index) => {
+				const halftime = script?.moments[index]?.halftime ?? [];
+				const hasHalfTime =
+					halftime.length > 0 && (index < shown || (index === shown && isHalfTime));
+				return [
+					...(hasHalfTime ? [{ text: 'Half time!', isGoal: false, said: halftime }] : []),
+					...(index < shown
+						? [{ ...momentLine(each, nameOf), said: script?.moments[index]?.lines ?? [] }]
+						: [])
+				];
+			}),
 			...(isOver && script !== undefined
 				? [{ text: 'Full time!', isGoal: false, said: script.fulltime }]
 				: []),
@@ -126,7 +132,12 @@
 		if (shown >= moments.length || replaying) return;
 		const timer = setTimeout(
 			() => {
-				shown += 1;
+				const speech = script?.moments[shown];
+				if (!isHalfTime && (speech?.halftime.length ?? 0) > 0) {
+					isHalfTime = true;
+				} else {
+					shown += 1;
+				}
 			},
 			reducedMotion ? REDUCED_MOTION_MOMENT_MS : MOMENT_MS
 		);
@@ -182,7 +193,6 @@
 			if (!hasSkipped && count === spokenMoments + 1) {
 				const speech = script?.moments[count - 1];
 				const isGoal = moments[count - 1]?.outcome === 'goal';
-				say(speech?.halftime);
 				say(speech?.lines, isGoal);
 			}
 			spokenMoments = count;

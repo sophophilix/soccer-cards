@@ -197,6 +197,7 @@ const COMMENTARY = {
 	lines: [
 		withText(aLead('kick', 'kickoff', 'calm')),
 		withText(aLead('goal', 'goal', 'calm')),
+		withText(aLead('save', 'save', 'calm')),
 		withText(aLead('half', 'halftime', 'calm')),
 		withText(aLead('full', 'fulltime', 'calm')),
 		withText(aSecond('full2', 'fulltime', 'any'))
@@ -276,3 +277,22 @@ test('with no commentary list the match says nothing and adds no text', async ()
 	expect(sound.said).toEqual([]);
 	await expect.element(screen.getByText('Commentator:')).not.toBeInTheDocument();
 });
+
+test.each([
+	['goal', 'say:goal,-,cut'],
+	['save', 'say:save,-,wait']
+] as const)(
+	'half time lines are said on their own before a first moment after 45 that is a %s',
+	async (outcome, momentSay) => {
+		const sound = aTalkingSound();
+		const played = aMatchWith([]);
+		const moment = { ...aGoalFor('home', played), minute: 50, outcome };
+		const screen = await render(MatchStage, talkingProps(aMatchWith([moment]), sound));
+
+		await expect.element(screen.getByText('Commentator: Words of half.')).toBeVisible();
+		expect(sound.said).toEqual(['say:kick,-,wait', 'say:half,-,wait']);
+		await expect.element(screen.getByTestId('clock'), { timeout: 5000 }).toHaveTextContent('FT');
+
+		expect(sound.said.slice(0, 3)).toEqual(['say:kick,-,wait', 'say:half,-,wait', momentSay]);
+	}
+);
