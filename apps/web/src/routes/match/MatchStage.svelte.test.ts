@@ -178,7 +178,7 @@ test('flipping the switches after full time starts no tune and no whistle', asyn
 });
 
 /** A sound that writes down what it was asked to say and hush. */
-function aTalkingSound(): Sound & { readonly said: string[] } {
+function aTalkingSound(): Sound & { readonly said: string[]; readonly log: string[] } {
 	const said: string[] = [];
 	return {
 		...aFakeSound(),
