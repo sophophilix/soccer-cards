@@ -37,7 +37,9 @@ function aFakeSound(): Sound & { readonly log: string[] } {
 		setSounds: () => undefined,
 		play: (name) => log.push(`play:${name}`),
 		startMusic: () => log.push('startMusic'),
-		stopMusic: () => log.push('stopMusic')
+		stopMusic: () => log.push('stopMusic'),
+		say: () => undefined,
+		hush: () => undefined
 	};
 }
 

@@ -1,5 +1,5 @@
 /** A clip that has started: how long it lasts, and a way to stop it now. */
-export interface Clip {
+interface Clip {
 	readonly seconds: number;
 	readonly stop: () => void;
 }

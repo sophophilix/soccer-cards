@@ -90,7 +90,7 @@ class FakeContext implements ContextLike {
 
 const COMMENTARY_LIST_PATH = '/api/v1/commentary.json';
 /** The fake lines. A clip's fake file is `CLIP_BASE` bytes plus its place here. */
-export const CLIP_IDS = ['lead-a', 'second-a', 'lead-b', 'second-b', 'goal-call'] as const;
+const CLIP_IDS = ['lead-a', 'second-a', 'lead-b', 'second-b', 'goal-call'] as const;
 const CLIP_BASE = 1000;
 
 export async function settle(): Promise<void> {

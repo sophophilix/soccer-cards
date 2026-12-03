@@ -324,7 +324,9 @@ export function createSound(deps: SoundDeps): Sound {
 		if (ready?.decodeAudioData === undefined || fetchFile === undefined) return;
 		const decode = ready.decodeAudioData.bind(ready);
 		void loadSounds(fetchFile, decode, onDecoded);
-		void loadCommentary(fetchFile, decode, (id, buffer) => clips.set(id, buffer));
+		void loadCommentary(fetchFile, decode).then((loaded) => {
+			for (const [id, buffer] of Object.entries(loaded)) clips.set(id, buffer);
+		});
 	};
 
 	const onVisibility = (): void => {
