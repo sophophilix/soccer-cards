@@ -258,7 +258,8 @@ test('leaving the screen hushes the commentary', async () => {
 
 test('the text shows each spoken line with its speaker, even with Sounds off', async () => {
 	const sound = { ...aTalkingSound(), sounds: false };
-	const match = aMatchWith([aGoalFor('home', aMatchWith([]))]);
+	const played = aMatchWith([]);
+	const match = aMatchWith([aGoalFor('home', played), aGoalFor('away', played)]);
 	const screen = await render(MatchStage, talkingProps(match, sound));
 
 	await expect.element(screen.getByText('Commentator: Words of kick.')).toBeVisible();

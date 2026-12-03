@@ -40,7 +40,7 @@
 		finished,
 		sound,
 		commentary,
-		commentarySeed = randomSeed(),
+		commentarySeed = 0,
 		onFullTime,
 		onAgain
 	}: Props = $props();
