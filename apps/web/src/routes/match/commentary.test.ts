@@ -1,7 +1,9 @@
 import { toCardId } from '@soccer-cards/game';
 import type { CardId, Kick, Moment } from '@soccer-cards/game';
 import { describe, expect, it } from 'vitest';
-import { edgeBanner, kickLine, momentLine } from './commentary.ts';
+import { createRandom } from '@soccer-cards/game';
+import { aLead, aSecond } from '../../lib/commentary/commentary-fixtures.ts';
+import { commentaryScript, edgeBanner, kickLine, momentLine, speakerLabel } from './commentary.ts';
 
 const nameOf = (id: CardId): string => id.toUpperCase();
 const aMoment = (changes: Partial<Moment>): Moment => ({
@@ -99,5 +101,78 @@ describe('edgeBanner', () => {
 
 	it('says nothing when neither side has the edge', () => {
 		expect(edgeBanner('none', 'attack', 'attack')).toBeUndefined();
+	});
+});
+
+describe('speakerLabel', () => {
+	it.each([
+		['lead', 'Commentator:'],
+		['second', 'Second commentator:']
+	])('names the %s speaker', (speaker, label) => {
+		expect(speakerLabel(speaker)).toBe(label);
+	});
+});
+
+describe('commentaryScript', () => {
+	const said = (id: string, speaker: 'lead' | 'second', event: string) => ({
+		...(speaker === 'lead' ? aLead(id, event, 'calm') : aSecond(id, event, 'any')),
+		text: `${id} text`
+	});
+	const list = {
+		lines: [
+			said('k', 'lead', 'kickoff'),
+			said('h', 'lead', 'halftime'),
+			said('g', 'lead', 'goal'),
+			said('s', 'lead', 'save'),
+			said('f', 'lead', 'fulltime'),
+			said('f2', 'second', 'fulltime')
+		]
+	};
+	const moments = [
+		aMoment({ minute: 10 }),
+		aMoment({ minute: 40, outcome: 'save' }),
+		aMoment({ minute: 50, outcome: 'wide' })
+	];
+
+	it('puts the half time lines before the first moment after minute 45', () => {
+		const script = commentaryScript(list, moments, createRandom(1));
+
+		expect(script.moments.map((each) => each.halftime.map((line) => line.id))).toEqual([
+			[],
+			[],
+			['h']
+		]);
+	});
+
+	it('has no half time lines when no moment comes after minute 45', () => {
+		const script = commentaryScript(list, moments.slice(0, 2), createRandom(1));
+
+		expect(script.moments.flatMap((each) => each.halftime)).toEqual([]);
+	});
+
+	it('gives each line its speaker label and text', () => {
+		const script = commentaryScript(list, [], createRandom(1));
+
+		expect(script.kickoff).toEqual([{ id: 'k', label: 'Commentator:', text: 'k text' }]);
+		expect(script.fulltime.map((line) => line.label)).toEqual([
+			'Commentator:',
+			'Second commentator:'
+		]);
+	});
+
+	it('chooses lines for each moment outcome', () => {
+		const script = commentaryScript(list, moments, createRandom(1));
+
+		expect(script.moments.map((each) => each.lines.map((line) => line.id))).toEqual([
+			['g'],
+			['s'],
+			[]
+		]);
+	});
+
+	it('gives the same lines for the same seed', () => {
+		const again = (): unknown => commentaryScript(list, moments, createRandom(7));
+
+		expect(again()).toEqual(again());
 	});
 });

@@ -6,6 +6,8 @@ import type { Moment, SideName } from '@soccer-cards/game';
 import { aCardSet, aPlan, aState } from '../../lib/match/match-fixtures.ts';
 import { startMatch } from '../../lib/match/play-match.ts';
 import type { FinishedMatch, PlayedMatch } from '../../lib/match/play-match.ts';
+import type { CommentaryList } from '../../lib/commentary/choose.ts';
+import { aLead, aSecond } from '../../lib/commentary/commentary-fixtures.ts';
 import type { Sound } from '../../lib/sound/sound.svelte.ts';
 import { createSoundSettings } from '../../lib/sound/settings.svelte.ts';
 import { createSound } from '../../lib/sound/sound.svelte.ts';
@@ -173,4 +175,103 @@ test('flipping the switches after full time starts no tune and no whistle', asyn
 
 	expect(afterFullTime).toBeGreaterThan(0);
 	expect(started).toBe(afterFullTime);
+});
+
+/** A sound that writes down what it was asked to say and hush. */
+function aTalkingSound(): Sound & { readonly said: string[] } {
+	const said: string[] = [];
+	return {
+		...aFakeSound(),
+		said,
+		say: (lead, second, options) =>
+			said.push(`say:${lead},${second ?? '-'},${options?.cutIn === true ? 'cut' : 'wait'}`),
+		hush: () => said.push('hush')
+	};
+}
+
+const withText = <T extends { readonly id: string }>(line: T): T & { readonly text: string } => ({
+	...line,
+	text: `Words of ${line.id}.`
+});
+const COMMENTARY = {
+	lines: [
+		withText(aLead('kick', 'kickoff', 'calm')),
+		withText(aLead('goal', 'goal', 'calm')),
+		withText(aLead('half', 'halftime', 'calm')),
+		withText(aLead('full', 'fulltime', 'calm')),
+		withText(aSecond('full2', 'fulltime', 'any'))
+	]
+} satisfies CommentaryList;
+const talkingProps = (match: PlayedMatch, sound: Sound) => ({
+	...stageProps(match, sound),
+	commentary: COMMENTARY,
+	commentarySeed: 3
+});
+
+test('kick-off says the kick-off lines after the whistle', async () => {
+	const sound = aTalkingSound();
+	await render(MatchStage, talkingProps(aMatchWith([aGoalFor('home', aMatchWith([]))]), sound));
+
+	expect(sound.log.slice(0, 1)).toEqual(['play:whistle']);
+	expect(sound.said[0]).toBe('say:kick,-,wait');
+});
+
+test('a goal moment cuts in with its lines when it is shown', async () => {
+	const sound = aTalkingSound();
+	const match = aMatchWith([aGoalFor('home', aMatchWith([]))]);
+	const screen = await render(MatchStage, talkingProps(match, sound));
+
+	await expect.element(screen.getByTestId('score-you'), { timeout: 5000 }).toHaveTextContent('1');
+
+	expect(sound.said).toContain('say:goal,-,cut');
+});
+
+test('full time says the full time lines, then the second commentator', async () => {
+	const sound = aTalkingSound();
+	await render(MatchStage, talkingProps(aMatchWith([]), sound));
+
+	expect(sound.said).toEqual(['say:kick,-,wait', 'say:full,full2,wait']);
+});
+
+test('skip hushes the commentary, then says the full time lines', async () => {
+	const sound = aTalkingSound();
+	const match = aMatchWith([aGoalFor('home', aMatchWith([])), aGoalFor('away', aMatchWith([]))]);
+	const screen = await render(MatchStage, talkingProps(match, sound));
+
+	await screen.getByRole('button', { name: 'Skip to full time' }).click();
+
+	expect(sound.said.slice(-2)).toEqual(['hush', 'say:full,full2,wait']);
+	expect(sound.said.filter((each) => each.startsWith('say:goal'))).toEqual([]);
+});
+
+test('leaving the screen hushes the commentary', async () => {
+	const sound = aTalkingSound();
+	const screen = await render(
+		MatchStage,
+		talkingProps(aMatchWith([aGoalFor('home', aMatchWith([]))]), sound)
+	);
+
+	await screen.unmount();
+
+	expect(sound.said.at(-1)).toBe('hush');
+});
+
+test('the text shows each spoken line with its speaker, even with Sounds off', async () => {
+	const sound = { ...aTalkingSound(), sounds: false };
+	const match = aMatchWith([aGoalFor('home', aMatchWith([]))]);
+	const screen = await render(MatchStage, talkingProps(match, sound));
+
+	await expect.element(screen.getByText('Commentator: Words of kick.')).toBeVisible();
+	await expect.element(screen.getByText('Commentator: Words of goal.')).toBeVisible();
+	await screen.getByRole('button', { name: 'Skip to full time' }).click();
+	await expect.element(screen.getByText('Commentator: Words of full.')).toBeVisible();
+	await expect.element(screen.getByText('Second commentator: Words of full2.')).toBeVisible();
+});
+
+test('with no commentary list the match says nothing and adds no text', async () => {
+	const sound = aTalkingSound();
+	const screen = await render(MatchStage, stageProps(aMatchWith([]), sound));
+
+	expect(sound.said).toEqual([]);
+	await expect.element(screen.getByText('Commentator:')).not.toBeInTheDocument();
 });
