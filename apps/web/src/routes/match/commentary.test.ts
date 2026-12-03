@@ -134,20 +134,14 @@ describe('commentaryScript', () => {
 		aMoment({ minute: 50, outcome: 'wide' })
 	];
 
-	it('puts the half time lines before the first moment after minute 45', () => {
-		const script = commentaryScript(list, moments, createRandom(1));
+	it('puts the half time lines before the first moment after minute 45 only', () => {
+		const ids = (all: typeof moments): string[][] =>
+			commentaryScript(list, all, createRandom(1)).moments.map((each) =>
+				each.halftime.map((line) => line.id)
+			);
 
-		expect(script.moments.map((each) => each.halftime.map((line) => line.id))).toEqual([
-			[],
-			[],
-			['h']
-		]);
-	});
-
-	it('has no half time lines when no moment comes after minute 45', () => {
-		const script = commentaryScript(list, moments.slice(0, 2), createRandom(1));
-
-		expect(script.moments.flatMap((each) => each.halftime)).toEqual([]);
+		expect(ids(moments)).toEqual([[], [], ['h']]);
+		expect(ids(moments.slice(0, 2))).toEqual([[], []]);
 	});
 
 	it('gives each line its speaker label and text', () => {
