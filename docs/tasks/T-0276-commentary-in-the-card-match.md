@@ -1,20 +1,20 @@
 ---
 id: T-0276
-title: Speak and show commentary in the card match and penalties
+title: Speak and show commentary in the card match
 component: web
 kind: feature
 agent: web-implementer
 paths:
   - apps/web/src/routes/match/**
 dependencies: []
-max_changed_lines: 350
+max_changed_lines: 400
 status: ready
 ---
 
 ## Goal
 
-This task brings the commentators into the card match and the
-shoot-out. Each moment gets its spoken lines, and the text commentary
+This task brings the commentators into the card match. The shoot-out
+follows in T-0281 (split on 2026-12-04 to fit the size limit). Each moment gets its spoken lines, and the text commentary
 shows them too, marked with who said them, so a deaf child misses
 nothing (ADR 0015 D5, D7).
 
@@ -22,6 +22,8 @@ nothing (ADR 0015 D5, D7).
 
 - Run after T-0274 (`chooseLines` in `apps/web/src/lib/commentary/`)
   and T-0279 (`sound.say` and `sound.hush`).
+- Keep the shoot-out (`Penalties.svelte` and its test) unchanged except
+  for what the shared text list needs.
 - `MatchStage.svelte` reveals one moment every 2.2 seconds, plays the
   whistle at kick-off and full time, and has Skip. `Penalties.svelte`
   plays a kick sound for each kick. `commentary.ts` writes each
@@ -40,11 +42,9 @@ nothing (ADR 0015 D5, D7).
   lines.
 - **Full time**: after the whistle, the full time lines, chosen from
   the final score and who won.
-- **Penalties**: each kick gets `pk-goal`, `pk-save` or `pk-miss`
-  lines. A goal cuts in.
 - **Skip** and leaving the screen hush the commentary. Skip then says
   the full time lines.
-- **Text**: under each moment's or kick's text line, each spoken line,
+- **Text**: under each moment's text line, each spoken line,
   starting "Commentator:" for the lead or "Second commentator:" for the
   second. Kick-off, half time and full time lines show in the same
   list. The lines show whether Sounds is on or off, so the words are
@@ -58,8 +58,8 @@ nothing (ADR 0015 D5, D7).
 - Reduced motion, where moments come every 150 ms: the text still shows
   every chosen line; the sound module drops what it cannot say.
 - A match with no moments: kick-off and full time only.
-- A shoot-out that follows a level match: full time lines first, then
-  the kicks.
+- A level match that goes to a shoot-out: full time lines first. The
+  kicks' lines are T-0281.
 
 ## Tests
 
@@ -67,13 +67,12 @@ nothing (ADR 0015 D5, D7).
   kick-off, a moment and full time each call `say` with lines for their
   event; a goal cuts in; Skip calls `hush`; the text shows each line
   with its speaker; no list, no extra text.
-- component: `apps/web/src/routes/match/Penalties.svelte.test.ts`: each
-  kick says the lines for its outcome.
 - unit: `apps/web/src/routes/match/commentary.test.ts`: the speaker
   labels.
 
 ## Out of scope
 
+- The shoot-out's lines (T-0281).
 - The live match (ADR 0014) and the `ball-won` and `shot` lines.
 - Choosing lines (T-0274) and playing clips (T-0275, T-0279).
 - Spoken player names and a build-up before kick-off.
