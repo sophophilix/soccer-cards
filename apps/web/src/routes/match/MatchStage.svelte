@@ -129,11 +129,13 @@
 
 	$effect(() => {
 		// Reading `shown` here sets the next moment's timer each time one is shown.
+		// Reading `isHalfTime` too sets the timer again once half time has had its step.
+		const hasHadHalfTime = isHalfTime;
 		if (shown >= moments.length || replaying) return;
 		const timer = setTimeout(
 			() => {
 				const speech = script?.moments[shown];
-				if (!isHalfTime && (speech?.halftime.length ?? 0) > 0) {
+				if (!hasHadHalfTime && (speech?.halftime.length ?? 0) > 0) {
 					isHalfTime = true;
 					say(speech?.halftime);
 				} else {
