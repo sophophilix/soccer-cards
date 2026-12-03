@@ -66,7 +66,7 @@ export function edgeBanner(
 }
 
 /** A listed commentary line with the words it says. */
-export interface SpokenListedLine extends ListedLine {
+interface SpokenListedLine extends ListedLine {
 	readonly text: string;
 }
 
@@ -83,7 +83,7 @@ export interface SaidLine {
 }
 
 /** What is said at one moment: any half time lines first, then the lines for its outcome. */
-export interface MomentSpeech {
+interface MomentSpeech {
 	readonly halftime: readonly SaidLine[];
 	readonly lines: readonly SaidLine[];
 }
