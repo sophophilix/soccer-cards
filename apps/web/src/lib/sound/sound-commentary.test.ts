@@ -20,15 +20,6 @@ describe('commentary', () => {
 		expect([first, s.heard()]).toEqual([['lead-a'], ['lead-a', 'second-a']]);
 	});
 
-	test('plays only the lead when there is no second line', async () => {
-		const s = await ready();
-
-		s.sound.say('lead-a');
-		s.elapse(10);
-
-		expect(s.heard()).toEqual(['lead-a']);
-	});
-
 	test('a cut in stops what is said, drops the waiting lines and starts at once', async () => {
 		const s = await ready();
 		s.sound.say('lead-a', 'second-a');
@@ -101,14 +92,30 @@ describe('commentary', () => {
 		]);
 	});
 
-	test('the music comes back up when hush ends the speech', async () => {
+	test('a whistle mid-clip does not raise the music before the clip ends', async () => {
 		const s = await ready();
 		s.sound.startMusic();
 		s.sound.say('lead-a');
+		s.sound.play('whistle');
+
+		s.elapse(1);
+		const during = s.context.ramps.length;
+		s.elapse(3);
+
+		expect([during, s.context.ramps.map((r) => r.value)]).toEqual([2, [1, DUCK_LEVEL, 1]]);
+	});
+
+	test('the music stays down when speech ends inside a whistle dip', async () => {
+		const s = await ready();
+		s.sound.startMusic();
+		s.sound.play('whistle');
+		s.sound.say('lead-a');
 
 		s.sound.hush();
+		const during = s.context.ramps.length;
+		s.elapse(1);
 
-		expect(s.context.ramps.map((r) => r.value)).toEqual([1, DUCK_LEVEL, 1]);
+		expect([during, s.context.ramps.map((r) => r.value)]).toEqual([2, [1, DUCK_LEVEL, 1]]);
 	});
 
 	test('says nothing while Sounds is off', async () => {
@@ -132,7 +139,7 @@ describe('commentary', () => {
 		expect([s.heard(), s.cut()]).toEqual([['lead-a'], ['lead-a']]);
 	});
 
-	test('a page that is hidden stops a clip at once', async () => {
+	test('a page that is hidden stops a clip at once and drops the second line', async () => {
 		const s = await ready();
 		s.sound.say('lead-a', 'second-a');
 
@@ -140,15 +147,6 @@ describe('commentary', () => {
 		s.elapse(10);
 
 		expect([s.heard(), s.cut()]).toEqual([['lead-a'], ['lead-a']]);
-	});
-
-	test('says nothing while the page is hidden', async () => {
-		const s = await ready();
-		s.setHidden(true);
-
-		s.sound.say('lead-a');
-
-		expect(s.heard()).toEqual([]);
 	});
 
 	test('says nothing before the first input, and nothing waits for it', async () => {

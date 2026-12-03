@@ -10,7 +10,6 @@ import {
 } from './fades.ts';
 import type { Ramp } from './fades.ts';
 import type { BufferSourceLike, ContextLike, OscillatorLike } from './audio-types.ts';
-
 export type { BufferSourceLike, ContextLike, OscillatorLike };
 import type { SoundSettings } from './settings.svelte.ts';
 import {
@@ -167,6 +166,7 @@ export function createSound(deps: SoundDeps): Sound {
 	let effects: Voice | undefined;
 	let dip: { until: number; cancel: () => void } | undefined;
 	let leaving: Music[] = [];
+	let talking = false;
 	const files: Record<string, object | undefined> = {};
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- a plain lookup of decoded clips, not state
 	const clips = new Map<string, object>();
@@ -210,9 +210,10 @@ export function createSound(deps: SoundDeps): Sound {
 			};
 		},
 		onSpeaking(on) {
-			clearDip();
-			if (tune === undefined || tune.duck.target === (on ? DUCK_LEVEL : 1)) return;
-			tune.duck.to(on ? DUCK_LEVEL : 1, on ? DUCK_DOWN_S : DUCK_UP_S);
+			talking = on;
+			const level = on ? DUCK_LEVEL : 1;
+			if (tune === undefined || (!on && dip !== undefined) || tune.duck.target === level) return;
+			tune.duck.to(level, on ? DUCK_DOWN_S : DUCK_UP_S);
 		}
 	});
 	const stopEffects = (): void => {
@@ -296,7 +297,7 @@ export function createSound(deps: SoundDeps): Sound {
 		const cancel = later(
 			() => {
 				dip = undefined;
-				music.duck.to(1, DUCK_UP_S);
+				if (!talking) music.duck.to(1, DUCK_UP_S);
 			},
 			(until - context.currentTime) * MS_PER_SECOND
 		);
