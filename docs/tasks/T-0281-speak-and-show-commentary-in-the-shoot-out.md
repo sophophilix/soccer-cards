@@ -5,12 +5,14 @@ component: web
 kind: feature
 agent: web-implementer
 paths:
+  - apps/web/src/routes/match/MatchStage.svelte
+  - apps/web/src/routes/match/MatchStage.svelte.test.ts
   - apps/web/src/routes/match/Penalties.svelte
   - apps/web/src/routes/match/Penalties.svelte.test.ts
   - apps/web/src/routes/match/commentary.ts
   - apps/web/src/routes/match/commentary.test.ts
 dependencies: []
-max_changed_lines: 300
+max_changed_lines: 400
 status: ready
 ---
 
@@ -22,10 +24,22 @@ shows them with who said them (ADR 0015 D5, D7).
 
 ## Context
 
-- Run after T-0276, which passes the commentary list to the match
-  screens and shows spoken lines under each moment's text.
-- `Penalties.svelte` plays a kick sound for each kick. `commentary.ts`
-  writes each kick's text line.
+- Run after T-0276. It passes `commentary` and `commentarySeed` to
+  `MatchStage.svelte` only; `Penalties.svelte` takes `shootOut`, `sound`
+  and `onPick` and never sees the list.
+- `MatchStage.svelte` builds the text log: it maps `shootOut.kicks`
+  through `kickLine(kick)` with `said: []`, and its `said` snippet
+  already renders the speaker labels. Fill `said` there; don't add a
+  second kick list in `Penalties`.
+- Choose the kick lines in `commentary.ts`, for example a
+  `kickSpeech(list, kicks, random)` beside `commentaryScript`, seeded
+  the same way. Say them where the kick sound plays, after
+  `sound.play('kick')`.
+- A kick is **deciding** when the shoot-out is over after it.
+- `MatchStage.svelte` is at 343 lines and the lint limit is 400: keep
+  the logic in `commentary.ts` and the screen wiring short.
+- `MatchStage` already hushes on leaving the screen; `Penalties` needs
+  no hush of its own.
 - `chooseLines` (`apps/web/src/lib/commentary/`) picks the lines;
   `sound.say` and `sound.hush` say them. The second commentator answers
   a shoot-out goal about one time in three (tech lead, 2026-12-02:
@@ -41,7 +55,6 @@ shows them with who said them (ADR 0015 D5, D7).
 - Under each kick's text line, each spoken line, starting
   "Commentator:" or "Second commentator:", shown whether Sounds is on
   or off.
-- Leaving the screen hushes the commentary.
 - The same seed gives the same lines.
 
 ## Edge cases
@@ -53,11 +66,11 @@ shows them with who said them (ADR 0015 D5, D7).
 
 ## Tests
 
-- component: `apps/web/src/routes/match/Penalties.svelte.test.ts`: each
-  kick says the lines for its outcome; a goal cuts in; the text shows
-  each line with its speaker; no list, no extra text.
-- unit: `apps/web/src/routes/match/commentary.test.ts`, if the kick
-  text changes.
+- unit: `apps/web/src/routes/match/commentary.test.ts`: kick lines per
+  outcome, the deciding flag, same seed same lines.
+- component: `Penalties.svelte.test.ts` or `MatchStage.svelte.test.ts`:
+  each kick says the lines for its outcome; a goal cuts in; the text
+  shows each line with its speaker; no list, no extra text.
 
 ## Out of scope
 
