@@ -33,3 +33,7 @@ overrides:
   # copies come from dev tools (wrangler through miniflare, @vitest/browser).
   # Drop this when both ask for 8.23.0 or later.
   ws@>=8.0.0 <8.23.0: ^8.23.0
+  # GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh: cross-spawn below 7.1.0 is
+  # affected (Windows). It comes from ESLint, a development tool. Drop this
+  # when ESLint asks for 7.1.0 or later.
+  cross-spawn@<7.1.0: ^7.1.0
