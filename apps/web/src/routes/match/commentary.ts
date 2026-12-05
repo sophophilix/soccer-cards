@@ -1,4 +1,13 @@
-import type { CardId, Corner, Kick, Moment, Random, SideName, Tactic } from '@soccer-cards/game';
+import type {
+	CardId,
+	Corner,
+	Kick,
+	Moment,
+	Random,
+	ShootOut,
+	SideName,
+	Tactic
+} from '@soccer-cards/game';
 import { chooseLines } from '../../lib/commentary/choose.ts';
 import type { Call, CommentaryLine as ListedLine, Memory } from '../../lib/commentary/choose.ts';
 import { TACTIC_WORDS } from './match-words.ts';
@@ -93,6 +102,8 @@ export interface CommentaryScript {
 	readonly kickoff: readonly SaidLine[];
 	readonly moments: readonly MomentSpeech[];
 	readonly fulltime: readonly SaidLine[];
+	/** What the match has said, for the shoot-out to start from. */
+	readonly memory: Memory;
 }
 
 /** The label before a spoken line in the text, so a reader knows who said it. */
@@ -113,14 +124,9 @@ export function commentaryScript(
 	let memory: Memory = { said: [], misses: NO_SCORE };
 	let score = NO_SCORE;
 	const speak = (call: Call): readonly SaidLine[] => {
-		const chosen = chooseLines(list, call, memory, random);
-		memory = chosen.memory;
-		return [chosen.lead, chosen.second].flatMap((line) => {
-			const listed = list.lines.find((each) => each.id === line?.id);
-			return listed === undefined
-				? []
-				: [{ id: listed.id, label: speakerLabel(listed.speaker), text: listed.text }];
-		});
+		const spoken = sayCall(list, call, memory, random);
+		memory = spoken.memory;
+		return spoken.lines;
 	};
 	const still = (event: string, minute: number): Call => ({
 		event,
@@ -156,6 +162,69 @@ export function commentaryScript(
 	return {
 		kickoff,
 		moments: speeches,
-		fulltime: speak(still('fulltime', Math.max(FULL_TIME_MINUTE, last)))
+		fulltime: speak(still('fulltime', Math.max(FULL_TIME_MINUTE, last))),
+		memory
 	};
+}
+
+/** The lines for one call, with the words and speaker of each, and the memory after them. */
+function sayCall(
+	list: SpokenList,
+	call: Call,
+	memory: Memory,
+	random: Random
+): { readonly lines: readonly SaidLine[]; readonly memory: Memory } {
+	const chosen = chooseLines(list, call, memory, random);
+	const lines = [chosen.lead, chosen.second].flatMap((line) => {
+		const listed = list.lines.find((each) => each.id === line?.id);
+		return listed === undefined
+			? []
+			: [{ id: listed.id, label: speakerLabel(listed.speaker), text: listed.text }];
+	});
+	return { lines, memory: chosen.memory };
+}
+
+/** What is said at one penalty kick, and whether it ended the shoot-out. */
+export interface KickSpeech {
+	readonly lines: readonly SaidLine[];
+	readonly deciding: boolean;
+}
+
+const KICK_EVENTS: Record<Kick['outcome'], string> = {
+	goal: 'pk-goal',
+	save: 'pk-save',
+	miss: 'pk-miss'
+};
+
+/** Chooses the lines for every kick so far, in order, from the match's memory. */
+export function shootOutScript(
+	list: SpokenList,
+	shootOut: Pick<ShootOut, 'kicks' | 'status'>,
+	start: Memory,
+	random: Random
+): readonly KickSpeech[] {
+	let memory = start;
+	let score = NO_SCORE;
+	const isOver = shootOut.status.kind === 'over';
+	return shootOut.kicks.map((kick, index): KickSpeech => {
+		const side = kick.kicker === 'player' ? 'child' : 'ai';
+		const before = score;
+		if (kick.outcome === 'goal') score = { ...score, [side]: score[side] + 1 };
+		const deciding = isOver && index === shootOut.kicks.length - 1;
+		const spoken = sayCall(
+			list,
+			{
+				event: KICK_EVENTS[kick.outcome],
+				minute: FULL_TIME_MINUTE,
+				before,
+				after: score,
+				side,
+				deciding
+			},
+			memory,
+			random
+		);
+		memory = spoken.memory;
+		return { lines: spoken.lines, deciding };
+	});
 }
