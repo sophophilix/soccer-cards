@@ -19,7 +19,9 @@ const sound = vi.hoisted(() => {
 		setSounds: () => undefined,
 		play: (name: string) => log.push(`play:${name}`),
 		startMusic: () => log.push('startMusic'),
-		stopMusic: () => log.push('stopMusic')
+		stopMusic: () => log.push('stopMusic'),
+		say: () => undefined,
+		hush: () => undefined
 	};
 });
 vi.mock('../../lib/sound/player.ts', () => ({ getSoundPlayer: () => sound }));
