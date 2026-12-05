@@ -39,6 +39,8 @@ shows them with who said them (ADR 0015 D5, D7).
 - The first run stopped on 2026-12-05: the brief named only
   `Penalties.svelte`, and the kick text lives in `MatchStage.svelte`.
   This version adds `MatchStage.svelte` and its test.
+- `MatchStage.svelte` is at 343 lines and the lint limit is 400. Keep
+  the choosing in `commentary.ts` and the screen wiring short.
 - Skills: `sveltekit-web`, `ts-style-guide`, `ts-testing`,
   `child-safety-privacy`.
 
