@@ -12,3 +12,8 @@ reason = "minimatch 10.2.6 through ESLint and typescript-eslint. Development too
 id = "GHSA-fc5q-39xc-vjpf"
 ignoreUntil = 2026-12-18
 reason = "picomatch 4.0.7 through fdir, knip, tinyglobby, vite and vitest. Development and build tools only. The patterns come from this repository, and the package is not sent to the browser. No fixed release existed on 2026-11-18. Accepted by the tech lead on 2026-11-18 for 30 days."
+
+[[IgnoredVulns]]
+id = "GHSA-3924-r96c-gp9w"
+ignoreUntil = 2026-12-08
+reason = "minimatch 11.0.9 through development tools only, and the globs come from this repository. Low severity. Fixed in 11.0.10, which is under the seven-day release age until 2026-12-07. Accepted by the tech lead on 2026-12-05 until 2026-12-08. T-0290 applies the fix and removes this entry."
