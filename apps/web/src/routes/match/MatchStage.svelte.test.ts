@@ -1,10 +1,10 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { tick } from 'svelte';
 import { render } from 'vitest-browser-svelte';
-import { createRandom } from '@soccer-cards/game';
+import { createRandom, takeKick } from '@soccer-cards/game';
 import type { Moment, SideName } from '@soccer-cards/game';
 import { aCardSet, aPlan, aState } from '../../lib/match/match-fixtures.ts';
-import { startMatch } from '../../lib/match/play-match.ts';
+import { startMatch, startPenalties } from '../../lib/match/play-match.ts';
 import type { FinishedMatch, PlayedMatch } from '../../lib/match/play-match.ts';
 import type { CommentaryList } from '../../lib/commentary/choose.ts';
 import { aLead, aSecond } from '../../lib/commentary/commentary-fixtures.ts';
@@ -12,6 +12,13 @@ import type { Sound } from '../../lib/sound/sound.svelte.ts';
 import { createSoundSettings } from '../../lib/sound/settings.svelte.ts';
 import { createSound } from '../../lib/sound/sound.svelte.ts';
 import MatchStage from './MatchStage.svelte';
+
+// The shoot-out seeds its kicks from this. A test sets it to take a chosen kick.
+const kickSeed = vi.hoisted(() => ({ value: 1 }));
+vi.mock('../../lib/packs/pack-session.ts', async (original) => ({
+	...(await original<typeof import('../../lib/packs/pack-session.ts')>()),
+	randomSeed: () => kickSeed.value
+}));
 
 function aMatchWith(moments: readonly Moment[]): PlayedMatch {
 	const started = startMatch(aState(), aCardSet(), aPlan(), createRandom(1));
@@ -305,18 +312,27 @@ const KICK_LINES = {
 		withText(aLead('pkm', 'pk-miss', 'calm'))
 	]
 } satisfies CommentaryList;
-const KICK_SAY: Record<string, string> = {
-	'GOAL!': 'say:pkg,',
-	'SAVED!': 'say:pks,',
-	'over the bar!': 'say:pkm,'
-};
-
-/** A level match, so it goes to penalties, with the lines for the kicks. */
-async function aShootOutWith(sound: Sound, commentary: typeof KICK_LINES | undefined) {
+/** A level match, so it goes to penalties. */
+function aDrawnMatch(): PlayedMatch {
 	const drawn = aMatchWith([]);
-	const match = { ...drawn, result: { ...drawn.result, score: { home: 0, away: 0 } } };
+	return { ...drawn, result: { ...drawn.result, score: { home: 0, away: 0 } } };
+}
+
+/** The first seed whose first kick, to the left, ends this way. */
+function seedForLeftKick(outcome: 'goal' | 'save'): number {
+	const start = startPenalties(aDrawnMatch());
+	if (start === undefined) throw new Error('the match is not drawn');
+	for (let seed = 1; seed < 1000; seed += 1) {
+		const kicked = takeKick(start, 'left', createRandom(seed));
+		if (kicked.ok && kicked.value.kicks[0]?.outcome === outcome) return seed;
+	}
+	throw new Error(`no seed gives a ${outcome}`);
+}
+
+/** Shows the shoot-out with the lines for the kicks. */
+async function aShootOutWith(sound: Sound, commentary: typeof KICK_LINES | undefined) {
 	const screen = await render(MatchStage, {
-		...stageProps(match, sound),
+		...stageProps(aDrawnMatch(), sound),
 		commentary,
 		commentarySeed: 3
 	});
@@ -324,33 +340,36 @@ async function aShootOutWith(sound: Sound, commentary: typeof KICK_LINES | undef
 	return screen;
 }
 
-test('a kick says the lines for its outcome, and a goal cuts in', async () => {
+test.each([
+	['goal', 'GOAL!', 'say:pkg,-,cut'],
+	['save', 'SAVED!', 'say:pks,-,wait']
+] as const)('a %s kick says its lines, and only a goal cuts in', async (outcome, word, said) => {
+	kickSeed.value = seedForLeftKick(outcome);
 	const sound = aTalkingSound();
 	const screen = await aShootOutWith(sound, KICK_LINES);
 
 	await screen.getByRole('button', { name: 'Left' }).click();
 
-	const kickText = screen.getByText(/You shoot left/);
-	await expect.element(kickText).toBeVisible();
-	const outcome = Object.keys(KICK_SAY).find((each) =>
-		kickText.element().textContent.includes(each)
-	);
-	const spoken = sound.said.at(-1) ?? '';
-	expect(spoken.startsWith(KICK_SAY[outcome ?? ''] ?? 'no outcome')).toBe(true);
-	expect(spoken.endsWith(outcome === 'GOAL!' ? ',cut' : ',wait')).toBe(true);
+	await expect.element(screen.getByText(new RegExp(`You shoot left.*${word}`))).toBeVisible();
+	expect(sound.said.at(-1)).toBe(said);
 });
 
 test('a kick says its lines after the kick sound', async () => {
-	const sound = aTalkingSound();
+	kickSeed.value = seedForLeftKick('goal');
+	const order: string[] = [];
+	const base = aTalkingSound();
+	const sound: Sound = {
+		...base,
+		play: (name) => order.push(`play:${name}`),
+		say: (lead) => order.push(`say:${lead}`)
+	};
 	const screen = await aShootOutWith(sound, KICK_LINES);
-	const before = sound.log.length;
-	sound.said.length = 0;
+	order.length = 0;
 
 	await screen.getByRole('button', { name: 'Left' }).click();
 
 	await expect.element(screen.getByText(/You shoot left/)).toBeVisible();
-	expect(sound.said).toHaveLength(1);
-	expect(sound.log.length).toBe(before + 1);
+	expect(order).toEqual(['play:kick', 'say:pkg']);
 });
 
 test('the log shows each kick line with its speaker, even with Sounds off', async () => {
