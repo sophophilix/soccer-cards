@@ -1,9 +1,16 @@
 import { toCardId } from '@soccer-cards/game';
-import type { CardId, Kick, Moment } from '@soccer-cards/game';
+import type { CardId, Kick, Moment, ShootOut } from '@soccer-cards/game';
 import { describe, expect, it } from 'vitest';
 import { createRandom } from '@soccer-cards/game';
 import { aLead, aSecond } from '../../lib/commentary/commentary-fixtures.ts';
-import { commentaryScript, edgeBanner, kickLine, momentLine, speakerLabel } from './commentary.ts';
+import {
+	commentaryScript,
+	edgeBanner,
+	kickLine,
+	momentLine,
+	shootOutScript,
+	speakerLabel
+} from './commentary.ts';
 
 const nameOf = (id: CardId): string => id.toUpperCase();
 const aMoment = (changes: Partial<Moment>): Moment => ({
@@ -168,5 +175,88 @@ describe('commentaryScript', () => {
 		const again = (): unknown => commentaryScript(list, moments, createRandom(7));
 
 		expect(again()).toEqual(again());
+	});
+});
+
+describe('shootOutScript', () => {
+	const said = (id: string, speaker: 'lead' | 'second', event: string) => ({
+		...(speaker === 'lead' ? aLead(id, event, 'calm') : aSecond(id, event, 'any')),
+		text: `${id} text`
+	});
+	const list = {
+		lines: [
+			said('g', 'lead', 'pk-goal'),
+			said('s', 'lead', 'pk-save'),
+			said('m', 'lead', 'pk-miss'),
+			said('g2', 'lead', 'pk-goal')
+		]
+	};
+	const aKick = (outcome: Kick['outcome'], kicker: Kick['kicker'] = 'player'): Kick => ({
+		kicker,
+		shot: 'left',
+		dive: 'right',
+		outcome
+	});
+	const aShootOut = (kicks: readonly Kick[], isOver = false): ShootOut => ({
+		goalkeepers: { player: 80, opponent: 80 },
+		kicks,
+		score: { player: 0, opponent: 0 },
+		status: isOver
+			? { kind: 'over', winner: 'player' }
+			: { kind: 'kicking', next: 'opponent' }
+	});
+	const start = { said: [], misses: { child: 0, ai: 0 } };
+	const ids = (kicks: readonly Kick[], isOver = false, memory = start): string[][] =>
+		shootOutScript(list, aShootOut(kicks, isOver), memory, createRandom(1)).map((each) =>
+			each.lines.map((line) => line.id)
+		);
+
+	it('chooses the event for each kick outcome', () => {
+		const chosen = ids([aKick('save'), aKick('miss', 'opponent')]);
+
+		expect(chosen).toEqual([['s'], ['m']]);
+	});
+
+	it('gives a goal either of its lines', () => {
+		expect(['g', 'g2']).toContain(ids([aKick('goal')])[0]?.[0]);
+	});
+
+	it('marks only the last kick of a shoot-out that is over as deciding', () => {
+		const kicks = [aKick('goal'), aKick('save', 'opponent'), aKick('goal')];
+		const flags = (isOver: boolean): boolean[] =>
+			shootOutScript(list, aShootOut(kicks, isOver), start, createRandom(1)).map(
+				(each) => each.deciding
+			);
+
+		expect(flags(true)).toEqual([false, false, true]);
+		expect(flags(false)).toEqual([false, false, false]);
+	});
+
+	it('gives the same lines for the same seed', () => {
+		const kicks = [aKick('goal'), aKick('goal', 'opponent'), aKick('goal')];
+
+		expect(ids(kicks)).toEqual(ids(kicks));
+	});
+
+	it('keeps a kick lines when a later kick is taken', () => {
+		const kicks = [aKick('goal'), aKick('goal', 'opponent'), aKick('goal')];
+
+		expect(ids(kicks).slice(0, 2)).toEqual(ids(kicks.slice(0, 2)));
+	});
+
+	it('starts from the memory of the match, so it avoids what the match said', () => {
+		const memory = { said: ['g'], misses: { child: 0, ai: 0 } };
+
+		expect(ids([aKick('goal')], false, memory)).toEqual([['g2']]);
+	});
+
+	it('hands on the match memory in its script', () => {
+		const match = commentaryScript(
+			{ lines: [said('k', 'lead', 'kickoff'), said('f', 'lead', 'fulltime')] },
+			[],
+			createRandom(1)
+		);
+
+		expect(match.memory.said).toEqual(['k', 'f']);
 	});
 });

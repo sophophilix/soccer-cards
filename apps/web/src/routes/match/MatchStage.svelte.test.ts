@@ -296,3 +296,84 @@ test.each([
 		expect(sound.said.slice(0, 3)).toEqual(['say:kick,-,wait', 'say:half,-,wait', momentSay]);
 	}
 );
+
+const KICK_LINES = {
+	lines: [
+		...COMMENTARY.lines,
+		withText(aLead('pkg', 'pk-goal', 'calm')),
+		withText(aLead('pks', 'pk-save', 'calm')),
+		withText(aLead('pkm', 'pk-miss', 'calm'))
+	]
+} satisfies CommentaryList;
+const KICK_SAY: Record<string, string> = {
+	'GOAL!': 'say:pkg,',
+	'SAVED!': 'say:pks,',
+	'over the bar!': 'say:pkm,'
+};
+
+/** A level match, so it goes to penalties, with the lines for the kicks. */
+async function aShootOutWith(sound: Sound, commentary: CommentaryList | undefined) {
+	const screen = await render(MatchStage, {
+		...stageProps(aMatchWith([]), sound),
+		commentary,
+		commentarySeed: 3
+	});
+	await expect.element(screen.getByRole('heading', { name: 'Penalty shoot-out' })).toBeVisible();
+	return screen;
+}
+
+test('a kick says the lines for its outcome, and a goal cuts in', async () => {
+	const sound = aTalkingSound();
+	const screen = await aShootOutWith(sound, KICK_LINES);
+
+	await screen.getByRole('button', { name: 'Left' }).click();
+
+	const kickText = screen.getByText(/You shoot left/);
+	await expect.element(kickText).toBeVisible();
+	const outcome = Object.keys(KICK_SAY).find((each) => kickText.element().textContent.includes(each));
+	const spoken = sound.said.at(-1) ?? '';
+	expect(spoken.startsWith(KICK_SAY[outcome ?? ''] ?? 'no outcome')).toBe(true);
+	expect(spoken.endsWith(outcome === 'GOAL!' ? ',cut' : ',wait')).toBe(true);
+});
+
+test('a kick says its lines after the kick sound', async () => {
+	const sound = aTalkingSound();
+	const screen = await aShootOutWith(sound, KICK_LINES);
+	const before = sound.log.length;
+	sound.said.length = 0;
+
+	await screen.getByRole('button', { name: 'Left' }).click();
+
+	await expect.element(screen.getByText(/You shoot left/)).toBeVisible();
+	expect(sound.said).toHaveLength(1);
+	expect(sound.log.length).toBe(before + 1);
+});
+
+test('the log shows each kick line with its speaker, even with Sounds off', async () => {
+	const sound = { ...aTalkingSound(), sounds: false };
+	const screen = await aShootOutWith(sound, KICK_LINES);
+
+	await screen.getByRole('button', { name: 'Left' }).click();
+
+	await expect.element(screen.getByText(/Commentator: Words of pk[gsm]\./)).toBeVisible();
+});
+
+test('leaving the shoot-out hushes the commentary', async () => {
+	const sound = aTalkingSound();
+	const screen = await aShootOutWith(sound, KICK_LINES);
+
+	await screen.unmount();
+
+	expect(sound.said.at(-1)).toBe('hush');
+});
+
+test('a shoot-out with no commentary list says nothing and adds no text', async () => {
+	const sound = aTalkingSound();
+	const screen = await aShootOutWith(sound, undefined);
+
+	await screen.getByRole('button', { name: 'Left' }).click();
+
+	await expect.element(screen.getByText(/You shoot left/)).toBeVisible();
+	expect(sound.said).toEqual([]);
+	await expect.element(screen.getByText('Commentator:')).not.toBeInTheDocument();
+});
