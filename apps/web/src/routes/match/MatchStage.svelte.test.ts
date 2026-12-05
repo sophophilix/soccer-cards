@@ -13,7 +13,6 @@ import { createSoundSettings } from '../../lib/sound/settings.svelte.ts';
 import { createSound } from '../../lib/sound/sound.svelte.ts';
 import MatchStage from './MatchStage.svelte';
 
-// The shoot-out seeds its kicks from this. A test sets it to take a chosen kick.
 const kickSeed = vi.hoisted(() => ({ value: 1 }));
 vi.mock('../../lib/packs/pack-session.ts', async (original) => ({
 	...(await original<typeof import('../../lib/packs/pack-session.ts')>()),
@@ -312,7 +311,6 @@ const KICK_LINES = {
 		withText(aLead('pkm', 'pk-miss', 'calm'))
 	]
 } satisfies CommentaryList;
-/** A level match, so it goes to penalties. */
 function aDrawnMatch(): PlayedMatch {
 	const drawn = aMatchWith([]);
 	return { ...drawn, result: { ...drawn.result, score: { home: 0, away: 0 } } };
@@ -329,7 +327,6 @@ function seedForLeftKick(outcome: 'goal' | 'save'): number {
 	throw new Error(`no seed gives a ${outcome}`);
 }
 
-/** Shows the shoot-out with the lines for the kicks. */
 async function aShootOutWith(sound: Sound, commentary: typeof KICK_LINES | undefined) {
 	const screen = await render(MatchStage, {
 		...stageProps(aDrawnMatch(), sound),
@@ -357,9 +354,8 @@ test.each([
 test('a kick says its lines after the kick sound', async () => {
 	kickSeed.value = seedForLeftKick('goal');
 	const order: string[] = [];
-	const base = aTalkingSound();
 	const sound: Sound = {
-		...base,
+		...aTalkingSound(),
 		play: (name) => order.push(`play:${name}`),
 		say: (lead) => order.push(`say:${lead}`)
 	};
