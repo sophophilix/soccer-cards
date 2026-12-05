@@ -2,6 +2,7 @@ import { toCardId } from '@soccer-cards/game';
 import type { CardId, Kick, Moment, ShootOut } from '@soccer-cards/game';
 import { describe, expect, it } from 'vitest';
 import { createRandom } from '@soccer-cards/game';
+import type { Memory } from '../../lib/commentary/choose.ts';
 import { aLead, aSecond } from '../../lib/commentary/commentary-fixtures.ts';
 import {
 	commentaryScript,
@@ -203,7 +204,7 @@ describe('shootOutScript', () => {
 		score: { player: 0, opponent: 0 },
 		status: isOver ? { kind: 'over', winner: 'player' } : { kind: 'kicking', next: 'opponent' }
 	});
-	const start = { said: [], misses: { child: 0, ai: 0 } };
+	const start: Memory = { said: [], misses: { child: 0, ai: 0 } };
 	const ids = (kicks: readonly Kick[], isOver = false, memory = start): string[][] =>
 		shootOutScript(list, aShootOut(kicks, isOver), memory, createRandom(1)).map((each) =>
 			each.lines.map((line) => line.id)
@@ -243,7 +244,7 @@ describe('shootOutScript', () => {
 	});
 
 	it('starts from the memory of the match, so it avoids what the match said', () => {
-		const memory = { said: ['g'], misses: { child: 0, ai: 0 } };
+		const memory: Memory = { said: ['g'], misses: { child: 0, ai: 0 } };
 
 		expect(ids([aKick('goal')], false, memory)).toEqual([['g2']]);
 	});
