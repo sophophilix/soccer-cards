@@ -166,9 +166,51 @@ children try.
 - **Legend and Icon starting levels** (9 and 13) are the lead's proposal.
   The child said only Base 1 and Rare 5.
 
+## Amendment 1 (2026-12-05)
+
+The children asked on 2026-12-05 to train a favourite player at shooting,
+juggling and dribbling, to see the numbers on the card go up as it trains,
+and to play the sessions by swiping and holding a finger. The tech lead
+chose, the same day: "Bonus beside rating", "Bar fills, no clock", and all
+four of "Only favourites train", "Swipe to shoot", "Swipe to dive" and
+"Hold to dribble". These replace the matching parts of D3 and D8.
+
+**D3, amended. Training shows on the card.**
+
+- Only a favourite card can be trained. Any other card offers "Make this
+  card a favourite to train it".
+- Each card has one training bar. A session's points fill it. At 100% the
+  card goes up a level, the bar starts again from empty, and each rating
+  the session trains gains 1 point of bonus.
+- The bonus shows beside the rating, in green: "Shooting 72 +3". The
+  printed rating, 72, stays the formula's (rule 8). Matches use the
+  rating plus its bonus, so a trained team plays better.
+- A rating's bonus is capped at +5. Once every rating a session trains is
+  at +5, the session still pays coins and fills the bar, and says the card
+  is fully trained for that skill.
+- The bar never empties by itself. Nothing resets daily, and nothing is
+  lost by not playing (ADR 0003 D5).
+- The level-based bonus in D3 (one point per 4 levels) is withdrawn. The
+  level and its stars stay, as a count of how far the card has trained.
+
+**D8, amended. The first four sessions and their controls.**
+
+| Session     | Touch                                                          | Keyboard                                        | Outfield card trains | Goalkeeper card trains |
+| ----------- | -------------------------------------------------------------- | ----------------------------------------------- | -------------------- | ---------------------- |
+| Shooting    | Swipe towards goal. The swipe's direction aims, its speed is power | Left and right aim, hold Space for power        | Shooting             | Kicking                |
+| Goalkeeping | Swipe left or right, up or down, to dive at a shot             | Arrow keys dive                                 | Defending            | Diving, reflexes       |
+| Dribbling   | Hold a finger to run, slide it to steer round cones            | Hold an arrow key to run that way               | Dribbling, pace      | Handling               |
+| Juggling    | Tap as the ball falls                                          | Space                                           | Passing              | Positioning            |
+
+Headers and basic skills stay in D8 for later. Every session works by
+touch and by keyboard, and with reduced motion the ball moves more slowly.
+The points per session and the bar's size are first guesses, tuned in the
+prototype.
+
 ## Review history
 
 | Reviewed at          | Decision | Notes                                                                                                                                                                |
 | -------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-11-22T17:29:52Z | Drafted  | From the child's requests passed on by the tech lead on 2026-11-22, and the tech lead's answers: "Starting level", "Special editions", "Our own names", "Yes, both". |
 | 2026-11-23T02:16:22Z | Accepted | Approved by the tech lead in the main session: "approve ADR 0010 while we wait".                                                                                     |
+| 2026-12-05           | Amended  | Amendment 1 drafted from the children's requests and the tech lead's answers. The tech lead approves it by merging the plan pull request.                            |
