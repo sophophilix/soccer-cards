@@ -313,8 +313,10 @@ const KICK_SAY: Record<string, string> = {
 
 /** A level match, so it goes to penalties, with the lines for the kicks. */
 async function aShootOutWith(sound: Sound, commentary: typeof KICK_LINES | undefined) {
+	const drawn = aMatchWith([]);
+	const match = { ...drawn, result: { ...drawn.result, score: { home: 0, away: 0 } } };
 	const screen = await render(MatchStage, {
-		...stageProps(aMatchWith([]), sound),
+		...stageProps(match, sound),
 		commentary,
 		commentarySeed: 3
 	});
