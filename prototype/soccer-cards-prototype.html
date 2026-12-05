@@ -446,6 +446,8 @@ p { margin: 0; max-width: 60ch; }
 
 /* ---------- Training ground ---------- */
 .bonus { color: color-mix(in srgb, var(--ctrl) 55%, #000); font-weight: 800; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bonus { color: var(--ctrl); } }
+:root[data-theme="dark"] .bonus { color: var(--ctrl); }
 .bar .num em.bonus { color: var(--ctrl); font-style: normal; font-size: 4.6cqw; margin-left: .6cqw; }
 .bar .num { white-space: nowrap; }
 .trbar { height: 18px; border: 2px solid var(--fg); border-radius: 9px; background: var(--surface); overflow: hidden; }
@@ -936,7 +938,7 @@ p { margin: 0; max-width: 60ch; }
   // Training: a favourite card's shooting (kicking for a keeper) gains up to +5. The printed rating never changes.
   var TR_MAX_BONUS = 5;
   function trainRating(p) { return p.pos === 'GK' ? 2 : 1; }
-  function bonusOf(p) { var t = S.train[p.id]; return S.owned[p.id] > 0 && t ? Math.min(TR_MAX_BONUS, t.level || 0) : 0; }
+  function bonusOf(p) { var lv = S.train[p.id] ? Math.floor(Number(S.train[p.id].level)) : 0; return S.owned[p.id] > 0 && lv > 0 ? Math.min(TR_MAX_BONUS, lv) : 0; }
   // The three play stats as a match sees them: the printed ratings plus the training bonus. Only the child's own cards.
   function matchStats(p, own) {
     var b = own ? bonusOf(p) : 0;
@@ -1591,7 +1593,11 @@ p { margin: 0; max-width: 60ch; }
   ];
   var tr = { id: null, mode: 'list', raf: 0, sh: null, keys: { space: false }, session: TR_SESSIONS[0] };
   function trFavs() { return ownedIds().filter(function (id) { return S.favs[id]; }).sort(function (a, b) { return BY_ID[b].s.ovr - BY_ID[a].s.ovr; }); }
-  function trState(id) { return S.train[id] || { pts: 0, level: 0 }; }
+  // Saved training can be damaged, so every entry is turned into whole numbers in range before use.
+  function trState(id) {
+    var t = S.train[id] || {}, pts = Math.floor(Number(t.pts)), lv = Math.floor(Number(t.level));
+    return { pts: pts >= 0 && pts < TR_POINTS_PER_LEVEL ? pts : 0, level: lv >= 0 ? Math.min(TR_MAX_BONUS, lv) : 0 };
+  }
   function trStop() {
     cancelAnimationFrame(tr.raf); tr.raf = 0; tr.sh = null; tr.keys.space = false;
     document.removeEventListener('keydown', trKeyDown); document.removeEventListener('keyup', trKeyUp);
@@ -1642,7 +1648,7 @@ p { margin: 0; max-width: 60ch; }
   function trFinish(points) {
     var p = BY_ID[tr.id], t = trState(tr.id), full = bonusOf(p) >= TR_MAX_BONUS, name = p.pos === 'GK' ? 'Kicking' : 'Shooting', wentUp = false;
     t = { pts: t.pts + points, level: t.level };
-    if (t.pts >= TR_POINTS_PER_LEVEL) { t.pts -= TR_POINTS_PER_LEVEL; wentUp = true; if (t.level < TR_MAX_BONUS) t.level++; }
+    if (t.pts >= TR_POINTS_PER_LEVEL) { t.pts = 0; wentUp = true; if (t.level < TR_MAX_BONUS) t.level++; }
     S.train[tr.id] = t;
     S.trainPts += points; var coins = Math.floor(S.trainPts / TR_POINTS_PER_COIN); S.trainPts -= coins * TR_POINTS_PER_COIN;
     S.coins += coins; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
@@ -1696,11 +1702,11 @@ p { margin: 0; max-width: 60ch; }
     var sh = tr.sh; if (!sh || tr.mode !== 'shoot') return;
     if (e.key === 'ArrowLeft') { sh.aim = Math.max(-1, sh.aim - 0.1); e.preventDefault(); }
     else if (e.key === 'ArrowRight') { sh.aim = Math.min(1, sh.aim + 0.1); e.preventDefault(); }
-    else if (e.key === ' ') { e.preventDefault(); if (sh.state === 'ready' && !tr.keys.space) { tr.keys.space = true; sh.power = 0; } }
+    else if (e.key === ' ' && e.target === $('tr-field')) { e.preventDefault(); if (sh.state === 'ready' && !tr.keys.space) { tr.keys.space = true; sh.power = 0; } }
     if (sh.state === 'ready') trDraw();
   }
   function trKeyUp(e) {
-    var sh = tr.sh; if (!sh || tr.mode !== 'shoot' || e.key !== ' ') return;
+    var sh = tr.sh; if (!sh || tr.mode !== 'shoot' || e.key !== ' ' || e.target !== $('tr-field')) return;
     e.preventDefault();
     if (tr.keys.space && sh.state === 'ready') { tr.keys.space = false; trShoot(sh.aim, Math.max(0.25, sh.power)); }
   }
