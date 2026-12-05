@@ -330,7 +330,9 @@ test('a kick says the lines for its outcome, and a goal cuts in', async () => {
 
 	const kickText = screen.getByText(/You shoot left/);
 	await expect.element(kickText).toBeVisible();
-	const outcome = Object.keys(KICK_SAY).find((each) => kickText.element().textContent.includes(each));
+	const outcome = Object.keys(KICK_SAY).find((each) =>
+		kickText.element().textContent.includes(each)
+	);
 	const spoken = sound.said.at(-1) ?? '';
 	expect(spoken.startsWith(KICK_SAY[outcome ?? ''] ?? 'no outcome')).toBe(true);
 	expect(spoken.endsWith(outcome === 'GOAL!' ? ',cut' : ',wait')).toBe(true);

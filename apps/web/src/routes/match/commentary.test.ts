@@ -201,9 +201,7 @@ describe('shootOutScript', () => {
 		goalkeepers: { player: 80, opponent: 80 },
 		kicks,
 		score: { player: 0, opponent: 0 },
-		status: isOver
-			? { kind: 'over', winner: 'player' }
-			: { kind: 'kicking', next: 'opponent' }
+		status: isOver ? { kind: 'over', winner: 'player' } : { kind: 'kicking', next: 'opponent' }
 	});
 	const start = { said: [], misses: { child: 0, ai: 0 } };
 	const ids = (kicks: readonly Kick[], isOver = false, memory = start): string[][] =>

@@ -11,7 +11,13 @@
 	import { randomSeed } from '../../lib/packs/pack-session.ts';
 	import type { Sound } from '../../lib/sound/sound.svelte.ts';
 	import { cardPropsOf } from '../packs/card-props.ts';
-	import { commentaryScript, edgeBanner, kickLine, momentLine } from './commentary.ts';
+	import {
+		commentaryScript,
+		edgeBanner,
+		kickLine,
+		momentLine,
+		shootOutScript
+	} from './commentary.ts';
 	import type { SaidLine, SpokenList } from './commentary.ts';
 	import { DIVISION_NAMES, LINES, LINE_NAMES, TACTIC_WORDS } from './match-words.ts';
 	import MomentScene from './MomentScene.svelte';
@@ -82,6 +88,12 @@
 			? undefined
 			: commentaryScript(commentary, moments, createRandom(commentarySeed))
 	);
+	// A kick's lines are chosen from the match's memory, kick by kick, so a later kick leaves them be.
+	const kickSpeech = $derived(
+		commentary === undefined || script === undefined || shootOut === undefined
+			? []
+			: shootOutScript(commentary, shootOut, script.memory, createRandom(commentarySeed + 1))
+	);
 	const lines = $derived(
 		[
 			...moments.flatMap((each, index) => {
@@ -98,7 +110,10 @@
 			...(isOver && script !== undefined
 				? [{ text: 'Full time!', isGoal: false, said: script.fulltime }]
 				: []),
-			...(shootOut?.kicks ?? []).map((kick) => ({ ...kickLine(kick), said: [] }))
+			...(shootOut?.kicks ?? []).map((kick, index) => ({
+				...kickLine(kick),
+				said: kickSpeech[index]?.lines ?? []
+			}))
 		]
 			.map((line, id) => ({ id, ...line }))
 			.toReversed()
@@ -199,6 +214,18 @@
 				say(speech?.lines, isGoal);
 			}
 			spokenMoments = count;
+		});
+	});
+
+	// Each kick is spoken when it is taken, after the kick sound its panel plays.
+	let spokenKicks = 0;
+	$effect(() => {
+		const count = shootOut?.kicks.length ?? 0;
+		untrack(() => {
+			if (count === spokenKicks + 1) {
+				say(kickSpeech[count - 1]?.lines, shootOut?.kicks[count - 1]?.outcome === 'goal');
+			}
+			spokenKicks = count;
 		});
 	});
 
