@@ -290,7 +290,7 @@ p { margin: 0; max-width: 60ch; }
 .fullname { font: 400 7.6cqw/1.02 var(--font-display); text-transform: uppercase; margin: 0; max-width: none; }
 .meta { font-weight: 600; font-size: 4.2cqw; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; opacity: .85; margin: -1.2cqw 0 0; max-width: none; }
 .bars { display: grid; gap: 1.7cqw; margin: 0; }
-.bar { display: grid; grid-template-columns: 17cqw 1fr 8cqw; align-items: center; gap: 2cqw; font-weight: 800; font-size: 4cqw; line-height: 1; letter-spacing: .08em; }
+.bar { display: grid; grid-template-columns: 17cqw 1fr 14cqw; align-items: center; gap: 2cqw; font-weight: 800; font-size: 4cqw; line-height: 1; letter-spacing: .08em; }
 .bar dt, .bar dd { margin: 0; }
 .track { height: 2.4cqw; border-radius: 2cqw; background: rgba(255, 255, 255, .16); overflow: hidden; }
 .track i { display: block; height: 100%; border-radius: 2cqw; background: var(--booking); }
@@ -443,6 +443,20 @@ p { margin: 0; max-width: 60ch; }
   .inner, .slot { transition: none; }
   .card.big.idle, .spot .card.big.idle, .pack.tearing, .pack.tearing::before, .grid.trading .slot, .spot.legend::before, .spot.icon::before { animation: none; }
 }
+
+/* ---------- Training ground ---------- */
+.bonus { color: color-mix(in srgb, var(--ctrl) 55%, #000); font-weight: 800; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bonus { color: var(--ctrl); } }
+:root[data-theme="dark"] .bonus { color: var(--ctrl); }
+.bar .num em.bonus { color: var(--ctrl); font-style: normal; font-size: 4.6cqw; margin-left: .6cqw; }
+.bar .num { white-space: nowrap; }
+.trbar { height: 18px; border: 2px solid var(--fg); border-radius: 9px; background: var(--surface); overflow: hidden; }
+.trbar i { display: block; height: 100%; background: var(--ctrl); }
+.trpick { display: grid; gap: 10px; max-width: 520px; }
+.trfield { width: 100%; max-width: 520px; touch-action: none; user-select: none; -webkit-user-select: none; border: 2px solid var(--fg); border-radius: 14px; background: #2C9A52; display: block; cursor: grab; }
+.trfield:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.trpower { height: 14px; border: 2px solid var(--fg); border-radius: 7px; background: var(--surface); overflow: hidden; max-width: 520px; }
+.trpower i { display: block; height: 100%; width: 0; background: var(--booking); }
 </style>
 
 <div class="page">
@@ -621,6 +635,7 @@ p { margin: 0; max-width: 60ch; }
         <button class="gamebtn" type="button" id="pick-trail"><b>Transfer Trail</b><span>Put a player’s clubs in the order they joined them.</span></button>
         <button class="gamebtn" type="button" id="pick-connect"><b>Connections</b><span>Two players. Name a club they both played for.</span></button>
         <button class="gamebtn" type="button" id="pick-club"><b>Guess the Club</b><span>Read a career with one club hidden. Pick the missing club.</span></button>
+        <button class="gamebtn" type="button" id="pick-train"><b>Training</b><span>Train a favourite card. Its numbers go up.</span></button>
       </div>
     </div>
     <div class="view" id="games-trail" hidden>
@@ -677,6 +692,24 @@ p { margin: 0; max-width: 60ch; }
           <div class="row"><button class="btn primary" type="button" id="gc-next" hidden>Next</button></div>
         </div>
       </div>
+    </div>
+    <div class="view" id="games-train" hidden>
+      <div class="memstats">
+        <span class="chip" id="tr-shots"></span>
+        <button class="btn small" type="button" id="tr-quit">Back to games</button>
+      </div>
+      <p class="muted" id="tr-status" role="status" aria-live="polite"></p>
+      <div class="trpick" id="tr-list"></div>
+      <div class="ttplay" id="tr-card" hidden>
+        <div class="ttcard" id="tr-cardbox"></div>
+        <div class="ttside" id="tr-info"></div>
+      </div>
+      <div class="ttside" id="tr-shoot" hidden>
+        <svg class="trfield" id="tr-field" viewBox="0 0 300 220" tabindex="0" role="application" aria-label="Shooting. Swipe from the ball towards the goal. Or press left and right to aim, hold Space for power, and let go to shoot."></svg>
+        <div class="trpower" aria-hidden="true"><i id="tr-power"></i></div>
+        <p class="muted">Swipe from the ball towards the goal. A longer, quicker swipe is a harder shot. With a keyboard: left and right aim, hold Space for power, let go to shoot.</p>
+      </div>
+      <div class="memdone" id="tr-done" hidden></div>
     </div>
     <div class="view" id="games-pairs" hidden>
     <div class="view" id="mem-pick">
@@ -902,6 +935,17 @@ p { margin: 0; max-width: 60ch; }
     var ovr = Math.round(r.slice().sort(function (a, b) { return b - a; }).slice(0, 4).reduce(function (n, v) { return n + v; }, 0) / 4);
     return { att: att, def: def, ctrl: ctrl, total: att + def + ctrl, ovr: ovr };
   }
+  // Training: a favourite card's shooting (kicking for a keeper) gains up to +5. The printed rating never changes.
+  var TR_MAX_BONUS = 5;
+  function trainRating(p) { return p.pos === 'GK' ? 2 : 1; }
+  function bonusOf(p) { var lv = S.train[p.id] ? Math.floor(Number(S.train[p.id].level)) : 0; return S.owned[p.id] > 0 && lv > 0 ? Math.min(TR_MAX_BONUS, lv) : 0; }
+  // The three play stats as a match sees them: the printed ratings plus the training bonus. Only the child's own cards.
+  function matchStats(p, own) {
+    var b = own ? bonusOf(p) : 0;
+    if (!b) return p.s;
+    var r = p.r.slice(); r[trainRating(p)] += b;
+    return playStats(r, p.pos);
+  }
 
   var STAR = (function () {
     var pts = [];
@@ -959,8 +1003,10 @@ p { margin: 0; max-width: 60ch; }
           '</div></div>' +
         '<div class="glare"></div><div class="frame"></div></div>';
     if (withBack) {
+      var bn = bonusOf(p), bi = trainRating(p);
       var bars = p.r.map(function (v, i) {
-        return '<div class="bar"><dt>' + (p.pos === 'GK' ? GK_RATING_NAMES : RATING_NAMES)[i] + '</dt><dd class="track"><i style="width:' + v + '%"></i></dd><dd class="num">' + v + '</dd></div>';
+        var plus = bn && i === bi ? '<em class="bonus"> +' + bn + '</em>' : '';
+        return '<div class="bar"><dt>' + (p.pos === 'GK' ? GK_RATING_NAMES : RATING_NAMES)[i] + '</dt><dd class="track"><i style="width:' + Math.min(100, v + (plus ? bn : 0)) + '%"></i></dd><dd class="num">' + v + plus + '</dd></div>';
       }).join('');
       html += '<div class="face back"><div class="ground"></div><div class="sheet">' +
         '<div class="brand"><span>Soccer Cards</span><i>' + serial + '</i></div>' +
@@ -1008,9 +1054,11 @@ p { margin: 0; max-width: 60ch; }
 
   // ---------- State (saved on this device only) ----------
   var KEY = 'soccer-cards-proto-v4';
-  function fresh() { return { owned: {}, favs: {}, cols: 5, opened: 0, coins: 0, free: 2, wins: 0, losses: 0, team: [], pending: null, div: 0, divWins: 0 }; }
+  function fresh() { return { owned: {}, favs: {}, cols: 5, opened: 0, coins: 0, free: 2, wins: 0, losses: 0, team: [], pending: null, div: 0, divWins: 0, train: {}, trainPts: 0 }; }
   var S = fresh();
   try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.owned) { for (var k in saved) S[k] = saved[k]; } } catch (e) {}
+  if (!S.train || typeof S.train !== 'object') S.train = {};
+  if (typeof S.trainPts !== 'number') S.trainPts = 0;
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function ownedIds() { return Object.keys(S.owned).map(Number).filter(function (id) { return S.owned[id] > 0 && BY_ID[id]; }); }
   function totalCards() { return ownedIds().reduce(function (n, id) { return n + S.owned[id]; }, 0); }
@@ -1173,8 +1221,8 @@ p { margin: 0; max-width: 60ch; }
   function teamIds() { return (S.team || []).filter(function (id) { return S.owned[id] > 0; }); }
   function need(form) { var f = FORMATIONS[form]; return { GK: 1, DF: f.DF, MF: f.MF, FW: f.FW }; }
   // What a player gives a line: attack up front, control in midfield, defence at the back and in goal.
-  function lineStat(p, line) {
-    var v = line === 'FW' ? p.s.att : line === 'MF' ? p.s.ctrl : p.s.def;
+  function lineStat(p, line, own) {
+    var m = matchStats(p, own), v = line === 'FW' ? m.att : line === 'MF' ? m.ctrl : m.def;
     if (p.pos === line) return v;
     return v * (line === 'GK' || p.pos === 'GK' ? WRONG_IN_GOAL : OUT_OF_POSITION);
   }
@@ -1187,11 +1235,11 @@ p { margin: 0; max-width: 60ch; }
     return out;
   }
   // The strongest team for a formation: the best players for each line, then the best of the rest.
-  function bestTeam(ids, form) {
+  function bestTeam(ids, form, own) {
     var n = need(form), picked = [];
     LINES.forEach(function (line) {
       ids.filter(function (id) { return BY_ID[id].pos === line; })
-        .sort(function (a, b) { return lineStat(BY_ID[b], line) - lineStat(BY_ID[a], line); })
+        .sort(function (a, b) { return lineStat(BY_ID[b], line, own) - lineStat(BY_ID[a], line, own); })
         .slice(0, n[line]).forEach(function (id) { picked.push(id); });
     });
     ids.filter(function (id) { return picked.indexOf(id) < 0; })
@@ -1199,8 +1247,8 @@ p { margin: 0; max-width: 60ch; }
       .slice(0, TEAM - picked.length).forEach(function (id) { picked.push(id); });
     return picked;
   }
-  function strength(lu, tac, boost) {
-    function avg(line) { return lu[line].length ? lu[line].reduce(function (s, id) { return s + lineStat(BY_ID[id], line); }, 0) / lu[line].length : 30; }
+  function strength(lu, tac, boost, own) {
+    function avg(line) { return lu[line].length ? lu[line].reduce(function (s, id) { return s + lineStat(BY_ID[id], line, own); }, 0) / lu[line].length : 30; }
     var k = TACTICS[tac];
     return { att: avg('FW') * k.att * boost, mid: avg('MF') * k.mid * boost, def: avg('DF') * k.def * boost, gk: avg('GK') * boost };
   }
@@ -1252,8 +1300,8 @@ p { margin: 0; max-width: 60ch; }
       return;
     }
     var form = formation(), tac = tactic();
-    if (!teamIds().length) { S.team = bestTeam(ids, form); save(); }
-    var team = teamIds(), lu = lineUp(team, form), st = strength(lu, tac, 1), offs = Object.keys(lu.oop).length;
+    if (!teamIds().length) { S.team = bestTeam(ids, form, true); save(); }
+    var team = teamIds(), lu = lineUp(team, form), st = strength(lu, tac, 1, true), offs = Object.keys(lu.oop).length;
     choice('formations', Object.keys(FORMATIONS), form, function (k) { return k; }, function (k) { S.formation = k; save(); renderBattle(); });
     choice('tactics', Object.keys(TACTICS), tac, function (k) { return TACTICS[k].name; }, function (k) { S.tactic = k; save(); renderBattle(); });
     var loser = Object.keys(TACTICS).filter(function (k) { return TACTICS[k].beats === tac; })[0];
@@ -1284,7 +1332,7 @@ p { margin: 0; max-width: 60ch; }
     else team.push(id);
     S.team = team; save(); renderBattle();
   }
-  $('best').addEventListener('click', function () { S.team = bestTeam(ownedIds(), formation()); save(); renderBattle(); });
+  $('best').addEventListener('click', function () { S.team = bestTeam(ownedIds(), formation(), true); save(); renderBattle(); });
   $('clearteam').addEventListener('click', function () { S.team = []; save(); renderBattle(); });
   $('fight').addEventListener('click', startBattle);
   $('skipbattle').addEventListener('click', finishBattle);
@@ -1303,7 +1351,7 @@ p { margin: 0; max-width: 60ch; }
     var myEdge = TACTICS[tac].beats === ai.tactic, aiEdge = TACTICS[ai.tactic].beats === tac;
     battle = {
       lu: lu, ai: ai, step: 0, you: 0, them: 0, done: false, pens: null,
-      me: strength(lu, tac, myEdge ? EDGE : 1),
+      me: strength(lu, tac, myEdge ? EDGE : 1, true),
       op: strength(ai.lu, ai.tactic, (aiEdge ? EDGE : 1) * (1 + division().form / 100))
     };
     $('battlelocked').hidden = true; $('battlepick').hidden = true; $('battlestage').hidden = false; $('modebar').hidden = true;
@@ -1506,26 +1554,213 @@ p { margin: 0; max-width: 60ch; }
 
   // ---------- Games menu ----------
   var game = 'menu';
-  function gamesStop() { memStop(); tt = null; cn = null; gc = null; game = 'menu'; $('tt-status').textContent = ''; $('cn-status').textContent = ''; $('gc-status').textContent = ''; }
-  function openGame(g) { game = g; if (g === 'trail') startTrail(); if (g === 'connect') startConnect(); if (g === 'club') startClub(); renderGames(); }
+  function gamesStop() { memStop(); trStop(); tt = null; cn = null; gc = null; game = 'menu'; $('tt-status').textContent = ''; $('cn-status').textContent = ''; $('gc-status').textContent = ''; }
+  function openGame(g) { game = g; if (g === 'trail') startTrail(); if (g === 'connect') startConnect(); if (g === 'club') startClub(); if (g === 'train') trOpen(); renderGames(); }
   function renderGames() {
-    $('games-menu').hidden = game !== 'menu'; $('games-pairs').hidden = game !== 'pairs'; $('games-trail').hidden = game !== 'trail'; $('games-connect').hidden = game !== 'connect'; $('games-club').hidden = game !== 'club';
+    $('games-menu').hidden = game !== 'menu'; $('games-pairs').hidden = game !== 'pairs'; $('games-trail').hidden = game !== 'trail'; $('games-connect').hidden = game !== 'connect'; $('games-club').hidden = game !== 'club'; $('games-train').hidden = game !== 'train';
     if (game === 'pairs') renderMemory();
     if (game === 'trail') renderTrail();
     if (game === 'connect') renderConnect();
     if (game === 'club') renderClub();
+    if (game === 'train') renderTrain();
   }
   $('pick-pairs').addEventListener('click', function () { openGame('pairs'); });
   $('pick-trail').addEventListener('click', function () { openGame('trail'); });
   $('pick-connect').addEventListener('click', function () { openGame('connect'); });
   $('pick-club').addEventListener('click', function () { openGame('club'); });
+  $('pick-train').addEventListener('click', function () { openGame('train'); });
   function backToMenu() { gamesStop(); renderGames(); $('games-menu').querySelector('button').focus(); }
   $('mem-menu').addEventListener('click', backToMenu);
   $('tt-quit').addEventListener('click', backToMenu);
   $('cn-quit').addEventListener('click', backToMenu);
   $('gc-quit').addEventListener('click', backToMenu);
+  $('tr-quit').addEventListener('click', function () {
+    if (tr.mode === 'list') { backToMenu(); return; }
+    trStop(); if (tr.mode === 'card') tr.id = null;
+    tr.mode = tr.mode === 'card' ? 'list' : 'card'; renderTrain();
+  });
   // Coming back to the tab mid-round opens the games menu; the round is not kept.
   document.addEventListener('visibilitychange', function () { if (document.hidden && game === 'club') { gamesStop(); renderGames(); } });
+
+
+  // ---------- Training ground ----------
+  // Pick a favourite, play a session. Points fill the card's bar (10 points make 100% and a level). 1 coin per 15 points (ADR 0010 D1).
+  // Each level adds +1 to the card's shooting (kicking for a keeper), up to +5. Nothing is taken away and there is no timer.
+  // Add a session by adding one entry to TR_SESSIONS: it gets a button on the card's training screen.
+  var TR_POINTS_PER_LEVEL = 10, TR_POINTS_PER_COIN = 15;
+  var TR_SESSIONS = [
+    { key: 'shoot', name: 'Shooting', blurb: 'Swipe to shoot. Five shots make a round.', start: function () { trShootStart(); } }
+  ];
+  var tr = { id: null, mode: 'list', raf: 0, sh: null, keys: { space: false }, session: TR_SESSIONS[0] };
+  function trFavs() { return ownedIds().filter(function (id) { return S.favs[id]; }).sort(function (a, b) { return BY_ID[b].s.ovr - BY_ID[a].s.ovr; }); }
+  // Saved training can be damaged, so every entry is turned into whole numbers in range before use.
+  function trState(id) {
+    var t = S.train[id] || {}, pts = Math.floor(Number(t.pts)), lv = Math.floor(Number(t.level));
+    return { pts: pts >= 0 && pts < TR_POINTS_PER_LEVEL ? pts : 0, level: lv >= 0 ? Math.min(TR_MAX_BONUS, lv) : 0 };
+  }
+  function trStop() {
+    cancelAnimationFrame(tr.raf); tr.raf = 0; tr.sh = null; tr.keys.space = false;
+    document.removeEventListener('keydown', trKeyDown); document.removeEventListener('keyup', trKeyUp);
+  }
+  function trOpen() { trStop(); tr.id = null; tr.mode = 'list'; }
+  function trText(msg) { $('tr-status').textContent = ''; setTimeout(function () { $('tr-status').textContent = msg; }, 30); }
+  function renderTrain() {
+    if (tr.id && (!S.favs[tr.id] || !(S.owned[tr.id] > 0))) { trStop(); tr.id = null; tr.mode = 'list'; }
+    if (tr.mode === 'list') trList();
+    if (tr.mode === 'card') trCard();
+    $('tr-list').hidden = tr.mode !== 'list'; $('tr-card').hidden = tr.mode !== 'card';
+    $('tr-shoot').hidden = tr.mode !== 'shoot'; $('tr-done').hidden = tr.mode !== 'done';
+    $('tr-shots').hidden = tr.mode !== 'shoot';
+    $('tr-quit').textContent = tr.mode === 'list' ? 'Back to games' : tr.mode === 'card' ? 'Back to cards list' : 'Back to training';
+  }
+  function trList() {
+    var box = $('tr-list'), ids = trFavs(); box.innerHTML = '';
+    var h = document.createElement('h2'); h.textContent = 'Training'; box.appendChild(h);
+    if (!ids.length) {
+      var p = document.createElement('p'); p.textContent = 'Make a card a favourite to train it.'; box.appendChild(p);
+      var a = document.createElement('button'); a.className = 'btn'; a.type = 'button'; a.dataset.go = 'cards'; a.textContent = 'Go to Cards'; box.appendChild(a);
+      return;
+    }
+    var q = document.createElement('p'); q.className = 'muted'; q.textContent = 'Pick a favourite card to train.'; box.appendChild(q);
+    var g = document.createElement('div'); g.className = 'grid'; g.style.setProperty('--cols', 3); box.appendChild(g);
+    ids.forEach(function (id) {
+      var pl = BY_ID[id], t = trState(id);
+      g.appendChild(slot(pl, function () { tr.id = id; tr.mode = 'card'; renderTrain(); $('tr-info').querySelector('button').focus(); },
+        'Train ' + fullName(pl) + ', level ' + t.level + ', bar ' + t.pts * 10 + ' percent'));
+    });
+  }
+  function trCard() {
+    var p = BY_ID[tr.id], t = trState(tr.id), bn = bonusOf(p), name = p.pos === 'GK' ? 'Kicking' : 'Shooting';
+    $('tr-cardbox').innerHTML = '<span class="card">' + cardHTML(p, false) + '</span>';
+    var pct = t.pts * 10, info = $('tr-info');
+    info.innerHTML = '<h2>' + esc(fullName(p)) + '</h2>' +
+      '<p>Level ' + t.level + ' · ' + name + ' ' + p.r[trainRating(p)] + (bn ? ' <span class="bonus">+' + bn + '</span>' : '') + '</p>' +
+      '<div class="trbar" role="progressbar" aria-label="Training bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="muted">' + pct + '% to the next level</p><h3>Sessions</h3>';
+    TR_SESSIONS.forEach(function (ses) {
+      var b = document.createElement('button'); b.className = 'gamebtn'; b.type = 'button';
+      b.innerHTML = '<b>' + ses.name + '</b><span>' + ses.blurb + '</span>';
+      b.addEventListener('click', function () { tr.session = ses; ses.start(); });
+      info.appendChild(b);
+    });
+  }
+  // A finished round: points fill the bar and pay coins. A round gives 5 points at most, so it raises one level at most.
+  function trFinish(points) {
+    var p = BY_ID[tr.id], t = trState(tr.id), full = bonusOf(p) >= TR_MAX_BONUS, name = p.pos === 'GK' ? 'Kicking' : 'Shooting', wentUp = false;
+    t = { pts: t.pts + points, level: t.level };
+    if (t.pts >= TR_POINTS_PER_LEVEL) { t.pts = 0; wentUp = true; if (t.level < TR_MAX_BONUS) t.level++; }
+    S.train[tr.id] = t;
+    S.trainPts += points; var coins = Math.floor(S.trainPts / TR_POINTS_PER_COIN); S.trainPts -= coins * TR_POINTS_PER_COIN;
+    S.coins += coins; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+    var msg = full ? fullName(p) + ' is fully trained at ' + name.toLowerCase() + '.' :
+      wentUp ? fullName(p) + ' went up a level! ' + name + ' is now +' + bonusOf(p) + '.' : 'The bar is at ' + t.pts * 10 + '%.';
+    trStop(); tr.mode = 'done'; renderTrain();
+    var box = $('tr-done');
+    box.innerHTML = '<h2 tabindex="-1" id="tr-win">' + plural(points, 'point') + '!</h2>' +
+      '<p>' + esc(msg) + '</p><div class="trbar" style="width:100%;max-width:320px" aria-hidden="true"><i style="width:' + t.pts * 10 + '%"></i></div>' +
+      '<p>' + (coins ? 'You earned ' + plural(coins, 'coin') + '.' : 'Keep going. Every 15 points earns a coin.') + '</p>' +
+      '<div class="row center"><button class="btn primary" type="button" id="tr-again">Another go</button><button class="btn" type="button" id="tr-back">Back to ' + esc(p.last) + '</button></div>';
+    $('tr-again').addEventListener('click', function () { tr.session.start(); });
+    $('tr-back').addEventListener('click', function () { tr.mode = 'card'; renderTrain(); $('tr-info').querySelector('button').focus(); });
+    trText(points + ' points. ' + msg);
+    $('tr-win').focus();
+  }
+
+  // Shooting. The field is drawn in a 300 by 220 box that scales with the screen, so the goal stays in view when the window changes.
+  var SH = { goalL: 80, goalR: 220, goalY: 60, ballX: 150, ballY: 180, keeperY: 58, keeperHalf: 17, shots: 5 };
+  function trShootStart() {
+    trStop(); tr.mode = 'shoot'; tr.sh = { n: 0, goals: 0, state: 'ready', aim: 0, power: 0, kx: 150, kdir: 1, ball: null, down: null, last: 0, wait: 0, react: 0, speed: 0, want: 150 };
+    var svg = $('tr-field');
+    svg.innerHTML = '<rect x="0" y="0" width="300" height="220" fill="#2C9A52"/><rect x="0" y="100" width="300" height="30" fill="#34A85B"/><rect x="0" y="160" width="300" height="30" fill="#34A85B"/>' +
+      '<rect x="76" y="20" width="148" height="44" fill="rgba(255,255,255,.18)"/><path d="M80 64 V28 H220 V64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>' +
+      '<g id="tr-keeper"><circle cx="0" cy="-8" r="6" fill="#F5C542" stroke="#10231C" stroke-width="2"/><rect x="-10" y="-2" width="20" height="14" rx="5" fill="#E8391D" stroke="#10231C" stroke-width="2"/></g>' +
+      '<line id="tr-aimline" x1="150" y1="170" x2="150" y2="70" stroke="#fff" stroke-width="2" stroke-dasharray="4 5" opacity=".7"/>' +
+      '<circle id="tr-ball" cx="150" cy="180" r="9" fill="#fff" stroke="#10231C" stroke-width="2.5"/>';
+    svg.onpointerdown = trDown; svg.onpointerup = trUp; svg.onpointercancel = function () { if (tr.sh) tr.sh.down = null; };
+    document.addEventListener('keydown', trKeyDown); document.addEventListener('keyup', trKeyUp);
+    renderTrain(); trShotsLabel(); trDraw(); svg.focus({ preventScroll: true });
+    trText('Shooting. Shot 1 of ' + SH.shots + '. Swipe from the ball towards the goal.');
+    tr.sh.last = performance.now(); tr.raf = requestAnimationFrame(trTick);
+  }
+  function trShotsLabel() { $('tr-shots').textContent = 'Shot ' + Math.min(tr.sh.n + 1, SH.shots) + ' of ' + SH.shots + ' · Goals ' + tr.sh.goals; }
+  function trDown(e) {
+    if (!tr.sh || tr.sh.state !== 'ready') return;
+    e.preventDefault(); try { $('tr-field').setPointerCapture(e.pointerId); } catch (x) {}
+    tr.sh.down = { px: e.clientX, py: e.clientY, t: e.timeStamp };
+  }
+  function trUp(e) {
+    var sh = tr.sh; if (!sh || sh.state !== 'ready' || !sh.down) return;
+    var a = sh.down, dx = e.clientX - a.px, dy = e.clientY - a.py, dist = Math.sqrt(dx * dx + dy * dy), ms = Math.max(16, e.timeStamp - a.t);
+    sh.down = null;
+    // A tap or a tiny swipe is a soft shot straight ahead. Otherwise the angle aims and the speed is the power.
+    if (dist < 14 || dy >= 0) { trShoot(0, 0.25); return; }
+    var angle = Math.atan2(dx, -dy), power = Math.min(1, Math.max(0.25, (dist / ms) / 1.4));
+    trShoot(Math.max(-1.2, Math.min(1.2, angle)) / 0.6, power);
+  }
+  // Keyboard: left and right aim, hold Space to fill the power bar, let go to shoot.
+  function trKeyDown(e) {
+    var sh = tr.sh; if (!sh || tr.mode !== 'shoot') return;
+    if (e.key === 'ArrowLeft') { sh.aim = Math.max(-1, sh.aim - 0.1); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { sh.aim = Math.min(1, sh.aim + 0.1); e.preventDefault(); }
+    else if (e.key === ' ' && e.target === $('tr-field')) { e.preventDefault(); if (sh.state === 'ready' && !tr.keys.space) { tr.keys.space = true; sh.power = 0; } }
+    if (sh.state === 'ready') trDraw();
+  }
+  function trKeyUp(e) {
+    var sh = tr.sh; if (!sh || tr.mode !== 'shoot' || e.key !== ' ' || e.target !== $('tr-field')) return;
+    e.preventDefault();
+    if (tr.keys.space && sh.state === 'ready') { tr.keys.space = false; trShoot(sh.aim, Math.max(0.25, sh.power)); }
+  }
+  // aim is -1 to 1 across the goal (beyond that is wide). power is 0.25 to 1. Slower with reduced motion.
+  function trShoot(aim, power) {
+    var sh = tr.sh, slow = reduceMotion ? 2.2 : 1, targetX = SH.ballX + aim * 85;
+    sh.state = 'flying'; sh.power = 0; $('tr-power').style.width = '0';
+    sh.ball = { x0: SH.ballX, y0: SH.ballY, x1: targetX, flight: (1.1 - 0.7 * power) * slow, t: 0, wide: targetX < SH.goalL - 2 || targetX > SH.goalR + 2, soft: power < 0.4 };
+    sh.react = 0.25 * slow; sh.speed = reduceMotion ? 40 : 80;
+    // The keeper reads a soft shot more often than a hard one. When he misreads it, he goes the other way.
+    sh.want = Math.random() < 0.8 - 0.45 * power ? targetX : 2 * SH.ballX - targetX;
+    $('tr-aimline').style.display = 'none';
+  }
+  function trTick(now) {
+    var sh = tr.sh; if (!sh) return;
+    var dt = Math.min(0.05, (now - sh.last) / 1000); sh.last = now;
+    if (sh.state === 'ready') {
+      // The keeper sways side to side while the child lines up.
+      sh.kx += sh.kdir * (reduceMotion ? 14 : 30) * dt; if (sh.kx > 170) sh.kdir = -1; if (sh.kx < 130) sh.kdir = 1;
+      if (tr.keys.space) { sh.power = Math.min(1, sh.power + dt / (reduceMotion ? 2.4 : 1.2)); $('tr-power').style.width = Math.round(sh.power * 100) + '%'; }
+    } else if (sh.state === 'flying') {
+      var b = sh.ball; b.t += dt;
+      // After a short reaction, the keeper moves towards where the ball is going. A soft shot is easier to reach than a hard one.
+      if (b.t > sh.react) { var want = Math.max(SH.goalL + 10, Math.min(SH.goalR - 10, sh.want)), d = want - sh.kx, step = sh.speed * dt; sh.kx += Math.abs(d) <= step ? d : Math.sign(d) * step; }
+      if (b.t >= b.flight) trLand();
+    } else if (sh.state === 'wait') {
+      sh.wait -= dt; if (sh.wait <= 0) { trNext(); if (!tr.sh) return; }
+    }
+    trDraw(); tr.raf = requestAnimationFrame(trTick);
+  }
+  function trLand() {
+    var sh = tr.sh, b = sh.ball, saved = Math.abs(sh.kx - b.x1) <= SH.keeperHalf, say;
+    if (b.wide) say = 'Wide. Aim a little closer to the goal.';
+    else if (saved) say = b.soft ? 'Saved. A harder shot is harder to stop.' : 'Saved! Try the other corner.';
+    else { sh.goals++; say = 'Goal!'; }
+    sh.n++; sh.state = 'wait'; sh.wait = reduceMotion ? 1.6 : 1.0; b.t = b.flight;
+    trShotsLabel(); trText(say + (sh.n < SH.shots ? ' Shot ' + (sh.n + 1) + ' of ' + SH.shots + '.' : ''));
+  }
+  function trNext() {
+    var sh = tr.sh;
+    if (sh.n >= SH.shots) { trFinish(sh.goals); return; }
+    sh.state = 'ready'; sh.ball = null; sh.power = 0; sh.aim = 0; sh.down = null;
+    $('tr-aimline').style.display = ''; $('tr-power').style.width = '0';
+  }
+  function trDraw() {
+    var sh = tr.sh; if (!sh) return;
+    var ball = $('tr-ball'), k = $('tr-keeper'), line = $('tr-aimline'); if (!ball || !k) return;
+    k.setAttribute('transform', 'translate(' + sh.kx.toFixed(1) + ' ' + SH.keeperY + ')');
+    if (sh.ball) {
+      var f = Math.min(1, sh.ball.t / sh.ball.flight), bx = sh.ball.x0 + (sh.ball.x1 - sh.ball.x0) * f, by = sh.ball.y0 + (SH.goalY - 6 - sh.ball.y0) * f;
+      ball.setAttribute('cx', bx.toFixed(1)); ball.setAttribute('cy', by.toFixed(1)); ball.setAttribute('r', (9 - 3 * f).toFixed(1));
+    } else { ball.setAttribute('cx', SH.ballX); ball.setAttribute('cy', SH.ballY); ball.setAttribute('r', 9); }
+    line.setAttribute('x2', (SH.ballX + sh.aim * 85).toFixed(1));
+  }
 
   // ---------- Transfer Trail ----------
   // A round is 5 players with 3 or more published clubs. Each trail right on the check pays 1 coin; finishing the round pays 2 more. Nothing is taken away.
