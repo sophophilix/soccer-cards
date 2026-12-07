@@ -93,11 +93,11 @@
 			</div>
 		{/if}
 		<div class="credit">
-			<span
-				>{#if card.photoCredit}Photo: {card.photoCredit.author}, {formatLicense(
+			<span>
+				{#if card.photoCredit}Photo: {card.photoCredit.author}, {formatLicense(
 						card.photoCredit.licenseCode
-					)}, via Wikimedia Commons{:else}No photo yet{/if}</span
-			>
+					)}, via Wikimedia Commons{:else}No photo yet{/if}
+			</span>
 			{#if about}<span class="kind">{about.tierName} card</span>{/if}
 		</div>
 		<div class="frame" aria-hidden="true"></div>

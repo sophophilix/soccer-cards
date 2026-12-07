@@ -95,8 +95,10 @@
 					<button
 						type="button"
 						class={['btn small tile', placed.includes(tile) && 'gone']}
-						onclick={() => void place(tile)}>{nameOf(clubId)}</button
+						onclick={() => void place(tile)}
 					>
+						{nameOf(clubId)}
+					</button>
 				{/each}
 			</div>
 		{/if}
@@ -116,14 +118,14 @@
 					{#if check !== undefined}
 						<span class="ans">
 							<b>{nameOf(spell.clubId)}</b>
-							<small class="muted"
-								>{placeText(spell, isRight === true, nameOf(answer[place] ?? ''))}</small
-							>
+							<small class="muted">
+								{placeText(spell, isRight === true, nameOf(answer[place] ?? ''))}
+							</small>
 						</span>
 					{:else if tile !== undefined}
-						<button type="button" class="btn small tile" onclick={() => void takeBack(tile)}
-							>{nameOf(step.dealt[tile] ?? '')}</button
-						>
+						<button type="button" class="btn small tile" onclick={() => void takeBack(tile)}>
+							{nameOf(step.dealt[tile] ?? '')}
+						</button>
 					{:else}
 						<span class="muted">Club {place + 1}</span>
 					{/if}
@@ -134,9 +136,9 @@
 			<p class="muted">Tap a club in the trail to take it back.</p>
 			{#if isFull}
 				<div class="row">
-					<button type="button" class="btn primary" bind:this={checkButton} onclick={checkTrail}
-						>Check</button
-					>
+					<button type="button" class="btn primary" bind:this={checkButton} onclick={checkTrail}>
+						Check
+					</button>
 				</div>
 			{/if}
 		{:else}
@@ -146,8 +148,10 @@
 					class="btn primary"
 					bind:this={nextButton}
 					aria-disabled={isNextReady ? undefined : 'true'}
-					onclick={goNext}>{isLast ? 'Finish round' : 'Next player'}</button
+					onclick={goNext}
 				>
+					{isLast ? 'Finish round' : 'Next player'}
+				</button>
 			</div>
 		{/if}
 	</div>

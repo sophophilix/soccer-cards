@@ -333,8 +333,10 @@
 				hasSkipped = true;
 				sound.hush();
 				shown = moments.length;
-			}}>Skip to full time</button
+			}}
 		>
+			Skip to full time
+		</button>
 	</div>
 {/if}
 {#snippet said(spoken: readonly SaidLine[])}

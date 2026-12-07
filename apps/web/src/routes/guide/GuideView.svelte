@@ -77,9 +77,9 @@
 		<section class="tier-group">
 			<div class="tierhead">
 				<h2 class="group-name">{group.name}</h2>
-				<span class="muted"
-					>{inTier.filter((entry) => copies(entry.card.id) > 0).length} of {inTier.length}</span
-				>
+				<span class="muted">
+					{inTier.filter((entry) => copies(entry.card.id) > 0).length} of {inTier.length}
+				</span>
 			</div>
 			<ul class="grid deck">
 				{#each inTier as entry (entry.card.id)}
@@ -98,8 +98,10 @@
 							>
 								{#if player.favourites.includes(entry.card.id)}<span
 										class="badge star"
-										aria-hidden="true">★</span
-									>{/if}
+										aria-hidden="true"
+									>
+										★
+									</span>{/if}
 							</CardSlot>
 						{:else}
 							<div
@@ -108,9 +110,9 @@
 								aria-label={`${entry.face.displayName}, not collected yet`}
 							>
 								<b aria-hidden="true" data-art>?</b>
-								<span aria-hidden="true" data-art
-									>{numberText(entry.number)}<br />{surname(entry.face.displayName)}</span
-								>
+								<span aria-hidden="true" data-art>
+									{numberText(entry.number)}<br />{surname(entry.face.displayName)}
+								</span>
 							</div>
 						{/if}
 					</li>
@@ -128,9 +130,9 @@
 </p>
 <p><a href={resolve('/credits')}>Credits and licences</a></p>
 <div class="row">
-	<button class="btn small" type="button" onclick={reset}
-		>{resetArmed ? 'Tap again to delete all cards' : 'Start again'}</button
-	>
+	<button class="btn small" type="button" onclick={reset}>
+		{resetArmed ? 'Tap again to delete all cards' : 'Start again'}
+	</button>
 	<span class="muted">Your cards are saved on this device only.</span>
 </div>
 

@@ -151,11 +151,11 @@
 		<div class="empty">
 			<h2>Match is locked</h2>
 			<p>{lockedText(owned.length, player.freePacks)}</p>
-			<a class="btn primary" href={resolve('/packs')}
-				>{player.freePacks > 0 || player.coins >= STANDARD_PACK_COST_COINS
+			<a class="btn primary" href={resolve('/packs')}>
+				{player.freePacks > 0 || player.coins >= STANDARD_PACK_COST_COINS
 					? 'Open packs'
-					: 'Go to packs'}</a
-			>
+					: 'Go to packs'}
+			</a>
 		</div>
 	{:else if match !== undefined && sound !== undefined}
 		{@render heading('The match')}
@@ -174,11 +174,11 @@
 	{:else}
 		{@render heading('Pick your team')}
 		<div class="row">
-			<span class="chip legend"
-				>{DIVISION_NAMES[division.id]} · {division.id === 'champions-league'
+			<span class="chip legend">
+				{DIVISION_NAMES[division.id]} · {division.id === 'champions-league'
 					? 'top division'
-					: `${String(player.divisionWins)} of ${String(WINS_TO_GO_UP)} wins to go up`}</span
-			>
+					: `${String(player.divisionWins)} of ${String(WINS_TO_GO_UP)} wins to go up`}
+			</span>
 			<span class="chip">The AI opens {division.packs} packs · win {division.winCoins} coins</span>
 			<span class="muted">Wins {player.wins} · Losses {player.losses}</span>
 		</div>
