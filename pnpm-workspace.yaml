@@ -26,9 +26,11 @@ allowBuilds:
 
 # Dependabot alert 1: minimatch 7.0.0 up to 11.0.0 allows a denial of service
 # through globparts amplification. Fixed in 11.0.1. typescript-estree still
-# asks for 10.x, so lift it. Drop this when it asks for 11.0.1 or later.
+# asks for 10.x, so lift it. Drop this when it asks for 11.0.10 or later.
 overrides:
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  # GHSA-3924-r96c-gp9w: minimatch 11.x below 11.0.10 is affected (low). It
+  # comes from development tools. Drop this when they ask for 11.0.10 or later.
+  minimatch@>=7.0.0 <11.0.10: ^11.0.10
   # GHSA-37g9-w4hg-h9qr: ws below 8.23.0 has a denial of service (high). Both
   # copies come from dev tools (wrangler through miniflare, @vitest/browser).
   # Drop this when both ask for 8.23.0 or later.
