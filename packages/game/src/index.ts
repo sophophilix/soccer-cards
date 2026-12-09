@@ -20,8 +20,12 @@ export {
 	WIN_COINS_BY_DIVISION
 } from './economy.ts';
 export {
+	MAX_RATING_BONUS,
+	RATING_NAMES,
 	STARTING_FREE_PACKS,
 	STATE_VERSION,
+	TRAINING_POINTS_PER_COIN,
+	TRAINING_POINTS_PER_LEVEL,
 	WINS_TO_GO_UP,
 	addPendingPack,
 	canPlayMatch,
@@ -31,7 +35,15 @@ export {
 	recordLoss,
 	recordWin
 } from './state.ts';
-export type { PackToOpen, PendingPack, PlayerState, StateRefusal, StateResult } from './state.ts';
+export type {
+	CardTraining,
+	PackToOpen,
+	PendingPack,
+	PlayerState,
+	RatingName,
+	StateRefusal,
+	StateResult
+} from './state.ts';
 export { addFavourite, isFavourite, removeFavourite } from './favourites.ts';
 export type { FavouriteRefusal, FavouriteResult } from './favourites.ts';
 export { tradeCard } from './trade.ts';

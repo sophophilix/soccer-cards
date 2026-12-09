@@ -8,7 +8,28 @@ import { TEAM_SIZE } from './lineup.ts';
 import type { Random } from './random.ts';
 
 /** The version of the player state's shape. A change of shape raises it. */
-export const STATE_VERSION = 2;
+export const STATE_VERSION = 3;
+/** The ratings a training session can raise: six for an outfield card, six for a goalkeeper. */
+export const RATING_NAMES = [
+	'pace',
+	'shooting',
+	'passing',
+	'dribbling',
+	'defending',
+	'power',
+	'diving',
+	'handling',
+	'kicking',
+	'reflexes',
+	'speed',
+	'positioning'
+] as const;
+/** The most a rating's training bonus can reach. */
+export const MAX_RATING_BONUS = 5;
+/** The training points that fill a card's bar and raise it a level. */
+export const TRAINING_POINTS_PER_LEVEL = 10;
+/** The training points that pay one coin. */
+export const TRAINING_POINTS_PER_COIN = 15;
 /** The free standard packs a new player starts with. */
 export const STARTING_FREE_PACKS = 2;
 /** The wins in one division that move the player up to the next. */
@@ -25,6 +46,17 @@ export interface PendingPack {
 	readonly cardIds: readonly CardId[];
 }
 
+/** The name of a rating a card can train. */
+export type RatingName = (typeof RATING_NAMES)[number];
+
+/** How far one card has trained. The bar holds 0 to 9 points, and a full bar is a level. */
+export interface CardTraining {
+	readonly points: number;
+	readonly level: number;
+	/** The bonus on each trained rating, 1 to 5. A rating not trained has no entry. */
+	readonly bonus: Readonly<Partial<Record<RatingName, number>>>;
+}
+
 /** Everything the game remembers about one player. */
 export interface PlayerState {
 	readonly version: typeof STATE_VERSION;
@@ -39,6 +71,10 @@ export interface PlayerState {
 	readonly divisionWins: number;
 	readonly wins: number;
 	readonly losses: number;
+	/** Each trained card's progress. A card never trained has no entry. */
+	readonly training: Readonly<Record<CardId, CardTraining>>;
+	/** Training points not yet paid as a coin, 0 to 14. */
+	readonly trainingPointsTowardsCoin: number;
 }
 
 /** Why a change to the player state was refused. */
@@ -69,7 +105,9 @@ export function createPlayerState(): PlayerState {
 		division: DIVISIONS[0].id,
 		divisionWins: 0,
 		wins: 0,
-		losses: 0
+		losses: 0,
+		training: {},
+		trainingPointsTowardsCoin: 0
 	};
 }
 

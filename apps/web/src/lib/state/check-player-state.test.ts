@@ -53,7 +53,11 @@ describe('checkPlayerState', () => {
 	});
 
 	test('moves a version 2 save to version 3 and keeps every other field', () => {
-		const { training: _training, trainingPointsTowardsCoin: _points, ...rest } = aSavedState({
+		const {
+			training: _training,
+			trainingPointsTowardsCoin: _points,
+			...rest
+		} = aSavedState({
 			version: 2,
 			coins: 9,
 			favourites: ['card-1'],
