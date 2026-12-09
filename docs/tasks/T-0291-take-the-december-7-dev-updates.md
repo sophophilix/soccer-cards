@@ -12,7 +12,7 @@ paths:
   - docs/tasks/T-0291-take-the-december-7-dev-updates.md
 dependencies: []
 max_changed_lines: 400
-status: ready
+status: done
 ---
 
 ## Goal
