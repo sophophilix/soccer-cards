@@ -44,6 +44,8 @@ export type {
 	StateRefusal,
 	StateResult
 } from './state.ts';
+export { playStatsFromRatings, withRatingBonus } from './play-stats.ts';
+export type { PlayRatings, PlayStats } from './play-stats.ts';
 export { addFavourite, isFavourite, removeFavourite } from './favourites.ts';
 export type { FavouriteRefusal, FavouriteResult } from './favourites.ts';
 export { tradeCard } from './trade.ts';
