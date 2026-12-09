@@ -13,6 +13,7 @@ paths:
   - packages/game/src/testing/state.ts
   - packages/game/src/economy.ts
   - packages/game/src/economy.test.ts
+  - packages/game/src/live/match.test.ts
   - apps/web/src/lib/state/check-player-state.ts
   - apps/web/src/lib/state/check-player-state.test.ts
   - apps/web/src/lib/state/player-store.test.ts
@@ -62,6 +63,9 @@ to it without losing anything.
 Amended 2026-12-10: `results.test.ts`, `player-store.test.ts` and the
 test helper `testing/state.ts` assert or build version 2 and were missed.
 The training constants belong in `economy.ts`, as T-0295 expects.
+`live/match.test.ts` has a test, "leaves the economy version alone",
+that guarded the live match task. Remove it: `economy.test.ts` pins the
+version.
 
 ## Edge cases
 
