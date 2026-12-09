@@ -12,7 +12,7 @@ paths:
   - docs/tasks/T-0290-lift-minimatch-to-11-0-10.md
 dependencies: []
 max_changed_lines: 60
-status: ready
+status: done
 ---
 
 ## Goal
