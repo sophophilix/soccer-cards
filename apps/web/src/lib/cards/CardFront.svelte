@@ -16,8 +16,9 @@
 		{#if card.tier !== 'BASE'}<div class="foil"></div>{/if}
 		<svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><polygon points={STAR} /></svg>
 		{#if card.tier !== 'BASE'}
-			<svg class="burst two" viewBox="0 0 100 100" aria-hidden="true"><polygon points={STAR} /></svg
-			>
+			<svg class="burst two" viewBox="0 0 100 100" aria-hidden="true">
+				<polygon points={STAR} />
+			</svg>
 		{/if}
 		{#if card.photo}
 			<div class="photo">

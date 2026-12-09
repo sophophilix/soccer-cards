@@ -237,8 +237,10 @@
 							onclick={() =>
 								void runStep(() => {
 									open(kind);
-								})}>{buyLabel(player, kind)}</button
+								})}
 						>
+							{buyLabel(player, kind)}
+						</button>
 					</div>
 				{/each}
 			</div>

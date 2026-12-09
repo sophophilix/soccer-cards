@@ -136,8 +136,10 @@
 				type="button"
 				class="btn small"
 				disabled={isReplaying}
-				onclick={() => void playAgain()}>{isReplaying ? 'Replaying…' : 'Replay the save'}</button
+				onclick={() => void playAgain()}
 			>
+				{isReplaying ? 'Replaying…' : 'Replay the save'}
+			</button>
 		</div>
 	{/if}
 </div>

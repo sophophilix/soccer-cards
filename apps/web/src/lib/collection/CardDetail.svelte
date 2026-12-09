@@ -31,9 +31,9 @@
 			<button class="btn small" type="button" onclick={flip}>Flip</button>
 		{/if}
 		{#if favourite !== undefined && onfavourite}
-			<button class="btn small" type="button" aria-pressed={favourite} onclick={onfavourite}
-				>★ Favourite</button
-			>
+			<button class="btn small" type="button" aria-pressed={favourite} onclick={onfavourite}>
+				★ Favourite
+			</button>
 		{/if}
 		{#if ontrade}
 			<button class="btn small" type="button" onclick={ontrade}>Trade</button>
@@ -44,8 +44,10 @@
 			data-autofocus
 			onclick={(event) => {
 				event.currentTarget.closest('dialog')?.close();
-			}}>Close</button
+			}}
 		>
+			Close
+		</button>
 	</div>
 </Modal>
 

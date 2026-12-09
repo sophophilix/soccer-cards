@@ -100,8 +100,10 @@
 				class="btn tile"
 				onclick={() => {
 					pick(option.clubId);
-				}}>{option.name}</button
+				}}
 			>
+				{option.name}
+			</button>
 			{#if isRight || isMiss}
 				<small class="font-extrabold">{markText(isRight)}</small>
 			{/if}
@@ -115,8 +117,10 @@
 			class="btn primary"
 			bind:this={nextButton}
 			aria-disabled={isNextReady ? undefined : 'true'}
-			onclick={goNext}>{isLast ? 'Finish round' : 'Next'}</button
+			onclick={goNext}
 		>
+			{isLast ? 'Finish round' : 'Next'}
+		</button>
 	</div>
 {/if}
 

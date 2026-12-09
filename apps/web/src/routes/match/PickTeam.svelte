@@ -77,8 +77,10 @@
 			aria-pressed={name === formation}
 			onclick={() => {
 				onFormation(name);
-			}}>{name}</button
+			}}
 		>
+			{name}
+		</button>
 	{/each}
 </div>
 <h3>Tactic</h3>
@@ -90,17 +92,19 @@
 			aria-pressed={id === tactic}
 			onclick={() => {
 				onTactic(id);
-			}}>{TACTIC_WORDS[id].name}</button
+			}}
 		>
+			{TACTIC_WORDS[id].name}
+		</button>
 	{/each}
 </div>
 <p class="muted">{tacticHint(tactic)}</p>
 <div class="row">
 	<span class="chip">{team.length} of {TEAM_SIZE} picked</span>
-	<span class="chip legend" data-testid="totals"
-		>ATT {total(strength.attack)} · MID {total(strength.midfield)} · DEF {total(strength.defence)} · GK
-		{total(strength.goalkeeper)}</span
-	>
+	<span class="chip legend" data-testid="totals">
+		ATT {total(strength.attack)} · MID {total(strength.midfield)} · DEF {total(strength.defence)} · GK
+		{total(strength.goalkeeper)}
+	</span>
 </div>
 <div class="lines" data-testid="lineup">
 	{#each LINES as line (line)}
@@ -138,24 +142,30 @@
 		disabled={!isFull}
 		onclick={() => {
 			onKickOff(team);
-		}}>Kick off</button
+		}}
 	>
+		Kick off
+	</button>
 	<button
 		type="button"
 		class="btn small"
 		onclick={() => {
 			team = pickBest(cardSet, owned, formation);
 			message = '';
-		}}>Pick my best team</button
+		}}
 	>
+		Pick my best team
+	</button>
 	<button
 		type="button"
 		class="btn small"
 		onclick={() => {
 			team = clearTeam();
 			message = '';
-		}}>Clear</button
+		}}
 	>
+		Clear
+	</button>
 </div>
 <p class="muted" role="status">{message}</p>
 <h3>Your players</h3>

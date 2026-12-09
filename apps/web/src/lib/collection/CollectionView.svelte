@@ -79,23 +79,29 @@
 					class="btn small"
 					type="button"
 					aria-pressed={columns === count}
-					onclick={() => (columns = count)}>{count}</button
+					onclick={() => (columns = count)}
 				>
+					{count}
+				</button>
 			{/each}
 		</span>
 		<button
 			class="btn small"
 			type="button"
 			aria-pressed={favouritesOnly}
-			onclick={() => (favouritesOnly = !favouritesOnly)}>★ Favourites</button
+			onclick={() => (favouritesOnly = !favouritesOnly)}
 		>
+			★ Favourites
+		</button>
 		{#if ontrade}
 			<button
 				class="btn small"
 				type="button"
 				aria-pressed={trading}
-				onclick={() => (trading = !trading)}>{trading ? 'Done trading' : 'Trade'}</button
+				onclick={() => (trading = !trading)}
 			>
+				{trading ? 'Done trading' : 'Trade'}
+			</button>
 		{/if}
 	</div>
 	{#if trading}
@@ -123,8 +129,9 @@
 							);
 						}}
 					>
-						{#if entry.count > 1}<span class="badge count" aria-hidden="true">×{entry.count}</span
-							>{/if}
+						{#if entry.count > 1}<span class="badge count" aria-hidden="true">
+								×{entry.count}
+							</span>{/if}
 						{#if isFavourite(entry.id)}<span class="badge star" aria-hidden="true">★</span>{/if}
 					</CardSlot>
 				{:else}
@@ -169,9 +176,9 @@
 	<Modal label="Trade done" onclose={closeTrade}>
 		<h2>Trade done</h2>
 		<div class="swap">
-			<span class="old" aria-hidden="true"
-				><CardFront {...cardViewProps(traded.given.card, traded.given.face).front} /></span
-			>
+			<span class="old" aria-hidden="true">
+				<CardFront {...cardViewProps(traded.given.card, traded.given.face).front} />
+			</span>
 			<span class="arrow" aria-hidden="true">→</span>
 			<BigCard {...cardViewProps(traded.received.card, traded.received.face)} />
 		</div>
@@ -185,8 +192,10 @@
 				data-autofocus
 				onclick={(event) => {
 					event.currentTarget.closest('dialog')?.close();
-				}}>Nice</button
+				}}
 			>
+				Nice
+			</button>
 		</div>
 	</Modal>
 {/if}
