@@ -1,8 +1,40 @@
 import { describe, expect, it } from 'vitest';
-import players from '../../../data/api/v1/players.json';
 import { playStatsFromRatings, withRatingBonus } from './play-stats.ts';
 import type { PlayRatings } from './play-stats.ts';
 import { aCard } from './testing/cards.ts';
+
+declare global {
+	interface ImportMeta {
+		glob<T>(pattern: string, options: { eager: true; import: 'default' }): Record<string, T>;
+	}
+}
+
+interface PublishedStats {
+	readonly attack: number;
+	readonly defence: number;
+	readonly control: number;
+}
+type PublishedPlayer =
+	| {
+			readonly name: string;
+			readonly playStats: PublishedStats;
+			readonly outfieldRatings: Omit<Extract<PlayRatings, { kind: 'outfield' }>, 'kind'>;
+	  }
+	| {
+			readonly name: string;
+			readonly playStats: PublishedStats;
+			readonly goalkeeperRatings: Omit<Extract<PlayRatings, { kind: 'goalkeeper' }>, 'kind'>;
+	  };
+
+// The pipeline's published file, read from the repository by Vite.
+const published = import.meta.glob<{ readonly players: readonly PublishedPlayer[] }>(
+	'../../../data/api/v1/players.json',
+	{
+		eager: true,
+		import: 'default'
+	}
+);
+const players = published['../../../data/api/v1/players.json']?.players ?? [];
 
 const OUTFIELDER: PlayRatings = {
 	kind: 'outfield',
@@ -40,7 +72,8 @@ describe('withRatingBonus', () => {
 
 	it('adds each bonus to its rating before the stats are worked out', () => {
 		const result = withRatingBonus(card, OUTFIELDER, { shooting: 5 });
-		expect(result.attack).toBe(80);
+		// shooting 80 gives (144 + 400 + 85 + 150) / 10 = 77.9, which rounds to 78.
+		expect(result.attack).toBe(78);
 	});
 
 	it('leaves overall, tier and id alone', () => {
@@ -71,7 +104,11 @@ describe('withRatingBonus', () => {
 });
 
 describe('the published players (the pipeline contract)', () => {
-	it.each(players.players.map((player) => [player.name, player] as const))(
+	it('finds the published file', () => {
+		expect(players.length).toBeGreaterThan(0);
+	});
+
+	it.each(players.map((player) => [player.name, player] as const))(
 		'%s gives back its published play stats',
 		(_name, player) => {
 			const ratings: PlayRatings =
