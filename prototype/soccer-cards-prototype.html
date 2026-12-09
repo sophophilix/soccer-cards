@@ -1595,10 +1595,13 @@ p { margin: 0; max-width: 60ch; }
   // ---------- Training ground ----------
   // A round pauses while the page is hidden and carries on when it is shown again.
   document.addEventListener('visibilitychange', function () {
-    var st = tr.sh || tr.gk || tr.jg; if (!st || tr.mode !== 'play' || !tr.tick) return;
-    if (document.hidden) { cancelAnimationFrame(tr.raf); tr.raf = 0; trText('Paused.'); }
+    var st = tr.sh || tr.gk || tr.jg || tr.dr; if (!st || tr.mode !== 'play' || !tr.tick) return;
+    if (document.hidden) { cancelAnimationFrame(tr.raf); tr.raf = 0; drRelease(); trText('Paused.'); }
     else if (!tr.raf) { st.last = performance.now(); tr.raf = requestAnimationFrame(tr.tick); trText('Carry on.'); }
   });
+  // A key or finger let go while the page was hidden or unfocused is never heard, so dribbling forgets what is held.
+  function drRelease() { var d = tr.dr; if (d) { d.keys.l = d.keys.r = d.keys.u = d.keys.d = false; d.pid = null; } }
+  window.addEventListener('blur', drRelease);
   // Pick a favourite, play a session. Points fill the card's bar (10 points make 100% and a level). 1 coin per 15 points (ADR 0010 D1).
   // Each level adds +1 to every rating the last session trained, up to +5 each. Nothing is taken away and there is no timer.
   // Add a session by adding one entry to TR_SESSIONS: it gets a button on the card's training screen.
@@ -1607,10 +1610,11 @@ p { margin: 0; max-width: 60ch; }
   var TR_SESSIONS = [
     { key: 'shoot', name: 'Shooting', blurb: 'Swipe to shoot. Five shots make a round.', trains: { out: [1], gk: [2] }, names: { out: ['Shooting'], gk: ['Kicking'] }, start: function () { trShootStart(); } },
     { key: 'keep', name: 'Goalkeeping', blurb: 'Swipe to dive at the shot. Eight shots make a round.', trains: { out: [4], gk: [0, 3] }, names: { out: ['Defending'], gk: ['Diving', 'Reflexes'] }, start: function () { trKeepStart(); } },
-    { key: 'juggle', name: 'Juggling', blurb: 'Tap as the ball falls. Ten keeps make a round.', trains: { out: [2], gk: [5] }, names: { out: ['Passing'], gk: ['Positioning'] }, start: function () { trJuggleStart(); } }
+    { key: 'juggle', name: 'Juggling', blurb: 'Tap as the ball falls. Ten keeps make a round.', trains: { out: [2], gk: [5] }, names: { out: ['Passing'], gk: ['Positioning'] }, start: function () { trJuggleStart(); } },
+    { key: 'dribble', name: 'Dribbling', blurb: 'Hold to run, slide to steer round the cones. Ten cones make a round.', trains: { out: [0, 3], gk: [1] }, names: { out: ['Pace', 'Dribbling'], gk: ['Handling'] }, start: function () { trDribbleStart(); } }
   ];
   function trPick(p, o) { return o[p.pos === 'GK' ? 'gk' : 'out']; }
-  var tr = { id: null, mode: 'list', raf: 0, tick: null, sh: null, gk: null, jg: null, keys: { space: false }, session: TR_SESSIONS[0] };
+  var tr = { id: null, mode: 'list', raf: 0, tick: null, sh: null, gk: null, jg: null, dr: null, keys: { space: false }, session: TR_SESSIONS[0] };
   function trFavs() { return ownedIds().filter(function (id) { return S.favs[id]; }).sort(function (a, b) { return BY_ID[b].s.ovr - BY_ID[a].s.ovr; }); }
   // Saved training can be damaged, so every entry is turned into whole numbers in range before use.
   function trState(id) {
@@ -1618,9 +1622,10 @@ p { margin: 0; max-width: 60ch; }
     return { pts: pts >= 0 && pts < TR_POINTS_PER_LEVEL ? pts : 0, level: lv >= 0 ? Math.min(99, lv) : 0, b: trBonuses(BY_ID[id]) };
   }
   function trStop() {
-    cancelAnimationFrame(tr.raf); tr.raf = 0; tr.tick = null; tr.sh = null; tr.gk = null; tr.jg = null; tr.keys.space = false;
+    cancelAnimationFrame(tr.raf); tr.raf = 0; tr.tick = null; tr.sh = null; tr.gk = null; tr.jg = null; tr.dr = null; tr.keys.space = false;
     document.removeEventListener('keydown', trKeyDown); document.removeEventListener('keyup', trKeyUp);
     document.removeEventListener('keydown', gkKey); document.removeEventListener('keydown', jgKey);
+    document.removeEventListener('keydown', drKeyDown); document.removeEventListener('keyup', drKeyUp);
   }
   function trOpen() { trStop(); tr.id = null; tr.mode = 'list'; }
   function trText(msg) { $('tr-status').textContent = ''; setTimeout(function () { $('tr-status').textContent = msg; }, 30); }
@@ -1718,8 +1723,8 @@ p { margin: 0; max-width: 60ch; }
     return svg;
   }
   function trShotsLabel() {
-    var sh = tr.sh, g = tr.gk, j = tr.jg;
-    $('tr-shots').textContent = sh ? 'Shot ' + Math.min(sh.n + 1, SH.shots) + ' of ' + SH.shots + ' · Goals ' + sh.goals :
+    var sh = tr.sh, g = tr.gk, j = tr.jg, d = tr.dr;
+    $('tr-shots').textContent = d ? 'Cones ' + d.passed + ' of ' + DR.cones : sh ? 'Shot ' + Math.min(sh.n + 1, SH.shots) + ' of ' + SH.shots + ' · Goals ' + sh.goals :
       g ? 'Shot ' + Math.min(g.n + 1, GKS.shots) + ' of ' + GKS.shots + ' · Saves ' + g.saves : j ? 'Keeps ' + j.n + ' of ' + JG.max : '';
   }
   function trDown(e) {
@@ -1928,6 +1933,92 @@ p { margin: 0; max-width: 60ch; }
     jgDraw(); tr.raf = requestAnimationFrame(jgTick);
   }
   function jgDraw() { var j = tr.jg, b = $('jg-ball'); if (j && b) b.setAttribute('cy', j.y.toFixed(1)); }
+
+  // Dribbling. A tall pitch scrolls past a 300 by 220 window. Hold a finger down and the player runs towards it; slide to steer; lift to stop.
+  // Arrow keys run that way, and two keys together are normalised so a diagonal is no faster. Each cone passed untouched is 1 point.
+  var DR = { cones: 10, gap: 60, worldH: 780, firstY: 620, pr: 8, cr: 9, speed: 70, view: 220 };
+  function trDribbleStart() {
+    trStop(); tr.mode = 'play';
+    var cones = [], i;
+    for (i = 0; i < DR.cones; i++) cones.push({ x: (i % 2 ? 190 : 110) + Math.round((Math.random() - 0.5) * 50), y: DR.firstY - i * DR.gap, hit: false });
+    tr.dr = { x: 150, y: DR.worldH - 60, passed: 0, cones: cones, state: 'run', wait: 0, last: 0, pid: null, fx: 0, fy: 0, keys: { l: false, r: false, u: false, d: false } };
+    var svg = trSetup('Dribbling. Hold a finger down to run towards it and slide to steer round the cones. Or hold the arrow keys.',
+      'Hold your finger down to run. Slide it to steer. Lift it to stop. Do not touch a cone. With a keyboard: hold the arrow keys to run that way.', false);
+    var stripes = '', k;
+    for (k = 0; k * 40 < DR.worldH; k += 2) stripes += '<rect x="0" y="' + k * 40 + '" width="300" height="40" fill="#34A85B"/>';
+    svg.innerHTML = '<rect x="0" y="0" width="300" height="220" fill="#2C9A52"/><g id="dr-world">' + stripes +
+      '<line x1="0" y1="' + (cones[DR.cones - 1].y - 40) + '" x2="300" y2="' + (cones[DR.cones - 1].y - 40) + '" stroke="#fff" stroke-width="3"/>' +
+      cones.map(function (c, n) { return '<path id="dr-c' + n + '" d="M' + (c.x - 9) + ' ' + (c.y + 8) + ' L' + c.x + ' ' + (c.y - 10) + ' L' + (c.x + 9) + ' ' + (c.y + 8) + ' Z" fill="#F08A24" stroke="#10231C" stroke-width="2" stroke-linejoin="round"/>'; }).join('') +
+      '<g id="dr-me"><circle cx="0" cy="0" r="8" fill="#E8391D" stroke="#10231C" stroke-width="2"/><circle cx="0" cy="-5" r="4" fill="#F5C542" stroke="#10231C" stroke-width="1.5"/>' +
+      '<circle id="dr-ball" cx="0" cy="-14" r="4.5" fill="#fff" stroke="#10231C" stroke-width="2"/></g></g>';
+    svg.onpointerdown = drDown; svg.onpointermove = drMove; svg.onpointerup = svg.onpointercancel = drUp;
+    document.addEventListener('keydown', drKeyDown); document.addEventListener('keyup', drKeyUp);
+    renderTrain(); trShotsLabel(); drDraw(); svg.focus({ preventScroll: true });
+    trText('Dribbling. Hold to run. Ten cones make a round.');
+    tr.dr.last = performance.now(); tr.tick = drTick; tr.raf = requestAnimationFrame(drTick);
+  }
+  // A finger's place in the window's own 300 by 220 units, or null when it is outside the pitch.
+  function drPoint(e) {
+    var svg = $('tr-field'), m = svg.getScreenCTM(); if (!m) return null;
+    var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; pt = pt.matrixTransform(m.inverse());
+    return pt.x < 0 || pt.x > 300 || pt.y < 0 || pt.y > DR.view ? null : pt;
+  }
+  function drDown(e) {
+    var d = tr.dr; if (!d || d.state !== 'run' || d.pid !== null) return;
+    var pt = drPoint(e); if (!pt) return;
+    e.preventDefault(); try { $('tr-field').setPointerCapture(e.pointerId); } catch (x) {}
+    d.pid = e.pointerId; d.fx = pt.x; d.fy = pt.y;
+  }
+  function drMove(e) {
+    var d = tr.dr; if (!d || d.pid !== e.pointerId) return;
+    var pt = drPoint(e); if (!pt) { d.pid = null; return; }
+    d.fx = pt.x; d.fy = pt.y;
+  }
+  function drUp(e) { var d = tr.dr; if (d && d.pid === e.pointerId) d.pid = null; }
+  function drKeyDown(e) { drKey(e, true); }
+  function drKeyUp(e) { drKey(e, false); }
+  function drKey(e, on) {
+    var d = tr.dr, f = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd' }[e.key]; if (!d || tr.mode !== 'play' || !f) return;
+    e.preventDefault(); d.keys[f] = on;
+  }
+  // The way to run, as a vector no longer than 1. Keys win over a finger when both are down.
+  function drHeading(d, cam) {
+    var kx = (d.keys.r ? 1 : 0) - (d.keys.l ? 1 : 0), ky = (d.keys.d ? 1 : 0) - (d.keys.u ? 1 : 0), len;
+    if (kx || ky) { len = Math.sqrt(kx * kx + ky * ky); return { x: kx / len, y: ky / len }; }
+    if (d.pid === null) return { x: 0, y: 0 };
+    var dx = d.fx - d.x, dy = d.fy + cam - d.y; len = Math.sqrt(dx * dx + dy * dy);
+    return len < 3 ? { x: 0, y: 0 } : { x: dx / len, y: dy / len };
+  }
+  function drCam(d) { return Math.max(0, Math.min(DR.worldH - DR.view, d.y - 150)); }
+  function drTick(now) {
+    var d = tr.dr; if (!d) return;
+    var dt = Math.min(0.05, (now - d.last) / 1000), speed = DR.speed * (reduceMotion ? 0.5 : 1); d.last = now;
+    if (d.state === 'run') {
+      var h = drHeading(d, drCam(d));
+      d.x = Math.max(DR.pr, Math.min(300 - DR.pr, d.x + h.x * speed * dt)); d.y = Math.max(DR.pr, Math.min(DR.worldH - DR.pr, d.y + h.y * speed * dt));
+      drCheck(d);
+    } else { d.wait -= dt; if (d.wait <= 0) { trFinish(d.passed); return; } }
+    drDraw(); tr.raf = requestAnimationFrame(drTick);
+  }
+  // A cone is touched when the two circles overlap. It is passed once the player is clear above it. The last cone ends the round.
+  function drCheck(d) {
+    var n, c, dx, dy, last = d.cones[DR.cones - 1];
+    for (n = 0; n < DR.cones; n++) {
+      c = d.cones[n]; dx = d.x - c.x; dy = d.y - c.y;
+      if (dx * dx + dy * dy < (DR.pr + DR.cr) * (DR.pr + DR.cr)) {
+        c.hit = true; d.state = 'over'; d.wait = reduceMotion ? 2 : 1.2; d.pid = null;
+        trText('You touched a cone. ' + plural(d.passed, 'cone') + ' passed.'); return;
+      }
+    }
+    while (d.passed < DR.cones && d.y < d.cones[d.passed].y - (DR.pr + DR.cr)) { d.passed++; trShotsLabel(); trText(d.passed + ' of ' + DR.cones + '.'); }
+    if (d.passed >= DR.cones && d.y < last.y - (DR.pr + DR.cr)) { d.state = 'over'; d.wait = 1; d.pid = null; trText('Ten cones. Brilliant!'); }
+  }
+  function drDraw() {
+    var d = tr.dr, w = $('dr-world'), me = $('dr-me'); if (!d || !w || !me) return;
+    w.setAttribute('transform', 'translate(0 ' + (-drCam(d)).toFixed(1) + ')');
+    me.setAttribute('transform', 'translate(' + d.x.toFixed(1) + ' ' + d.y.toFixed(1) + ')');
+    d.cones.forEach(function (c, n) { if (c.hit) $('dr-c' + n).setAttribute('fill', '#E8391D'); });
+  }
 
   // ---------- Transfer Trail ----------
   // A round is 5 players with 3 or more published clubs. Each trail right on the check pays 1 coin; finishing the round pays 2 more. Nothing is taken away.
