@@ -61,13 +61,13 @@ describe('the player store', () => {
 		expect(store.load()).toEqual({ state: fresh, outcome: 'new-player' });
 		expect(store.save(aState({ coins: 9 }))).toEqual({ ok: true });
 		expect([...items.keys()]).toEqual([STATE_KEY]);
-		expect(JSON.parse(items.get(STATE_KEY) ?? '')).toMatchObject({ version: 2, coins: 9 });
+		expect(JSON.parse(items.get(STATE_KEY) ?? '')).toMatchObject({ version: 3, coins: 9 });
 	});
 
 	test.each<[string, string, LoadOutcome]>([
 		['text that is not JSON', '{coins:', 'replaced-invalid'],
 		['a state that fails the check', JSON.stringify(aState({ coins: -1 })), 'replaced-invalid'],
-		['a newer version', JSON.stringify({ ...fresh, version: 3 }), 'replaced-newer-version']
+		['a newer version', JSON.stringify({ ...fresh, version: 4 }), 'replaced-newer-version']
 	])('backs up %s and starts again', (_name, text, outcome) => {
 		const { storage, items } = aStorage({ [STATE_KEY]: text });
 
@@ -151,7 +151,7 @@ describe('the player store', () => {
 
 	test('writes nothing and stops saving when another tab saves a state it cannot read', () => {
 		const { store, items, onChange, stop } = aListeningStore();
-		const newer = JSON.stringify({ ...fresh, version: 3 });
+		const newer = JSON.stringify({ ...fresh, version: 4 });
 		items.set(STATE_KEY, newer);
 
 		window.dispatchEvent(new StorageEvent('storage', { key: STATE_KEY }));
