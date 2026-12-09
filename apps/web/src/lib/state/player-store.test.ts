@@ -1,4 +1,4 @@
-import { DIVISIONS, createPlayerState, toCardId } from '@soccer-cards/game';
+import { DIVISIONS, RATING_NAMES, createPlayerState, toCardId } from '@soccer-cards/game';
 import type { PlayerState } from '@soccer-cards/game';
 import fc from 'fast-check';
 import { describe, expect, onTestFinished, test, vi } from 'vitest';
@@ -44,6 +44,25 @@ function aListeningStore(saved: Readonly<Record<string, string>> = {}) {
 	const onChange = vi.fn<(change: TabChange) => void>();
 	return { store, items, onChange, stop: store.subscribe(onChange) };
 }
+
+// Training entries for cards the collection holds, so a saved state can carry some.
+const trainingEntry = fc.record({
+	points: fc.integer({ min: 0, max: 9 }),
+	level: fc.nat(50),
+	bonus: fc.dictionary(fc.constantFrom(...RATING_NAMES), fc.integer({ min: 1, max: 5 }))
+});
+const trainingFor = (
+	collection: PlayerState['collection']
+): fc.Arbitrary<PlayerState['training']> => {
+	const held = Object.entries(collection)
+		.filter(([, copies]) => copies > 0)
+		.map(([id]) => toCardId(id));
+	return held.length === 0
+		? fc.constant({})
+		: fc
+				.array(fc.tuple(fc.constantFrom(...held), trainingEntry))
+				.map((entries) => Object.fromEntries(entries));
+};
 
 describe('the player store', () => {
 	test('asks for no storage until the first load, so prerendering reads nothing', () => {
@@ -203,16 +222,18 @@ describe('the player store', () => {
 		const count = fc.nat(1000);
 		const cardId = fc.string({ minLength: 1 }).filter((text) => text.trim() !== '');
 		const cardIds = fc.array(cardId.map(toCardId));
-		const validState: fc.Arbitrary<PlayerState> = fc.record({
+		const baseState = fc.record({
 			version: fc.constant(3 as const),
 			...{ freePacks: count, coins: count, divisionWins: count, wins: count, losses: count },
 			collection: fc.dictionary(cardId, count),
 			favourites: cardIds,
 			pendingPack: fc.option(fc.record({ kind: fc.constantFrom('standard', 'jumbo'), cardIds })),
 			division: fc.constantFrom(...DIVISIONS.map((division) => division.id)),
-			training: fc.constant({}),
 			trainingPointsTowardsCoin: fc.nat(14)
 		});
+		const validState: fc.Arbitrary<PlayerState> = baseState.chain((state) =>
+			trainingFor(state.collection).map((training) => ({ ...state, training }))
+		);
 
 		fc.assert(
 			fc.property(validState, (state) => {

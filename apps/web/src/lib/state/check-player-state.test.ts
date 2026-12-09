@@ -5,6 +5,25 @@ import { describe, expect, test } from 'vitest';
 import { checkPlayerState } from './check-player-state.ts';
 import type { Migration } from './check-player-state.ts';
 
+// Training entries for cards the collection holds, so a saved state can carry some.
+const trainingEntry = fc.record({
+	points: fc.integer({ min: 0, max: 9 }),
+	level: fc.nat(50),
+	bonus: fc.dictionary(fc.constantFrom(...RATING_NAMES), fc.integer({ min: 1, max: 5 }))
+});
+const trainingFor = (
+	collection: PlayerState['collection']
+): fc.Arbitrary<PlayerState['training']> => {
+	const held = Object.entries(collection)
+		.filter(([, copies]) => copies > 0)
+		.map(([id]) => toCardId(id));
+	return held.length === 0
+		? fc.constant({})
+		: fc
+				.array(fc.tuple(fc.constantFrom(...held), trainingEntry))
+				.map((entries) => Object.fromEntries(entries));
+};
+
 const aSavedState = (overrides: Readonly<Record<string, unknown>> = {}): unknown => ({
 	...createPlayerState(),
 	collection: { 'card-1': 2 },
@@ -109,16 +128,18 @@ describe('checkPlayerState', () => {
 			kind: fc.constantFrom('standard', 'jumbo'),
 			cardIds: fc.array(cardId)
 		});
-		const validState: fc.Arbitrary<PlayerState> = fc.record({
+		const baseState = fc.record({
 			version: fc.constant(3 as const),
 			...{ freePacks: count, coins: count, divisionWins: count, wins: count, losses: count },
 			collection: fc.array(fc.tuple(cardId, count)).map((entries) => Object.fromEntries(entries)),
 			favourites: fc.array(cardId),
 			pendingPack: fc.option(pendingPack),
 			division: fc.constantFrom(...DIVISIONS.map((division) => division.id)),
-			training: fc.constant({}),
 			trainingPointsTowardsCoin: fc.nat(14)
 		});
+		const validState: fc.Arbitrary<PlayerState> = baseState.chain((state) =>
+			trainingFor(state.collection).map((training) => ({ ...state, training }))
+		);
 
 		fc.assert(
 			fc.property(validState, (state) => {
