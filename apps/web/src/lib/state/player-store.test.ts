@@ -45,7 +45,6 @@ function aListeningStore(saved: Readonly<Record<string, string>> = {}) {
 	return { store, items, onChange, stop: store.subscribe(onChange) };
 }
 
-// Training entries for cards the collection holds, so a saved state can carry some.
 const trainingEntry = fc.record({
 	points: fc.integer({ min: 0, max: 9 }),
 	level: fc.nat(50),
@@ -54,13 +53,11 @@ const trainingEntry = fc.record({
 const trainingFor = (
 	collection: PlayerState['collection']
 ): fc.Arbitrary<PlayerState['training']> => {
-	const held = Object.entries(collection)
-		.filter(([, copies]) => copies > 0)
-		.map(([id]) => toCardId(id));
+	const held = Object.keys(collection).filter((id) => (collection[toCardId(id)] ?? 0) > 0);
 	return held.length === 0
 		? fc.constant({})
 		: fc
-				.array(fc.tuple(fc.constantFrom(...held), trainingEntry))
+				.array(fc.tuple(fc.constantFrom(...held.map(toCardId)), trainingEntry))
 				.map((entries) => Object.fromEntries(entries));
 };
 
