@@ -223,6 +223,12 @@ p { margin: 0; max-width: 60ch; }
   background: var(--card-ink);
 }
 .back { transform: rotateY(180deg); color: var(--card-paper); }
+/* WebKit can ignore backface-visibility, so the face that is turned away is also hidden outright.
+   visibility animates as visible for the whole flip, so both faces show while the card turns. */
+.face { transition: visibility .55s; }
+.card .back { visibility: hidden; }
+.card.flipped .back { visibility: visible; }
+.card.flipped .front { visibility: hidden; }
 .front .ground {
   position: absolute; inset: 0;
   /* Radiant: a white-hot centre behind the player, sun rays, and two colour glows over the club colours. */
@@ -442,7 +448,7 @@ p { margin: 0; max-width: 60ch; }
 .livebtns .btn { min-height: 56px; min-width: 64px; padding-inline: 10px; touch-action: manipulation; }
 
 @media (prefers-reduced-motion: reduce) {
-  .inner, .slot { transition: none; }
+  .inner, .slot, .face { transition: none; }
   .card.big.idle, .spot .card.big.idle, .pack.tearing, .pack.tearing::before, .grid.trading .slot, .spot.legend::before, .spot.icon::before { animation: none; }
 }
 
