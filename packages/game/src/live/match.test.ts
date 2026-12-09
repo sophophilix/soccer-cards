@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { toCardId } from '../cards.ts';
 import type { Card } from '../cards.ts';
 import { DIVISIONS } from '../divisions.ts';
-import { ECONOMY_VERSION } from '../economy.ts';
 import { aCard } from '../testing/cards.ts';
 import {
 	FULL_TIME_SECONDS,
@@ -162,9 +161,5 @@ describe('liveMatchPay', () => {
 	it('refuses an unknown division', () => {
 		expect(liveMatchPay('division-9', true)).toEqual({ ok: false, reason: 'unknown-division' });
 		expect(liveMatchPay('toString', true)).toEqual({ ok: false, reason: 'unknown-division' });
-	});
-
-	it('leaves the economy version alone', () => {
-		expect(ECONOMY_VERSION).toBe(5);
 	});
 });

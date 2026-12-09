@@ -1,4 +1,4 @@
-import { DIVISIONS, createPlayerState, toCardId } from '@soccer-cards/game';
+import { DIVISIONS, RATING_NAMES, createPlayerState, toCardId } from '@soccer-cards/game';
 import type { PlayerState } from '@soccer-cards/game';
 import fc from 'fast-check';
 import { describe, expect, onTestFinished, test, vi } from 'vitest';
@@ -45,6 +45,22 @@ function aListeningStore(saved: Readonly<Record<string, string>> = {}) {
 	return { store, items, onChange, stop: store.subscribe(onChange) };
 }
 
+const trainingEntry = fc.record({
+	points: fc.integer({ min: 0, max: 9 }),
+	level: fc.nat(50),
+	bonus: fc.dictionary(fc.constantFrom(...RATING_NAMES), fc.integer({ min: 1, max: 5 }))
+});
+const trainingFor = (
+	collection: PlayerState['collection']
+): fc.Arbitrary<PlayerState['training']> => {
+	const held = Object.keys(collection).filter((id) => (collection[toCardId(id)] ?? 0) > 0);
+	return held.length === 0
+		? fc.constant({})
+		: fc
+				.array(fc.tuple(fc.constantFrom(...held.map(toCardId)), trainingEntry))
+				.map((entries) => Object.fromEntries(entries));
+};
+
 describe('the player store', () => {
 	test('asks for no storage until the first load, so prerendering reads nothing', () => {
 		const getStorage = vi.fn(() => undefined);
@@ -61,13 +77,13 @@ describe('the player store', () => {
 		expect(store.load()).toEqual({ state: fresh, outcome: 'new-player' });
 		expect(store.save(aState({ coins: 9 }))).toEqual({ ok: true });
 		expect([...items.keys()]).toEqual([STATE_KEY]);
-		expect(JSON.parse(items.get(STATE_KEY) ?? '')).toMatchObject({ version: 2, coins: 9 });
+		expect(JSON.parse(items.get(STATE_KEY) ?? '')).toMatchObject({ version: 3, coins: 9 });
 	});
 
 	test.each<[string, string, LoadOutcome]>([
 		['text that is not JSON', '{coins:', 'replaced-invalid'],
 		['a state that fails the check', JSON.stringify(aState({ coins: -1 })), 'replaced-invalid'],
-		['a newer version', JSON.stringify({ ...fresh, version: 3 }), 'replaced-newer-version']
+		['a newer version', JSON.stringify({ ...fresh, version: 4 }), 'replaced-newer-version']
 	])('backs up %s and starts again', (_name, text, outcome) => {
 		const { storage, items } = aStorage({ [STATE_KEY]: text });
 
@@ -151,7 +167,7 @@ describe('the player store', () => {
 
 	test('writes nothing and stops saving when another tab saves a state it cannot read', () => {
 		const { store, items, onChange, stop } = aListeningStore();
-		const newer = JSON.stringify({ ...fresh, version: 3 });
+		const newer = JSON.stringify({ ...fresh, version: 4 });
 		items.set(STATE_KEY, newer);
 
 		window.dispatchEvent(new StorageEvent('storage', { key: STATE_KEY }));
@@ -203,14 +219,18 @@ describe('the player store', () => {
 		const count = fc.nat(1000);
 		const cardId = fc.string({ minLength: 1 }).filter((text) => text.trim() !== '');
 		const cardIds = fc.array(cardId.map(toCardId));
-		const validState: fc.Arbitrary<PlayerState> = fc.record({
-			version: fc.constant(2 as const),
+		const baseState = fc.record({
+			version: fc.constant(3 as const),
 			...{ freePacks: count, coins: count, divisionWins: count, wins: count, losses: count },
 			collection: fc.dictionary(cardId, count),
 			favourites: cardIds,
 			pendingPack: fc.option(fc.record({ kind: fc.constantFrom('standard', 'jumbo'), cardIds })),
-			division: fc.constantFrom(...DIVISIONS.map((division) => division.id))
+			division: fc.constantFrom(...DIVISIONS.map((division) => division.id)),
+			trainingPointsTowardsCoin: fc.nat(14)
 		});
+		const validState: fc.Arbitrary<PlayerState> = baseState.chain((state) =>
+			trainingFor(state.collection).map((training) => ({ ...state, training }))
+		);
 
 		fc.assert(
 			fc.property(validState, (state) => {

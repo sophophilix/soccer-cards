@@ -1,5 +1,5 @@
 /** The version of the coin table. A change to any amount raises it (ADR 0010 D1). */
-export const ECONOMY_VERSION = 5;
+export const ECONOMY_VERSION = 6;
 /** The coins a new player starts with. */
 export const STARTING_COINS = 0;
 /** The price of a standard pack once the free packs are used. */
@@ -30,3 +30,9 @@ export const GUESS_FINISH_COINS = 2;
 export const PAIRS_BOARD_COINS = { 6: 3, 8: 4, 10: 5 } as const;
 /** The coins added when a Pairs board took no more than twice as many turns as pairs. */
 export const PAIRS_FEW_TURNS_BONUS = 1;
+/** The most a rating's training bonus can reach. */
+export const MAX_RATING_BONUS = 5;
+/** The training points that fill a card's bar and raise it a level. */
+export const TRAINING_POINTS_PER_LEVEL = 10;
+/** The training points that pay one coin. */
+export const TRAINING_POINTS_PER_COIN = 15;

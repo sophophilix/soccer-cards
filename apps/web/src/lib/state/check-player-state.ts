@@ -1,5 +1,19 @@
-import { DIVISIONS, STATE_VERSION, toCardId } from '@soccer-cards/game';
-import type { CardId, PendingPack, PlayerState } from '@soccer-cards/game';
+import {
+	DIVISIONS,
+	MAX_RATING_BONUS,
+	RATING_NAMES,
+	STATE_VERSION,
+	TRAINING_POINTS_PER_COIN,
+	TRAINING_POINTS_PER_LEVEL,
+	toCardId
+} from '@soccer-cards/game';
+import type {
+	CardId,
+	CardTraining,
+	PendingPack,
+	PlayerState,
+	RatingName
+} from '@soccer-cards/game';
 
 type Fields = Readonly<Record<string, unknown>>;
 
@@ -9,8 +23,13 @@ export interface Migration {
 	readonly migrate: (saved: Fields) => unknown;
 }
 
-/** The migrations from each older version. No older version was ever saved on a device. */
-const MIGRATIONS: readonly Migration[] = [];
+/** The migrations from each older version. Version 3 added each card's training. */
+const MIGRATIONS: readonly Migration[] = [
+	{
+		from: 2,
+		migrate: (saved) => ({ ...saved, version: 3, training: {}, trainingPointsTowardsCoin: 0 })
+	}
+];
 
 /** A saved state the game can use, or why it can't. */
 export type CheckedState =
@@ -45,6 +64,38 @@ function checkPendingPack(value: unknown): PendingPack | null | undefined {
 		: undefined;
 }
 
+const isRatingName = (value: string): value is RatingName =>
+	RATING_NAMES.some((name) => name === value);
+const isBonus = (value: unknown): value is number =>
+	Number.isInteger(value) && Number(value) >= 1 && Number(value) <= MAX_RATING_BONUS;
+
+function checkTraining(value: unknown): CardTraining | undefined {
+	if (!isFields(value) || !isFields(value.bonus)) return undefined;
+	const { points, level, bonus } = value;
+	if (!isCount(points) || points >= TRAINING_POINTS_PER_LEVEL || !isCount(level)) return undefined;
+	const entries = Object.entries(bonus);
+	if (!entries.every(([name, each]) => isRatingName(name) && isBonus(each))) return undefined;
+	// Every name is a rating and every bonus a whole number from 1 to 5, checked straight above.
+	return { points, level, bonus: Object.fromEntries(entries) };
+}
+
+/** Keeps each whole entry for a card the player holds. A damaged entry is dropped, not the save. */
+function checkTrainingEntries(
+	value: unknown,
+	collection: PlayerState['collection']
+): PlayerState['training'] | undefined {
+	if (!isFields(value)) return undefined;
+	const kept = new Map<string, CardTraining>();
+	const copies = new Map<string, number>(Object.entries(collection));
+	for (const [cardId, entry] of Object.entries(value)) {
+		const training = checkTraining(entry);
+		if (training !== undefined && (copies.get(cardId) ?? 0) > 0) {
+			kept.set(cardId, training);
+		}
+	}
+	return Object.fromEntries(kept);
+}
+
 function checkCurrent(saved: unknown): PlayerState | undefined {
 	if (!isFields(saved) || saved.version !== STATE_VERSION) return undefined;
 	const { freePacks, coins, favourites, division, divisionWins, wins, losses } = saved;
@@ -52,9 +103,21 @@ function checkCurrent(saved: unknown): PlayerState | undefined {
 	const pendingPack = checkPendingPack(saved.pendingPack);
 	if (![freePacks, coins, divisionWins, wins, losses].every(isCount)) return undefined;
 	if (collection === undefined || pendingPack === undefined) return undefined;
+	const training = checkTrainingEntries(saved.training, collection);
+	const coinPoints = saved.trainingPointsTowardsCoin;
+	if (training === undefined || !isCount(coinPoints) || coinPoints >= TRAINING_POINTS_PER_COIN) {
+		return undefined;
+	}
 	if (!isCardIds(favourites) || !isDivision(division)) return undefined;
 	const counts = { freePacks, coins, divisionWins, wins, losses };
-	const checked = { ...counts, collection, favourites: favourites.map(toCardId), pendingPack };
+	const checked = {
+		...counts,
+		collection,
+		favourites: favourites.map(toCardId),
+		pendingPack,
+		training,
+		trainingPointsTowardsCoin: coinPoints
+	};
 	// Each count was checked by `isCount` above, which can't narrow the names one by one.
 	return { version: STATE_VERSION, ...checked, division } as PlayerState;
 }

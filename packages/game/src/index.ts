@@ -11,15 +11,19 @@ export {
 	GUESS_FINISH_COINS,
 	GUESS_RIGHT_COINS,
 	JUMBO_PACK_COST_COINS,
+	MAX_RATING_BONUS,
 	PAIRS_BOARD_COINS,
 	PAIRS_FEW_TURNS_BONUS,
 	STANDARD_PACK_COST_COINS,
 	STARTING_COINS,
+	TRAINING_POINTS_PER_COIN,
+	TRAINING_POINTS_PER_LEVEL,
 	TRAIL_FINISH_COINS,
 	TRAIL_RIGHT_COINS,
 	WIN_COINS_BY_DIVISION
 } from './economy.ts';
 export {
+	RATING_NAMES,
 	STARTING_FREE_PACKS,
 	STATE_VERSION,
 	WINS_TO_GO_UP,
@@ -31,7 +35,15 @@ export {
 	recordLoss,
 	recordWin
 } from './state.ts';
-export type { PackToOpen, PendingPack, PlayerState, StateRefusal, StateResult } from './state.ts';
+export type {
+	CardTraining,
+	PackToOpen,
+	PendingPack,
+	PlayerState,
+	RatingName,
+	StateRefusal,
+	StateResult
+} from './state.ts';
 export { addFavourite, isFavourite, removeFavourite } from './favourites.ts';
 export type { FavouriteRefusal, FavouriteResult } from './favourites.ts';
 export { tradeCard } from './trade.ts';
