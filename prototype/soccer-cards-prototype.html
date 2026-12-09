@@ -1594,9 +1594,12 @@ p { margin: 0; max-width: 60ch; }
   // A round pauses while the page is hidden and carries on when it is shown again.
   document.addEventListener('visibilitychange', function () {
     var st = tr.sh || tr.gk || tr.jg || tr.dr; if (!st || tr.mode !== 'play' || !tr.tick) return;
-    if (document.hidden) { cancelAnimationFrame(tr.raf); tr.raf = 0; trText('Paused.'); }
+    if (document.hidden) { cancelAnimationFrame(tr.raf); tr.raf = 0; drRelease(); trText('Paused.'); }
     else if (!tr.raf) { st.last = performance.now(); tr.raf = requestAnimationFrame(tr.tick); trText('Carry on.'); }
   });
+  // A key or finger let go while the page was hidden or unfocused is never heard, so dribbling forgets what is held.
+  function drRelease() { var d = tr.dr; if (d) { d.keys.l = d.keys.r = d.keys.u = d.keys.d = false; d.pid = null; } }
+  window.addEventListener('blur', drRelease);
   // Pick a favourite, play a session. Points fill the card's bar (10 points make 100% and a level). 1 coin per 15 points (ADR 0010 D1).
   // Each level adds +1 to every rating the last session trained, up to +5 each. Nothing is taken away and there is no timer.
   // Add a session by adding one entry to TR_SESSIONS: it gets a button on the card's training screen.
