@@ -16,7 +16,7 @@ export const RATING_NAMES = [
 	'passing',
 	'dribbling',
 	'defending',
-	'power',
+	'physical',
 	'diving',
 	'handling',
 	'kicking',
