@@ -9,8 +9,13 @@ paths:
   - packages/game/src/state.test.ts
   - packages/game/src/state.property.test.ts
   - packages/game/src/index.ts
+  - packages/game/src/results.test.ts
+  - packages/game/src/testing/state.ts
+  - packages/game/src/economy.ts
+  - packages/game/src/economy.test.ts
   - apps/web/src/lib/state/check-player-state.ts
   - apps/web/src/lib/state/check-player-state.test.ts
+  - apps/web/src/lib/state/player-store.test.ts
 dependencies: []
 max_changed_lines: 300
 status: ready
@@ -42,12 +47,21 @@ to it without losing anything.
     to 1 to 5. An untrained card has no entry.
   - `trainingPointsTowardsCoin`: 0 to 14, the points not yet paid as a
     coin.
+- The limits the check needs live in `economy.ts` with the other numbers
+  of the game's economy (ADR 0010 D1): `TRAINING_POINTS_PER_LEVEL = 10`,
+  `TRAINING_POINTS_PER_COIN = 15` and `MAX_RATING_BONUS = 5`. The economy
+  version goes up by one. The twelve rating names are exported from
+  `state.ts`.
 - `STATE_VERSION` is 3. `createPlayerState()` starts both empty.
 - A version 2 save migrates to version 3 with an empty `training` and 0
   points. Every other field is kept exactly.
 - The check refuses a version 3 save whose training entry is out of range,
   names an unknown rating, or is for a card id that isn't in the
   collection. A refused entry is dropped, not the whole save.
+
+Amended 2026-12-10: `results.test.ts`, `player-store.test.ts` and the
+test helper `testing/state.ts` assert or build version 2 and were missed.
+The training constants belong in `economy.ts`, as T-0295 expects.
 
 ## Edge cases
 

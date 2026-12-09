@@ -45,9 +45,9 @@ card's bar, raise its level and add bonus, and the coins they pay.
   | Dribbling   | pace, dribbling    | handling            |
   | Juggling    | passing            | positioning         |
 
-- `economy.ts` gains `TRAINING_POINTS_PER_LEVEL = 10`,
-  `TRAINING_POINTS_PER_COIN = 15` and `MAX_RATING_BONUS = 5`, and its
-  version goes up by one.
+- Use `TRAINING_POINTS_PER_LEVEL`, `TRAINING_POINTS_PER_COIN` and
+  `MAX_RATING_BONUS` from `economy.ts`, which T-0294 added. Change them
+  only if a rule here needs it.
 - `trainCard(state, cardId, sessionId, points)` returns the new state and
   what happened: the coins paid, whether the card went up a level, and
   whether every rating the session trains was already at +5.
