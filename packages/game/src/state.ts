@@ -24,12 +24,7 @@ export const RATING_NAMES = [
 	'speed',
 	'positioning'
 ] as const;
-/** The most a rating's training bonus can reach. */
-export const MAX_RATING_BONUS = 5;
-/** The training points that fill a card's bar and raise it a level. */
-export const TRAINING_POINTS_PER_LEVEL = 10;
-/** The training points that pay one coin. */
-export const TRAINING_POINTS_PER_COIN = 15;
+
 /** The free standard packs a new player starts with. */
 export const STARTING_FREE_PACKS = 2;
 /** The wins in one division that move the player up to the next. */

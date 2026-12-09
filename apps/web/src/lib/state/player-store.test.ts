@@ -204,12 +204,14 @@ describe('the player store', () => {
 		const cardId = fc.string({ minLength: 1 }).filter((text) => text.trim() !== '');
 		const cardIds = fc.array(cardId.map(toCardId));
 		const validState: fc.Arbitrary<PlayerState> = fc.record({
-			version: fc.constant(2 as const),
+			version: fc.constant(3 as const),
 			...{ freePacks: count, coins: count, divisionWins: count, wins: count, losses: count },
 			collection: fc.dictionary(cardId, count),
 			favourites: cardIds,
 			pendingPack: fc.option(fc.record({ kind: fc.constantFrom('standard', 'jumbo'), cardIds })),
-			division: fc.constantFrom(...DIVISIONS.map((division) => division.id))
+			division: fc.constantFrom(...DIVISIONS.map((division) => division.id)),
+			training: fc.constant({}),
+			trainingPointsTowardsCoin: fc.nat(14)
 		});
 
 		fc.assert(

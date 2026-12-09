@@ -4,6 +4,9 @@ import {
 	CONNECTIONS_FINISH_COINS,
 	CONNECTIONS_RIGHT_COINS,
 	ECONOMY_VERSION,
+	MAX_RATING_BONUS,
+	TRAINING_POINTS_PER_COIN,
+	TRAINING_POINTS_PER_LEVEL,
 	GUESS_FINISH_COINS,
 	GUESS_RIGHT_COINS,
 	JUMBO_PACK_COST_COINS,
@@ -17,8 +20,8 @@ import {
 } from './economy.ts';
 
 describe('the economy table (ADR 0010 D1)', () => {
-	it('is version 5', () => {
-		expect(ECONOMY_VERSION).toBe(5);
+	it('is version 6', () => {
+		expect(ECONOMY_VERSION).toBe(6);
 	});
 
 	it('starts a player with 0 coins', () => {
@@ -87,5 +90,13 @@ describe('the economy table (ADR 0010 D1)', () => {
 
 	it('keeps each division reading its win coins from the table', () => {
 		expect(DIVISIONS.map((division) => division.winCoins)).toEqual([4, 5, 6, 8, 10]);
+	});
+});
+
+describe('training', () => {
+	it('fills a bar at 10 points, pays a coin per 15 and caps a bonus at 5', () => {
+		expect([TRAINING_POINTS_PER_LEVEL, TRAINING_POINTS_PER_COIN, MAX_RATING_BONUS]).toEqual([
+			10, 15, 5
+		]);
 	});
 });
