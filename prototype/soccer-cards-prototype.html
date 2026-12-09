@@ -706,8 +706,8 @@ p { margin: 0; max-width: 60ch; }
       </div>
       <div class="ttside" id="tr-shoot" hidden>
         <svg class="trfield" id="tr-field" viewBox="0 0 300 220" tabindex="0" role="application" aria-label="Shooting. Swipe from the ball towards the goal. Or press left and right to aim, hold Space for power, and let go to shoot."></svg>
-        <div class="trpower" aria-hidden="true"><i id="tr-power"></i></div>
-        <p class="muted">Swipe from the ball towards the goal. A longer, quicker swipe is a harder shot. With a keyboard: left and right aim, hold Space for power, let go to shoot.</p>
+        <div class="trpower" id="tr-powerbar" aria-hidden="true"><i id="tr-power"></i></div>
+        <p class="muted" id="tr-hint">Swipe from the ball towards the goal. A longer, quicker swipe is a harder shot. With a keyboard: left and right aim, hold Space for power, let go to shoot.</p>
       </div>
       <div class="memdone" id="tr-done" hidden></div>
     </div>
@@ -935,16 +935,23 @@ p { margin: 0; max-width: 60ch; }
     var ovr = Math.round(r.slice().sort(function (a, b) { return b - a; }).slice(0, 4).reduce(function (n, v) { return n + v; }, 0) / 4);
     return { att: att, def: def, ctrl: ctrl, total: att + def + ctrl, ovr: ovr };
   }
-  // Training: a favourite card's shooting (kicking for a keeper) gains up to +5. The printed rating never changes.
+  // Training: each rating a session trains gains up to +5 on a favourite card. The printed rating never changes.
+  // A card saved before sessions had their own ratings has only a level. It counts for shooting (kicking for a keeper).
   var TR_MAX_BONUS = 5;
   function trainRating(p) { return p.pos === 'GK' ? 2 : 1; }
-  function bonusOf(p) { var lv = S.train[p.id] ? Math.floor(Number(S.train[p.id].level)) : 0; return S.owned[p.id] > 0 && lv > 0 ? Math.min(TR_MAX_BONUS, lv) : 0; }
+  // The bonus on each rating of an owned card, as { ratingIndex: 1 to 5 }. Damaged saves give whole numbers in range.
+  function trBonuses(p) {
+    var t = S.train[p.id] || {}, out = {}, i, n;
+    if (!(S.owned[p.id] > 0)) return out;
+    if (t.b && typeof t.b === 'object') { for (i = 0; i < 6; i++) { n = Math.floor(Number(t.b[i])); if (n > 0) out[i] = Math.min(TR_MAX_BONUS, n); } }
+    else { n = Math.floor(Number(t.level)); if (n > 0) out[trainRating(p)] = Math.min(TR_MAX_BONUS, n); }
+    return out;
+  }
   // The three play stats as a match sees them: the printed ratings plus the training bonus. Only the child's own cards.
   function matchStats(p, own) {
-    var b = own ? bonusOf(p) : 0;
-    if (!b) return p.s;
-    var r = p.r.slice(); r[trainRating(p)] += b;
-    return playStats(r, p.pos);
+    var b = own ? trBonuses(p) : {}, r = p.r.slice(), any = false;
+    Object.keys(b).forEach(function (k) { r[Number(k)] += b[k]; any = true; });
+    return any ? playStats(r, p.pos) : p.s;
   }
 
   var STAR = (function () {
@@ -1003,10 +1010,10 @@ p { margin: 0; max-width: 60ch; }
           '</div></div>' +
         '<div class="glare"></div><div class="frame"></div></div>';
     if (withBack) {
-      var bn = bonusOf(p), bi = trainRating(p);
+      var bs = trBonuses(p);
       var bars = p.r.map(function (v, i) {
-        var plus = bn && i === bi ? '<em class="bonus"> +' + bn + '</em>' : '';
-        return '<div class="bar"><dt>' + (p.pos === 'GK' ? GK_RATING_NAMES : RATING_NAMES)[i] + '</dt><dd class="track"><i style="width:' + Math.min(100, v + (plus ? bn : 0)) + '%"></i></dd><dd class="num">' + v + plus + '</dd></div>';
+        var plus = bs[i] ? '<em class="bonus"> +' + bs[i] + '</em>' : '';
+        return '<div class="bar"><dt>' + (p.pos === 'GK' ? GK_RATING_NAMES : RATING_NAMES)[i] + '</dt><dd class="track"><i style="width:' + Math.min(100, v + (bs[i] || 0)) + '%"></i></dd><dd class="num">' + v + plus + '</dd></div>';
       }).join('');
       html += '<div class="face back"><div class="ground"></div><div class="sheet">' +
         '<div class="brand"><span>Soccer Cards</span><i>' + serial + '</i></div>' +
@@ -1584,23 +1591,34 @@ p { margin: 0; max-width: 60ch; }
 
 
   // ---------- Training ground ----------
+  // A round pauses while the page is hidden and carries on when it is shown again.
+  document.addEventListener('visibilitychange', function () {
+    var st = tr.sh || tr.gk || tr.jg; if (!st || tr.mode !== 'play' || !tr.tick) return;
+    if (document.hidden) { cancelAnimationFrame(tr.raf); tr.raf = 0; trText('Paused.'); }
+    else if (!tr.raf) { st.last = performance.now(); tr.raf = requestAnimationFrame(tr.tick); trText('Carry on.'); }
+  });
   // Pick a favourite, play a session. Points fill the card's bar (10 points make 100% and a level). 1 coin per 15 points (ADR 0010 D1).
-  // Each level adds +1 to the card's shooting (kicking for a keeper), up to +5. Nothing is taken away and there is no timer.
+  // Each level adds +1 to every rating the last session trained, up to +5 each. Nothing is taken away and there is no timer.
   // Add a session by adding one entry to TR_SESSIONS: it gets a button on the card's training screen.
+  // trains and names give the rating numbers and their words for an outfield card and for a goalkeeper.
   var TR_POINTS_PER_LEVEL = 10, TR_POINTS_PER_COIN = 15;
   var TR_SESSIONS = [
-    { key: 'shoot', name: 'Shooting', blurb: 'Swipe to shoot. Five shots make a round.', start: function () { trShootStart(); } }
+    { key: 'shoot', name: 'Shooting', blurb: 'Swipe to shoot. Five shots make a round.', trains: { out: [1], gk: [2] }, names: { out: ['Shooting'], gk: ['Kicking'] }, start: function () { trShootStart(); } },
+    { key: 'keep', name: 'Goalkeeping', blurb: 'Swipe to dive at the shot. Eight shots make a round.', trains: { out: [4], gk: [0, 3] }, names: { out: ['Defending'], gk: ['Diving', 'Reflexes'] }, start: function () { trKeepStart(); } },
+    { key: 'juggle', name: 'Juggling', blurb: 'Tap as the ball falls. Ten keeps make a round.', trains: { out: [2], gk: [5] }, names: { out: ['Passing'], gk: ['Positioning'] }, start: function () { trJuggleStart(); } }
   ];
-  var tr = { id: null, mode: 'list', raf: 0, sh: null, keys: { space: false }, session: TR_SESSIONS[0] };
+  function trPick(p, o) { return o[p.pos === 'GK' ? 'gk' : 'out']; }
+  var tr = { id: null, mode: 'list', raf: 0, tick: null, sh: null, gk: null, jg: null, keys: { space: false }, session: TR_SESSIONS[0] };
   function trFavs() { return ownedIds().filter(function (id) { return S.favs[id]; }).sort(function (a, b) { return BY_ID[b].s.ovr - BY_ID[a].s.ovr; }); }
   // Saved training can be damaged, so every entry is turned into whole numbers in range before use.
   function trState(id) {
     var t = S.train[id] || {}, pts = Math.floor(Number(t.pts)), lv = Math.floor(Number(t.level));
-    return { pts: pts >= 0 && pts < TR_POINTS_PER_LEVEL ? pts : 0, level: lv >= 0 ? Math.min(TR_MAX_BONUS, lv) : 0 };
+    return { pts: pts >= 0 && pts < TR_POINTS_PER_LEVEL ? pts : 0, level: lv >= 0 ? Math.min(99, lv) : 0, b: trBonuses(BY_ID[id]) };
   }
   function trStop() {
-    cancelAnimationFrame(tr.raf); tr.raf = 0; tr.sh = null; tr.keys.space = false;
+    cancelAnimationFrame(tr.raf); tr.raf = 0; tr.tick = null; tr.sh = null; tr.gk = null; tr.jg = null; tr.keys.space = false;
     document.removeEventListener('keydown', trKeyDown); document.removeEventListener('keyup', trKeyUp);
+    document.removeEventListener('keydown', gkKey); document.removeEventListener('keydown', jgKey);
   }
   function trOpen() { trStop(); tr.id = null; tr.mode = 'list'; }
   function trText(msg) { $('tr-status').textContent = ''; setTimeout(function () { $('tr-status').textContent = msg; }, 30); }
@@ -1609,8 +1627,8 @@ p { margin: 0; max-width: 60ch; }
     if (tr.mode === 'list') trList();
     if (tr.mode === 'card') trCard();
     $('tr-list').hidden = tr.mode !== 'list'; $('tr-card').hidden = tr.mode !== 'card';
-    $('tr-shoot').hidden = tr.mode !== 'shoot'; $('tr-done').hidden = tr.mode !== 'done';
-    $('tr-shots').hidden = tr.mode !== 'shoot';
+    $('tr-shoot').hidden = tr.mode !== 'play'; $('tr-done').hidden = tr.mode !== 'done';
+    $('tr-shots').hidden = tr.mode !== 'play';
     $('tr-quit').textContent = tr.mode === 'list' ? 'Back to games' : tr.mode === 'card' ? 'Back to cards list' : 'Back to training';
   }
   function trList() {
@@ -1630,11 +1648,14 @@ p { margin: 0; max-width: 60ch; }
     });
   }
   function trCard() {
-    var p = BY_ID[tr.id], t = trState(tr.id), bn = bonusOf(p), name = p.pos === 'GK' ? 'Kicking' : 'Shooting';
+    var p = BY_ID[tr.id], t = trState(tr.id);
     $('tr-cardbox').innerHTML = '<span class="card">' + cardHTML(p, false) + '</span>';
     var pct = t.pts * 10, info = $('tr-info');
     info.innerHTML = '<h2>' + esc(fullName(p)) + '</h2>' +
-      '<p>Level ' + t.level + ' · ' + name + ' ' + p.r[trainRating(p)] + (bn ? ' <span class="bonus">+' + bn + '</span>' : '') + '</p>' +
+      '<p>Level ' + t.level + '</p><p>' + TR_SESSIONS.map(function (ses) {
+        var at = trPick(p, ses.trains);
+        return trPick(p, ses.names).map(function (n, k) { var b = t.b[at[k]]; return n + ' ' + p.r[at[k]] + (b ? ' <span class="bonus">+' + b + '</span>' : ''); }).join(' · ');
+      }).join('<br>') + '</p>' +
       '<div class="trbar" role="progressbar" aria-label="Training bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
       '<p class="muted">' + pct + '% to the next level</p><h3>Sessions</h3>';
     TR_SESSIONS.forEach(function (ses) {
@@ -1644,16 +1665,20 @@ p { margin: 0; max-width: 60ch; }
       info.appendChild(b);
     });
   }
-  // A finished round: points fill the bar and pay coins. A round gives 5 points at most, so it raises one level at most.
+  // A finished round: points fill the bar and pay coins. A round gives 10 points at most, so it raises one level at most.
   function trFinish(points) {
-    var p = BY_ID[tr.id], t = trState(tr.id), full = bonusOf(p) >= TR_MAX_BONUS, name = p.pos === 'GK' ? 'Kicking' : 'Shooting', wentUp = false;
-    t = { pts: t.pts + points, level: t.level };
-    if (t.pts >= TR_POINTS_PER_LEVEL) { t.pts = 0; wentUp = true; if (t.level < TR_MAX_BONUS) t.level++; }
+    var p = BY_ID[tr.id], ses = tr.session, at = trPick(p, ses.trains), names = trPick(p, ses.names), t = trState(tr.id), wentUp = false;
+    var full = at.every(function (i) { return (t.b[i] || 0) >= TR_MAX_BONUS; });
+    t = { pts: t.pts + points, level: t.level, b: t.b };
+    if (t.pts >= TR_POINTS_PER_LEVEL) {
+      t.pts = 0; wentUp = true; if (t.level < 99) t.level++;
+      at.forEach(function (i) { if ((t.b[i] || 0) < TR_MAX_BONUS) t.b[i] = (t.b[i] || 0) + 1; });
+    }
     S.train[tr.id] = t;
     S.trainPts += points; var coins = Math.floor(S.trainPts / TR_POINTS_PER_COIN); S.trainPts -= coins * TR_POINTS_PER_COIN;
     S.coins += coins; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
-    var msg = full ? fullName(p) + ' is fully trained at ' + name.toLowerCase() + '.' :
-      wentUp ? fullName(p) + ' went up a level! ' + name + ' is now +' + bonusOf(p) + '.' : 'The bar is at ' + t.pts * 10 + '%.';
+    var msg = full ? fullName(p) + ' is fully trained at ' + names.join(' and ').toLowerCase() + '.' :
+      wentUp ? fullName(p) + ' went up a level! Now ' + names.map(function (n, k) { return n + ' +' + t.b[at[k]]; }).join(', ') + '.' : 'The bar is at ' + t.pts * 10 + '%.';
     trStop(); tr.mode = 'done'; renderTrain();
     var box = $('tr-done');
     box.innerHTML = '<h2 tabindex="-1" id="tr-win">' + plural(points, 'point') + '!</h2>' +
@@ -1669,8 +1694,9 @@ p { margin: 0; max-width: 60ch; }
   // Shooting. The field is drawn in a 300 by 220 box that scales with the screen, so the goal stays in view when the window changes.
   var SH = { goalL: 80, goalR: 220, goalY: 60, ballX: 150, ballY: 180, keeperY: 58, keeperHalf: 17, shots: 5 };
   function trShootStart() {
-    trStop(); tr.mode = 'shoot'; tr.sh = { n: 0, goals: 0, state: 'ready', aim: 0, power: 0, kx: 150, kdir: 1, ball: null, down: null, last: 0, wait: 0, react: 0, speed: 0, want: 150 };
-    var svg = $('tr-field');
+    trStop(); tr.mode = 'play'; tr.sh = { n: 0, goals: 0, state: 'ready', aim: 0, power: 0, kx: 150, kdir: 1, ball: null, down: null, last: 0, wait: 0, react: 0, speed: 0, want: 150 };
+    var svg = trSetup('Shooting. Swipe from the ball towards the goal. Or press left and right to aim, hold Space for power, and let go to shoot.',
+      'Swipe from the ball towards the goal. A longer, quicker swipe is a harder shot. With a keyboard: left and right aim, hold Space for power, let go to shoot.', true);
     svg.innerHTML = '<rect x="0" y="0" width="300" height="220" fill="#2C9A52"/><rect x="0" y="100" width="300" height="30" fill="#34A85B"/><rect x="0" y="160" width="300" height="30" fill="#34A85B"/>' +
       '<rect x="76" y="20" width="148" height="44" fill="rgba(255,255,255,.18)"/><path d="M80 64 V28 H220 V64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>' +
       '<g id="tr-keeper"><circle cx="0" cy="-8" r="6" fill="#F5C542" stroke="#10231C" stroke-width="2"/><rect x="-10" y="-2" width="20" height="14" rx="5" fill="#E8391D" stroke="#10231C" stroke-width="2"/></g>' +
@@ -1680,9 +1706,20 @@ p { margin: 0; max-width: 60ch; }
     document.addEventListener('keydown', trKeyDown); document.addEventListener('keyup', trKeyUp);
     renderTrain(); trShotsLabel(); trDraw(); svg.focus({ preventScroll: true });
     trText('Shooting. Shot 1 of ' + SH.shots + '. Swipe from the ball towards the goal.');
-    tr.sh.last = performance.now(); tr.raf = requestAnimationFrame(trTick);
+    tr.sh.last = performance.now(); tr.tick = trTick; tr.raf = requestAnimationFrame(trTick);
   }
-  function trShotsLabel() { $('tr-shots').textContent = 'Shot ' + Math.min(tr.sh.n + 1, SH.shots) + ' of ' + SH.shots + ' · Goals ' + tr.sh.goals; }
+  // Every session draws in the same 300 by 220 field. This sets its words and clears the last session's touch handlers.
+  function trSetup(label, hint, power) {
+    var svg = $('tr-field'); svg.setAttribute('aria-label', label); $('tr-hint').textContent = hint;
+    $('tr-powerbar').hidden = !power; $('tr-power').style.width = '0';
+    svg.onpointerdown = svg.onpointermove = svg.onpointerup = svg.onpointercancel = null;
+    return svg;
+  }
+  function trShotsLabel() {
+    var sh = tr.sh, g = tr.gk, j = tr.jg;
+    $('tr-shots').textContent = sh ? 'Shot ' + Math.min(sh.n + 1, SH.shots) + ' of ' + SH.shots + ' · Goals ' + sh.goals :
+      g ? 'Shot ' + Math.min(g.n + 1, GKS.shots) + ' of ' + GKS.shots + ' · Saves ' + g.saves : j ? 'Keeps ' + j.n + ' of ' + JG.max : '';
+  }
   function trDown(e) {
     if (!tr.sh || tr.sh.state !== 'ready') return;
     e.preventDefault(); try { $('tr-field').setPointerCapture(e.pointerId); } catch (x) {}
@@ -1699,14 +1736,14 @@ p { margin: 0; max-width: 60ch; }
   }
   // Keyboard: left and right aim, hold Space to fill the power bar, let go to shoot.
   function trKeyDown(e) {
-    var sh = tr.sh; if (!sh || tr.mode !== 'shoot') return;
+    var sh = tr.sh; if (!sh || tr.mode !== 'play') return;
     if (e.key === 'ArrowLeft') { sh.aim = Math.max(-1, sh.aim - 0.1); e.preventDefault(); }
     else if (e.key === 'ArrowRight') { sh.aim = Math.min(1, sh.aim + 0.1); e.preventDefault(); }
     else if (e.key === ' ' && e.target === $('tr-field')) { e.preventDefault(); if (sh.state === 'ready' && !tr.keys.space) { tr.keys.space = true; sh.power = 0; } }
     if (sh.state === 'ready') trDraw();
   }
   function trKeyUp(e) {
-    var sh = tr.sh; if (!sh || tr.mode !== 'shoot' || e.key !== ' ' || e.target !== $('tr-field')) return;
+    var sh = tr.sh; if (!sh || tr.mode !== 'play' || e.key !== ' ' || e.target !== $('tr-field')) return;
     e.preventDefault();
     if (tr.keys.space && sh.state === 'ready') { tr.keys.space = false; trShoot(sh.aim, Math.max(0.25, sh.power)); }
   }
@@ -1761,6 +1798,134 @@ p { margin: 0; max-width: 60ch; }
     } else { ball.setAttribute('cx', SH.ballX); ball.setAttribute('cy', SH.ballY); ball.setAttribute('r', 9); }
     line.setAttribute('x2', (SH.ballX + sh.aim * 85).toFixed(1));
   }
+
+  // Goalkeeping. The goal faces the child. A shot flies to the left, the right, the top or the bottom of the goal. Swipe or press an arrow to dive that way.
+  var GKS = { shots: 8, restX: 150, restY: 150, zones: { left: { x: 80, y: 150 }, right: { x: 220, y: 150 }, up: { x: 150, y: 106 }, down: { x: 150, y: 182 } } };
+  var GK_DIRS = ['left', 'right', 'up', 'down'];
+  function trKeepStart() {
+    trStop(); tr.mode = 'play';
+    tr.gk = { n: 0, saves: 0, state: 'wait', wait: 1, dive: null, zone: null, ball: null, last: 0, down: null };
+    var svg = trSetup('Goalkeeping. Swipe left, right, up or down to dive at the shot. Or press the arrow keys.',
+      'Watch where the ball goes, then swipe that way to dive. With a keyboard: the arrow keys dive. Each save is 1 point.', false);
+    svg.innerHTML = '<rect x="0" y="0" width="300" height="220" fill="#2C9A52"/><rect x="0" y="0" width="300" height="70" fill="#34A85B"/>' +
+      '<rect x="50" y="90" width="200" height="102" fill="rgba(255,255,255,.14)"/><path d="M50 192 V90 H250 V192" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>' +
+      '<g id="gk-keeper"><circle cx="0" cy="-18" r="7" fill="#F5C542" stroke="#10231C" stroke-width="2"/><rect x="-11" y="-11" width="22" height="30" rx="7" fill="#E8391D" stroke="#10231C" stroke-width="2"/>' +
+      '<circle cx="-15" cy="-6" r="5" fill="#fff" stroke="#10231C" stroke-width="2"/><circle cx="15" cy="-6" r="5" fill="#fff" stroke="#10231C" stroke-width="2"/></g>' +
+      '<circle id="gk-ball" cx="150" cy="64" r="0" fill="#fff" stroke="#10231C" stroke-width="2.5"/>';
+    svg.onpointerdown = gkDown; svg.onpointermove = gkMove; svg.onpointerup = svg.onpointercancel = function () { if (tr.gk) tr.gk.down = null; };
+    document.addEventListener('keydown', gkKey);
+    renderTrain(); trShotsLabel(); gkDraw(); svg.focus({ preventScroll: true });
+    trText('Goalkeeping. Shot 1 of ' + GKS.shots + '. Swipe to dive.');
+    tr.gk.last = performance.now(); tr.tick = gkTick; tr.raf = requestAnimationFrame(gkTick);
+  }
+  function gkDown(e) {
+    if (!tr.gk) return;
+    e.preventDefault(); try { $('tr-field').setPointerCapture(e.pointerId); } catch (x) {}
+    tr.gk.down = { px: e.clientX, py: e.clientY };
+  }
+  // The dive starts as soon as the finger has moved far enough. A tap is not a swipe and does nothing.
+  function gkMove(e) {
+    var g = tr.gk; if (!g || !g.down) return;
+    var dx = e.clientX - g.down.px, dy = e.clientY - g.down.py;
+    if (Math.sqrt(dx * dx + dy * dy) < 24) return;
+    g.down = null;
+    gkDive(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'));
+  }
+  function gkKey(e) {
+    var d = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[e.key];
+    if (!d || !tr.gk || tr.mode !== 'play') return;
+    e.preventDefault(); gkDive(d);
+  }
+  // One dive for each shot. A dive before the ball is struck is allowed, and the shot may then go the other way.
+  function gkDive(dir) {
+    var g = tr.gk; if (!g || g.dive || (g.state !== 'wait' && g.state !== 'flying')) return;
+    g.dive = { dir: dir, t: 0 };
+  }
+  function gkTick(now) {
+    var g = tr.gk; if (!g) return;
+    var dt = Math.min(0.05, (now - g.last) / 1000), slow = reduceMotion ? 2.2 : 1; g.last = now;
+    if (g.dive) g.dive.t += dt;
+    if (g.state === 'wait') {
+      g.wait -= dt;
+      if (g.wait <= 0) {
+        g.zone = GK_DIRS[Math.floor(Math.random() * GK_DIRS.length)];
+        g.ball = { x0: 150 + (Math.random() * 2 - 1) * 70, flight: 1.5 * slow, t: 0 }; g.state = 'flying';
+      }
+    } else if (g.state === 'flying') {
+      g.ball.t += dt;
+      if (g.ball.t >= g.ball.flight) {
+        var saved = !!g.dive && g.dive.dir === g.zone, say;
+        if (saved) { g.saves++; say = 'Saved!'; } else say = g.dive ? 'Goal. Watch the ball, then dive its way.' : 'Goal. Swipe to dive next time.';
+        g.n++; g.state = 'result'; g.wait = 1.0 * slow; trShotsLabel(); trText(say + (g.n < GKS.shots ? ' Shot ' + (g.n + 1) + ' of ' + GKS.shots + '.' : ''));
+      }
+    } else if (g.state === 'result') {
+      g.wait -= dt;
+      if (g.wait <= 0) {
+        if (g.n >= GKS.shots) { trFinish(g.saves); return; }
+        g.state = 'wait'; g.wait = (0.8 + Math.random() * 0.6) * slow; g.dive = null; g.ball = null; g.zone = null;
+      }
+    }
+    gkDraw(); tr.raf = requestAnimationFrame(gkTick);
+  }
+  function gkDraw() {
+    var g = tr.gk, k = $('gk-keeper'), ball = $('gk-ball'); if (!g || !k || !ball) return;
+    var x = GKS.restX, y = GKS.restY, rot = 0;
+    if (g.dive) {
+      var z = GKS.zones[g.dive.dir], f = Math.min(1, g.dive.t / (reduceMotion ? 0.7 : 0.3));
+      x += (z.x - x) * f; y += (z.y - y) * f; rot = g.dive.dir === 'left' ? -70 * f : g.dive.dir === 'right' ? 70 * f : 0;
+    }
+    k.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + rot.toFixed(0) + ')');
+    if (g.ball && g.zone) {
+      var t = GKS.zones[g.zone], p = Math.min(1, g.ball.t / g.ball.flight);
+      ball.setAttribute('cx', (g.ball.x0 + (t.x - g.ball.x0) * p).toFixed(1)); ball.setAttribute('cy', (64 + (t.y - 64) * p).toFixed(1)); ball.setAttribute('r', (3 + 8 * p).toFixed(1));
+    } else ball.setAttribute('r', 0);
+  }
+
+  // Juggling. The ball falls towards a boot. Tap (or press Space) while it is inside the band to keep it up. Too early or too late and it drops.
+  var JG = { max: 10, top: 28, hit0: 140, hit1: 184, floor: 192 };
+  function trJuggleStart() {
+    trStop(); tr.mode = 'play';
+    tr.jg = { n: 0, state: 'wait', wait: 0.9, t: 0, y: JG.top, y0: JG.top, last: 0 };
+    var svg = trSetup('Juggling. Tap, or press Space, when the ball is inside the white band.',
+      'Tap when the ball is in the white band. Too early or too late and it drops. With a keyboard: press Space. Ten keeps make a round.', false);
+    svg.innerHTML = '<rect x="0" y="0" width="300" height="220" fill="#2C9A52"/><rect x="0" y="150" width="300" height="70" fill="#34A85B"/>' +
+      '<rect x="90" y="' + (JG.hit0 - 11) + '" width="120" height="' + (JG.hit1 - JG.hit0 + 22) + '" rx="10" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>' +
+      '<ellipse cx="150" cy="208" rx="26" ry="8" fill="#10231C" stroke="#fff" stroke-width="2"/>' +
+      '<circle id="jg-ball" cx="150" cy="' + JG.top + '" r="11" fill="#fff" stroke="#10231C" stroke-width="2.5"/>';
+    svg.onpointerdown = function (e) { e.preventDefault(); jgTap(); };
+    document.addEventListener('keydown', jgKey);
+    renderTrain(); trShotsLabel(); jgDraw(); svg.focus({ preventScroll: true });
+    trText('Juggling. Tap when the ball is in the white band.');
+    tr.jg.last = performance.now(); tr.tick = jgTick; tr.raf = requestAnimationFrame(jgTick);
+  }
+  function jgKey(e) {
+    if (e.key !== ' ' || !tr.jg || tr.mode !== 'play' || e.target !== $('tr-field')) return;
+    e.preventDefault(); if (!e.repeat) jgTap();
+  }
+  // Only a falling ball can be tapped. A second tap in the same fall finds the ball rising or dropped, so it does nothing.
+  function jgTap() {
+    var j = tr.jg; if (!j || j.state !== 'fall') return;
+    if (j.y >= JG.hit0 && j.y <= JG.hit1) {
+      j.n++; trShotsLabel();
+      if (j.n >= JG.max) { j.state = 'done'; j.wait = 1.0; trText('Ten keeps. Brilliant!'); }
+      else { j.state = 'rise'; j.t = 0; j.y0 = j.y; trText(j.n + ' kept up.'); }
+    } else jgDrop('Too early. The ball dropped.');
+  }
+  function jgDrop(say) { var j = tr.jg; j.state = 'drop'; j.wait = 1.2; trText(say + ' ' + plural(j.n, 'keep') + '.'); }
+  function jgTick(now) {
+    var j = tr.jg; if (!j) return;
+    var dt = Math.min(0.05, (now - j.last) / 1000), slow = reduceMotion ? 2.2 : 1; j.last = now;
+    var fall = 1.3 * slow, rise = 0.45 * slow;
+    if (j.state === 'wait') { j.wait -= dt; if (j.wait <= 0) { j.state = 'fall'; j.t = 0; } }
+    else if (j.state === 'rise') { j.t += dt; var f = Math.min(1, j.t / rise); j.y = j.y0 + (JG.top - j.y0) * (1 - (1 - f) * (1 - f)); if (f >= 1) { j.state = 'fall'; j.t = 0; } }
+    else if (j.state === 'fall' || j.state === 'drop') {
+      j.y = Math.min(JG.floor, j.y + (JG.floor - JG.top) / fall * dt);
+      if (j.state === 'fall' && j.y > JG.hit1) jgDrop('Too late. The ball dropped.');
+    }
+    if (j.state === 'drop' || j.state === 'done') { j.wait -= dt; if (j.wait <= 0) { trFinish(j.n); return; } }
+    jgDraw(); tr.raf = requestAnimationFrame(jgTick);
+  }
+  function jgDraw() { var j = tr.jg, b = $('jg-ball'); if (j && b) b.setAttribute('cy', j.y.toFixed(1)); }
 
   // ---------- Transfer Trail ----------
   // A round is 5 players with 3 or more published clubs. Each trail right on the check pays 1 coin; finishing the round pays 2 more. Nothing is taken away.
