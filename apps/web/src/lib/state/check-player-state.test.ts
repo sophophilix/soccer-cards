@@ -80,7 +80,8 @@ describe('checkPlayerState', () => {
 	test('runs the migrations in order from an older version', () => {
 		const migrations: Migration[] = [
 			{ from: 1, migrate: (saved) => ({ ...saved, version: 2, coins: 7 }) },
-			{ from: 0, migrate: (saved) => ({ ...saved, version: 1, wins: 4 }) }
+			{ from: 0, migrate: (saved) => ({ ...saved, version: 1, wins: 4 }) },
+			{ from: 2, migrate: (saved) => ({ ...saved, version: 3 }) }
 		];
 
 		expect(checkPlayerState(aSavedState({ version: 0 }), migrations)).toEqual({
