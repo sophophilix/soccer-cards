@@ -53,11 +53,7 @@ describe('checkPlayerState', () => {
 	});
 
 	test('moves a version 2 save to version 3 and keeps every other field', () => {
-		const {
-			training: _training,
-			trainingPointsTowardsCoin: _points,
-			...rest
-		} = aSavedState({
+		const rest = aSavedState({
 			version: 2,
 			coins: 9,
 			favourites: ['card-1'],
@@ -65,6 +61,8 @@ describe('checkPlayerState', () => {
 			wins: 4,
 			losses: 3
 		}) as Record<string, unknown>;
+		delete rest.training;
+		delete rest.trainingPointsTowardsCoin;
 
 		expect(checkPlayerState(rest)).toEqual({
 			ok: true,

@@ -76,7 +76,7 @@ function checkTraining(value: unknown): CardTraining | undefined {
 	const entries = Object.entries(bonus);
 	if (!entries.every(([name, each]) => isRatingName(name) && isBonus(each))) return undefined;
 	// Every name is a rating and every bonus a whole number from 1 to 5, checked straight above.
-	return { points, level, bonus: Object.fromEntries(entries) as CardTraining['bonus'] };
+	return { points, level, bonus: Object.fromEntries(entries) };
 }
 
 /** Keeps each whole entry for a card the player holds. A damaged entry is dropped, not the save. */
