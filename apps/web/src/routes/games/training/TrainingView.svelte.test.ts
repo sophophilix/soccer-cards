@@ -187,3 +187,21 @@ test('moves focus to the heading of the list, the card and the result', async ()
 	await screen.getByRole('button', { name: 'Score 7' }).click();
 	await expect.element(screen.getByRole('heading', { name: '7 points!' })).toHaveFocus();
 });
+
+test('a refused save shows the notice, not the result, and keeps the old state', async () => {
+	save({ favourites });
+	const screen = await render(TrainingView, { sessions: SESSIONS });
+	await screen.getByRole('button', { name: /^Train Name b/ }).click();
+	await screen.getByRole('button', { name: /Shooting/ }).click();
+	const other = createPlayerStore(browserStorage);
+	const { state } = other.load();
+	other.save({ ...state, coins: 3 });
+	await screen.getByRole('button', { name: 'Score 7' }).click();
+
+	await expect
+		.element(screen.getByText('The game is open in another tab, so your cards were not saved here.'))
+		.toBeVisible();
+	await expect.element(screen.getByText('Level 0')).toBeVisible();
+	await expect.element(screen.getByRole('heading', { name: '7 points!' })).not.toBeInTheDocument();
+	expect(createPlayerStore(browserStorage).load().state.training).toEqual({});
+});
