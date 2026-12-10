@@ -1,5 +1,5 @@
 import fc from 'fast-check';
-import { describe, expect, it } from 'vitest';
+import { describe, it } from 'vitest';
 import {
 	MAX_RATING_BONUS,
 	RATING_NAMES,
@@ -48,7 +48,6 @@ describe('trainCard properties', () => {
 				);
 			})
 		);
-		expect(true).toBe(true);
 	});
 
 	it('never lifts a bonus above the maximum and never lowers one', () => {
@@ -74,6 +73,5 @@ describe('trainCard properties', () => {
 				return true;
 			})
 		);
-		expect(true).toBe(true);
 	});
 });

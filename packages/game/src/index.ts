@@ -186,3 +186,10 @@ export { NO_EVENT_MEMORY, describeStep } from './live/events.ts';
 export type { EventMemory, LiveEvent, SurnameBook } from './live/events.ts';
 export { playStep, startLiveGame } from './live/play.ts';
 export type { ChildInput, LiveGame, LiveGameResult, LiveStep } from './live/play.ts';
+export { TRAINING_SESSIONS, ratingBonus, trainCard } from './training.ts';
+export type {
+	TrainingRefusal,
+	TrainingResult,
+	TrainingRound,
+	TrainingSession
+} from './training.ts';
