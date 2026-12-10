@@ -48,13 +48,18 @@ card's bar, raise its level and add bonus, and the coins they pay.
 - Use `TRAINING_POINTS_PER_LEVEL`, `TRAINING_POINTS_PER_COIN` and
   `MAX_RATING_BONUS` from `economy.ts`, which T-0294 added. Change them
   only if a rule here needs it.
-- `trainCard(state, cardId, sessionId, points)` returns the new state and
-  what happened: the coins paid, whether the card went up a level, and
-  whether every rating the session trains was already at +5.
+- `trainCard(state, { card, sessionId, points })` returns the new state and
+  what happened. `card` is the game's `Card`, so the rules know its id and
+  whether it is a goalkeeper (`position === 'GK'`). The result says the
+  coins paid, whether the card went up a level, and whether every rating
+  the session trains was already at +5.
 - It refuses a card the player doesn't own, a card that isn't a favourite,
   an unknown session, and points that aren't a whole number from 0 to 10.
 - `ratingBonus(state, cardId)` returns the card's bonus by rating name,
   empty for an untrained card.
+
+Amended 2026-12-10: the player state holds only card ids, so `trainCard`
+takes the `Card` to know its position.
 
 ## Edge cases
 
