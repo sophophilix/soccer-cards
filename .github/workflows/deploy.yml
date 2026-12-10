@@ -41,10 +41,11 @@ jobs:
         run: |
           for status in waiting pending queued requested; do
             runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?branch=main&event=push&status=${status}&per_page=100" \
-              --jq ".workflow_runs[] | select(.id != (${RUN_ID} | tonumber)) | \"\(.id) \(.head_sha)\"") || {
+              --jq '.workflow_runs[] | [.id, .head_sha] | @tsv')" || {
               echo "::warning::Could not list ${status} runs."; continue; }
             while read -r id sha; do
               [ -n "$id" ] || continue
+              [ "$id" != "$RUN_ID" ] || continue
               # Only a run whose commit is behind this one on main is older.
               state="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${sha}...${GITHUB_SHA}" --jq .status)" || {
                 echo "::warning::Could not compare ${sha}."; continue; }
@@ -86,10 +87,11 @@ jobs:
         run: |
           for status in waiting pending queued requested; do
             runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?branch=main&event=push&status=${status}&per_page=100" \
-              --jq ".workflow_runs[] | select(.id != (${RUN_ID} | tonumber)) | \"\(.id) \(.head_sha)\"") || {
+              --jq '.workflow_runs[] | [.id, .head_sha] | @tsv')" || {
               echo "::warning::Could not list ${status} runs."; continue; }
             while read -r id sha; do
               [ -n "$id" ] || continue
+              [ "$id" != "$RUN_ID" ] || continue
               # Only a run whose commit is behind this one on main is older.
               state="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${sha}...${GITHUB_SHA}" --jq .status)" || {
                 echo "::warning::Could not compare ${sha}."; continue; }
