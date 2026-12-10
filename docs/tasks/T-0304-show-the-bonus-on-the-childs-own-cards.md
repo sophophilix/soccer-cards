@@ -11,9 +11,10 @@ paths:
   - apps/web/src/lib/collection/CollectionView.svelte.test.ts
   - apps/web/src/lib/cards/card-back.ts
   - apps/web/src/lib/cards/card-back.test.ts
+  - apps/web/src/routes/cards/+page.svelte
 dependencies:
   - T-0297
-max_changed_lines: 200
+max_changed_lines: 300
 status: ready
 ---
 
@@ -29,6 +30,9 @@ child's own cards in the collection, so a trained card shows "72 +3".
   in `card-back.ts`. `CardBackProps` has an optional `bonus` since T-0297.
 - `ratingBonus(state, cardId)` from `@soccer-cards/game` (T-0295) gives a
   card's bonus by rating name.
+- `routes/cards/+page.svelte` calls `listOwnedCards(player.collection,
+  ...)` and is the only place with the whole player state, so it passes the
+  state (or its training) in.
 - `routes/packs/card-props.ts` also calls `backFor`. A card in a pack
   reveal shows no bonus (T-0297), so leave that call as it is.
 
@@ -40,6 +44,9 @@ child's own cards in the collection, so a trained card shows "72 +3".
 - The pack reveal and the trade offer still show no bonus.
 - The bonus comes from the same player state the collection already reads,
   so a round of training shows on the card the next time it opens.
+
+Amended 2026-12-10: added `routes/cards/+page.svelte`, the caller that
+holds the player state.
 
 ## Edge cases
 
