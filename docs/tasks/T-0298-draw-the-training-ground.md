@@ -1,6 +1,6 @@
 ---
 id: T-0298
-title: Draw the training ground's screens
+title: Draw the training ground's list and card screens
 component: web
 kind: feature
 agent: web-implementer
@@ -15,8 +15,8 @@ status: ready
 ## Goal
 
 This task builds the training ground around the sessions: the list of
-favourites to train, a card's training screen and the round's result. The
-sessions come in T-0299 to T-0302, one each. The Games menu links here
+favourites to train and a card's training screen. The round's result and
+the save are T-0305. The sessions come in T-0299 to T-0302, one each. The Games menu links here
 from T-0299, so the page isn't reachable until a session exists.
 
 ## Context
@@ -37,30 +37,25 @@ from T-0299, so the page isn't reachable until a session exists.
 - A card's screen shows its level, each session's trained ratings with any
   bonus, the training bar (a `progressbar` from 0 to 100) and one button
   per session.
-- When a session reports its points, `trainCard` (T-0295) is called once,
-  the state is saved, and the result shows the points, the bar, the new
-  bonus if the card went up a level, and the coins earned. It never says
-  "you lose".
-- "Another go" plays the same session again. "Back to <name>" returns to
-  the card's screen.
-- Focus moves to each screen's heading. The result is announced in a live
-  region, with "1 point", not "1 points".
+- A session button starts that session, and its reported points go to one
+  handler that T-0305 fills in. Until then the screen returns to the card.
+- Focus moves to each screen's heading.
+
+Amended 2026-12-10: the result screen and the save moved to T-0305, to
+keep each task under 400 lines.
 
 ## Edge cases
 
 - The card stops being a favourite in another tab: the list drops it, and
   its screen returns to the list.
-- A session reports a number outside 0 to 10: nothing is saved, and the
-  screen returns to the card.
-- Leaving mid-round: nothing is saved and nothing is lost.
 
 ## Tests
 
 - component: the empty list, a list of two, and the order.
-- component: a result after a fake session reports 7 points, with the bar
-  and coins.
-- component: a level-up result names the new bonus.
+- component: a card's screen with its level, a bonus, the bar and a
+  session button, using a test-only fake session.
 
 ## Out of scope
 
+- The result screen and saving (T-0305).
 - The sessions and the Games menu entry (T-0299 to T-0302).
