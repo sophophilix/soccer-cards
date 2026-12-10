@@ -1,5 +1,4 @@
-import type { Card, RatingName } from '@soccer-cards/game';
-import { TRAINING_SESSIONS } from '@soccer-cards/game';
+import type { Card, RatingName, TrainingSession } from '@soccer-cards/game';
 import type { CardRatings } from '../../../lib/cards/card-back.ts';
 
 const BAR_STEP_PERCENT = 10;
@@ -9,25 +8,22 @@ export function barPercent(points: number): number {
 	return points * BAR_STEP_PERCENT;
 }
 
-/** The rating's name as a child reads it, such as "Pace". */
-export function ratingLabel(name: RatingName): string {
-	return `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
-}
-
-/** The ratings a session trains on this card. */
-export function trainedRatings(card: Card, sessionId: string): readonly RatingName[] {
-	const session = TRAINING_SESSIONS.find((each) => each.id === sessionId);
-	if (session === undefined) return [];
-	return card.position === 'GK' ? session.goalkeeper : session.outfield;
-}
-
-/** One rating's value on the card, or nothing when the data lacks it. */
-export function ratingValue(
+/** The ratings a session trains on this card, such as "Pace 80 +1 · Dribbling 75". */
+export function ratingLine(
+	card: Card,
+	session: TrainingSession,
 	ratings: CardRatings | undefined,
-	name: RatingName
-): number | undefined {
-	const found = Object.entries(ratings ?? {}).find(([key]) => key === name)?.[1];
-	return typeof found === 'number' ? found : undefined;
+	bonus: Readonly<Partial<Record<RatingName, number>>> = {}
+): string {
+	return (card.position === 'GK' ? session.goalkeeper : session.outfield)
+		.map((name) => {
+			const found = Object.entries(ratings ?? {}).find(([key]) => key === name)?.[1];
+			const label = `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+			return [label, found, bonus[name] === undefined ? '' : `+${String(bonus[name])}`]
+				.filter((part) => part !== undefined && part !== '')
+				.join(' ');
+		})
+		.join(' · ');
 }
 
 /** The last word of a name, for "Back to <name>". */

@@ -9,13 +9,7 @@
 	import type { CardFace } from '../../../lib/data/card-face-from-summary.ts';
 	import { cardPropsOf } from '../../packs/card-props.ts';
 	import { SESSION_ENTRIES, type SessionEntry } from './training-sessions.ts';
-	import {
-		barPercent,
-		lastName,
-		ratingLabel,
-		ratingValue,
-		trainedRatings
-	} from './training-words.ts';
+	import { barPercent, lastName, ratingLine } from './training-words.ts';
 
 	interface Props {
 		readonly sessions?: readonly SessionEntry[];
@@ -31,11 +25,7 @@
 	let cardId = $state<CardId>();
 	let entry = $state.raw<SessionEntry>();
 
-	interface Favourite {
-		readonly card: Card;
-		readonly face: CardFace;
-	}
-	const favourites = $derived.by((): readonly Favourite[] => {
+	const favourites = $derived.by((): readonly { card: Card; face: CardFace }[] => {
 		const state = player;
 		if (state === undefined || cardSet === undefined) return [];
 		return cardSet
@@ -52,6 +42,8 @@
 			? player.training[cardId]
 			: undefined
 	);
+
+	const percent = $derived(barPercent(training?.points ?? 0));
 
 	// A card that stops being a favourite, here or in another tab, sends its screens back to the list.
 	const screen = $derived<Stage>(
@@ -92,6 +84,13 @@
 		entry = session;
 		stage = 'play';
 	}
+
+	const toList = (): void => {
+		stage = 'list';
+	};
+	const toCard = (): void => {
+		stage = 'card';
+	};
 
 	// T-0305 trains the card with the points. Until then the screen returns to the card.
 	function finish(): void {
@@ -141,50 +140,29 @@
 	{:else if chosen !== undefined && player !== undefined}
 		{@const { card, face } = chosen}
 		{#if screen === 'card'}
-			<div class="row">
-				<button
-					type="button"
-					class="btn small"
-					onclick={() => {
-						stage = 'list';
-					}}
-				>
-					Back to cards list
-				</button>
-			</div>
+			<button type="button" class="btn small" onclick={toList}> Back to cards list </button>
 			<span class="show"><CardFront {...cardPropsOf(card, face).front} /></span>
 			<h2 tabindex="-1" {@attach focusHeading}>{face.displayName}</h2>
 			<p>Level {training?.level ?? 0}</p>
-			<div class="ratings">
-				{#each TRAINING_SESSIONS as session (session.id)}
-					<p>
-						{#each trainedRatings(card, session.id) as name, i (name)}
-							{#if i > 0}<span aria-hidden="true"> · </span>{/if}
-							<span>
-								{ratingLabel(name)}
-								{ratingValue(face.ratings, name) ?? ''}{#if training?.bonus[name]}
-									<span class="bonus">{` +${String(training.bonus[name])}`}</span>{/if}
-							</span>
-						{/each}
-					</p>
-				{/each}
-			</div>
+			{#each TRAINING_SESSIONS as session (session.id)}
+				<p>{ratingLine(card, session, face.ratings, training?.bonus)}</p>
+			{/each}
 			<div
 				class="meter"
 				role="progressbar"
 				aria-label="Training bar"
 				aria-valuemin="0"
 				aria-valuemax="100"
-				aria-valuenow={barPercent(training?.points ?? 0)}
+				aria-valuenow={percent}
 			>
-				<i style:width="{barPercent(training?.points ?? 0)}%"></i>
+				<i style:width="{percent}%"></i>
 			</div>
-			<p class="muted">{barPercent(training?.points ?? 0)}% to the next level</p>
+			<p class="muted">{percent}% to the next level</p>
 			<h3>Sessions</h3>
 			{#each sessions as session (session.id)}
 				<button
 					type="button"
-					class="gamebtn"
+					class="btn"
 					onclick={() => {
 						begin(session);
 					}}
@@ -194,17 +172,9 @@
 			{/each}
 		{:else if entry !== undefined}
 			{@const Session = entry.component}
-			<div class="row">
-				<button
-					type="button"
-					class="btn small"
-					onclick={() => {
-						stage = 'card';
-					}}
-				>
-					Back to {lastName(face.displayName)}
-				</button>
-			</div>
+			<button type="button" class="btn small" onclick={toCard}>
+				Back to {lastName(face.displayName)}
+			</button>
 			<h2 class="sr-only" tabindex="-1" {@attach focusHeading}>{entry.name}</h2>
 			<Session onFinish={finish} />
 		{/if}
@@ -215,33 +185,5 @@
 	.show {
 		display: block;
 		width: min(100%, 240px);
-	}
-
-	.bonus {
-		color: var(--ctrl);
-		font-weight: 700;
-	}
-
-	.gamebtn {
-		display: grid;
-		gap: 6px;
-		width: 100%;
-		max-width: 520px;
-		margin-block-end: 10px;
-		padding: 14px 16px;
-		border: 2px solid var(--fg);
-		border-radius: 14px;
-		background: var(--surface);
-		color: var(--fg);
-		text-align: start;
-		cursor: pointer;
-	}
-
-	.gamebtn b {
-		font: 400 22px/1.1 var(--font-display);
-	}
-
-	.gamebtn span {
-		color: var(--muted);
 	}
 </style>
