@@ -21,6 +21,11 @@
 			name: 'Guess the Club',
 			blurb: 'Read a career with one club hidden. Pick the missing club.',
 			slug: 'guess-the-club'
+		},
+		{
+			name: 'Training',
+			blurb: 'Train your favourite cards with short sessions.',
+			slug: 'training'
 		}
 	] as const;
 </script>
