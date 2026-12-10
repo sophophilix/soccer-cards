@@ -175,10 +175,11 @@ In the repository, open **Settings → Environments**.
 ## Approving deploys
 
 Each push to `main` runs `deploy`: the checks, then the deploy, which waits
-for you in `production`. One run holds the queue while it waits, so a newer
-merge's run doesn't start until you act. If a newer merge is waiting
-behind it, **reject** the older run's deployment. Approving it does nothing
-useful: it stops before deploying because its commit is no longer the head
+for you in `production`. One run holds the queue while it waits. A newer merge's run cancels every
+older run that is still waiting for approval, at its start and again after
+its checks, so you approve only the newest. A run that has started to deploy
+or apply is never cancelled. If an older run is approved before it is
+cancelled, it stops before deploying because its commit is no longer the head
 of `main`.
 
 ## Rolling back
