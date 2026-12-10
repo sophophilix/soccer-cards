@@ -30,11 +30,12 @@
 	let faces = $state<ReadonlyMap<CardId, CardFace>>(new Map());
 	let notice = $state<string>();
 	let store: PlayerStore | undefined;
-	const owned = $derived(
-		player && cardSet
-			? listOwnedCards(player.collection, cardSet, faces, (id) => ratingBonus(player, id))
-			: []
-	);
+	const owned = $derived.by(() => {
+		const state = player;
+		return state && cardSet
+			? listOwnedCards(state.collection, cardSet, faces, (id) => ratingBonus(state, id))
+			: [];
+	});
 
 	onMount(async () => {
 		const session = await openCollection();
