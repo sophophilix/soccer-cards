@@ -26,6 +26,19 @@ const sound = vi.hoisted(() => {
 });
 vi.mock('../../lib/sound/player.ts', () => ({ getSoundPlayer: () => sound }));
 
+const started = vi.hoisted(() => ({ homeAttack: [] as number[] }));
+vi.mock('../../lib/match/play-match.ts', async (importOriginal) => {
+	const original = await importOriginal<typeof import('../../lib/match/play-match.ts')>();
+	return {
+		...original,
+		startMatch: (...args: Parameters<typeof original.startMatch>) => {
+			const result = original.startMatch(...args);
+			if (result.ok) started.homeAttack.push(result.value.home.strength.attack);
+			return result;
+		}
+	};
+});
+
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
 // The player's 11, then one card of each lucky tier so the computer's side can be fielded.
 const SQUAD = [
@@ -43,6 +56,22 @@ const cardIds = (code: string, count: number): string[] =>
 	Array.from({ length: count }, (_, index) => `p-${code}-${String(index + 1)}`);
 
 let seedCalls = 0;
+
+async function homeAttackAfterKickOff(training: boolean): Promise<number> {
+	started.homeAttack.length = 0;
+	const store = createPlayerStore(browserStorage);
+	const { state } = store.load();
+	const bonus = { pace: 5, shooting: 5, passing: 5, dribbling: 5, defending: 5, physical: 5 };
+	const trained = Object.fromEntries(
+		Object.keys(state.collection).map((id) => [id, { points: 0, level: 5, bonus }])
+	);
+	store.save(training ? { ...state, training: trained } : state);
+	const screen = await render(MatchView);
+	await screen.getByRole('button', { name: 'Kick off' }).click();
+	await expect.element(screen.getByRole('heading', { name: 'The match' })).toBeVisible();
+	await screen.unmount();
+	return started.homeAttack[0] ?? 0;
+}
 
 beforeEach(() => {
 	seedCalls = 0;
@@ -158,4 +187,11 @@ test('music stops when the child leaves the screen during a match', async () => 
 	await screen.unmount();
 
 	expect(sound.log).toEqual(['stopMusic']);
+});
+
+test('a team with trained cards plays a match with a stronger home side than the same team untrained', async () => {
+	const plain = await homeAttackAfterKickOff(false);
+	const trained = await homeAttackAfterKickOff(true);
+
+	expect(trained).toBeGreaterThan(plain);
 });

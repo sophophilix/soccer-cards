@@ -16,7 +16,7 @@ import type { PlayedMatch } from './play-match.ts';
 const first = TEAM[0] ?? toCardId('x');
 const ten = TEAM.slice(0, 10);
 const play = (team = TEAM, state = aState()): ReturnType<typeof startMatch> =>
-	startMatch(state, aCardSet(), aPlan(team), createRandom(3));
+	startMatch(state, aCardSet(), aPlan(team), createRandom(3), new Map());
 
 function aPlayedMatch(): PlayedMatch {
 	const played = play();
@@ -63,7 +63,7 @@ describe('startMatch', () => {
 		const set = checkCardSet(TEAM.map((id) => aCard(id, 'FW')));
 		if (!set.ok) throw new Error('the test card set is invalid');
 
-		const played = startMatch(aState(), set.value, aPlan(), createRandom(1));
+		const played = startMatch(aState(), set.value, aPlan(), createRandom(1), new Map());
 
 		expect(played).toEqual({ ok: false, reason: 'not-enough-cards' });
 	});
@@ -94,7 +94,7 @@ describe('startMatch with training', () => {
 	});
 
 	it('plays a child with no training as it did without ratings, for the same seed', () => {
-		const before = startMatch(aState(), cardSet, aPlan(), createRandom(3));
+		const before = startMatch(aState(), cardSet, aPlan(), createRandom(3), new Map());
 
 		expect(before).toEqual({ ok: true, value: played(aState()) });
 	});

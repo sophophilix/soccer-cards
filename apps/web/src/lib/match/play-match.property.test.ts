@@ -8,7 +8,7 @@ describe('startMatch', () => {
 	it('scores each side the count of its goal moments, for any seed', () => {
 		fc.assert(
 			fc.property(fc.integer({ min: 0, max: 0xffffffff }), (seed) => {
-				const played = startMatch(aState(), aCardSet(), aPlan(), createRandom(seed));
+				const played = startMatch(aState(), aCardSet(), aPlan(), createRandom(seed), new Map());
 				expect(played.ok).toBe(true);
 				if (!played.ok) return;
 				const { moments, score } = played.value.result;
