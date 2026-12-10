@@ -1,4 +1,5 @@
 import type { Component } from 'svelte';
+import JugglingSession from './JugglingSession.svelte';
 
 /** What the training ground gives a session. */
 export interface SessionProps {
@@ -15,4 +16,11 @@ export interface SessionEntry {
 }
 
 /** The sessions on offer. T-0299 to T-0302 add one each. */
-export const SESSION_ENTRIES: readonly SessionEntry[] = [];
+export const SESSION_ENTRIES: readonly SessionEntry[] = [
+	{
+		id: 'juggling',
+		name: 'Juggling',
+		blurb: 'Tap as the ball falls. Ten keeps make a round.',
+		component: JugglingSession
+	}
+];
