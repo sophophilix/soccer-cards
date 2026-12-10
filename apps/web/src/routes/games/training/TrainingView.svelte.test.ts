@@ -100,65 +100,6 @@ test("shows a card's level, ratings, bar and a button for the session", async ()
 	await expect.element(screen.getByRole('button', { name: /Shooting/ })).toBeVisible();
 });
 
-test('a session that reports 7 points shows the bar and the coins, and saves them', async () => {
-	save({ favourites, trainingPointsTowardsCoin: 10 });
-	const screen = await render(TrainingView, { sessions: SESSIONS });
-	await screen.getByRole('button', { name: /^Train Name b/ }).click();
-	await screen.getByRole('button', { name: /Shooting/ }).click();
-	await screen.getByRole('button', { name: 'Score 7' }).click();
-
-	await expect.element(screen.getByRole('heading', { name: '7 points!' })).toHaveFocus();
-	await expect.element(screen.getByText('The bar is at 70%.').first()).toBeVisible();
-	await expect.element(screen.getByText('You earned 1 coin.')).toBeVisible();
-	const saved = createPlayerStore(browserStorage).load().state;
-	expect(saved.coins).toBe(1);
-	expect(saved.training[toCardId('b')]?.points).toBe(7);
-});
-
-test('says 1 point, not 1 points, and goes back to the card', async () => {
-	save({ favourites });
-	const screen = await render(TrainingView, { sessions: SESSIONS });
-	await screen.getByRole('button', { name: /^Train Name b/ }).click();
-	await screen.getByRole('button', { name: /Shooting/ }).click();
-	await screen.getByRole('button', { name: 'Score 1' }).click();
-
-	await expect.element(screen.getByRole('heading', { name: '1 point!' })).toBeVisible();
-	await expect.element(screen.getByText('Keep going. Every 15 points earns a coin.')).toBeVisible();
-	await screen.getByRole('button', { name: 'Another go' }).click();
-	await expect.element(screen.getByRole('button', { name: 'Score 7' })).toBeVisible();
-	await screen.getByRole('button', { name: 'Score 1' }).click();
-	await screen.getByRole('button', { name: 'Back to b' }).click();
-	await expect.element(screen.getByText('Level 1')).not.toBeInTheDocument();
-	await expect.element(screen.getByText('Level 0')).toBeVisible();
-});
-
-test('a level-up result names the new bonus', async () => {
-	save({
-		favourites,
-		training: { [toCardId('b')]: { points: 5, level: 0, bonus: {} } }
-	});
-	const screen = await render(TrainingView, { sessions: SESSIONS });
-	await screen.getByRole('button', { name: /^Train Name b/ }).click();
-	await screen.getByRole('button', { name: /Shooting/ }).click();
-	await screen.getByRole('button', { name: 'Score 7' }).click();
-
-	await expect
-		.element(screen.getByText('Name b went up a level! Now Shooting +1.').first())
-		.toBeVisible();
-});
-
-test('points outside 0 to 10 save nothing and return to the card', async () => {
-	save({ favourites });
-	const screen = await render(TrainingView, { sessions: SESSIONS });
-	await screen.getByRole('button', { name: /^Train Name b/ }).click();
-	await screen.getByRole('button', { name: /Shooting/ }).click();
-	await screen.getByRole('button', { name: 'Score 11' }).click();
-
-	await expect.element(screen.getByText('Level 0')).toBeVisible();
-	const saved = createPlayerStore(browserStorage).load().state;
-	expect(saved.training).toEqual({});
-});
-
 test('returns to the list when the card stops being a favourite in another tab', async () => {
 	save({ favourites });
 	const screen = await render(TrainingView, { sessions: SESSIONS });
@@ -175,4 +116,15 @@ test('returns to the list when the card stops being a favourite in another tab',
 	await expect
 		.element(screen.getByRole('button', { name: /^Train Name b/ }))
 		.not.toBeInTheDocument();
+});
+
+test('returns to the card when a session reports its points', async () => {
+	save({ favourites });
+	const screen = await render(TrainingView, { sessions: SESSIONS });
+	await screen.getByRole('button', { name: /^Train Name b/ }).click();
+	await screen.getByRole('button', { name: /Shooting/ }).click();
+	await screen.getByRole('button', { name: 'Score 7' }).click();
+
+	await expect.element(screen.getByText('Level 0')).toBeVisible();
+	expect(createPlayerStore(browserStorage).load().state.training).toEqual({});
 });

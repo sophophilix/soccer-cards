@@ -1,21 +1,17 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { ratingBonus, TRAINING_SESSIONS, trainCard } from '@soccer-cards/game';
+	import { TRAINING_SESSIONS } from '@soccer-cards/game';
 	import type { Card, CardId, CheckedCardSet, PlayerState } from '@soccer-cards/game';
 	import { resolve } from '$app/paths';
 	import CardFront from '../../../lib/cards/CardFront.svelte';
 	import CardSlot from '../../../lib/cards/CardSlot.svelte';
-	import { openCollection, saveNotice } from '../../../lib/collection/collection-session.ts';
+	import { openCollection } from '../../../lib/collection/collection-session.ts';
 	import type { CardFace } from '../../../lib/data/card-face-from-summary.ts';
-	import type { PlayerStore } from '../../../lib/state/player-store.ts';
 	import { cardPropsOf } from '../../packs/card-props.ts';
 	import { SESSION_ENTRIES, type SessionEntry } from './training-sessions.ts';
 	import {
 		barPercent,
-		coinsText,
 		lastName,
-		outcomeText,
-		pointsHeading,
 		ratingLabel,
 		ratingValue,
 		trainedRatings
@@ -26,24 +22,14 @@
 	}
 	const { sessions = SESSION_ENTRIES }: Props = $props();
 
-	interface Done {
-		readonly points: number;
-		readonly percent: number;
-		readonly coins: number;
-		readonly message: string;
-	}
-	type Stage = 'loading' | 'failed' | 'list' | 'card' | 'play' | 'done';
+	type Stage = 'loading' | 'failed' | 'list' | 'card' | 'play';
 
 	let stage = $state<Stage>('loading');
 	let player = $state.raw<PlayerState>();
 	let cardSet = $state.raw<CheckedCardSet>();
 	let faces = $state.raw<ReadonlyMap<CardId, CardFace>>(new Map());
-	let store = $state.raw<PlayerStore>();
 	let cardId = $state<CardId>();
 	let entry = $state.raw<SessionEntry>();
-	let done = $state.raw<Done>();
-	let notice = $state('');
-	let announcement = $state('');
 
 	interface Favourite {
 		readonly card: Card;
@@ -86,7 +72,7 @@
 			stage = 'failed';
 			return;
 		}
-		({ store, cardSet, faces } = session);
+		({ cardSet, faces } = session);
 		unsubscribe = session.store.subscribe((change) => {
 			if (change.outcome !== 'not-saving') player = change.state;
 		});
@@ -104,40 +90,12 @@
 
 	function begin(session: SessionEntry): void {
 		entry = session;
-		done = undefined;
 		stage = 'play';
 	}
 
-	function finish(points: number): void {
-		if (stage !== 'play' || player === undefined || chosen === undefined || entry === undefined) {
-			return;
-		}
-		const { card, face } = chosen;
-		const result = trainCard(player, { card, sessionId: entry.id, points });
-		if (!result.ok) {
-			stage = 'card';
-			return;
-		}
-		const { state, coins, levelUp, fullyTrained } = result.value;
-		notice = (store && saveNotice(store.save(state))) ?? '';
-		player = state;
-		const bonus = ratingBonus(state, card.id);
-		const bonuses = trainedRatings(card, entry.id).map((name) =>
-			levelUp && !fullyTrained
-				? `${ratingLabel(name)} +${String(bonus[name] ?? 0)}`
-				: ratingLabel(name)
-		);
-		const percent = barPercent(state.training[card.id]?.points ?? 0);
-		const message = outcomeText({
-			name: face.displayName,
-			levelUp,
-			fullyTrained,
-			bonuses,
-			percent
-		});
-		done = { points, percent, coins, message };
-		announcement = `${pointsHeading(points)} ${message}`;
-		stage = 'done';
+	// T-0305 trains the card with the points. Until then the screen returns to the card.
+	function finish(): void {
+		stage = 'card';
 	}
 </script>
 
@@ -147,8 +105,6 @@
 
 <main>
 	<h1 class="sr-only">Training</h1>
-	<p class="sr-only" role="status" aria-live="polite">{announcement}</p>
-	{#if notice}<p class="banner">{notice}</p>{/if}
 	{#if screen === 'loading'}
 		<p>Getting your cards ready…</p>
 	{:else if screen === 'failed'}
@@ -236,7 +192,7 @@
 					<b>{session.name}</b><span>{session.blurb}</span>
 				</button>
 			{/each}
-		{:else if screen === 'play' && entry !== undefined}
+		{:else if entry !== undefined}
 			{@const Session = entry.component}
 			<div class="row">
 				<button
@@ -251,34 +207,6 @@
 			</div>
 			<h2 class="sr-only" tabindex="-1" {@attach focusHeading}>{entry.name}</h2>
 			<Session onFinish={finish} />
-		{:else if screen === 'done' && done !== undefined && entry !== undefined}
-			{@const current = entry}
-			<div class="empty">
-				<h2 tabindex="-1" {@attach focusHeading}>{pointsHeading(done.points)}</h2>
-				<p>{done.message}</p>
-				<div class="meter" aria-hidden="true"><i style:width="{done.percent}%"></i></div>
-				<p>{coinsText(done.coins)}</p>
-				<div class="row center">
-					<button
-						type="button"
-						class="btn primary"
-						onclick={() => {
-							begin(current);
-						}}
-					>
-						Another go
-					</button>
-					<button
-						type="button"
-						class="btn"
-						onclick={() => {
-							stage = 'card';
-						}}
-					>
-						Back to {lastName(face.displayName)}
-					</button>
-				</div>
-			</div>
 		{/if}
 	{/if}
 </main>
