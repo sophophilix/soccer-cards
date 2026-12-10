@@ -118,7 +118,7 @@ export function trainCard(state: PlayerState, round: TrainingRound): TrainingRes
 				training: {
 					...state.training,
 					[card.id]: {
-						points: levelUp ? barTotal - TRAINING_POINTS_PER_LEVEL : barTotal,
+						points: levelUp ? 0 : barTotal,
 						level: levelUp ? before.level + 1 : before.level,
 						bonus
 					}

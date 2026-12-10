@@ -63,7 +63,7 @@ describe('trainCard', () => {
 		expect(result.state.training[OUTFIELD.id]).toEqual({ points: 4, level: 0, bonus: {} });
 	});
 
-	it('keeps the rest when the points cross the bar', () => {
+	it('starts the bar again from empty when the points fill it', () => {
 		const state = ownedState({
 			training: { [OUTFIELD.id]: { points: 7, level: 2, bonus: { shooting: 2 } } }
 		});
@@ -72,7 +72,7 @@ describe('trainCard', () => {
 
 		expect(result.levelUp).toBe(true);
 		expect(result.state.training[OUTFIELD.id]).toEqual({
-			points: 3,
+			points: 0,
 			level: 3,
 			bonus: { shooting: 3 }
 		});
@@ -98,7 +98,7 @@ describe('trainCard', () => {
 
 		expect(result).toMatchObject({ coins: 1, levelUp: true, fullyTrained: true });
 		expect(result.state.training[OUTFIELD.id]).toEqual({
-			points: 5,
+			points: 0,
 			level: 10,
 			bonus: { shooting: 5 }
 		});
