@@ -51,7 +51,10 @@ test('trains a favourite with juggling, and its card shows the bonus on the back
 	await expect(page.getByText('Keeps 1 of 10')).toBeVisible();
 
 	await expect(page.getByRole('heading', { name: '1 point!' })).toBeVisible({ timeout: 15_000 });
-	await expect(page.getByText(/Tavi Brightwell went up a level! Now Passing \+1\./)).toBeVisible();
+	// The words show once on the page and once in the live region for a screen reader.
+	await expect(
+		page.getByText(/Tavi Brightwell went up a level! Now Passing \+1\./).first()
+	).toBeVisible();
 
 	await page.goto('/cards');
 	await page.getByRole('button', { name: /Tavi Brightwell/ }).click();
