@@ -93,11 +93,47 @@ test("shows a card's level, ratings, bar and a button for the session", async ()
 	await screen.getByRole('button', { name: /^Train Name a/ }).click();
 
 	await expect.element(screen.getByText('Level 2')).toBeVisible();
-	await expect.element(screen.getByText('Shooting 70 +2')).toBeVisible();
+	await expect.element(screen.getByText('+2')).toBeVisible();
+	await expect.element(screen.getByText('Shooting 70, plus 2 from training')).toBeInTheDocument();
 	await expect
 		.element(screen.getByRole('progressbar', { name: 'Training bar' }))
 		.toHaveAttribute('aria-valuenow', '40');
-	await expect.element(screen.getByRole('button', { name: /Shooting/ })).toBeVisible();
+	const session = screen.getByRole('button', { name: /Shooting/ });
+	await expect.element(session.getByText('Shooting', { exact: true })).toBeVisible();
+	await expect.element(session.getByText('Take five shots.')).toBeVisible();
+});
+
+test('shows no plus when a rating has no bonus', async () => {
+	save({ favourites });
+	const screen = await render(TrainingView, { sessions: SESSIONS });
+	await screen.getByRole('button', { name: /^Train Name a/ }).click();
+
+	await expect.element(screen.getByText('Shooting 70')).toBeVisible();
+	await expect.element(screen.getByText('+', { exact: false })).not.toBeInTheDocument();
+});
+
+test('a session that reports its points twice trains the card once', async () => {
+	save({ favourites });
+	const screen = await render(TrainingView, { sessions: SESSIONS });
+	await screen.getByRole('button', { name: /^Train Name b/ }).click();
+	await screen.getByRole('button', { name: /Shooting/ }).click();
+	await screen.getByRole('button', { name: 'Score 7 twice' }).click();
+
+	await expect.element(screen.getByRole('heading', { name: '7 points!' })).toBeVisible();
+	const saved = createPlayerStore(browserStorage).load().state;
+	expect(saved.training[toCardId('b')]?.points).toBe(7);
+});
+
+test('clears the result announcement when the round is left', async () => {
+	save({ favourites });
+	const screen = await render(TrainingView, { sessions: SESSIONS });
+	await screen.getByRole('button', { name: /^Train Name b/ }).click();
+	await screen.getByRole('button', { name: /Shooting/ }).click();
+	await screen.getByRole('button', { name: 'Score 1' }).click();
+	await expect.element(screen.getByRole('status')).not.toBeEmptyDOMElement();
+	await screen.getByRole('button', { name: 'Back to b' }).click();
+
+	await expect.element(screen.getByRole('status')).toHaveTextContent('');
 });
 
 test('returns to the list when the card stops being a favourite in another tab', async () => {
