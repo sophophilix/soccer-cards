@@ -8,6 +8,11 @@ const LABELS = {
 	goalkeeper: ['DIVING', 'HANDLING', 'KICKING', 'REFLEXES', 'SPEED', 'POSITION']
 } as const;
 
+/** Points a card has gained from training, by the rating's own name. */
+export type RatingBonus = Readonly<
+	Partial<Record<(typeof OUTFIELD)[number] | (typeof GOALKEEPER)[number], number>>
+>;
+
 export type CardRatings =
 	| ({ readonly kind: 'outfield' } & Readonly<Record<(typeof OUTFIELD)[number], number>>)
 	| ({ readonly kind: 'goalkeeper' } & Readonly<Record<(typeof GOALKEEPER)[number], number>>);
@@ -32,6 +37,8 @@ interface CardAbout {
 /** Everything the back of a card shows. An absent fact shows no row. */
 export interface CardBackProps {
 	readonly ratings: CardRatings;
+	/** Training points to show beside each rating. Only the child's own cards have any. */
+	readonly bonus?: RatingBonus | undefined;
 	readonly about?: CardAbout | undefined;
 	/** The player's id, so the back can load the record that holds the goal counts. */
 	readonly playerId?: string | undefined;
@@ -44,13 +51,28 @@ export interface CardBackProps {
 	readonly photoCredit?: { readonly author: string; readonly licenseCode: string } | undefined;
 }
 
-/** Lists the six ratings in the prototype's order, with the label the card prints. */
-export function listRatings(ratings: CardRatings): readonly { label: string; value: number }[] {
+/** How full a rating's bar is, in percent: the rating plus its bonus, up to 100. */
+export function barShare(value: number, bonus: number): number {
+	return Math.min(100, value + bonus);
+}
+
+/** Lists the six ratings in the prototype's order, with the label the card prints and any bonus. */
+export function listRatings(
+	ratings: CardRatings,
+	bonus: RatingBonus = {}
+): readonly { label: string; name: string; value: number; bonus: number; share: number }[] {
+	const keys = ratings.kind === 'outfield' ? OUTFIELD : GOALKEEPER;
 	const values =
 		ratings.kind === 'outfield'
 			? OUTFIELD.map((key) => ratings[key])
 			: GOALKEEPER.map((key) => ratings[key]);
-	return LABELS[ratings.kind].map((label, index) => ({ label, value: values[index] ?? 0 }));
+	return LABELS[ratings.kind].map((label, index) => {
+		const value = values[index] ?? 0;
+		const key = keys[index];
+		const points = (key === undefined ? undefined : bonus[key]) ?? 0;
+		const name = key === undefined ? label : key.charAt(0).toUpperCase() + key.slice(1);
+		return { label, name, value, bonus: points, share: barShare(value, points) };
+	});
 }
 
 /** Writes a fee in the short form a child reads, such as €222m. */
