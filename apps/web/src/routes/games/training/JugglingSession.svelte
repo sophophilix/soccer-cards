@@ -71,7 +71,7 @@
 		event.preventDefault();
 		game = tapBall(game);
 	}}
-	{@attach (field) => {
+	{@attach (field: SVGSVGElement) => {
 		field.focus({ preventScroll: true });
 	}}
 >
