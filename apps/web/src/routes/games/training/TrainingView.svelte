@@ -196,7 +196,7 @@
 		{@const { card, face } = chosen}
 		{#if stage === 'card'}
 			<button type="button" class="btn small" onclick={toList}> Back to cards list </button>
-			<span class="show"><CardFront {...cardPropsOf(card, face).front} /></span>
+			<span class="show" data-art><CardFront {...cardPropsOf(card, face).front} /></span>
 			<h2 tabindex="-1" {@attach focusHeading}>{face.displayName}</h2>
 			<p>Level {training?.level ?? 0}</p>
 			{#each TRAINING_SESSIONS as session (session.id)}

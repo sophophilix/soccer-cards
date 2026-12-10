@@ -27,3 +27,10 @@
 		<button type="button" class="btn" onclick={onBack}>{backLabel}</button>
 	</div>
 </div>
+
+<style>
+	.meter {
+		width: 100%;
+		max-width: 320px;
+	}
+</style>
