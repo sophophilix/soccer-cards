@@ -44,6 +44,7 @@
 		readonly status: 'ready';
 		readonly cardSet: CheckedCardSet;
 		readonly faces: ReadonlyMap<CardId, CardFace>;
+		readonly ratings: ReadonlyMap<CardId, PlayRatings>;
 	}
 	type Data = { readonly status: 'loading' } | { readonly status: 'failed' } | Ready;
 	let data = $state.raw<Data>({ status: 'loading' });
@@ -95,7 +96,8 @@
 			player,
 			data.cardSet,
 			{ formation, tactic, team: picked },
-			createRandom(seed)
+			createRandom(seed),
+			data.ratings
 		);
 		if (started.ok) {
 			match = started.value;
@@ -123,7 +125,7 @@
 		data = { status: 'loading' };
 		const result = await loadCardSet((path) => fetch(path));
 		data = result.ok
-			? { status: 'ready', cardSet: result.value, faces: result.faces }
+			? { status: 'ready', cardSet: result.value, faces: result.faces, ratings: result.ratings }
 			: { status: 'failed' };
 	}
 </script>
