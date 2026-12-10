@@ -18,7 +18,7 @@ const DONE_PAUSE_SECONDS = 1;
 const MAX_STEP_SECONDS = 0.05;
 
 /** `wait` before the first fall, then `fall` and `rise`; `drop` and `done` are the pause before the round ends. */
-export type JugglePhase = 'wait' | 'fall' | 'rise' | 'drop' | 'done';
+type JugglePhase = 'wait' | 'fall' | 'rise' | 'drop' | 'done';
 
 /** One round of juggling at one moment. */
 export interface Juggle {
