@@ -147,10 +147,12 @@ export function backFor(
 	front: CardFrontProps,
 	ratings: CardRatings,
 	photoCredit: CardBackProps['photoCredit'],
-	cardId: string
+	cardId: string,
+	bonus?: RatingBonus
 ): CardBackProps {
 	return {
 		ratings,
+		...(bonus !== undefined && { bonus }),
 		photoCredit,
 		about: {
 			displayName: front.displayName,

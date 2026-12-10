@@ -82,7 +82,15 @@ it('prints the card number as the shirt number, and puts the credit on the back'
 
 const ratedFace = {
 	displayName: 'Ann Example',
-	ratings: { kind: 'outfield', pace: 1, shooting: 2, passing: 3, dribbling: 4, defending: 5, physical: 6 }
+	ratings: {
+		kind: 'outfield',
+		pace: 1,
+		shooting: 2,
+		passing: 3,
+		dribbling: 4,
+		defending: 5,
+		physical: 6
+	}
 } as const;
 
 it('gives an owned card that was trained a back with its bonus', () => {

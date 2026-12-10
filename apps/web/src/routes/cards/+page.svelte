@@ -4,6 +4,7 @@
 		addFavourite,
 		createRandom,
 		isFavourite,
+		ratingBonus,
 		removeFavourite,
 		tradeCard
 	} from '@soccer-cards/game';
@@ -30,7 +31,9 @@
 	let notice = $state<string>();
 	let store: PlayerStore | undefined;
 	const owned = $derived(
-		player && cardSet ? listOwnedCards(player.collection, cardSet, faces) : []
+		player && cardSet
+			? listOwnedCards(player.collection, cardSet, faces, (id) => ratingBonus(player, id))
+			: []
 	);
 
 	onMount(async () => {
