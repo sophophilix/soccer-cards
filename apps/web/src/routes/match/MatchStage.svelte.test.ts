@@ -20,7 +20,7 @@ vi.mock('../../lib/packs/pack-session.ts', async (original) => ({
 }));
 
 function aMatchWith(moments: readonly Moment[]): PlayedMatch {
-	const started = startMatch(aState(), aCardSet(), aPlan(), createRandom(1));
+	const started = startMatch(aState(), aCardSet(), aPlan(), createRandom(1), new Map());
 	if (!started.ok) throw new Error('the test match did not start');
 	return { ...started.value, result: { ...started.value.result, moments } };
 }

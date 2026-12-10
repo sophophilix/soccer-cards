@@ -103,7 +103,7 @@ export function startMatch(
 	cardSet: CheckedCardSet,
 	plan: MatchPlan,
 	random: Random,
-	ratings: ReadonlyMap<CardId, PlayRatings> = new Map()
+	ratings: ReadonlyMap<CardId, PlayRatings>
 ): StartMatchResult {
 	if (!canPlayMatch(state)) return { ok: false, reason: 'not-enough-cards' };
 	const home = lineUp(plan.team, cardSet, plan.formation);

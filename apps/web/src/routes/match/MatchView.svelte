@@ -9,7 +9,14 @@
 		TEAM_SIZE,
 		WINS_TO_GO_UP
 	} from '@soccer-cards/game';
-	import type { CardId, CheckedCardSet, Formation, PlayerState, Tactic } from '@soccer-cards/game';
+	import type {
+		CardId,
+		CheckedCardSet,
+		Formation,
+		PlayRatings,
+		PlayerState,
+		Tactic
+	} from '@soccer-cards/game';
 	import { resolve } from '$app/paths';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
 	import { loadCardSet } from '../../lib/data/load-card-set.ts';
@@ -44,6 +51,7 @@
 		readonly status: 'ready';
 		readonly cardSet: CheckedCardSet;
 		readonly faces: ReadonlyMap<CardId, CardFace>;
+		readonly ratings: ReadonlyMap<CardId, PlayRatings>;
 	}
 	type Data = { readonly status: 'loading' } | { readonly status: 'failed' } | Ready;
 	let data = $state.raw<Data>({ status: 'loading' });
@@ -95,7 +103,8 @@
 			player,
 			data.cardSet,
 			{ formation, tactic, team: picked },
-			createRandom(seed)
+			createRandom(seed),
+			data.ratings
 		);
 		if (started.ok) {
 			match = started.value;
@@ -123,7 +132,7 @@
 		data = { status: 'loading' };
 		const result = await loadCardSet((path) => fetch(path));
 		data = result.ok
-			? { status: 'ready', cardSet: result.value, faces: result.faces }
+			? { status: 'ready', cardSet: result.value, faces: result.faces, ratings: result.ratings }
 			: { status: 'failed' };
 	}
 </script>
