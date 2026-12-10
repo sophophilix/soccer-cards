@@ -59,13 +59,16 @@ card's bar, raise its level and add bonus, and the coins they pay.
   empty for an untrained card.
 
 Amended 2026-12-10: the player state holds only card ids, so `trainCard`
-takes the `Card` to know its position.
+takes the `Card` to know its position. Also amended: a full bar starts
+again from empty (ADR 0010 Amendment 1 D3); the brief first said it kept
+the rest.
 
 ## Edge cases
 
-- Points that cross the bar: the bar starts again from the rest, not from
-  empty, so no point is lost. A round gives 10 at most, so one level at
-  most.
+- Points that fill the bar: the card goes up a level and the bar starts
+  again from empty, as ADR 0010 Amendment 1 D3 and the prototype's
+  `trFinish` say. A round gives 10 at most, so one level at most. The
+  points still count towards coins.
 - A card already at +5 on every rating the session trains: still fills the
   bar, raises the level and pays coins. Nothing goes above +5.
 - 0 points: the state comes back equal, with 0 coins and no level.
