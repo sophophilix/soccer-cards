@@ -9,8 +9,8 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
-/** Lets the ball wait and fall into the band: about 1.8 seconds with normal motion. */
-const intoBand = (): Promise<unknown> => vi.advanceTimersByTimeAsync(1800);
+/** Lets the ball wait and fall into the band: 2 seconds with normal motion puts it near the middle. */
+const intoBand = (): Promise<unknown> => vi.advanceTimersByTimeAsync(2000);
 
 const press = (field: Element, init: KeyboardEventInit = {}): void => {
 	field.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, ...init }));
