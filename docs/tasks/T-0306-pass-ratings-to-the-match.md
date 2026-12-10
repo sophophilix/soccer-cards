@@ -11,6 +11,7 @@ paths:
   - apps/web/src/lib/match/play-match.test.ts
   - apps/web/src/lib/match/play-match.property.test.ts
   - apps/web/src/lib/match/match-fixtures.ts
+  - apps/web/src/routes/match/MatchStage.svelte.test.ts
 dependencies:
   - T-0296
 max_changed_lines: 200
@@ -38,6 +39,9 @@ required so a caller can't forget it (T-0296 review F1 and F2).
   fixture passes one, an empty map where training doesn't matter.
 - A child whose team has a trained card plays with that card's bonus in
   the real match view.
+
+Amended 2026-12-10: `MatchStage.svelte.test.ts` also calls `startMatch`.
+A repository search found no other caller.
 
 ## Edge cases
 

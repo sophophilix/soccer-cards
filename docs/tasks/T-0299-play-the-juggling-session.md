@@ -10,7 +10,7 @@ paths:
   - apps/web/src/routes/games/GamesMenu.svelte.test.ts
   - apps/web/tests/training.spec.ts
 dependencies:
-  - T-0305
+  - T-0307
 max_changed_lines: 400
 status: ready
 ---
