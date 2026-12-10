@@ -16,7 +16,7 @@
 		lastName,
 		outcomeText,
 		pointsHeading,
-		ratingLine,
+		ratingParts,
 		trainedBy
 	} from './training-words.ts';
 
@@ -106,13 +106,16 @@
 
 	function begin(session: SessionEntry): void {
 		entry = session;
+		announcement = '';
 		stage = 'play';
 	}
 
 	const toList = (): void => {
 		stage = 'list';
 	};
+	// Leaving the result empties the live region, so the next result is announced again.
 	const toCard = (): void => {
+		announcement = '';
 		stage = 'card';
 	};
 
@@ -197,7 +200,27 @@
 			<h2 tabindex="-1" {@attach focusHeading}>{face.displayName}</h2>
 			<p>Level {training?.level ?? 0}</p>
 			{#each TRAINING_SESSIONS as session (session.id)}
-				<p>{ratingLine(card, session, face.ratings, training?.bonus)}</p>
+				<p>
+					{#each ratingParts(card, session, face.ratings, training?.bonus) as part, index (part.label)}
+						{#if index > 0}
+							·
+						{/if}
+						{#if part.bonus > 0}
+							<span aria-hidden="true">
+								{part.label}
+								{part.value}
+								<em class="gain">+{part.bonus}</em>
+							</span>
+							<span class="sr-only">
+								{part.label}
+								{part.value}, plus {part.bonus} from training
+							</span>
+						{:else}
+							{part.label}
+							{part.value}
+						{/if}
+					{/each}
+				</p>
 			{/each}
 			<div
 				class="meter"
@@ -211,17 +234,19 @@
 			</div>
 			<p class="muted">{percent}% to the next level</p>
 			<h3>Sessions</h3>
-			{#each sessions as session (session.id)}
-				<button
-					type="button"
-					class="btn"
-					onclick={() => {
-						begin(session);
-					}}
-				>
-					<b>{session.name}</b><span>{session.blurb}</span>
-				</button>
-			{/each}
+			<div class="gamelist">
+				{#each sessions as session (session.id)}
+					<button
+						type="button"
+						class="gamebtn"
+						onclick={() => {
+							begin(session);
+						}}
+					>
+						<b>{session.name}</b><span>{session.blurb}</span>
+					</button>
+				{/each}
+			</div>
 		{:else if stage === 'play' && entry !== undefined}
 			{@const Session = entry.component}
 			<button type="button" class="btn small" onclick={toCard}>

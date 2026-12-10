@@ -34,33 +34,3 @@
 		</a>
 	{/each}
 </div>
-
-<style>
-	.gamelist {
-		display: grid;
-		gap: 12px;
-		max-width: 520px;
-	}
-
-	.gamebtn {
-		display: grid;
-		justify-content: stretch;
-		gap: 6px;
-		box-sizing: border-box;
-		padding: 14px 16px;
-		border: 2px solid var(--fg);
-		border-radius: 14px;
-		background: var(--surface);
-		box-shadow: 0 3px 0 var(--fg);
-		color: var(--fg);
-		text-decoration: none;
-	}
-
-	.gamebtn b {
-		font: 400 22px/1.1 var(--font-display);
-	}
-
-	.gamebtn span {
-		color: var(--muted);
-	}
-</style>

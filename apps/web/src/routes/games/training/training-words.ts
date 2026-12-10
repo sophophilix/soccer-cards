@@ -23,21 +23,25 @@ export function trainedBy(card: Card, sessionId: string): readonly RatingName[] 
 	return card.position === 'GK' ? session.goalkeeper : session.outfield;
 }
 
-/** The ratings a session trains on this card, such as "Pace 80 +1 · Dribbling 75". */
-export function ratingLine(
+/** A rating a session trains on this card, with its bonus (0 when there is none). */
+export interface RatingPart {
+	readonly label: string;
+	readonly value: number | undefined;
+	readonly bonus: number;
+}
+
+/** The ratings a session trains on this card, such as Pace 80 with a bonus of 1. */
+export function ratingParts(
 	card: Card,
 	session: TrainingSession,
 	ratings: CardRatings | undefined,
 	bonus: Readonly<Partial<Record<RatingName, number>>> = {}
-): string {
-	return (card.position === 'GK' ? session.goalkeeper : session.outfield)
-		.map((name) => {
-			const found = Object.entries(ratings ?? {}).find(([key]) => key === name)?.[1];
-			return [labelOf(name), found, bonus[name] === undefined ? '' : `+${String(bonus[name])}`]
-				.filter((part) => part !== undefined && part !== '')
-				.join(' ');
-		})
-		.join(' · ');
+): readonly RatingPart[] {
+	return (card.position === 'GK' ? session.goalkeeper : session.outfield).map((name) => ({
+		label: labelOf(name),
+		value: Object.entries(ratings ?? {}).find(([key]) => key === name)?.[1],
+		bonus: bonus[name] ?? 0
+	}));
 }
 
 /** The last word of a name, for "Back to <name>". */
