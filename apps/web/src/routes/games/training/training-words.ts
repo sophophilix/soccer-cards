@@ -23,6 +23,9 @@ export function trainedBy(card: Card, sessionId: string): readonly RatingName[] 
 	return card.position === 'GK' ? session.goalkeeper : session.outfield;
 }
 
+const numberOf = (found: unknown): number | undefined =>
+	typeof found === 'number' ? found : undefined;
+
 /** A rating a session trains on this card, with its bonus (0 when there is none). */
 export interface RatingPart {
 	readonly label: string;
@@ -39,7 +42,7 @@ export function ratingParts(
 ): readonly RatingPart[] {
 	return (card.position === 'GK' ? session.goalkeeper : session.outfield).map((name) => ({
 		label: labelOf(name),
-		value: Object.entries(ratings ?? {}).find(([key]) => key === name)?.[1],
+		value: numberOf(Object.entries(ratings ?? {}).find(([key]) => key === name)?.[1]),
 		bonus: bonus[name] ?? 0
 	}));
 }
