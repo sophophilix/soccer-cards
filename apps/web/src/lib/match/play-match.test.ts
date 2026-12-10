@@ -1,7 +1,15 @@
 import { checkCardSet, createPlayerState, createRandom, toCardId } from '@soccer-cards/game';
 import type { PlayerState } from '@soccer-cards/game';
 import { describe, expect, it } from 'vitest';
-import { TEAM, aCard, aCardSet, aPlan, aRatingsMap, aState, aTrainedState } from './match-fixtures.ts';
+import {
+	TEAM,
+	aCard,
+	aCardSet,
+	aPlan,
+	aRatingsMap,
+	aState,
+	aTrainedState
+} from './match-fixtures.ts';
 import { finishMatchAndSave, ownedCardIds, startMatch, startPenalties } from './play-match.ts';
 import type { PlayedMatch } from './play-match.ts';
 

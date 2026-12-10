@@ -1,11 +1,5 @@
 import { checkCardSet } from '@soccer-cards/game';
-import type {
-	Card,
-	CardId,
-	CardSetResult,
-	CheckedCardSet,
-	PlayRatings
-} from '@soccer-cards/game';
+import type { Card, CardId, CardSetResult, CheckedCardSet, PlayRatings } from '@soccer-cards/game';
 import { cardFaceFromSummary, clubNamesFromList } from './card-face-from-summary.ts';
 import type { CardFace } from './card-face-from-summary.ts';
 import { cardFromSummary, ratingsFromSummary } from './card-from-summary.ts';
@@ -82,5 +76,11 @@ export async function loadCardSet(fetchFile: FetchFile): Promise<LoadCardSetResu
 	}
 	const checked = checkCardSet(cards);
 	if (!checked.ok) return checked;
-	return { ok: true, value: checked.value, faces, ratings, leftOutCount: summaries.length - cards.length };
+	return {
+		ok: true,
+		value: checked.value,
+		faces,
+		ratings,
+		leftOutCount: summaries.length - cards.length
+	};
 }

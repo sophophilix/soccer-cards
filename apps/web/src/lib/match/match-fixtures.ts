@@ -47,10 +47,24 @@ export function aPlan(team: readonly CardId[] = TEAM): MatchPlan {
 	return { formation: '4-4-2', tactic: 'attack', team };
 }
 
-/** Six ratings of 60 for every card in the set, the keeper kind for a goalkeeper. */
+/** Six ratings of 80 for every card in the set, the keeper kind for a goalkeeper. */
 export function aRatingsMap(cardSet: CheckedCardSet): ReadonlyMap<CardId, PlayRatings> {
-	const outfield = { pace: 60, shooting: 60, passing: 60, dribbling: 60, defending: 60, physical: 60 };
-	const keeper = { diving: 60, handling: 60, kicking: 60, reflexes: 60, speed: 60, positioning: 60 };
+	const outfield = {
+		pace: 80,
+		shooting: 80,
+		passing: 80,
+		dribbling: 80,
+		defending: 80,
+		physical: 80
+	};
+	const keeper = {
+		diving: 80,
+		handling: 80,
+		kicking: 80,
+		reflexes: 80,
+		speed: 80,
+		positioning: 80
+	};
 	return new Map(
 		cardSet.map((card) => [
 			card.id,
@@ -64,9 +78,21 @@ export function aRatingsMap(cardSet: CheckedCardSet): ReadonlyMap<CardId, PlayRa
 /** A state whose every card in the set has the full bonus on every rating. */
 export function aTrainedState(cardSet: CheckedCardSet): PlayerState {
 	const bonus = {
-		pace: 5, shooting: 5, passing: 5, dribbling: 5, defending: 5, physical: 5,
-		diving: 5, handling: 5, kicking: 5, reflexes: 5, speed: 5, positioning: 5
+		pace: 5,
+		shooting: 5,
+		passing: 5,
+		dribbling: 5,
+		defending: 5,
+		physical: 5,
+		diving: 5,
+		handling: 5,
+		kicking: 5,
+		reflexes: 5,
+		speed: 5,
+		positioning: 5
 	};
-	const training = Object.fromEntries(cardSet.map((card) => [card.id, { points: 0, level: 5, bonus }]));
+	const training = Object.fromEntries(
+		cardSet.map((card) => [card.id, { points: 0, level: 5, bonus }])
+	);
 	return aState({ training });
 }
