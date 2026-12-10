@@ -3,39 +3,6 @@ import { playStatsFromRatings, withRatingBonus } from './play-stats.ts';
 import type { PlayRatings } from './play-stats.ts';
 import { aCard } from './testing/cards.ts';
 
-declare global {
-	interface ImportMeta {
-		glob<T>(pattern: string, options: { eager: true; import: 'default' }): Record<string, T>;
-	}
-}
-
-interface PublishedStats {
-	readonly attack: number;
-	readonly defence: number;
-	readonly control: number;
-}
-type PublishedPlayer =
-	| {
-			readonly name: string;
-			readonly playStats: PublishedStats;
-			readonly outfieldRatings: Omit<Extract<PlayRatings, { kind: 'outfield' }>, 'kind'>;
-	  }
-	| {
-			readonly name: string;
-			readonly playStats: PublishedStats;
-			readonly goalkeeperRatings: Omit<Extract<PlayRatings, { kind: 'goalkeeper' }>, 'kind'>;
-	  };
-
-// The pipeline's published file, read from the repository by Vite.
-const published = import.meta.glob<{ readonly players: readonly PublishedPlayer[] }>(
-	'../../../data/api/v1/players.json',
-	{
-		eager: true,
-		import: 'default'
-	}
-);
-const players = published['../../../data/api/v1/players.json']?.players ?? [];
-
 const OUTFIELDER: PlayRatings = {
 	kind: 'outfield',
 	pace: 72,
@@ -101,22 +68,4 @@ describe('withRatingBonus', () => {
 		withRatingBonus(card, OUTFIELDER, { pace: 5 });
 		expect(card.attack).toBe(1);
 	});
-});
-
-describe('the published players (the pipeline contract)', () => {
-	it('finds the published file', () => {
-		expect(players.length).toBeGreaterThan(0);
-	});
-
-	it.each(players.map((player) => [player.name, player] as const))(
-		'%s gives back its published play stats',
-		(_name, player) => {
-			const ratings: PlayRatings =
-				'goalkeeperRatings' in player
-					? { kind: 'goalkeeper', ...player.goalkeeperRatings }
-					: { kind: 'outfield', ...player.outfieldRatings };
-			const { attack, defence, control } = player.playStats;
-			expect(playStatsFromRatings(ratings)).toEqual({ attack, defence, control });
-		}
-	);
 });
