@@ -127,7 +127,12 @@
 			return;
 		}
 		const { state, coins, levelUp, fullyTrained } = trained.value;
+		// A refused save keeps the old state on screen, as the cards page does.
 		notice = (store && saveNotice(store.save(state))) ?? '';
+		if (notice !== '') {
+			stage = 'card';
+			return;
+		}
 		player = state;
 		const message = outcomeText({
 			name: face.displayName,

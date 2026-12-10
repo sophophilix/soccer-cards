@@ -1,4 +1,8 @@
-import { TRAINING_POINTS_PER_LEVEL, TRAINING_SESSIONS } from '@soccer-cards/game';
+import {
+	TRAINING_POINTS_PER_COIN,
+	TRAINING_POINTS_PER_LEVEL,
+	TRAINING_SESSIONS
+} from '@soccer-cards/game';
 import type { Card, RatingName, TrainingSession } from '@soccer-cards/game';
 import type { CardRatings } from '../../../lib/cards/card-back.ts';
 import { plural } from '../transfer-trail/trail-words.ts';
@@ -70,5 +74,5 @@ export function outcomeText(options: {
 export function coinsText(coins: number): string {
 	return coins > 0
 		? `You earned ${plural(coins, 'coin')}.`
-		: 'Keep going. Every 15 points earns a coin.';
+		: `Keep going. Every ${String(TRAINING_POINTS_PER_COIN)} points earns a coin.`;
 }

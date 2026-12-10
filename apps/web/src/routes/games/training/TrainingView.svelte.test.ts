@@ -199,7 +199,9 @@ test('a refused save shows the notice, not the result, and keeps the old state',
 	await screen.getByRole('button', { name: 'Score 7' }).click();
 
 	await expect
-		.element(screen.getByText('The game is open in another tab, so your cards were not saved here.'))
+		.element(
+			screen.getByText('The game is open in another tab, so your cards were not saved here.')
+		)
 		.toBeVisible();
 	await expect.element(screen.getByText('Level 0')).toBeVisible();
 	await expect.element(screen.getByRole('heading', { name: '7 points!' })).not.toBeInTheDocument();
