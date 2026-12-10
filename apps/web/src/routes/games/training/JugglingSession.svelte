@@ -6,7 +6,6 @@
 	const { onFinish }: SessionProps = $props();
 
 	const MS_PER_SECOND = 1000;
-
 	let game = $state.raw(startJuggle());
 	let frame: number | undefined;
 	let last = 0;
@@ -54,22 +53,12 @@
 		event.preventDefault();
 		if (!event.repeat) game = tapBall(game);
 	}
-
-	function onPointerdown(event: PointerEvent): void {
-		event.preventDefault();
-		game = tapBall(game);
-	}
-
-	function focusField(field: SVGSVGElement): void {
-		field.focus({ preventScroll: true });
-	}
 </script>
 
 <svelte:document onvisibilitychange={onVisibility} />
 
-<div class="row"><span class="chip">Keeps {game.keeps} of {JUGGLE.max}</span></div>
+<span class="chip">Keeps {game.keeps} of {JUGGLE.max}</span>
 <p class="muted" role="status" aria-live="polite">{game.say}</p>
-<!-- The pitch is the control: a tap or Space keeps the ball up, as in the prototype. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 <svg
 	class="trfield"
@@ -78,8 +67,13 @@
 	role="application"
 	aria-label="Juggling. Tap, or press Space, when the ball is inside the white band."
 	onkeydown={onKeydown}
-	onpointerdown={onPointerdown}
-	{@attach focusField}
+	onpointerdown={(event) => {
+		event.preventDefault();
+		game = tapBall(game);
+	}}
+	{@attach (field) => {
+		field.focus({ preventScroll: true });
+	}}
 >
 	<rect x="0" y="0" width="300" height="220" fill="#2C9A52" />
 	<rect x="0" y="150" width="300" height="70" fill="#34A85B" />
@@ -105,10 +99,7 @@
 		stroke-width="2.5"
 	/>
 </svg>
-<p class="muted">
-	Tap when the ball is in the white band. Too early or too late and it drops. With a keyboard: press
-	Space. Ten keeps make a round.
-</p>
+<p class="muted">Tap when the ball is in the white band. Space works too. Ten keeps win.</p>
 
 <style>
 	.trfield {
@@ -116,12 +107,10 @@
 		max-width: 520px;
 		touch-action: none;
 		user-select: none;
-		-webkit-user-select: none;
 		border: 2px solid var(--fg);
 		border-radius: 14px;
 		background: #2c9a52;
 		display: block;
-		cursor: grab;
 	}
 	.trfield:focus-visible {
 		outline: 3px solid var(--focus);

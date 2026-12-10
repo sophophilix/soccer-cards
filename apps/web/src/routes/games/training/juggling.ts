@@ -21,18 +21,14 @@ const MAX_STEP_SECONDS = 0.05;
 type JugglePhase = 'wait' | 'fall' | 'rise' | 'drop' | 'done';
 
 /** One round of juggling at one moment. */
+/** `y` is the ball's height, `rest` the seconds left of a pause, `t` the seconds of a rise from `from`, `say` what happened last. */
 export interface Juggle {
 	readonly phase: JugglePhase;
 	readonly keeps: number;
-	/** The ball's height on the pitch, from `JUGGLE.top` down to `JUGGLE.floor`. */
 	readonly y: number;
-	/** Seconds left in a `wait`, `drop` or `done` phase. */
 	readonly rest: number;
-	/** Seconds spent in a `rise`. */
 	readonly t: number;
-	/** Where the ball was when it last rose. */
 	readonly from: number;
-	/** What happened last, in words for the child. */
 	readonly say: string;
 }
 
@@ -84,6 +80,9 @@ export function tapBall(juggle: Juggle): Juggle {
 	};
 }
 
+const fallen = (y: number, dt: number, factor: number): number =>
+	Math.min(JUGGLE.floor, y + ((JUGGLE.floor - JUGGLE.top) / (FALL_SECONDS * factor)) * dt);
+
 /** Moves the round on by `seconds` (no more than 0.05 counts), slower when `slow` is set. */
 export function stepJuggle(juggle: Juggle, seconds: number, slow: boolean): Juggle {
 	const dt = Math.min(MAX_STEP_SECONDS, seconds);
@@ -100,21 +99,13 @@ export function stepJuggle(juggle: Juggle, seconds: number, slow: boolean): Jugg
 			return done >= 1 ? { ...juggle, phase: 'fall', y, t: 0 } : { ...juggle, y, t };
 		}
 		case 'fall': {
-			const y = Math.min(
-				JUGGLE.floor,
-				juggle.y + ((JUGGLE.floor - JUGGLE.top) / (FALL_SECONDS * factor)) * dt
-			);
+			const y = fallen(juggle.y, dt, factor);
 			return y > JUGGLE.hitTo
 				? dropped({ ...juggle, y }, 'Too late. The ball dropped.')
 				: { ...juggle, y };
 		}
-		case 'drop': {
-			const y = Math.min(
-				JUGGLE.floor,
-				juggle.y + ((JUGGLE.floor - JUGGLE.top) / (FALL_SECONDS * factor)) * dt
-			);
-			return { ...juggle, y, rest: Math.max(0, juggle.rest - dt) };
-		}
+		case 'drop':
+			return { ...juggle, y: fallen(juggle.y, dt, factor), rest: Math.max(0, juggle.rest - dt) };
 		case 'done':
 			return { ...juggle, rest: Math.max(0, juggle.rest - dt) };
 		default: {
