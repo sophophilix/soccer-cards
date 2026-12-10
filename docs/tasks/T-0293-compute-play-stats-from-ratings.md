@@ -9,6 +9,7 @@ paths:
   - packages/game/src/play-stats.test.ts
   - packages/game/src/play-stats.property.test.ts
   - packages/game/src/index.ts
+  - apps/web/src/lib/data/play-stats-contract.test.ts
 dependencies: []
 max_changed_lines: 300
 status: ready
@@ -56,9 +57,14 @@ ratings.
 
 - unit: worked examples for one outfield card and one goalkeeper, checked
   by hand against the Python weights.
-- unit: every summary in `data/api/v1/players.json` gives back its published
+- unit, in `apps/web/src/lib/data/play-stats-contract.test.ts`: every
+  summary in `data/api/v1/players.json` gives back its published
   `playStats` attack, defence and control. This is the contract with the
-  pipeline. Read the file from the repository, not over the network.
+  pipeline. Read the committed file from disk, not over the network. It lives in the
+  web app because `packages/game` imports nothing above itself (ADR 0001
+  D1, D4), and that includes reading `data/` through `import.meta.glob`.
+- unit, in the same file: the rating names in `RATING_NAMES` (T-0294) are
+  exactly the schema's outfield and goalkeeper rating keys.
 - property: adding bonus never lowers a play stat, and every stat stays in
   1 to 99.
 
