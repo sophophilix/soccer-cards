@@ -8,7 +8,10 @@ import {
 	recordWin,
 	sideStrength,
 	startShootOut,
-	toCardId
+	toCardId,
+	checkCardSet,
+	ratingBonus,
+	withRatingBonus
 } from '@soccer-cards/game';
 import type {
 	CardId,
@@ -17,6 +20,7 @@ import type {
 	LineUp,
 	MatchResult,
 	MatchSide,
+	PlayRatings,
 	PlayerState,
 	Random,
 	ShootOut,
@@ -71,12 +75,35 @@ export function ownedCardIds(state: PlayerState): readonly CardId[] {
 		.map(([id]) => toCardId(id));
 }
 
-/** Fields the computer's side for the player's division, then plays the match. */
+/** The card set with each trained card's play stats worked out from its ratings plus its bonus. */
+function trainedCardSet(
+	state: PlayerState,
+	cardSet: CheckedCardSet,
+	ratings: ReadonlyMap<CardId, PlayRatings>
+): CheckedCardSet {
+	const cards = cardSet.map((card) => {
+		const cardRatings = ratings.get(card.id);
+		const bonus = ratingBonus(state, card.id);
+		const isTrained = Object.keys(bonus).length > 0;
+		return cardRatings !== undefined && isTrained
+			? withRatingBonus(card, cardRatings, bonus)
+			: card;
+	});
+	// The same ids as the checked set, so the check passes.
+	const checked = checkCardSet(cards);
+	return checked.ok ? checked.value : cardSet;
+}
+
+/**
+ * Fields the computer's side for the player's division, then plays the match. The player's cards
+ * play with their training bonus when `ratings` has their ratings. The computer's never do.
+ */
 export function startMatch(
 	state: PlayerState,
 	cardSet: CheckedCardSet,
 	plan: MatchPlan,
-	random: Random
+	random: Random,
+	ratings: ReadonlyMap<CardId, PlayRatings> = new Map()
 ): StartMatchResult {
 	if (!canPlayMatch(state)) return { ok: false, reason: 'not-enough-cards' };
 	const home = lineUp(plan.team, cardSet, plan.formation);
@@ -94,7 +121,11 @@ export function startMatch(
 	const away = lineUp(computer.value.team, cardSet, computer.value.formation);
 	if (!away.ok) return away;
 
-	const homeSide = { lineUp: home.value, cards: cardSet, tactic: plan.tactic };
+	const homeSide = {
+		lineUp: home.value,
+		cards: trainedCardSet(state, cardSet, ratings),
+		tactic: plan.tactic
+	};
 	const awaySide = {
 		lineUp: away.value,
 		cards: cardSet,

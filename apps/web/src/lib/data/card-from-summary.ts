@@ -1,5 +1,5 @@
-import { toCardId } from '@soccer-cards/game';
-import type { Card, Position, Tier } from '@soccer-cards/game';
+import { RATING_NAMES, toCardId } from '@soccer-cards/game';
+import type { Card, PlayRatings, Position, Tier } from '@soccer-cards/game';
 
 type Fields = Readonly<Record<string, unknown>>;
 type PlayStats = Pick<Card, 'attack' | 'defence' | 'control' | 'overall'>;
@@ -53,4 +53,20 @@ export function cardFromSummary(summary: unknown): Card | undefined {
 	if (!hasText || !isPlayStats(stats)) return undefined;
 	const { attack, defence, control, overall } = stats;
 	return { id: toCardId(slug), tier, position, overall, attack, defence, control };
+}
+
+const OUTFIELD_RATING_NAMES = RATING_NAMES.slice(0, 6);
+const GOALKEEPER_RATING_NAMES = RATING_NAMES.slice(6);
+
+/** Reads a summary's six ratings, outfield or goalkeeper by its position, or `undefined` when they are not all valid. */
+export function ratingsFromSummary(summary: unknown): PlayRatings | undefined {
+	if (!isFields(summary)) return undefined;
+	const isKeeper = POSITION_BY_API_VALUE.get(summary.position) === 'GK';
+	const group = isKeeper ? summary.goalkeeperRatings : summary.outfieldRatings;
+	if (!isFields(group)) return undefined;
+	const names = isKeeper ? GOALKEEPER_RATING_NAMES : OUTFIELD_RATING_NAMES;
+	if (!names.every((name) => isRating(group[name]))) return undefined;
+	const values = Object.fromEntries(names.map((name) => [name, group[name]]));
+	// The names and the 1 to 99 range were checked just above.
+	return { kind: isKeeper ? 'goalkeeper' : 'outfield', ...values } as PlayRatings;
 }
