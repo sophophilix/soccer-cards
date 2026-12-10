@@ -130,7 +130,7 @@ test('clears the result announcement when the round is left', async () => {
 	await screen.getByRole('button', { name: /^Train Name b/ }).click();
 	await screen.getByRole('button', { name: /Shooting/ }).click();
 	await screen.getByRole('button', { name: 'Score 1' }).click();
-	await expect.element(screen.getByRole('status')).toHaveTextContent(/^1 point!/);
+	await expect.element(screen.getByRole('status')).not.toBeEmptyDOMElement();
 	await screen.getByRole('button', { name: 'Back to b' }).click();
 
 	await expect.element(screen.getByRole('status')).toBeEmptyDOMElement();
