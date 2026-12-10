@@ -56,6 +56,8 @@ test('trains a favourite with juggling, and its card shows the bonus on the back
 	await expect(
 		page.getByText(/Tavi Brightwell went up a level! Now Passing \+1\./).first()
 	).toBeVisible();
+	const bar = await page.locator('main .meter').boundingBox();
+	expect(bar?.width ?? 0).toBeGreaterThanOrEqual(200);
 
 	await page.goto('/cards');
 	await page.getByRole('button', { name: /Tavi Brightwell/ }).click();
