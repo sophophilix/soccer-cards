@@ -196,6 +196,51 @@ for (const colorScheme of ['light', 'dark'] as const) {
 	test.describe(`with the system in ${colorScheme} mode`, () => {
 		test.use({ colorScheme });
 
+		test.describe('Training', () => {
+			// Seeds before `serve`, whose own seed only fills an empty store.
+			const openCard = async (page: Page): Promise<void> => {
+				await page.addInitScript(
+					([key, text]) => {
+						localStorage.setItem(key, text);
+					},
+					[
+						STATE_KEY,
+						JSON.stringify({
+							...createPlayerState(),
+							collection: { 'p-a': 1 },
+							favourites: ['p-a']
+						})
+					] as const
+				);
+				await serve(page, true);
+				await page.goto('/games/training');
+			};
+
+			test('the list has no accessibility violation', async ({ page }) => {
+				await openCard(page);
+				await expect(page.getByRole('heading', { name: 'Training' })).toBeVisible();
+
+				await scan(page);
+			});
+
+			test('the card screen has no accessibility violation', async ({ page }) => {
+				await openCard(page);
+				await page.getByRole('button', { name: /^Train Name p-a/ }).click();
+				await expect(page.getByRole('heading', { name: 'Name p-a' })).toBeVisible();
+
+				await scan(page);
+			});
+
+			test('the juggling round has no accessibility violation', async ({ page }) => {
+				await openCard(page);
+				await page.getByRole('button', { name: /^Train Name p-a/ }).click();
+				await page.getByRole('button', { name: /^Juggling/ }).click();
+				await expect(page.getByText('Keeps 0 of 10')).toBeVisible();
+
+				await scan(page);
+			});
+		});
+
 		for (const game of GAMES) {
 			test.describe(game.name, () => {
 				test('the board has no accessibility violation', async ({ page }) => {
