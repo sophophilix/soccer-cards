@@ -218,7 +218,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
 			test('the list has no accessibility violation', async ({ page }) => {
 				await openCard(page);
-				await expect(page.getByRole('heading', { name: 'Training' })).toBeVisible();
+				await expect(page.getByRole('heading', { name: 'Training', level: 2 })).toBeVisible();
 
 				await scan(page);
 			});
