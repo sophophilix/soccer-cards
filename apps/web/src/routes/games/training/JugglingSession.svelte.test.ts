@@ -75,7 +75,7 @@ test('a hidden page pauses the round and showing it carries on', async () => {
 	await vi.advanceTimersByTimeAsync(10_000);
 	state.mockReturnValue('visible');
 	document.dispatchEvent(new Event('visibilitychange'));
-	await vi.advanceTimersByTimeAsync(700);
+	await vi.advanceTimersByTimeAsync(900);
 	press(field);
 
 	await expect.element(screen.getByText('Keeps 1 of 10')).toBeVisible();
