@@ -64,15 +64,25 @@
 			<p class="meta">{meta}</p>
 		{/if}
 		<dl class="ratings">
-			{#each listRatings(card.ratings) as rating (rating.label)}
+			{#each listRatings(card.ratings, card.bonus) as rating (rating.label)}
 				<div>
 					<dt>{rating.label}</dt>
 					<dd class="track">
 						<svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
-							<rect width={rating.value} height="1" />
+							<rect width={rating.share} height="1" />
 						</svg>
 					</dd>
-					<dd class="num">{rating.value}</dd>
+					<dd class="num">
+						{#if rating.bonus > 0}
+							<span aria-hidden="true">{rating.value} <em class="bonus">+{rating.bonus}</em></span>
+							<span class="sr-only">
+								{rating.name}
+								{rating.value}, plus {rating.bonus} from training
+							</span>
+						{:else}
+							{rating.value}
+						{/if}
+					</dd>
 				</div>
 			{/each}
 		</dl>
@@ -115,6 +125,8 @@
 	   colour, as the front does. */
 	.card {
 		--g2: #0b5c3a;
+		/* A light green, so the bonus reads on the dark ground in either page theme. */
+		--bonus: #8dffa0;
 	}
 	.legend {
 		--g2: #8a5a10;
@@ -179,6 +191,18 @@
 	.num {
 		text-align: right;
 		font: italic 800 5cqw/1 var(--font-data, sans-serif);
+	}
+	.bonus {
+		color: var(--bonus);
+		font-style: normal;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 	.facts {
 		display: grid;
