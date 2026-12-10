@@ -9,6 +9,7 @@ paths:
   - apps/web/src/routes/games/GamesMenu.svelte
   - apps/web/src/routes/games/GamesMenu.svelte.test.ts
   - apps/web/tests/training.spec.ts
+  - apps/web/tests/a11y/games.spec.ts
 dependencies:
   - T-0307
 max_changed_lines: 400
@@ -52,7 +53,13 @@ training ground opens for children with this task.
 - unit: a keep in the window, too early, too late, and the tenth keep.
 - component: Space keeps the ball when it's in the window.
 - e2e: from the Games menu, train a favourite with juggling and see the
-  result screen.
+  result screen. Then open the card in Cards and see its bonus on the back
+  once it has gone up a level (T-0304 review F1).
+- a11y: the training list, the card screen and the juggling round pass the
+  axe checks in `tests/a11y/games.spec.ts`, like the other games.
+
+Amended 2026-12-10: added the accessibility spec, because this task opens
+the training ground to children.
 
 ## Out of scope
 
