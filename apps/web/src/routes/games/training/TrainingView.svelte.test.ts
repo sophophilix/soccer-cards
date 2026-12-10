@@ -52,10 +52,11 @@ function save(changes: Partial<PlayerState>): void {
 	serve();
 	const store = createPlayerStore(browserStorage);
 	store.load();
-	store.save({ ...createPlayerState(), collection: { a: 1, b: 1 }, ...changes });
+	store.save({ ...createPlayerState(), collection: OWNED, ...changes });
 }
 
 const favourites = [toCardId('a'), toCardId('b')];
+const OWNED = { [toCardId('a')]: 1, [toCardId('b')]: 1 };
 
 beforeEach(() => {
 	clearPlayerStorage(browserStorage);
@@ -109,7 +110,7 @@ test('a session that reports 7 points shows the bar and the coins, and saves the
 	await expect.element(screen.getByRole('heading', { name: '7 points!' })).toHaveFocus();
 	await expect.element(screen.getByText('The bar is at 70%.').first()).toBeVisible();
 	await expect.element(screen.getByText('You earned 1 coin.')).toBeVisible();
-	const saved = JSON.parse(localStorage.getItem(STATE_KEY) ?? '{}') as PlayerState;
+	const saved = createPlayerStore(browserStorage).load().state;
 	expect(saved.coins).toBe(1);
 	expect(saved.training[toCardId('b')]?.points).toBe(7);
 });
@@ -154,7 +155,7 @@ test('points outside 0 to 10 save nothing and return to the card', async () => {
 	await screen.getByRole('button', { name: 'Score 11' }).click();
 
 	await expect.element(screen.getByText('Level 0')).toBeVisible();
-	const saved = JSON.parse(localStorage.getItem(STATE_KEY) ?? '{}') as PlayerState;
+	const saved = createPlayerStore(browserStorage).load().state;
 	expect(saved.training).toEqual({});
 });
 
@@ -164,8 +165,10 @@ test('returns to the list when the card stops being a favourite in another tab',
 	await screen.getByRole('button', { name: /^Train Name b/ }).click();
 	await expect.element(screen.getByText('Level 0')).toBeVisible();
 
-	const next = { ...createPlayerState(), collection: { a: 1, b: 1 }, favourites: [toCardId('a')] };
-	localStorage.setItem(STATE_KEY, JSON.stringify(next));
+	const next = { ...createPlayerState(), collection: OWNED, favourites: [toCardId('a')] };
+	const other = createPlayerStore(browserStorage);
+	other.load();
+	other.save(next);
 	window.dispatchEvent(new StorageEvent('storage', { key: STATE_KEY }));
 
 	await expect.element(screen.getByRole('button', { name: /^Train Name a/ })).toBeVisible();

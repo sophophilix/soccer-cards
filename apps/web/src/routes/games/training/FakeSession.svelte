@@ -4,6 +4,27 @@
 	const { onFinish }: SessionProps = $props();
 </script>
 
-<button type="button" onclick={() => void onFinish(1)}>Score 1</button>
-<button type="button" onclick={() => void onFinish(7)}>Score 7</button>
-<button type="button" onclick={() => void onFinish(11)}>Score 11</button>
+<button
+	type="button"
+	onclick={() => {
+		onFinish(1);
+	}}
+>
+	Score 1
+</button>
+<button
+	type="button"
+	onclick={() => {
+		onFinish(7);
+	}}
+>
+	Score 7
+</button>
+<button
+	type="button"
+	onclick={() => {
+		onFinish(11);
+	}}
+>
+	Score 11
+</button>

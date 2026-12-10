@@ -68,10 +68,9 @@
 	);
 
 	// A card that stops being a favourite, here or in another tab, sends its screens back to the list.
-	$effect(() => {
-		if (stage !== 'card' && stage !== 'play' && stage !== 'done') return;
-		if (chosen === undefined) stage = 'list';
-	});
+	const screen = $derived<Stage>(
+		stage !== 'loading' && stage !== 'failed' && chosen === undefined ? 'list' : stage
+	);
 
 	onMount(() => {
 		void open();
@@ -150,9 +149,9 @@
 	<h1 class="sr-only">Training</h1>
 	<p class="sr-only" role="status" aria-live="polite">{announcement}</p>
 	{#if notice}<p class="banner">{notice}</p>{/if}
-	{#if stage === 'loading'}
+	{#if screen === 'loading'}
 		<p>Getting your cards ready…</p>
-	{:else if stage === 'failed'}
+	{:else if screen === 'failed'}
 		<div>
 			<h2 tabindex="-1" {@attach focusHeading}>The game can't start right now</h2>
 			<p>We can't find the players. Check you are online, then try again.</p>
@@ -161,7 +160,7 @@
 				<a class="btn" href={resolve('/games')}>Back to games</a>
 			</div>
 		</div>
-	{:else if stage === 'list'}
+	{:else if screen === 'list'}
 		<div class="row"><a class="btn small" href={resolve('/games')}>Back to games</a></div>
 		<h2 tabindex="-1" {@attach focusHeading}>Training</h2>
 		{#if favourites.length === 0}
@@ -185,9 +184,15 @@
 		{/if}
 	{:else if chosen !== undefined && player !== undefined}
 		{@const { card, face } = chosen}
-		{#if stage === 'card'}
+		{#if screen === 'card'}
 			<div class="row">
-				<button type="button" class="btn small" onclick={() => (stage = 'list')}>
+				<button
+					type="button"
+					class="btn small"
+					onclick={() => {
+						stage = 'list';
+					}}
+				>
 					Back to cards list
 				</button>
 			</div>
@@ -202,7 +207,7 @@
 							<span>
 								{ratingLabel(name)}
 								{ratingValue(face.ratings, name) ?? ''}{#if training?.bonus[name]}
-									<span class="bonus">+{training.bonus[name]}</span>{/if}
+									<span class="bonus">{` +${String(training.bonus[name])}`}</span>{/if}
 							</span>
 						{/each}
 					</p>
@@ -231,16 +236,22 @@
 					<b>{session.name}</b><span>{session.blurb}</span>
 				</button>
 			{/each}
-		{:else if stage === 'play' && entry !== undefined}
+		{:else if screen === 'play' && entry !== undefined}
 			{@const Session = entry.component}
 			<div class="row">
-				<button type="button" class="btn small" onclick={() => (stage = 'card')}>
+				<button
+					type="button"
+					class="btn small"
+					onclick={() => {
+						stage = 'card';
+					}}
+				>
 					Back to {lastName(face.displayName)}
 				</button>
 			</div>
 			<h2 class="sr-only" tabindex="-1" {@attach focusHeading}>{entry.name}</h2>
 			<Session onFinish={finish} />
-		{:else if stage === 'done' && done !== undefined && entry !== undefined}
+		{:else if screen === 'done' && done !== undefined && entry !== undefined}
 			{@const current = entry}
 			<div class="empty">
 				<h2 tabindex="-1" {@attach focusHeading}>{pointsHeading(done.points)}</h2>
@@ -248,10 +259,22 @@
 				<div class="meter" aria-hidden="true"><i style:width="{done.percent}%"></i></div>
 				<p>{coinsText(done.coins)}</p>
 				<div class="row center">
-					<button type="button" class="btn primary" onclick={() => begin(current)}>
+					<button
+						type="button"
+						class="btn primary"
+						onclick={() => {
+							begin(current);
+						}}
+					>
 						Another go
 					</button>
-					<button type="button" class="btn" onclick={() => (stage = 'card')}>
+					<button
+						type="button"
+						class="btn"
+						onclick={() => {
+							stage = 'card';
+						}}
+					>
 						Back to {lastName(face.displayName)}
 					</button>
 				</div>
