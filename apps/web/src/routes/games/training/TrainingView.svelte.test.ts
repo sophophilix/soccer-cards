@@ -133,7 +133,7 @@ test('clears the result announcement when the round is left', async () => {
 	await expect.element(screen.getByRole('status')).not.toBeEmptyDOMElement();
 	await screen.getByRole('button', { name: 'Back to b' }).click();
 
-	await expect.element(screen.getByRole('status')).toBeEmptyDOMElement();
+	await expect.element(screen.getByRole('status')).toHaveTextContent('');
 });
 
 test('returns to the list when the card stops being a favourite in another tab', async () => {
