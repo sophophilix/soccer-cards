@@ -2,7 +2,7 @@ import { toCardId } from '@soccer-cards/game';
 import { describe, expect, it } from 'vitest';
 import goalkeeper from '../../../../../packages/schema/schemas/v1/examples/player.goalkeeper.json';
 import outfield from '../../../../../packages/schema/schemas/v1/examples/player.outfield.json';
-import { cardFromSummary } from './card-from-summary.ts';
+import { cardFromSummary, ratingsFromSummary } from './card-from-summary.ts';
 
 const PLAY_STATS = { attack: 58, defence: 52, control: 68, overall: 61 };
 
@@ -96,5 +96,30 @@ describe('cardFromSummary', () => {
 
 	it.each([null, 'players/pip-alder', 7, []])('leaves out a summary that is %j', (summary) => {
 		expect(cardFromSummary(summary)).toBeUndefined();
+	});
+});
+
+describe('ratingsFromSummary', () => {
+	it('reads the outfield ratings of an outfield player', () => {
+		expect(ratingsFromSummary(outfield)).toEqual({ kind: 'outfield', ...outfield.outfieldRatings });
+	});
+
+	it('reads the goalkeeper ratings of a goalkeeper', () => {
+		expect(ratingsFromSummary(goalkeeper)).toEqual({
+			kind: 'goalkeeper',
+			...goalkeeper.goalkeeperRatings
+		});
+	});
+
+	it.each([
+		['no ratings', {}],
+		['a rating out of range', { outfieldRatings: { ...outfield.outfieldRatings, pace: 100 } }],
+		['a missing rating', { outfieldRatings: { ...outfield.outfieldRatings, pace: undefined } }]
+	])('gives none for %s', (_label, overrides) => {
+		expect(ratingsFromSummary(aSummary({ position: 'FORWARD', ...overrides }))).toBeUndefined();
+	});
+
+	it('gives none for a value that is not a summary', () => {
+		expect(ratingsFromSummary(null)).toBeUndefined();
 	});
 });
