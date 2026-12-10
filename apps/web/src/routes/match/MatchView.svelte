@@ -9,7 +9,14 @@
 		TEAM_SIZE,
 		WINS_TO_GO_UP
 	} from '@soccer-cards/game';
-	import type { CardId, CheckedCardSet, Formation, PlayerState, Tactic } from '@soccer-cards/game';
+	import type {
+		CardId,
+		CheckedCardSet,
+		Formation,
+		PlayRatings,
+		PlayerState,
+		Tactic
+	} from '@soccer-cards/game';
 	import { resolve } from '$app/paths';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
 	import { loadCardSet } from '../../lib/data/load-card-set.ts';
