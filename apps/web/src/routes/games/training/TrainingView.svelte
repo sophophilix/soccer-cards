@@ -1,22 +1,31 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { TRAINING_SESSIONS } from '@soccer-cards/game';
+	import { ratingBonus, TRAINING_SESSIONS, trainCard } from '@soccer-cards/game';
 	import type { Card, CardId, CheckedCardSet, PlayerState } from '@soccer-cards/game';
 	import { resolve } from '$app/paths';
 	import CardFront from '../../../lib/cards/CardFront.svelte';
 	import CardSlot from '../../../lib/cards/CardSlot.svelte';
-	import { openCollection } from '../../../lib/collection/collection-session.ts';
+	import { openCollection, saveNotice } from '../../../lib/collection/collection-session.ts';
 	import type { CardFace } from '../../../lib/data/card-face-from-summary.ts';
+	import type { PlayerStore } from '../../../lib/state/player-store.ts';
 	import { cardPropsOf } from '../../packs/card-props.ts';
+	import TrainingResult from './TrainingResult.svelte';
 	import { SESSION_ENTRIES, type SessionEntry } from './training-sessions.ts';
-	import { barPercent, lastName, ratingLine } from './training-words.ts';
+	import {
+		barPercent,
+		lastName,
+		outcomeText,
+		pointsHeading,
+		ratingLine,
+		trainedBy
+	} from './training-words.ts';
 
 	interface Props {
 		readonly sessions?: readonly SessionEntry[];
 	}
 	const { sessions = SESSION_ENTRIES }: Props = $props();
 
-	type Stage = 'loading' | 'failed' | 'list' | 'card' | 'play';
+	type Stage = 'loading' | 'failed' | 'list' | 'card' | 'play' | 'done';
 
 	let stage = $state<Stage>('loading');
 	let player = $state.raw<PlayerState>();
@@ -24,6 +33,10 @@
 	let faces = $state.raw<ReadonlyMap<CardId, CardFace>>(new Map());
 	let cardId = $state<CardId>();
 	let entry = $state.raw<SessionEntry>();
+	let store = $state.raw<PlayerStore>();
+	let result = $state.raw<{ points: number; message: string; coins: number }>();
+	let notice = $state('');
+	let announcement = $state('');
 
 	const favourites = $derived.by((): readonly { card: Card; face: CardFace }[] => {
 		const state = player;
@@ -45,28 +58,39 @@
 
 	const percent = $derived(barPercent(training?.points ?? 0));
 
-	// A card that stops being a favourite, here or in another tab, sends its screens back to the list.
-	const screen = $derived<Stage>(
-		stage !== 'loading' && stage !== 'failed' && chosen === undefined ? 'list' : stage
-	);
-
+	let unsubscribe: (() => void) | undefined;
+	let isMounted = true;
 	onMount(() => {
 		void open();
-		return () => unsubscribe?.();
+		return () => {
+			isMounted = false;
+			unsubscribe?.();
+		};
 	});
-	let unsubscribe: (() => void) | undefined;
+
+	function isTrainable(state: PlayerState, id: CardId): boolean {
+		return state.favourites.includes(id) && (state.collection[id] ?? 0) > 0;
+	}
 
 	async function open(): Promise<void> {
 		stage = 'loading';
 		const session = await openCollection();
+		// The view was left while the cards were loading, so there is nothing to listen for.
+		if (!isMounted) return;
 		player = session.state;
 		if (!session.ok) {
 			stage = 'failed';
 			return;
 		}
-		({ cardSet, faces } = session);
+		({ store, cardSet, faces } = session);
 		unsubscribe = session.store.subscribe((change) => {
-			if (change.outcome !== 'not-saving') player = change.state;
+			if (change.outcome === 'not-saving') return;
+			player = change.state;
+			// A card that stops being a favourite in another tab sends its screens back to the list.
+			if (cardId !== undefined && !isTrainable(change.state, cardId)) {
+				cardId = undefined;
+				stage = 'list';
+			}
 		});
 		stage = 'list';
 	}
@@ -92,9 +116,30 @@
 		stage = 'card';
 	};
 
-	// T-0305 trains the card with the points. Until then the screen returns to the card.
-	function finish(): void {
-		stage = 'card';
+	function finish(points: number): void {
+		if (stage !== 'play' || player === undefined || chosen === undefined || entry === undefined) {
+			return;
+		}
+		const { card, face } = chosen;
+		const trained = trainCard(player, { card, sessionId: entry.id, points });
+		if (!trained.ok) {
+			stage = 'card';
+			return;
+		}
+		const { state, coins, levelUp, fullyTrained } = trained.value;
+		notice = (store && saveNotice(store.save(state))) ?? '';
+		player = state;
+		const message = outcomeText({
+			name: face.displayName,
+			levelUp,
+			fullyTrained,
+			ratings: trainedBy(card, entry.id),
+			bonus: ratingBonus(state, card.id),
+			percent: barPercent(state.training[card.id]?.points ?? 0)
+		});
+		result = { points, message, coins };
+		announcement = `${pointsHeading(points)} ${message}`;
+		stage = 'done';
 	}
 </script>
 
@@ -104,9 +149,11 @@
 
 <main>
 	<h1 class="sr-only">Training</h1>
-	{#if screen === 'loading'}
+	<p class="sr-only" role="status" aria-live="polite">{announcement}</p>
+	{#if notice}<p class="banner">{notice}</p>{/if}
+	{#if stage === 'loading'}
 		<p>Getting your cards ready…</p>
-	{:else if screen === 'failed'}
+	{:else if stage === 'failed'}
 		<div>
 			<h2 tabindex="-1" {@attach focusHeading}>The game can't start right now</h2>
 			<p>We can't find the players. Check you are online, then try again.</p>
@@ -115,7 +162,7 @@
 				<a class="btn" href={resolve('/games')}>Back to games</a>
 			</div>
 		</div>
-	{:else if screen === 'list'}
+	{:else if stage === 'list'}
 		<div class="row"><a class="btn small" href={resolve('/games')}>Back to games</a></div>
 		<h2 tabindex="-1" {@attach focusHeading}>Training</h2>
 		{#if favourites.length === 0}
@@ -139,7 +186,7 @@
 		{/if}
 	{:else if chosen !== undefined && player !== undefined}
 		{@const { card, face } = chosen}
-		{#if screen === 'card'}
+		{#if stage === 'card'}
 			<button type="button" class="btn small" onclick={toList}> Back to cards list </button>
 			<span class="show"><CardFront {...cardPropsOf(card, face).front} /></span>
 			<h2 tabindex="-1" {@attach focusHeading}>{face.displayName}</h2>
@@ -170,13 +217,24 @@
 					<b>{session.name}</b><span>{session.blurb}</span>
 				</button>
 			{/each}
-		{:else if entry !== undefined}
+		{:else if stage === 'play' && entry !== undefined}
 			{@const Session = entry.component}
 			<button type="button" class="btn small" onclick={toCard}>
 				Back to {lastName(face.displayName)}
 			</button>
 			<h2 class="sr-only" tabindex="-1" {@attach focusHeading}>{entry.name}</h2>
 			<Session onFinish={finish} />
+		{:else if stage === 'done' && result !== undefined && entry !== undefined}
+			{@const again = entry}
+			<TrainingResult
+				{...result}
+				barPoints={training?.points ?? 0}
+				backLabel="Back to {lastName(face.displayName)}"
+				onAgain={() => {
+					begin(again);
+				}}
+				onBack={toCard}
+			/>
 		{/if}
 	{/if}
 </main>
