@@ -1,0 +1,189 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { TRAINING_SESSIONS } from '@soccer-cards/game';
+	import type { Card, CardId, CheckedCardSet, PlayerState } from '@soccer-cards/game';
+	import { resolve } from '$app/paths';
+	import CardFront from '../../../lib/cards/CardFront.svelte';
+	import CardSlot from '../../../lib/cards/CardSlot.svelte';
+	import { openCollection } from '../../../lib/collection/collection-session.ts';
+	import type { CardFace } from '../../../lib/data/card-face-from-summary.ts';
+	import { cardPropsOf } from '../../packs/card-props.ts';
+	import { SESSION_ENTRIES, type SessionEntry } from './training-sessions.ts';
+	import { barPercent, lastName, ratingLine } from './training-words.ts';
+
+	interface Props {
+		readonly sessions?: readonly SessionEntry[];
+	}
+	const { sessions = SESSION_ENTRIES }: Props = $props();
+
+	type Stage = 'loading' | 'failed' | 'list' | 'card' | 'play';
+
+	let stage = $state<Stage>('loading');
+	let player = $state.raw<PlayerState>();
+	let cardSet = $state.raw<CheckedCardSet>();
+	let faces = $state.raw<ReadonlyMap<CardId, CardFace>>(new Map());
+	let cardId = $state<CardId>();
+	let entry = $state.raw<SessionEntry>();
+
+	const favourites = $derived.by((): readonly { card: Card; face: CardFace }[] => {
+		const state = player;
+		if (state === undefined || cardSet === undefined) return [];
+		return cardSet
+			.filter((card) => state.favourites.includes(card.id) && (state.collection[card.id] ?? 0) > 0)
+			.flatMap((card) => {
+				const face = faces.get(card.id);
+				return face === undefined ? [] : [{ card, face }];
+			})
+			.sort((a, b) => b.card.overall - a.card.overall);
+	});
+	const chosen = $derived(favourites.find((each) => each.card.id === cardId));
+	const training = $derived(
+		player !== undefined && cardId !== undefined && Object.hasOwn(player.training, cardId)
+			? player.training[cardId]
+			: undefined
+	);
+
+	const percent = $derived(barPercent(training?.points ?? 0));
+
+	// A card that stops being a favourite, here or in another tab, sends its screens back to the list.
+	const screen = $derived<Stage>(
+		stage !== 'loading' && stage !== 'failed' && chosen === undefined ? 'list' : stage
+	);
+
+	onMount(() => {
+		void open();
+		return () => unsubscribe?.();
+	});
+	let unsubscribe: (() => void) | undefined;
+
+	async function open(): Promise<void> {
+		stage = 'loading';
+		const session = await openCollection();
+		player = session.state;
+		if (!session.ok) {
+			stage = 'failed';
+			return;
+		}
+		({ cardSet, faces } = session);
+		unsubscribe = session.store.subscribe((change) => {
+			if (change.outcome !== 'not-saving') player = change.state;
+		});
+		stage = 'list';
+	}
+
+	function focusHeading(heading: HTMLElement): void {
+		heading.focus();
+	}
+
+	function pick(id: CardId): void {
+		cardId = id;
+		stage = 'card';
+	}
+
+	function begin(session: SessionEntry): void {
+		entry = session;
+		stage = 'play';
+	}
+
+	const toList = (): void => {
+		stage = 'list';
+	};
+	const toCard = (): void => {
+		stage = 'card';
+	};
+
+	// T-0305 trains the card with the points. Until then the screen returns to the card.
+	function finish(): void {
+		stage = 'card';
+	}
+</script>
+
+<svelte:head>
+	<title>Training · Soccer Cards</title>
+</svelte:head>
+
+<main>
+	<h1 class="sr-only">Training</h1>
+	{#if screen === 'loading'}
+		<p>Getting your cards ready…</p>
+	{:else if screen === 'failed'}
+		<div>
+			<h2 tabindex="-1" {@attach focusHeading}>The game can't start right now</h2>
+			<p>We can't find the players. Check you are online, then try again.</p>
+			<div class="row">
+				<button type="button" class="btn primary" onclick={() => void open()}>Try again</button>
+				<a class="btn" href={resolve('/games')}>Back to games</a>
+			</div>
+		</div>
+	{:else if screen === 'list'}
+		<div class="row"><a class="btn small" href={resolve('/games')}>Back to games</a></div>
+		<h2 tabindex="-1" {@attach focusHeading}>Training</h2>
+		{#if favourites.length === 0}
+			<p>Make a card a favourite to train it.</p>
+			<a class="btn" href={resolve('/cards')}>Go to Cards</a>
+		{:else}
+			<p class="muted">Pick a favourite card to train.</p>
+			<div class="grid">
+				{#each favourites as { card, face } (card.id)}
+					{@const level = player?.training[card.id]?.level ?? 0}
+					{@const percent = barPercent(player?.training[card.id]?.points ?? 0)}
+					<CardSlot
+						front={cardPropsOf(card, face).front}
+						label={`Train ${face.displayName}, level ${String(level)}, bar ${String(percent)} percent`}
+						onclick={() => {
+							pick(card.id);
+						}}
+					/>
+				{/each}
+			</div>
+		{/if}
+	{:else if chosen !== undefined && player !== undefined}
+		{@const { card, face } = chosen}
+		{#if screen === 'card'}
+			<button type="button" class="btn small" onclick={toList}> Back to cards list </button>
+			<span class="show"><CardFront {...cardPropsOf(card, face).front} /></span>
+			<h2 tabindex="-1" {@attach focusHeading}>{face.displayName}</h2>
+			<p>Level {training?.level ?? 0}</p>
+			{#each TRAINING_SESSIONS as session (session.id)}
+				<p>{ratingLine(card, session, face.ratings, training?.bonus)}</p>
+			{/each}
+			<div
+				class="meter"
+				role="progressbar"
+				aria-label="Training bar"
+				aria-valuemin="0"
+				aria-valuemax="100"
+				aria-valuenow={percent}
+			>
+				<i style:width="{percent}%"></i>
+			</div>
+			<p class="muted">{percent}% to the next level</p>
+			<h3>Sessions</h3>
+			{#each sessions as session (session.id)}
+				<button
+					type="button"
+					class="btn"
+					onclick={() => {
+						begin(session);
+					}}
+				>
+					<b>{session.name}</b><span>{session.blurb}</span>
+				</button>
+			{/each}
+		{:else if entry !== undefined}
+			{@const Session = entry.component}
+			<button type="button" class="btn small" onclick={toCard}>
+				Back to {lastName(face.displayName)}
+			</button>
+			<h2 class="sr-only" tabindex="-1" {@attach focusHeading}>{entry.name}</h2>
+			<Session onFinish={finish} />
+		{/if}
+	{/if}
+</main>
+
+<style>
+	.show {
+		display: block;
+		width: min(100%, 240px);
+	}
+</style>
