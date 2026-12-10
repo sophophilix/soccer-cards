@@ -13,12 +13,8 @@ const ownedState = (overrides: Partial<PlayerState> = {}): PlayerState =>
 		favourites: [OUTFIELD.id, KEEPER.id],
 		...overrides
 	});
-const train = (
-	state: PlayerState,
-	card: Card,
-	sessionId: string,
-	points: number
-): TrainingResult => trainCard(state, { card, sessionId, points });
+const train = (state: PlayerState, card: Card, sessionId: string, points: number): TrainingResult =>
+	trainCard(state, { card, sessionId, points });
 const valueOf = (result: TrainingResult): Extract<TrainingResult, { ok: true }>['value'] => {
 	if (!result.ok) {
 		throw new Error(`refused: ${result.reason}`);
@@ -166,15 +162,12 @@ describe('trainCard', () => {
 		});
 	});
 
-	it.each([-1, 11, 2.5, Number.NaN, Number.POSITIVE_INFINITY])(
-		'refuses %s points',
-		(points) => {
-			expect(train(ownedState(), OUTFIELD, 'shooting', points)).toEqual({
-				ok: false,
-				reason: 'invalid-points'
-			});
-		}
-	);
+	it.each([-1, 11, 2.5, Number.NaN, Number.POSITIVE_INFINITY])('refuses %s points', (points) => {
+		expect(train(ownedState(), OUTFIELD, 'shooting', points)).toEqual({
+			ok: false,
+			reason: 'invalid-points'
+		});
+	});
 });
 
 describe('ratingBonus', () => {

@@ -27,7 +27,7 @@ describe('trainCard properties', () => {
 				const outfield = aCard({ id: toCardId('a'), position: 'FW' });
 				const keeper = aCard({ id: toCardId('b'), position: 'GK' });
 				let state = aPlayerState({
-					collection: { a: 1, b: 1 },
+					collection: { [outfield.id]: 1, [keeper.id]: 1 },
 					favourites: [outfield.id, keeper.id]
 				});
 				let played = 0;
@@ -54,7 +54,7 @@ describe('trainCard properties', () => {
 		fc.assert(
 			fc.property(rounds, (list) => {
 				const card = aCard({ id: toCardId('a'), position: 'FW' });
-				let state = aPlayerState({ collection: { a: 1 }, favourites: [card.id] });
+				let state = aPlayerState({ collection: { [card.id]: 1 }, favourites: [card.id] });
 				for (const round of list) {
 					const before = state.training[card.id]?.bonus ?? {};
 					const result = trainCard(state, { card, sessionId: round.session, points: round.points });

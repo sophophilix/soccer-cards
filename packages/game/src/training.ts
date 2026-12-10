@@ -52,7 +52,9 @@ const NOT_TRAINED: CardTraining = { points: 0, level: 0, bonus: {} };
 
 function trainingOf(state: PlayerState, cardId: CardId): CardTraining {
 	// An own-property check, so a card id can never be mistaken for a built-in property.
-	return Object.hasOwn(state.training, cardId) ? (state.training[cardId] ?? NOT_TRAINED) : NOT_TRAINED;
+	return Object.hasOwn(state.training, cardId)
+		? (state.training[cardId] ?? NOT_TRAINED)
+		: NOT_TRAINED;
 }
 
 /** Returns a card's training bonus by rating name. A card never trained has none. */
@@ -63,22 +65,31 @@ export function ratingBonus(
 	return trainingOf(state, cardId).bonus;
 }
 
+function refusalFor(state: PlayerState, round: TrainingRound): TrainingRefusal | undefined {
+	const { card, points } = round;
+	const copies = Object.hasOwn(state.collection, card.id) ? (state.collection[card.id] ?? 0) : 0;
+	if (copies < 1) {
+		return 'card-not-owned';
+	}
+	if (!isFavourite(state, card.id)) {
+		return 'not-a-favourite';
+	}
+	if (!Number.isInteger(points) || points < 0 || points > TRAINING_POINTS_PER_LEVEL) {
+		return 'invalid-points';
+	}
+	return undefined;
+}
+
 /** Adds a round's points to a favourite card's bar, and pays the coins the points earn. */
 export function trainCard(state: PlayerState, round: TrainingRound): TrainingResult {
 	const { card, sessionId, points } = round;
-	const copies = Object.hasOwn(state.collection, card.id) ? (state.collection[card.id] ?? 0) : 0;
-	if (copies < 1) {
-		return { ok: false, reason: 'card-not-owned' };
-	}
-	if (!isFavourite(state, card.id)) {
-		return { ok: false, reason: 'not-a-favourite' };
+	const refusal = refusalFor(state, round);
+	if (refusal !== undefined) {
+		return { ok: false, reason: refusal };
 	}
 	const session = TRAINING_SESSIONS.find((candidate) => candidate.id === sessionId);
 	if (session === undefined) {
 		return { ok: false, reason: 'unknown-session' };
-	}
-	if (!Number.isInteger(points) || points < 0 || points > TRAINING_POINTS_PER_LEVEL) {
-		return { ok: false, reason: 'invalid-points' };
 	}
 	if (points === 0) {
 		return { ok: true, value: { state, coins: 0, levelUp: false, fullyTrained: false } };
