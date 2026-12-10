@@ -40,6 +40,9 @@ ground opens to children in T-0299.
   under it.
 - `.gamebtn` moves to `lib/ui/controls.css` and both screens use it. The
   Games menu looks exactly as before.
+- From the T-0305 review: the result's live region is emptied when the
+  child leaves the result, so the same result is announced again next
+  time, and a session that reports its points twice trains the card once.
 
 ## Edge cases
 
@@ -50,6 +53,12 @@ ground opens to children in T-0299.
 
 - component: the card screen shows `+2` with its accessible text.
 - component: a session button has its name and blurb.
+- component: leaving the result clears its announcement.
+- component: a session reporting twice saves 7 points, not 14.
+
+Amended 2026-12-10: the lead passed the two T-0305 review suggestions to
+this task without a brief change. Its reviewer flagged that (rule 4), and
+this records them here.
 
 ## Out of scope
 
