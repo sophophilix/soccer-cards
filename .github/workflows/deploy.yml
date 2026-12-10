@@ -14,11 +14,48 @@ permissions:
 
 # No workflow-level concurrency group: the checks and the read-only plan start
 # at once, even while an older run waits for approval. Only `deploy` and
-# `apply` queue, each in its own group. A job in progress, or waiting for
-# approval, is never cancelled. A newer run's pending job replaces an older
-# pending one, and the head-of-main guard stops an older commit that runs.
+# `apply` queue, each in its own group, and GitHub never cancels a job that
+# waits for approval. So `supersede` cancels, at the start and again after the
+# checks, every older run of this workflow that is still waiting, pending,
+# queued or requested. It never cancels a run that is in progress. The
+# head-of-main guard still stops an older commit that runs.
 
 jobs:
+  # Cancels older runs that wait for approval, so the newest commit's deploy
+  # is the one that queues.
+  supersede-early:
+    name: Cancel older waiting runs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write # Cancels older runs of this workflow.
+      contents: read # The compare API says which commit is older.
+    steps:
+      # A run that waits for approval on an older commit can never ship, so
+      # cancelling it loses nothing. A failure here only warns, and the run
+      # carries on.
+      - name: Cancel older runs that are still waiting
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          for status in waiting pending queued requested; do
+            runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?branch=main&event=push&status=${status}&per_page=100" \
+              --jq ".workflow_runs[] | select(.id != (${RUN_ID} | tonumber)) | \"\(.id) \(.head_sha)\"") || {
+              echo "::warning::Could not list ${status} runs."; continue; }
+            while read -r id sha; do
+              [ -n "$id" ] || continue
+              # Only a run whose commit is behind this one on main is older.
+              state="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${sha}...${GITHUB_SHA}" --jq .status)" || {
+                echo "::warning::Could not compare ${sha}."; continue; }
+              if [ "$state" = ahead ]; then
+                gh run cancel "$id" --repo "$GITHUB_REPOSITORY" \
+                  && echo "Cancelled run ${id} on ${sha}." >> "$GITHUB_STEP_SUMMARY" \
+                  || echo "::warning::Could not cancel run ${id}."
+              fi
+            done <<< "$runs"
+          done
+
   # The same jobs a pull request runs. A failed job stops the deploy, and can
   # be re-run in this run; the deploy then continues after approval.
   checks:
@@ -28,9 +65,45 @@ jobs:
     permissions:
       contents: read
 
+  # An older run may still have been in its checks the first time, and be
+  # waiting by now.
+  supersede:
+    name: Cancel older waiting runs again
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write # Cancels older runs of this workflow.
+      contents: read # The compare API says which commit is older.
+    steps:
+      # A run that waits for approval on an older commit can never ship, so
+      # cancelling it loses nothing. A failure here only warns, and the run
+      # carries on.
+      - name: Cancel older runs that are still waiting
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          for status in waiting pending queued requested; do
+            runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?branch=main&event=push&status=${status}&per_page=100" \
+              --jq ".workflow_runs[] | select(.id != (${RUN_ID} | tonumber)) | \"\(.id) \(.head_sha)\"") || {
+              echo "::warning::Could not list ${status} runs."; continue; }
+            while read -r id sha; do
+              [ -n "$id" ] || continue
+              # Only a run whose commit is behind this one on main is older.
+              state="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${sha}...${GITHUB_SHA}" --jq .status)" || {
+                echo "::warning::Could not compare ${sha}."; continue; }
+              if [ "$state" = ahead ]; then
+                gh run cancel "$id" --repo "$GITHUB_REPOSITORY" \
+                  && echo "Cancelled run ${id} on ${sha}." >> "$GITHUB_STEP_SUMMARY" \
+                  || echo "::warning::Could not cancel run ${id}."
+              fi
+            done <<< "$runs"
+          done
+
   deploy:
     name: Deploy to production
-    needs: checks
+    needs: [checks, supersede]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     # The job waits here for the tech lead's approval. An approval never given
