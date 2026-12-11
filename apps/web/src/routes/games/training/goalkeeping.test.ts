@@ -119,7 +119,8 @@ test('the eighth shot ends the round after its pause, with the saves as points',
 
 test('a round with no dives scores nothing after eight shots', () => {
 	let keep = startKeep();
-	for (let i = 0; i < 2000 && !isKeepOver(keep); i++) keep = stepKeep(keep, 0.05, false, rolls(0.3));
+	for (let i = 0; i < 2000 && !isKeepOver(keep); i++)
+		keep = stepKeep(keep, 0.05, false, rolls(0.3));
 
 	expect(keep).toMatchObject({ shots: 8, saves: 0 });
 });

@@ -1,12 +1,12 @@
 /** Eight shots make a round. */
-export const KEEP_SHOTS = 8;
+const KEEP_SHOTS = 8;
 
 /** The way the keeper dives, and the part of the goal a shot goes to. */
 export const DIVE_DIRECTIONS = ['left', 'right', 'up', 'down'] as const;
 export type DiveDirection = (typeof DIVE_DIRECTIONS)[number];
 
 /** The pitch is 300 by 220 units. The keeper rests at `rest` and dives to the point of the way it dives. */
-export const KEEP_PITCH = {
+const KEEP_PITCH = {
 	rest: { x: 150, y: 150 },
 	zones: {
 		left: { x: 80, y: 150 },
@@ -17,7 +17,7 @@ export const KEEP_PITCH = {
 } as const;
 
 /** A finger must move this far (in pixels) before it counts as a swipe. */
-export const SWIPE_MIN_PX = 24;
+const SWIPE_MIN_PX = 24;
 
 const SPREAD_UNITS = 70;
 const FLIGHT_SECONDS = 1.5;
