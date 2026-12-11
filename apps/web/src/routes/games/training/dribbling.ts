@@ -31,14 +31,14 @@ const DONE_PAUSE_SECONDS = 1;
 export type DribbleKey = 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown';
 
 /** A cone, and whether the player touched it. */
-export interface Cone {
+interface Cone {
 	readonly x: number;
 	readonly y: number;
 	readonly isHit: boolean;
 }
 
 /** A finger on the pitch: its pointer id and its place in the 300 by 220 window. */
-export interface Finger {
+interface Finger {
 	readonly id: number;
 	readonly x: number;
 	readonly y: number;
