@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { prefersStill } from '../../../lib/ui/motion.ts';
 	import { isJuggleOver, JUGGLE, startJuggle, stepJuggle, tapBall } from './juggling.ts';
 	import type { SessionProps } from './training-sessions.ts';
 
@@ -38,7 +39,7 @@
 	}
 
 	onMount(() => {
-		isSlow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		isSlow = prefersStill();
 		run();
 		return stop;
 	});

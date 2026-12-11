@@ -179,7 +179,7 @@ function check(dribble: Dribble, slow: boolean): Dribble {
 
 /** Moves the round on by `seconds` (no more than 0.05 counts), at half speed when `slow` is set. */
 export function stepDribble(dribble: Dribble, seconds: number, slow: boolean): Dribble {
-	const dt = Math.min(MAX_STEP_SECONDS, seconds);
+	const dt = Number.isFinite(seconds) ? Math.min(MAX_STEP_SECONDS, Math.max(0, seconds)) : 0;
 	if (dribble.phase === 'over') return { ...dribble, rest: Math.max(0, dribble.rest - dt) };
 	const way = heading(dribble);
 	const reach = SPEED_PER_SECOND * (slow ? SLOW_FACTOR : 1) * dt;

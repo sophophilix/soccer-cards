@@ -18,7 +18,7 @@ const MOTION = {
 } as const;
 
 /** True when the player asked for less motion, or when there's no window to ask. */
-function prefersStill(): boolean {
+export function prefersStill(): boolean {
 	return (
 		typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 	);

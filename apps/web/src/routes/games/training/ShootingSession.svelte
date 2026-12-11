@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { createRandom } from '@soccer-cards/game';
 	import { onMount } from 'svelte';
+	import { prefersStill } from '../../../lib/ui/motion.ts';
 	import { randomSeed } from '../../../lib/packs/pack-session.ts';
 	import {
 		aimBy,
@@ -61,7 +62,7 @@
 	}
 
 	onMount(() => {
-		isSlow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		isSlow = prefersStill();
 		run();
 		return stop;
 	});

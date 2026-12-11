@@ -85,7 +85,7 @@ const fallen = (y: number, dt: number, factor: number): number =>
 
 /** Moves the round on by `seconds` (no more than 0.05 counts), slower when `slow` is set. */
 export function stepJuggle(juggle: Juggle, seconds: number, slow: boolean): Juggle {
-	const dt = Math.min(MAX_STEP_SECONDS, seconds);
+	const dt = Number.isFinite(seconds) ? Math.min(MAX_STEP_SECONDS, Math.max(0, seconds)) : 0;
 	const factor = slow ? SLOW_FACTOR : 1;
 	switch (juggle.phase) {
 		case 'wait': {
