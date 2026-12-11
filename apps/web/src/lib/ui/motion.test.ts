@@ -7,6 +7,7 @@ import {
 	playShot,
 	pop,
 	replay,
+	prefersStill,
 	tearPack,
 	tiltToPointer
 } from './motion.ts';
@@ -195,4 +196,11 @@ test('a card tilts toward the pointer without reduced motion', () => {
 
 	expect(onTrack).toHaveBeenCalledWith(true);
 	stop();
+});
+
+test('prefersStill reads the reduced-motion media query', () => {
+	askForReducedMotion(true);
+	expect(prefersStill()).toBe(true);
+	askForReducedMotion(false);
+	expect(prefersStill()).toBe(false);
 });

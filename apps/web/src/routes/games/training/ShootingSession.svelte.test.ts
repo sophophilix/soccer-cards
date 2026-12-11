@@ -143,3 +143,31 @@ test('the pointer is captured on the ball and not away from it', async () => {
 	field.dispatchEvent(new PointerEvent('pointerdown', { ...touchInit, ...onBall(field) }));
 	expect(capture).toHaveBeenCalledExactlyOnceWith(1);
 });
+
+test('a second pointer pressed on the ball neither shoots nor takes over the swipe', async () => {
+	const { screen, field } = await start();
+	field.dispatchEvent(new PointerEvent('pointerdown', { ...touchInit, ...onBall(field) }));
+	const second = { ...touchInit, pointerId: 2 };
+	field.dispatchEvent(new PointerEvent('pointerdown', { ...second, ...onBall(field) }));
+	field.dispatchEvent(new PointerEvent('pointerup', { ...second, ...onBall(field, 80) }));
+	await vi.advanceTimersByTimeAsync(3000);
+	await expect.element(screen.getByText('Shot 1 of 5 · Goals 0')).toBeVisible();
+
+	field.dispatchEvent(new PointerEvent('pointerup', { ...touchInit, ...onBall(field, 80) }));
+	await vi.advanceTimersByTimeAsync(3000);
+	await expect.element(screen.getByText(/Shot 2 of 5 · Goals/)).toBeVisible();
+});
+
+test('a held Space charges once and keeps charging', async () => {
+	const { screen, field } = await start();
+	key(field, 'keydown', ' ');
+	await vi.advanceTimersByTimeAsync(300);
+	const before = power(screen);
+	field.dispatchEvent(
+		new KeyboardEvent('keydown', { key: ' ', repeat: true, bubbles: true, cancelable: true })
+	);
+	await vi.advanceTimersByTimeAsync(100);
+
+	expect(before).toBeGreaterThan(0);
+	expect(power(screen)).toBeGreaterThan(before);
+});

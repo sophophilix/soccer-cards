@@ -67,3 +67,9 @@ test('with reduced motion the ball falls more slowly', () => {
 	expect(slow.y - 50).toBeLessThan(normal.y - 50);
 	expect(slow.y).toBeGreaterThan(50);
 });
+
+test.each([-1, Number.NaN, Number.POSITIVE_INFINITY])('a step of %s leaves a juggle unchanged', (seconds) => {
+	const rising = { ...tapBall(falling(150)), t: 0.1 };
+	expect(stepJuggle(rising, seconds, false)).toEqual(rising);
+	expect(stepJuggle(falling(50), seconds, false)).toEqual(falling(50));
+});
