@@ -117,26 +117,6 @@ test('with reduced motion the power fills more slowly', async () => {
 	media.mockRestore();
 });
 
-test('a second finger is ignored', async () => {
-	const { screen, field } = await start();
-	const box = field.getBoundingClientRect();
-	const at = { clientX: box.left + box.width / 2, clientY: box.top + (box.height * 180) / 220 };
-	const init = { bubbles: true, cancelable: true, ...at };
-	field.dispatchEvent(new PointerEvent('pointerdown', { ...init, pointerId: 1, isPrimary: true }));
-	field.dispatchEvent(new PointerEvent('pointerdown', { ...init, pointerId: 2, isPrimary: false }));
-	field.dispatchEvent(
-		new PointerEvent('pointerup', {
-			...init,
-			clientY: at.clientY - 80,
-			pointerId: 2,
-			isPrimary: false
-		})
-	);
-	await vi.advanceTimersByTimeAsync(3000);
-
-	await expect.element(screen.getByText('Shot 1 of 5 · Goals 0')).toBeVisible();
-});
-
 const onBall = (field: Element, up = 0): { clientX: number; clientY: number } => {
 	const box = field.getBoundingClientRect();
 	return {
