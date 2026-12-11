@@ -110,10 +110,7 @@ export function swipeShot(
  */
 export function takeShot(
 	shoot: Shoot,
-	aim: number,
-	power: number,
-	roll: number,
-	isSlow: boolean
+	{ aim, power, roll, isSlow }: { aim: number; power: number; roll: number; isSlow: boolean }
 ): Shoot {
 	if (shoot.phase !== 'ready') return shoot;
 	const factor = isSlow ? SLOW_FACTOR : 1;
@@ -149,9 +146,17 @@ export function startCharge(shoot: Shoot): Shoot {
 }
 
 /** Keyboard: Space comes up, and the ball goes with the power so far. */
-export function releaseShot(shoot: Shoot, roll: number, isSlow: boolean): Shoot {
+export function releaseShot(
+	shoot: Shoot,
+	{ roll, isSlow }: { roll: number; isSlow: boolean }
+): Shoot {
 	if (!shoot.isCharging) return shoot;
-	return takeShot(shoot, shoot.aim, Math.max(SHOOT.minPower, shoot.power), roll, isSlow);
+	return takeShot(shoot, {
+		aim: shoot.aim,
+		power: Math.max(SHOOT.minPower, shoot.power),
+		roll,
+		isSlow
+	});
 }
 
 function sway(shoot: Shoot, dt: number, isSlow: boolean): Shoot {

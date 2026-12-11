@@ -23,7 +23,23 @@ function run(shoot: Shoot, seconds: number, slow = false): Shoot {
 
 /** Takes one shot at `aim` and lets it land. A roll of 0 means the keeper reads it. */
 function shootAndLand(aim: number, power: number, roll: number): Shoot {
-	return run(takeShot(startShoot(), aim, power, roll, false), 1.2);
+	return run(takeShot(startShoot(), { aim, power, roll, isSlow: false }), 1.2);
+}
+
+/** Takes `count` shots that all score, each after the last has landed. */
+function playGoals(count: number): Shoot {
+	let shoot = startShoot();
+	for (let shot = 0; shot < count; shot += 1) {
+		shoot = run(takeShot(run(shoot, 3), { aim: -0.7, power: 1, roll: 0, isSlow: false }), 3);
+	}
+	return shoot;
+}
+
+/** Presses right `times` times. */
+function aimRepeatedly(times: number): Shoot {
+	let shoot = startShoot();
+	for (let n = 0; n < times; n += 1) shoot = aimBy(shoot, 0.1);
+	return shoot;
 }
 
 test('a swipe straight up is a straight shot, and a quicker one is harder', () => {
@@ -89,32 +105,28 @@ test('the keeper can misread a soft shot the other way', () => {
 });
 
 test('five shots end the round with its goals', () => {
-	let shoot = startShoot();
-	for (let shot = 0; shot < SHOOT.shots; shot += 1) {
-		expect(isShootOver(shoot)).toBe(false);
-		shoot = run(takeShot(run(shoot, 3), -0.7, 1, 0, false), 3);
-	}
+	const afterFour = playGoals(SHOOT.shots - 1);
+	const last = run(takeShot(run(afterFour, 3), { aim: -0.7, power: 1, roll: 0, isSlow: false }), 3);
 
-	expect(isShootOver(shoot)).toBe(true);
-	expect(shoot.goals).toBe(5);
+	expect(isShootOver(afterFour)).toBe(false);
+	expect(isShootOver(last)).toBe(true);
+	expect(last.goals).toBe(5);
 });
 
 test('a second shot is refused while the ball is flying', () => {
-	const flying = takeShot(startShoot(), 0, 1, 0, false);
+	const flying = takeShot(startShoot(), { aim: 0, power: 1, roll: 0, isSlow: false });
 
-	expect(takeShot(flying, 1, 1, 0, false)).toBe(flying);
+	expect(takeShot(flying, { aim: 1, power: 1, roll: 0, isSlow: false })).toBe(flying);
 });
 
 test('the keyboard aims in steps and stops at the edges', () => {
-	let shoot = aimBy(startShoot(), 0.1);
-	expect(shoot.aim).toBeCloseTo(0.1);
-	for (let n = 0; n < 30; n += 1) shoot = aimBy(shoot, 0.1);
-	expect(shoot.aim).toBe(1);
+	expect(aimBy(startShoot(), 0.1).aim).toBeCloseTo(0.1);
+	expect(aimRepeatedly(30).aim).toBe(1);
 });
 
 test('holding Space fills the power, and letting go shoots with it', () => {
 	const charging = run(startCharge(startShoot()), 0.6);
-	const shot = releaseShot(charging, 0, false);
+	const shot = releaseShot(charging, { roll: 0, isSlow: false });
 
 	expect(charging.power).toBeGreaterThan(0.4);
 	expect(shot.phase).toBe('fly');
@@ -131,8 +143,8 @@ test('with reduced motion the power fills and the keeper moves more slowly', () 
 });
 
 test('with reduced motion the ball takes longer to land', () => {
-	const quick = run(takeShot(startShoot(), 0, 1, 0, false), 0.5);
-	const slow = run(takeShot(startShoot(), 0, 1, 0, true), 0.5, true);
+	const quick = run(takeShot(startShoot(), { aim: 0, power: 1, roll: 0, isSlow: false }), 0.5);
+	const slow = run(takeShot(startShoot(), { aim: 0, power: 1, roll: 0, isSlow: true }), 0.5, true);
 
 	expect(quick.phase).not.toBe('fly');
 	expect(slow.phase).toBe('fly');
