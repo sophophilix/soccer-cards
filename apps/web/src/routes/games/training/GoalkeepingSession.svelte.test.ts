@@ -71,19 +71,17 @@ test('leaving mid-round reports nothing', async () => {
 	expect(onFinish).not.toHaveBeenCalled();
 });
 
-test('with reduced motion the keeper dives more slowly', async () => {
+test('with reduced motion the shot flies more slowly', async () => {
 	const fast = await start();
-	press(fast.field, 'ArrowRight');
-	await vi.advanceTimersByTimeAsync(300);
-	const fastAt = keeperAt(fast.screen);
+	await vi.advanceTimersByTimeAsync(3000);
+	await expect.element(fast.screen.getByText(/Shot 2 of 8/)).toBeVisible();
 	await fast.screen.unmount();
 
 	const media = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
 	const slow = await start();
-	press(slow.field, 'ArrowRight');
-	await vi.advanceTimersByTimeAsync(300);
+	await vi.advanceTimersByTimeAsync(3000);
 
-	expect(keeperAt(slow.screen)).not.toBe(fastAt);
+	await expect.element(slow.screen.getByText(/Shot 1 of 8/)).toBeVisible();
 	media.mockRestore();
 });
 
