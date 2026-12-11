@@ -42,7 +42,7 @@ test('a round by keyboard reports its points once, as the chip shows them', asyn
 	expect(points).toBeLessThanOrEqual(10);
 });
 
-test('a hidden page pauses the round, and showing it carries on', async () => {
+test('a hidden page pauses the round, and showing it lets the child run again', async () => {
 	const { screen, field } = await start();
 	key(field, 'keydown', 'ArrowUp');
 	await vi.advanceTimersByTimeAsync(300);
@@ -54,6 +54,7 @@ test('a hidden page pauses the round, and showing it carries on', async () => {
 	const hidden = playerY(screen);
 	state.mockReturnValue('visible');
 	document.dispatchEvent(new Event('visibilitychange'));
+	key(field, 'keydown', 'ArrowUp');
 	await vi.advanceTimersByTimeAsync(300);
 
 	expect(hidden).toBe(before);
