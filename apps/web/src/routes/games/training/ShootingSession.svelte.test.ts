@@ -49,17 +49,38 @@ test('a swipe that starts away from the ball does not shoot', async () => {
 	await expect.element(screen.getByText('Shot 1 of 5 · Goals 0')).toBeVisible();
 });
 
-test('a hidden page pauses the round and leaving reports nothing', async () => {
-	const { screen, field, onFinish } = await start();
+const power = (screen: Awaited<ReturnType<typeof start>>['screen']): number =>
+	Number(
+		screen.getByRole('progressbar', { name: 'Power' }).element().getAttribute('aria-valuenow')
+	);
+
+test('a hidden page pauses the round, and showing it carries on', async () => {
+	const { screen, field } = await start();
+	key(field, 'keydown', ' ');
+	await vi.advanceTimersByTimeAsync(300);
+	const before = power(screen);
 	const state = vi.spyOn(document, 'visibilityState', 'get');
 	state.mockReturnValue('hidden');
 	document.dispatchEvent(new Event('visibilitychange'));
+	await vi.advanceTimersByTimeAsync(5000);
+	const hidden = power(screen);
+	state.mockReturnValue('visible');
+	document.dispatchEvent(new Event('visibilitychange'));
+	await vi.advanceTimersByTimeAsync(300);
+
+	expect(before).toBeGreaterThan(0);
+	expect(hidden).toBe(before);
+	expect(power(screen)).toBeGreaterThan(before);
+	state.mockRestore();
+});
+
+test('leaving mid-round reports nothing', async () => {
+	const { screen, field, onFinish } = await start();
 	key(field, 'keydown', ' ');
-	await vi.advanceTimersByTimeAsync(10_000);
 	await screen.unmount();
+	await vi.advanceTimersByTimeAsync(10_000);
 
 	expect(onFinish).not.toHaveBeenCalled();
-	state.mockRestore();
 });
 
 /** One keyboard shot: hold Space for `holdMs`, let go, and wait for the ball and the pause. */
@@ -92,8 +113,7 @@ test('with reduced motion the power fills more slowly', async () => {
 	key(field, 'keydown', ' ');
 	await vi.advanceTimersByTimeAsync(600);
 
-	const power = screen.getByRole('progressbar', { name: 'Power' }).element();
-	expect(Number(power.getAttribute('aria-valuenow'))).toBeLessThan(30);
+	expect(power(screen)).toBeLessThan(30);
 	media.mockRestore();
 });
 
@@ -115,4 +135,31 @@ test('a second finger is ignored', async () => {
 	await vi.advanceTimersByTimeAsync(3000);
 
 	await expect.element(screen.getByText('Shot 1 of 5 · Goals 0')).toBeVisible();
+});
+
+const onBall = (field: Element, up = 0): { clientX: number; clientY: number } => {
+	const box = field.getBoundingClientRect();
+	return {
+		clientX: box.left + box.width / 2,
+		clientY: box.top + (box.height * 180) / 220 - up
+	};
+};
+const touchInit = { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true };
+
+test('a swipe from the ball towards the goal takes a shot', async () => {
+	const { screen, field } = await start();
+	field.dispatchEvent(new PointerEvent('pointerdown', { ...touchInit, ...onBall(field) }));
+	field.dispatchEvent(new PointerEvent('pointerup', { ...touchInit, ...onBall(field, 80) }));
+	await vi.advanceTimersByTimeAsync(3000);
+
+	await expect.element(screen.getByText(/Shot 2 of 5 · Goals/)).toBeVisible();
+});
+
+test('the pointer is captured on the ball and not away from it', async () => {
+	const { field } = await start();
+	const capture = vi.spyOn(field, 'setPointerCapture').mockImplementation(() => undefined);
+	field.dispatchEvent(new PointerEvent('pointerdown', { ...touchInit, clientX: 0, clientY: 0 }));
+	expect(capture).not.toHaveBeenCalled();
+	field.dispatchEvent(new PointerEvent('pointerdown', { ...touchInit, ...onBall(field) }));
+	expect(capture).toHaveBeenCalledExactlyOnceWith(1);
 });

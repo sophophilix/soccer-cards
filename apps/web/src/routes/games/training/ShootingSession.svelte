@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { createRandom } from '@soccer-cards/game';
 	import { onMount } from 'svelte';
+	import { randomSeed } from '../../../lib/packs/pack-session.ts';
 	import {
 		aimBy,
 		isOnBall,
@@ -21,7 +23,7 @@
 	const FIELD_HEIGHT = 220;
 	const AIM_KEY_STEP = 0.1;
 	const PERCENT = 100;
-	const RANDOM_RANGE = 0x1_0000_0000;
+	const ROLL_STEPS = 1000;
 	let game = $state.raw(startShoot());
 	let frame: number | undefined;
 	let last = 0;
@@ -30,7 +32,8 @@
 	let field: SVGSVGElement | undefined;
 	let touch: { id: number; x: number; y: number; at: number } | undefined;
 
-	const roll = (): number => (crypto.getRandomValues(new Uint32Array(1))[0] ?? 0) / RANDOM_RANGE;
+	const random = createRandom(randomSeed());
+	const roll = (): number => random.nextInt(0, ROLL_STEPS - 1) / ROLL_STEPS;
 
 	function tick(now: number): void {
 		frame = undefined;
@@ -83,6 +86,11 @@
 		const point = fieldPoint(field, event.clientX, event.clientY);
 		if (!isOnBall(point.x, point.y)) return;
 		touch = { id: event.pointerId, x: event.clientX, y: event.clientY, at: event.timeStamp };
+		try {
+			field.setPointerCapture(event.pointerId);
+		} catch {
+			// The pointer has gone already; the swipe still ends on pointerup or pointercancel.
+		}
 	}
 
 	function onPointerup(event: PointerEvent): void {
