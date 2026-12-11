@@ -125,7 +125,12 @@ test('a held arrow key does not dive', async () => {
 	const { screen, field } = await start();
 	const rest = keeperAt(screen);
 	field.dispatchEvent(
-		new KeyboardEvent('keydown', { key: 'ArrowLeft', repeat: true, bubbles: true, cancelable: true })
+		new KeyboardEvent('keydown', {
+			key: 'ArrowLeft',
+			repeat: true,
+			bubbles: true,
+			cancelable: true
+		})
 	);
 	await vi.advanceTimersByTimeAsync(400);
 	expect(keeperAt(screen)).toBe(rest);
