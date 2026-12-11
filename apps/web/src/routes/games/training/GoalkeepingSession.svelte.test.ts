@@ -74,14 +74,14 @@ test('leaving mid-round reports nothing', async () => {
 test('with reduced motion the shot flies more slowly', async () => {
 	const fast = await start();
 	await vi.advanceTimersByTimeAsync(4000);
-	await expect.element(fast.screen.getByText(/Shot 2 of 8/)).toBeVisible();
+	await expect.element(fast.screen.getByText(/Shot 2 of 8 · Saves/)).toBeVisible();
 	await fast.screen.unmount();
 
 	const media = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
 	const slow = await start();
 	await vi.advanceTimersByTimeAsync(4000);
 
-	await expect.element(slow.screen.getByText(/Shot 1 of 8/)).toBeVisible();
+	await expect.element(slow.screen.getByText(/Shot 1 of 8 · Saves/)).toBeVisible();
 	media.mockRestore();
 });
 
