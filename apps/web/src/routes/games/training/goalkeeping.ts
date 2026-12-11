@@ -1,12 +1,12 @@
 /** Eight shots make a round. */
-const KEEP_SHOTS = 8;
+export const KEEP_SHOTS = 8;
 
 /** The way the keeper dives, and the part of the goal a shot goes to. */
 export const DIVE_DIRECTIONS = ['left', 'right', 'up', 'down'] as const;
 export type DiveDirection = (typeof DIVE_DIRECTIONS)[number];
 
 /** The pitch is 300 by 220 units. The keeper rests at `rest` and dives to the point of the way it dives. */
-const KEEP_PITCH = {
+export const KEEP_PITCH = {
 	rest: { x: 150, y: 150 },
 	zones: {
 		left: { x: 80, y: 150 },
