@@ -189,8 +189,8 @@
 	{/if}
 </svg>
 <p class="muted">
-	Watch where the ball goes, then swipe that way to dive. With a keyboard: the arrow keys dive.
-	Each save is 1 point.
+	Watch where the ball goes, then swipe that way to dive. With a keyboard: the arrow keys dive. Each
+	save is 1 point.
 </p>
 
 <style>
