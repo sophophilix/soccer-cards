@@ -30,12 +30,12 @@ jobs:
         with:
           persist-credentials: false
       # Neither language needs a build, so one job analyses both.
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           languages: javascript-typescript,actions
           config-file: ./.github/codeql/codeql-config.yml
       - id: analyze
-        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
       # The upload alone never fails the job. This step counts the results
       # in the SARIF files and fails the job when CodeQL reports any.
       - name: Fail on a finding
