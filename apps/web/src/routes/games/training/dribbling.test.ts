@@ -185,7 +185,10 @@ test('the window follows the player and stays inside the pitch', () => {
 	expect(cameraTop(at(fresh(), 150, 20))).toBe(0);
 });
 
-test.each([-1, Number.NaN, Number.POSITIVE_INFINITY])('a step of %s leaves a dribble unchanged', (seconds) => {
-	const dribble = farFromCones(fresh(3));
-	expect(step(dribble, seconds)).toEqual(dribble);
-});
+test.each([-1, Number.NaN, Number.POSITIVE_INFINITY])(
+	'a step of %s leaves a dribble unchanged',
+	(seconds) => {
+		const dribble = farFromCones(fresh(3));
+		expect(step(dribble, seconds)).toEqual(dribble);
+	}
+);
