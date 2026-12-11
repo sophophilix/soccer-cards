@@ -88,8 +88,8 @@ test('with reduced motion the flight and the pauses are slower', () => {
 
 	expect(slow.flight).toBeGreaterThan(quick.flight);
 	expect(slow.flight).toBeCloseTo(3.3);
-	expect(landedSlow.phase).toBe('fly');
 	expect(landedQuick.rest).toBeCloseTo(1);
+	expect(landedSlow.rest).toBeCloseTo(2.2);
 });
 
 test('a step longer than 0.05 seconds counts as 0.05', () => {
