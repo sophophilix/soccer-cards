@@ -1,11 +1,12 @@
 ---
 id: T-0302
-title: Play the dribbling session on the site
+title: Write the dribbling session's rules
 component: web
 kind: feature
 agent: web-implementer
 paths:
-  - apps/web/src/routes/games/training/**
+  - apps/web/src/routes/games/training/dribbling.ts
+  - apps/web/src/routes/games/training/dribbling.test.ts
 dependencies:
   - T-0301
 max_changed_lines: 400
@@ -26,6 +27,9 @@ slides it to steer round cones (ADR 0010 Amendment 1, D8).
   Cone places come from the game's injected random source, not
   `Math.random`.
 - Use the same session interface and pause rule as the other sessions.
+
+This task is the rules only, in `dribbling.ts` with unit tests and no DOM.
+The screen that draws them is T-0311.
 
 ## Acceptance criteria
 
@@ -48,8 +52,13 @@ slides it to steer round cones (ADR 0010 Amendment 1, D8).
 - unit: diagonal speed equals straight speed; a cone touched ends the
   round; a cone passed scores.
 - unit: the same random seed places the same cones.
-- component: a held arrow key moves the player; blur lets go of it.
+
+Amended 2026-12-10: split into rules (this task) and screen (T-0311), to
+keep each under 400 lines (T-0299 and T-0300 each came to about 600).
 
 ## Out of scope
+
+- The component, its tests and its entry in `training-sessions.ts`
+  (T-0311).
 
 - Headers and basic skills (ADR 0010 D8, later).

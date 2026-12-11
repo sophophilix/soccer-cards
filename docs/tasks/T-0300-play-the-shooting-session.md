@@ -1,11 +1,12 @@
 ---
 id: T-0300
-title: Play the shooting session on the site
+title: Write the shooting session's rules
 component: web
 kind: feature
 agent: web-implementer
 paths:
-  - apps/web/src/routes/games/training/**
+  - apps/web/src/routes/games/training/shooting.ts
+  - apps/web/src/routes/games/training/shooting.test.ts
 dependencies:
   - T-0299
 max_changed_lines: 400
@@ -27,6 +28,9 @@ D8).
   DOM. The component draws and listens.
 - Use the same session interface and pause rule as juggling (T-0299).
 
+This task is the rules only, in `shooting.ts` with unit tests and no DOM.
+The screen that draws them is T-0309.
+
 ## Acceptance criteria
 
 - Swipe from the ball: the direction aims and a longer, quicker swipe
@@ -40,16 +44,23 @@ D8).
 ## Edge cases
 
 - A swipe that starts away from the ball doesn't shoot.
-- A swipe away from the goal is a miss, not an error.
+- A swipe away from the goal is a soft shot straight ahead, as in the
+  prototype's `trShootStart`. (The first brief said a miss; the prototype
+  wins.)
 - A second finger is ignored.
 
 ## Tests
 
 - unit: aim and power from a swipe; a shot past the keeper scores; one at
   the keeper is saved.
-- component: the keyboard shoots one shot.
+
+Amended 2026-12-10: split into rules (this task) and screen (T-0309), to
+keep each under 400 lines (T-0299 and T-0300 each came to about 600).
 
 ## Out of scope
+
+- The component, its tests and its entry in `training-sessions.ts`
+  (T-0309).
 
 - The other sessions. Shared code with the penalty shoot-out: only if it
   fits without changing `Penalties.svelte`.
