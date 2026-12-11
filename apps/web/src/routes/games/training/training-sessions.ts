@@ -1,4 +1,5 @@
 import type { Component } from 'svelte';
+import DribblingSession from './DribblingSession.svelte';
 import GoalkeepingSession from './GoalkeepingSession.svelte';
 import JugglingSession from './JugglingSession.svelte';
 import ShootingSession from './ShootingSession.svelte';
@@ -36,5 +37,11 @@ export const SESSION_ENTRIES: readonly SessionEntry[] = [
 		name: 'Goalkeeping',
 		blurb: 'Swipe to dive at the shot. Eight shots make a round.',
 		component: GoalkeepingSession
+	},
+	{
+		id: 'dribbling',
+		name: 'Dribbling',
+		blurb: 'Hold to run and slide to steer. Ten cones make a round.',
+		component: DribblingSession
 	}
 ];
