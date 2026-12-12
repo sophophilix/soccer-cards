@@ -5,6 +5,8 @@
 	import { openCollection } from '../../lib/collection/collection-session.ts';
 	import Toast from '../../lib/collection/Toast.svelte';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
+	import InstallSection from '../../lib/install/InstallSection.svelte';
+	import { installState, promptInstall } from '../../lib/install/install-state.svelte.ts';
 	import { SAVED_EVENT, browserStorage, clearPlayerStorage } from '../../lib/state/player-store.ts';
 	import GuideView from './GuideView.svelte';
 
@@ -53,6 +55,7 @@
 	{:else}
 		<GuideView {player} {cardSet} {faces} onreset={reset} />
 	{/if}
+	<InstallSection status={installState.status} onprompt={() => void promptInstall()} />
 </main>
 
 <Toast message={toast} onhide={() => (toast = undefined)} />

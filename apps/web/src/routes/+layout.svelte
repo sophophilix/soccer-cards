@@ -4,6 +4,7 @@
 	import { onNavigate } from '$app/navigation';
 	import type { PlayerState } from '@soccer-cards/game';
 	import { page } from '$app/state';
+	import { installState } from '../lib/install/install-state.svelte.ts';
 	import TabBar from '../lib/ui/TabBar.svelte';
 	import { SAVED_EVENT, browserStorage, createPlayerStore } from '../lib/state/player-store.ts';
 	import { prefersStill } from '../lib/ui/motion.ts';
@@ -62,9 +63,12 @@
 		const stop = store.subscribe((change) => {
 			if (change.outcome !== 'not-saving') player = change.state;
 		});
+		// Chrome fires the install event once, early, so it is kept for the Guide to use later.
+		const stopInstall = installState.start(window);
 		return () => {
 			window.removeEventListener(SAVED_EVENT, onSaved);
 			stop();
+			stopInstall();
 		};
 	});
 </script>
