@@ -11,7 +11,7 @@ paths:
   - apps/web/src/routes/match/MatchView.svelte.test.ts
 dependencies: []
 max_changed_lines: 200
-status: ready
+status: done
 ---
 
 ## Goal

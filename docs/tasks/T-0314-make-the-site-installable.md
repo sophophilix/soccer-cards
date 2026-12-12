@@ -13,7 +13,7 @@ paths:
   - apps/web/tests/install.spec.ts
 dependencies: []
 max_changed_lines: 320
-status: ready
+status: done
 ---
 
 ## Goal

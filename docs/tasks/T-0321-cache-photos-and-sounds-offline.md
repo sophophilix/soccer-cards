@@ -11,7 +11,7 @@ paths:
 dependencies:
   - T-0315
 max_changed_lines: 280
-status: ready
+status: done
 ---
 
 ## Goal
