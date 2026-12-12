@@ -280,3 +280,60 @@
 		transition: none !important;
 	}
 }
+
+/*
+ * Sliding between tabs. The browser runs this animation, so it is CSS rather than GSAP (ADR 0007).
+ * +layout.svelte sets data-slide on the root only when a slide should play. Only transform and
+ * opacity move, in 0.2s. The masthead and the tab bar have their own names, so they stay still.
+ */
+.masthead {
+	view-transition-name: masthead;
+}
+
+.masthead nav {
+	view-transition-name: tab-bar;
+}
+
+:root[data-slide='forward']::view-transition-old(root) {
+	animation: 0.2s ease-in both slide-out-left;
+}
+
+:root[data-slide='forward']::view-transition-new(root) {
+	animation: 0.2s ease-out both slide-in-right;
+}
+
+:root[data-slide='back']::view-transition-old(root) {
+	animation: 0.2s ease-in both slide-out-right;
+}
+
+:root[data-slide='back']::view-transition-new(root) {
+	animation: 0.2s ease-out both slide-in-left;
+}
+
+@keyframes slide-out-left {
+	to {
+		transform: translateX(-30%);
+		opacity: 0;
+	}
+}
+
+@keyframes slide-in-right {
+	from {
+		transform: translateX(30%);
+		opacity: 0;
+	}
+}
+
+@keyframes slide-out-right {
+	to {
+		transform: translateX(30%);
+		opacity: 0;
+	}
+}
+
+@keyframes slide-in-left {
+	from {
+		transform: translateX(-30%);
+		opacity: 0;
+	}
+}
