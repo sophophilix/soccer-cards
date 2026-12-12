@@ -34,7 +34,7 @@
 		const direction = slideDirection(from, to);
 		if (direction === 'none') return;
 		const root = document.documentElement;
-		root.dataset['slide'] = direction;
+		root.dataset.slide = direction;
 		return new Promise<void>((ready) => {
 			const transition = document.startViewTransition(async () => {
 				ready();
@@ -42,7 +42,7 @@
 			});
 			void transition.finished.finally(() => {
 				// A later tap may have set its own direction; only clear our own.
-				if (root.dataset['slide'] === direction) delete root.dataset['slide'];
+				if (root.dataset.slide === direction) delete root.dataset.slide;
 			});
 		});
 	});

@@ -7,7 +7,7 @@ async function spyOnTransitions(page: Page): Promise<void> {
 		(window as unknown as { transitionCalls: string[] }).transitionCalls = calls;
 		const original = document.startViewTransition.bind(document);
 		document.startViewTransition = ((update: () => Promise<void>) => {
-			calls.push(document.documentElement.dataset['slide'] ?? 'none');
+			calls.push(document.documentElement.dataset.slide ?? 'none');
 			return original(update);
 		}) as typeof document.startViewTransition;
 	});
