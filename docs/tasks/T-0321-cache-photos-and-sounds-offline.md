@@ -7,9 +7,10 @@ agent: web-implementer
 paths:
   - apps/web/src/service-worker/**
   - apps/web/tests/offline.spec.ts
+  - apps/web/package.json
 dependencies:
   - T-0315
-max_changed_lines: 250
+max_changed_lines: 280
 status: ready
 ---
 
@@ -23,12 +24,21 @@ should still be there offline.
 
 - `docs/tasks/T-0315-play-offline.md` and the worker it added in
   `apps/web/src/service-worker/`.
+- T-0315 review: activation deletes every cache not named
+  `precache-<version>`, so the run-time cache must be added to what
+  activation keeps. No test fails today if `skipWaiting` is added.
+- T-0315 review F1: `apps/web/tsconfig.json` excludes `src/service-worker`,
+  so the web `typecheck` script no longer checks the worker.
 - The API: about 1.3 MB of per-player JSON, 9 MB of photos and 2 MB of
   sound and commentary. Too much to fetch ahead of time on a child's
   mobile data, so only what the game asks for is kept.
 
 ## Acceptance criteria
 
+- The web `typecheck` script also runs
+  `tsc --noEmit -p src/service-worker/tsconfig.json`, and a type error in
+  the worker fails it.
+- A unit test fails if the worker calls `skipWaiting` or `clients.claim`.
 - Cache first, into a second cache named after the version:
   `/api/v1/players/*`, `/api/v1/photos/*`, `/api/v1/sounds/*` and
   `/api/v1/commentary/*`, as the game asks for them.
@@ -36,8 +46,9 @@ should still be there offline.
   oldest first, after every write.
 - A photo fetched online is served from the cache offline. A photo never
   fetched is not in the cache.
-- The second cache is deleted on the next version's activation, like the
-  first.
+- The run-time cache is named after the version, like the precache, so a
+  data update never serves an old player file. Activation keeps the
+  current version's two caches and deletes everything else.
 
 ## Edge cases
 
