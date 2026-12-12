@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
-type PromptWindow = { promptCalls: number };
+interface PromptWindow {
+	promptCalls: number;
+}
 
 async function fireInstallEvent(page: Page, standalone: boolean): Promise<void> {
 	await page.addInitScript((isStandalone) => {

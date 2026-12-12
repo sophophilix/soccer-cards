@@ -31,7 +31,6 @@ function anInstallEvent(choice: Promise<unknown> = Promise.resolve({ outcome: 'd
 	return Object.assign(event, { prompt, userChoice: choice });
 }
 
-/** A state already listening to a fake window. */
 function started(options: WindowOptions = {}) {
 	const win = aWindow(options);
 	const state = new InstallState();

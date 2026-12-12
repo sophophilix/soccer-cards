@@ -27,7 +27,6 @@ function isIos(win: InstallWindow): boolean {
 	);
 }
 
-/** Whether the game can be installed now, and how. Nothing is stored. */
 export class InstallState {
 	#installed = $state(false);
 	#ios = $state(false);
