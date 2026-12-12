@@ -34,7 +34,7 @@ try {
 		const svg = await readFile(`${ICONS_FOLDER}${job.source}`, 'utf8');
 		const page = await browser.newPage({ viewport: { width: job.size, height: job.size } });
 		await page.setContent(
-			`<style>html,body{margin:0;background:transparent}svg{display:block;width:${job.size}px;height:${job.size}px}</style>${svg}`
+			`<style>html,body{margin:0;background:transparent}svg{display:block;width:${String(job.size)}px;height:${String(job.size)}px}</style>${svg}`
 		);
 		await page.screenshot({
 			path: `${ICONS_FOLDER}${job.file}`,
