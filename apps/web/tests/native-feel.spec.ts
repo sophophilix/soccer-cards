@@ -23,10 +23,7 @@ async function serveCards(page: Page): Promise<void> {
 
 /** Reads one computed style property of an element. */
 async function style(element: Locator, property: string): Promise<string> {
-	return element.evaluate(
-		(node, name) => getComputedStyle(node).getPropertyValue(name),
-		property
-	);
+	return element.evaluate((node, name) => getComputedStyle(node).getPropertyValue(name), property);
 }
 
 test.describe('the installed app feel @engines', () => {
