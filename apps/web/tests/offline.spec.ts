@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+const PHOTO_PATH = '/api/v1/photos/ada-hegerberg.webp';
+const UNFETCHED_PHOTO_PATH = '/api/v1/photos/abde-ezzalzouli.webp';
 const CARDS_IN_PACK = 10;
 
 /** Visits the home page, waits for the worker to take its place, and reloads so the worker controls the page. */
@@ -10,6 +12,17 @@ async function visitUntilControlled(page: Page): Promise<void> {
 	});
 	await page.reload();
 	await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+}
+
+/** The status of a fetch made by the page itself, or `failed` when it throws. */
+async function fetchStatus(page: Page, path: string): Promise<string> {
+	return page.evaluate(async (target) => {
+		try {
+			return String((await fetch(target)).status);
+		} catch {
+			return 'failed';
+		}
+	}, path);
 }
 
 test.use({ serviceWorkers: 'allow' });
@@ -44,6 +57,20 @@ test.describe('after one visit, with no connection', () => {
 		await expect(
 			page.getByRole('heading', { name: `Your ${String(CARDS_IN_PACK)} cards` })
 		).toBeVisible();
+	});
+
+	test('serves a photo that was fetched online', async ({ page, context }) => {
+		expect(await fetchStatus(page, PHOTO_PATH)).toBe('200');
+
+		await context.setOffline(true);
+
+		expect(await fetchStatus(page, PHOTO_PATH)).toBe('200');
+	});
+
+	test('does not serve a photo that was never fetched', async ({ page, context }) => {
+		await context.setOffline(true);
+
+		expect(await fetchStatus(page, UNFETCHED_PHOTO_PATH)).toBe('failed');
 	});
 
 	test('does not keep a request to a path outside the API', async ({ page }) => {

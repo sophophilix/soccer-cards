@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+	cacheNames,
+	isKeepable,
 	navigationKeys,
-	precacheName,
+	oldestToEvict,
 	precachePaths,
+	RUNTIME_CACHE_MAX_ENTRIES,
 	routeRequest,
 	staleCacheNames,
 	type RequestFacts
@@ -21,6 +24,19 @@ function aRequest(overrides: Partial<RequestFacts> = {}): RequestFacts {
 }
 
 describe('routeRequest', () => {
+	it('keeps a player file, a photo, a sound and commentary in the run-time cache', () => {
+		const paths = [
+			'/api/v1/players/ada-hegerberg.json',
+			'/api/v1/photos/ada-hegerberg.webp',
+			'/api/v1/sounds/kick.mp3',
+			'/api/v1/commentary/goal.json'
+		];
+
+		const routes = paths.map((path) => routeRequest(aRequest({ url: `${ORIGIN}${path}` }), ORIGIN));
+
+		expect(routes).toEqual(['runtime', 'runtime', 'runtime', 'runtime']);
+	});
+
 	it('serves a top-level API file and a built file from the install cache', () => {
 		const paths = ['/api/v1/players.json', '/_app/immutable/chunks/a.js', '/favicon.svg'];
 
@@ -54,27 +70,56 @@ describe('routeRequest', () => {
 	it('passes a request with an address it cannot read through', () => {
 		expect(routeRequest(aRequest({ url: 'not a url' }), ORIGIN)).toBe('pass');
 	});
+
+	it('does not treat a lookalike folder as a run-time one', () => {
+		const url = `${ORIGIN}/api/v1/players-extra/x.json`;
+
+		expect(routeRequest(aRequest({ url }), ORIGIN)).toBe('precached');
+	});
+});
+
+describe('cacheNames', () => {
+	it('gives each version its own two caches', () => {
+		const first = cacheNames('v1');
+		const second = cacheNames('v2');
+
+		expect(first.precache).not.toBe(first.runtime);
+		expect(new Set([first.precache, first.runtime, second.precache, second.runtime]).size).toBe(4);
+	});
 });
 
 describe('staleCacheNames', () => {
 	it('lists every cache this worker did not create, including another site cache', () => {
-		const current = precacheName('v2');
-		const old = precacheName('v1');
+		const current = cacheNames('v2');
+		const old = cacheNames('v1');
 
-		expect(staleCacheNames([old, current, 'something-else'], current)).toEqual([
-			old,
-			'something-else'
-		]);
+		const stale = staleCacheNames(
+			[old.precache, old.runtime, current.precache, current.runtime, 'something-else'],
+			current
+		);
+
+		expect(stale).toEqual([old.precache, old.runtime, 'something-else']);
 	});
 
-	it('lists nothing when only its own cache exists', () => {
-		const current = precacheName('v2');
+	it('lists nothing when only its own caches exist', () => {
+		const current = cacheNames('v2');
 
-		expect(staleCacheNames([current], current)).toEqual([]);
+		expect(staleCacheNames([current.runtime, current.precache], current)).toEqual([]);
+	});
+});
+
+describe('oldestToEvict', () => {
+	it('keeps the cap, dropping the oldest first', () => {
+		expect(oldestToEvict(['a', 'b', 'c', 'd', 'e'], 3)).toEqual(['a', 'b']);
 	});
 
-	it('names each version differently', () => {
-		expect(precacheName('v1')).not.toBe(precacheName('v2'));
+	it('drops nothing at exactly the cap or below it', () => {
+		expect(oldestToEvict(['a', 'b', 'c'], 3)).toEqual([]);
+		expect(oldestToEvict([], 3)).toEqual([]);
+	});
+
+	it('has a fixed cap above zero for the run-time cache', () => {
+		expect(RUNTIME_CACHE_MAX_ENTRIES).toBeGreaterThan(0);
 	});
 });
 
@@ -132,5 +177,23 @@ describe('navigationKeys', () => {
 
 	it('tries the home page once', () => {
 		expect(navigationKeys('/')).toEqual(['/', '/404']);
+	});
+});
+
+describe('isKeepable', () => {
+	it('keeps a whole answer', () => {
+		expect(isKeepable({ status: 200, type: 'basic' })).toBe(true);
+	});
+
+	it.each([404, 500, 206, 301, 304])('does not keep a %i answer', (status) => {
+		expect(isKeepable({ status, type: 'basic' })).toBe(false);
+	});
+
+	it('does not keep an opaque answer', () => {
+		expect(isKeepable({ status: 0, type: 'opaque' })).toBe(false);
+	});
+
+	it('does not keep a redirect answer', () => {
+		expect(isKeepable({ status: 200, type: 'opaqueredirect' })).toBe(false);
 	});
 });
