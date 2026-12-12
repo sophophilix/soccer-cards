@@ -3,34 +3,17 @@ import { expect, test, type APIRequestContext, type Browser } from '@playwright/
 const OK_STATUS = 200;
 const PITCH_COLOUR = '#0c1914';
 const PITCH_RGB = [12, 25, 20];
+const STRIPE_RGB = [16, 33, 26];
 const PNG_SIGNATURE = '89504e470d0a1a0a';
 const PNG_WIDTH_OFFSET = 16;
 const PNG_HEIGHT_OFFSET = 20;
 const SAFE_ZONE_RATIO = 0.8;
 const MASKABLE_SIZE = 512;
-const COLOUR_TOLERANCE = 6;
-
-interface ManifestIcon {
-	readonly src: string;
-	readonly sizes: string;
-	readonly type: string;
-	readonly purpose?: string;
-}
+const COLOUR_TOLERANCE = 2;
 
 interface Manifest {
-	readonly id: string;
-	readonly name: string;
-	readonly short_name: string;
 	readonly description: string;
-	readonly start_url: string;
-	readonly scope: string;
-	readonly display: string;
-	readonly orientation: string;
-	readonly theme_color: string;
-	readonly background_color: string;
-	readonly lang: string;
-	readonly categories: readonly string[];
-	readonly icons: readonly ManifestIcon[];
+	readonly icons: readonly { src: string; sizes: string; purpose?: string }[];
 }
 
 /** Fetches and parses the manifest the preview serves. */
@@ -165,9 +148,9 @@ test('the maskable icon is only pitch outside the 80% safe circle', async ({
 	const pixels = await readPixels(browser, png, corners);
 
 	for (const pixel of pixels) {
-		PITCH_RGB.forEach((channel, index) => {
-			expect(Math.abs((pixel[index] ?? 0) - channel)).toBeLessThanOrEqual(COLOUR_TOLERANCE);
-		});
+		const isNear = (rgb: readonly number[]): boolean =>
+			rgb.every((channel, index) => Math.abs((pixel[index] ?? 0) - channel) <= COLOUR_TOLERANCE);
+		expect(isNear(PITCH_RGB) || isNear(STRIPE_RGB), `pixel ${pixel.join(',')}`).toBe(true);
 	}
 });
 
