@@ -12,7 +12,6 @@ vi.mock('../../lib/packs/pack-session.ts', async (original) => ({
 
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
 const TIERS = ['BASE', 'RARE', 'LEGEND', 'ICON'] as const;
-const OPEN_FREE = { name: /^Open free pack/ };
 const vibrate = vi.fn<(pattern: number[]) => boolean>(() => true);
 
 beforeEach(() => {
@@ -42,15 +41,12 @@ afterEach(() => {
 	Reflect.deleteProperty(navigator, 'vibrate');
 });
 
-async function openPack(screen: Awaited<ReturnType<typeof render>>): Promise<void> {
-	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
-	await screen.getByRole('button', OPEN_FREE).click();
-	await expect.element(screen.getByText('Card 1 of 10'), { timeout: 5000 }).toBeVisible();
-}
-
 test('a pack buzzes the tear, then an Icon buzzes once more', async () => {
 	const screen = await render(PacksView);
-	await openPack(screen);
+	const open = screen.getByRole('button', { name: /^Open free pack/ });
+	await expect.element(open).toBeEnabled();
+	await open.click();
+	await expect.element(screen.getByText('Card 1 of 10'), { timeout: 5000 }).toBeVisible();
 
 	for (let card = 1; card < 9; card += 1) {
 		await screen.getByRole('button', { name: 'Next card' }).click();
