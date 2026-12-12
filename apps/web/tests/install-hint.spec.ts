@@ -51,7 +51,9 @@ test('shows nothing when the game runs from the home screen', async ({ page }) =
 	await expect(page.getByRole('heading', { name: 'Play it like an app' })).toHaveCount(0);
 });
 
-test('the home screen points to the install steps, and the link lands on them', async ({ page }) => {
+test('the home screen points to the install steps, and the link lands on them', async ({
+	page
+}) => {
 	await fireInstallEvent(page, false);
 	await page.goto('/');
 
