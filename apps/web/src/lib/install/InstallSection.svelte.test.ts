@@ -16,7 +16,9 @@ test('gives the steps on an iPhone and no button', async () => {
 	const screen = await render(InstallSection, { status: 'ios-steps', onprompt: vi.fn() });
 
 	await expect.element(screen.getByRole('heading', { name: 'Play it like an app' })).toBeVisible();
-	await expect.element(screen.getByRole('listitem').first()).toHaveTextContent('Share');
+	await expect
+		.element(screen.getByRole('listitem').first())
+		.toHaveTextContent('Tap the Share button in Safari.');
 	await expect.element(screen.getByText(/don't move/)).toBeVisible();
 	expect(screen.getByRole('button').elements()).toHaveLength(0);
 });
