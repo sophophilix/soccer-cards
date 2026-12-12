@@ -133,8 +133,17 @@
 
 /* ---------- Base ---------- */
 @layer base {
+	/* The installed app draws edge to edge, so the pitch fills the screen and the content sits
+	   inside the system bars. Dragging past an edge neither reloads nor bounces. */
+	html {
+		background: var(--bg);
+		overscroll-behavior: none;
+	}
+
 	body {
-		padding-block: 18px 72px;
+		overscroll-behavior: none;
+		padding-block: max(18px, env(safe-area-inset-top, 0px))
+			max(72px, calc(env(safe-area-inset-bottom, 0px) + 24px));
 		padding-inline: max(16px, env(safe-area-inset-left, 0px))
 			max(16px, env(safe-area-inset-right, 0px));
 		background: var(--bg);
@@ -197,6 +206,22 @@
 		min-width: var(--tap-target-min);
 		min-height: var(--tap-target-min);
 		cursor: pointer;
+	}
+
+	/* A tap acts at once with no grey flash, and a long press on a card or pack opens no menu. */
+	a,
+	button,
+	.card,
+	.pack {
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.card,
+	.pack {
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
 	}
 
 	a {
