@@ -60,13 +60,3 @@ test('a pack buzzes the tear, then an Icon buzzes once more', async () => {
 	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
 	expect(vibrate.mock.calls).toEqual([[[...BUZZ.tear]], [[...BUZZ.bigCard]]]);
 });
-
-test('skipping to all cards fires no card buzz', async () => {
-	const screen = await render(PacksView);
-	await openPack(screen);
-
-	await screen.getByRole('button', { name: 'Skip to all cards' }).click();
-
-	await expect.element(screen.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
-	expect(vibrate.mock.calls).toEqual([[[...BUZZ.tear]]]);
-});

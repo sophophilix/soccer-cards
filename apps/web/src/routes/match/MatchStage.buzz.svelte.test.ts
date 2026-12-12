@@ -30,10 +30,10 @@ function aMatchWith(moments: readonly Moment[]): PlayedMatch {
 	return { ...started.value, result: { ...started.value.result, moments } };
 }
 
-function aMoment(side: SideName, outcome: Moment['outcome'], minute = 10): Moment {
+function aMoment(side: SideName, outcome: Moment['outcome']): Moment {
 	const { lines } = aMatchWith([]).home.lineUp;
 	const shooter = lines.FW[0];
-	return { minute, side, ballWinner: shooter, shooter, keeper: lines.GK[0], outcome } as Moment;
+	return { minute: 10, side, ballWinner: shooter, shooter, keeper: lines.GK[0], outcome } as Moment;
 }
 
 function stageProps(match: PlayedMatch, sounds = true) {
@@ -72,7 +72,7 @@ test('skipping to full time buzzes no goal, only the win', async () => {
 });
 
 test('a replay of a save does not buzz the goal again', async () => {
-	const match = aMatchWith([aMoment('home', 'goal'), aMoment('away', 'save', 20)]);
+	const match = aMatchWith([aMoment('home', 'goal'), aMoment('away', 'save')]);
 	const screen = await render(MatchStage, stageProps(match));
 	const replay = screen.getByRole('button', { name: 'Replay the save' });
 	await expect.element(replay, { timeout: 5000 }).toBeEnabled();

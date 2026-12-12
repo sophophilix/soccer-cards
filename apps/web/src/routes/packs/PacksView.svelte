@@ -88,7 +88,6 @@
 	const isSealed = $derived(player?.pendingPack === null || tearing !== undefined);
 
 	onMount(() => {
-		// Loads the Sounds switch, which a buzz follows.
 		getSoundPlayer().listen();
 		const loaded = store.load();
 		player = loaded.state;
