@@ -3,11 +3,11 @@ import { render } from 'vitest-browser-svelte';
 import type { InstallStatus } from '../lib/install/install-state.svelte.ts';
 import HomePage from './+page.svelte';
 
-const fake = vi.hoisted(() => ({ status: 'none' as string }));
+const fake = vi.hoisted((): { status: InstallStatus } => ({ status: 'none' }));
 
 vi.mock('../lib/install/install-state.svelte.ts', () => ({
 	installState: {
-		get status(): string {
+		get status(): InstallStatus {
 			return fake.status;
 		}
 	}
