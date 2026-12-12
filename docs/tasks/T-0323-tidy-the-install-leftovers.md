@@ -9,7 +9,7 @@ paths:
   - apps/web/playwright.config.ts
 dependencies: []
 max_changed_lines: 20
-status: ready
+status: done
 ---
 
 ## Goal
