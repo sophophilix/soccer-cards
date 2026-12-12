@@ -75,8 +75,13 @@ export function navigationKeys(pathname: string): string[] {
 	return [pathname, other, NOT_FOUND_PAGE];
 }
 
-/** Whether an answer is worth keeping: only a whole 200 from this site, never an error, redirect or opaque answer. */
-export function isKeepable(answer: { readonly status: number; readonly type: string }): boolean {
+/** Whether an answer is worth keeping: only a whole 200 from this site, never an error, redirected or opaque answer. */
+export function isKeepable(answer: {
+	readonly status: number;
+	readonly type: string;
+	readonly redirected: boolean;
+}): boolean {
+	if (answer.redirected) return false;
 	return answer.status === 200 && (answer.type === 'basic' || answer.type === 'default');
 }
 
