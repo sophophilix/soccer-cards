@@ -185,7 +185,8 @@
 		onFullTime(won);
 	});
 
-	// A win buzzes a moment after the last goal's buzz, which a new buzz would cut short.
+	// The last goal and full time land in the same tick, and `navigator.vibrate` replaces a buzz
+	// that is still running. The win waits WIN_BUZZ_DELAY_MS, longer than the goal buzz, so both are felt.
 	$effect(() => {
 		if (!isOver || !won || (isLevel && penaltyWinner === undefined)) return;
 		const timer = setTimeout(() => {
