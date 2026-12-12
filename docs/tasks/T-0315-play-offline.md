@@ -7,6 +7,7 @@ agent: web-implementer
 paths:
   - apps/web/src/service-worker/**
   - apps/web/tsconfig.json
+  - apps/web/playwright.config.ts
   - apps/web/tests/offline.spec.ts
 dependencies: []
 max_changed_lines: 400
@@ -59,6 +60,13 @@ screen to work, with the drawn avatar in place of a photo.
 - On activate, delete every cache this worker didn't create, by name.
 
 ## Acceptance criteria
+
+- The rest of the end-to-end suite still passes in CI. Specs that fake
+  responses with `page.route` can't see requests a service worker answers,
+  so `playwright.config.ts` sets `serviceWorkers: 'block'` for every
+  project, and `tests/offline.spec.ts` turns it back on with
+  `test.use({ serviceWorkers: 'allow' })`. If a failure turns out to be the
+  worker's fault and not the test's, fix the worker.
 
 - After one visit, with the browser offline, `/`, `/packs`, `/cards`,
   `/games` and `/match` load and show their content.

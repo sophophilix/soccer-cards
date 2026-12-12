@@ -11,6 +11,8 @@ paths:
   - apps/web/src/routes/packs/PacksView.svelte.test.ts
   - apps/web/src/routes/match/MatchStage.svelte
   - apps/web/src/routes/match/MatchStage.svelte.test.ts
+  - apps/web/src/routes/match/MatchStage.buzz.svelte.test.ts
+  - apps/web/src/routes/packs/PacksView.buzz.svelte.test.ts
 dependencies: []
 max_changed_lines: 250
 status: ready
@@ -61,7 +63,9 @@ Pixel.
 
 - unit: `haptics.test.ts`: each guard (no API, sounds off, reduced
   motion, a throwing API) and the pattern lengths.
-- component: `PacksView.svelte.test.ts` and `MatchStage.svelte.test.ts`:
+- component: `PacksView.buzz.svelte.test.ts` and
+  `MatchStage.buzz.svelte.test.ts` (the existing test files are near the
+  400-line lint limit):
   with a fake `navigator.vibrate`, the pattern for each moment, and none
   for an away goal or a replay.
 
