@@ -12,6 +12,8 @@ async function visitUntilControlled(page: Page): Promise<void> {
 	await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
 }
 
+test.use({ serviceWorkers: 'allow' });
+
 test.describe('after one visit, with no connection', () => {
 	test.beforeEach(async ({ page }) => {
 		await visitUntilControlled(page);
