@@ -23,6 +23,7 @@
 	import { finishMatchAndSave, ownedCardIds, startMatch } from '../../lib/match/play-match.ts';
 	import type { FinishedMatch, PlayedMatch } from '../../lib/match/play-match.ts';
 	import { randomSeed } from '../../lib/packs/pack-session.ts';
+	import { holdScreenOn } from '../../lib/ui/wake-lock.ts';
 	import { getSoundPlayer } from '../../lib/sound/player.ts';
 	import SoundToggle from '../../lib/sound/SoundToggle.svelte';
 	import type { Sound } from '../../lib/sound/sound.svelte.ts';
@@ -83,6 +84,12 @@
 		player = loaded.state;
 		notice = LOAD_NOTICES[loaded.outcome];
 		void fetchCards();
+	});
+
+	// The screen stays on from kick-off to full time, and when the child leaves it is let go.
+	$effect(() => {
+		if (match === undefined || finished !== undefined) return;
+		return holdScreenOn();
 	});
 
 	function chooseFormation(next: Formation): void {
