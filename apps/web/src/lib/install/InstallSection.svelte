@@ -33,11 +33,6 @@
 		margin-top: 28px;
 	}
 
-	ol {
-		margin: 0;
-		padding-left: 22px;
-	}
-
 	.btn {
 		min-height: 44px;
 	}

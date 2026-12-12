@@ -63,7 +63,6 @@
 		const stop = store.subscribe((change) => {
 			if (change.outcome !== 'not-saving') player = change.state;
 		});
-		// Chrome fires the install event once, early, so it is kept for the Guide to use later.
 		const stopInstall = installState.start(window);
 		return () => {
 			window.removeEventListener(SAVED_EVENT, onSaved);

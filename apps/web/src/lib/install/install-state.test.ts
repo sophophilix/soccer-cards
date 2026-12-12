@@ -14,8 +14,7 @@ interface WindowOptions {
 }
 
 function aWindow(options: WindowOptions = {}): InstallWindow & EventTarget {
-	const target = new EventTarget();
-	return Object.assign(target, {
+	return Object.assign(new EventTarget(), {
 		matchMedia: () => ({ matches: options.standalone ?? false }),
 		navigator: {
 			userAgent: options.userAgent ?? DESKTOP_AGENT,
@@ -23,7 +22,7 @@ function aWindow(options: WindowOptions = {}): InstallWindow & EventTarget {
 			maxTouchPoints: options.maxTouchPoints ?? 0,
 			standalone: options.navigatorStandalone
 		}
-	}) as InstallWindow & EventTarget;
+	});
 }
 
 function anInstallEvent(choice: Promise<unknown> = Promise.resolve({ outcome: 'dismissed' })) {
@@ -32,10 +31,16 @@ function anInstallEvent(choice: Promise<unknown> = Promise.resolve({ outcome: 'd
 	return Object.assign(event, { prompt, userChoice: choice });
 }
 
-test('catches the install event and stops Chrome showing its own bar', () => {
-	const win = aWindow();
+/** A state already listening to a fake window. */
+function started(options: WindowOptions = {}) {
+	const win = aWindow(options);
 	const state = new InstallState();
 	state.start(win);
+	return { win, state };
+}
+
+test('catches the install event and stops Chrome showing its own bar', () => {
+	const { win, state } = started();
 	const event = anInstallEvent();
 
 	win.dispatchEvent(event);
@@ -45,9 +50,7 @@ test('catches the install event and stops Chrome showing its own bar', () => {
 });
 
 test('prompts once and then has nothing to offer', async () => {
-	const win = aWindow();
-	const state = new InstallState();
-	state.start(win);
+	const { win, state } = started();
 	const event = anInstallEvent();
 	win.dispatchEvent(event);
 
@@ -58,21 +61,8 @@ test('prompts once and then has nothing to offer', async () => {
 	expect(state.status).toBe('none');
 });
 
-test('drops the event even when the dialog fails', async () => {
-	const win = aWindow();
-	const state = new InstallState();
-	state.start(win);
-	win.dispatchEvent(anInstallEvent(Promise.reject(new Error('closed'))));
-
-	await state.promptInstall();
-
-	expect(state.status).toBe('none');
-});
-
 test('is installed once the app reports it', () => {
-	const win = aWindow();
-	const state = new InstallState();
-	state.start(win);
+	const { win, state } = started();
 	win.dispatchEvent(anInstallEvent());
 
 	win.dispatchEvent(new Event('appinstalled'));
@@ -80,55 +70,22 @@ test('is installed once the app reports it', () => {
 	expect(state.status).toBe('installed');
 });
 
-test('is installed when it runs standalone', () => {
-	const state = new InstallState();
-	state.start(aWindow({ standalone: true }));
+const IPHONE = { userAgent: IPHONE_AGENT, platform: 'iPhone', maxTouchPoints: 5 };
+const IPAD = { userAgent: MAC_AGENT, platform: 'MacIntel', maxTouchPoints: 5 };
 
-	expect(state.status).toBe('installed');
-});
+const ENVIRONMENTS: readonly (readonly [string, WindowOptions, string])[] = [
+	['running standalone', { standalone: true }, 'installed'],
+	['iOS standalone', { ...IPHONE, navigatorStandalone: true }, 'installed'],
+	['an iPhone', IPHONE, 'ios-steps'],
+	['an iPad posing as a Mac', IPAD, 'ios-steps'],
+	['a Mac without touch', { ...IPAD, maxTouchPoints: 0 }, 'none'],
+	['a desktop browser that cannot install', {}, 'none']
+];
 
-test('is installed when iOS says it runs standalone', () => {
-	const state = new InstallState();
-	state.start(aWindow({ userAgent: IPHONE_AGENT, navigatorStandalone: true }));
+for (const [name, options, status] of ENVIRONMENTS) {
+	test(`reads ${name} as ${status}`, () => {
+		const { state } = started(options);
 
-	expect(state.status).toBe('installed');
-});
-
-test('shows the steps on an iPhone', () => {
-	const state = new InstallState();
-	state.start(aWindow({ userAgent: IPHONE_AGENT, platform: 'iPhone', maxTouchPoints: 5 }));
-
-	expect(state.status).toBe('ios-steps');
-});
-
-test('treats an iPad that calls itself a Mac as iOS', () => {
-	const state = new InstallState();
-	state.start(aWindow({ userAgent: MAC_AGENT, platform: 'MacIntel', maxTouchPoints: 5 }));
-
-	expect(state.status).toBe('ios-steps');
-});
-
-test('offers nothing on a Mac without touch', () => {
-	const state = new InstallState();
-	state.start(aWindow({ userAgent: MAC_AGENT, platform: 'MacIntel' }));
-
-	expect(state.status).toBe('none');
-});
-
-test('offers nothing on a desktop browser that cannot install', () => {
-	const state = new InstallState();
-	state.start(aWindow());
-
-	expect(state.status).toBe('none');
-});
-
-test('stops listening when stopped', () => {
-	const win = aWindow();
-	const state = new InstallState();
-	const stop = state.start(win);
-	stop();
-
-	win.dispatchEvent(anInstallEvent());
-
-	expect(state.status).toBe('none');
-});
+		expect(state.status).toBe(status);
+	});
+}

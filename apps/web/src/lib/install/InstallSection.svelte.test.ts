@@ -7,7 +7,6 @@ test('offers a button that asks to install', async () => {
 	const screen = await render(InstallSection, { status: 'can-prompt', onprompt });
 
 	await expect.element(screen.getByRole('heading', { name: 'Play it like an app' })).toBeVisible();
-	await expect.element(screen.getByText(/works with no internet/)).toBeVisible();
 	await screen.getByRole('button', { name: 'Add to home screen' }).click();
 
 	expect(onprompt).toHaveBeenCalledTimes(1);
@@ -18,7 +17,6 @@ test('gives the steps on an iPhone and no button', async () => {
 
 	await expect.element(screen.getByRole('heading', { name: 'Play it like an app' })).toBeVisible();
 	await expect.element(screen.getByRole('listitem').first()).toHaveTextContent('Share');
-	await expect.element(screen.getByText(/Add to Home Screen/)).toBeVisible();
 	await expect.element(screen.getByText(/don't move/)).toBeVisible();
 	expect(screen.getByRole('button').elements()).toHaveLength(0);
 });

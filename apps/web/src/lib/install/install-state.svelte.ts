@@ -1,12 +1,10 @@
 export type InstallStatus = 'installed' | 'can-prompt' | 'ios-steps' | 'none';
 
-/** What Chrome's `beforeinstallprompt` event carries beyond a plain event. */
 interface InstallPromptEvent extends Event {
 	prompt: () => Promise<void>;
 	userChoice: Promise<unknown>;
 }
 
-/** The parts of `window` the install state reads, so a test can hand in a stand-in. */
 export interface InstallWindow extends EventTarget {
 	matchMedia: (query: string) => { readonly matches: boolean };
 	readonly navigator: {
@@ -20,11 +18,7 @@ export interface InstallWindow extends EventTarget {
 const IOS_AGENT = /iPhone|iPad|iPod/;
 const MIN_IPAD_TOUCH_POINTS = 2;
 
-function isInstalledNow(win: InstallWindow): boolean {
-	return win.matchMedia('(display-mode: standalone)').matches || win.navigator.standalone === true;
-}
-
-/** An iPad reports itself as a Mac, so a Mac with a touch screen counts as one. */
+// An iPad reports itself as a Mac, so a Mac with a touch screen counts as iOS.
 function isIos(win: InstallWindow): boolean {
 	const { userAgent, platform, maxTouchPoints } = win.navigator;
 	return (
@@ -39,7 +33,6 @@ export class InstallState {
 	#ios = $state(false);
 	#event = $state.raw<InstallPromptEvent>();
 
-	/** What the Guide should offer. */
 	get status(): InstallStatus {
 		if (this.#installed) return 'installed';
 		if (this.#event !== undefined) return 'can-prompt';
@@ -48,7 +41,8 @@ export class InstallState {
 
 	/** Starts listening and reads where the game runs. Returns the way to stop. */
 	start(win: InstallWindow): () => void {
-		this.#installed = isInstalledNow(win);
+		this.#installed =
+			win.matchMedia('(display-mode: standalone)').matches || win.navigator.standalone === true;
 		this.#ios = isIos(win);
 		const onPrompt = (event: Event): void => {
 			// Without this Chrome shows its own bar on Android before the player asks.
