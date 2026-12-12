@@ -189,13 +189,11 @@ test('music stops when the child leaves the screen during a match', async () => 
 	expect(sound.log).toEqual(['stopMusic']);
 });
 
-function stubWakeLock(): { held: () => number; requests: () => number } {
-	let requests = 0;
+function stubWakeLock(): { held: () => number } {
 	let held = 0;
 	vi.stubGlobal('navigator', {
 		wakeLock: {
 			request: () => {
-				requests += 1;
 				held += 1;
 				return Promise.resolve({
 					release: () => {
@@ -206,13 +204,13 @@ function stubWakeLock(): { held: () => number; requests: () => number } {
 			}
 		}
 	});
-	return { held: () => held, requests: () => requests };
+	return { held: () => held };
 }
 
 test('holds the screen on while a match plays and lets it go at full time', async () => {
 	const lock = stubWakeLock();
 	const screen = await render(MatchView);
-	expect(lock.requests()).toBe(0);
+	expect(lock.held()).toBe(0);
 
 	await screen.getByRole('button', { name: 'Kick off' }).click();
 	await expect.poll(() => lock.held()).toBe(1);

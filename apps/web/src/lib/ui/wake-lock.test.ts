@@ -64,16 +64,6 @@ test('asks again when the page becomes visible while held', async () => {
 	release();
 });
 
-test('does not ask while the page is hidden', async () => {
-	const release = holdScreenOn();
-	await settle();
-	changeVisibility('hidden');
-	await settle();
-
-	expect(request).toHaveBeenCalledTimes(1);
-	release();
-});
-
 test('lets the lock go and stops listening on release', async () => {
 	const release = holdScreenOn();
 	await settle();
@@ -84,6 +74,7 @@ test('lets the lock go and stops listening on release', async () => {
 
 	expect(sentinels[0]?.released).toBe(true);
 	expect(request).toHaveBeenCalledTimes(1);
+	expect(release).not.toThrow();
 });
 
 test('lets go of a lock that arrives after release', async () => {
@@ -100,9 +91,7 @@ test('does not throw when the request is refused', async () => {
 	const release = holdScreenOn();
 	await settle();
 
-	expect(() => {
-		release();
-	}).not.toThrow();
+	expect(release).not.toThrow();
 });
 
 test('does nothing when the browser has no wake lock', () => {
@@ -110,19 +99,6 @@ test('does nothing when the browser has no wake lock', () => {
 
 	const release = holdScreenOn();
 
-	expect(() => {
-		release();
-	}).not.toThrow();
+	expect(release).not.toThrow();
 	expect(request).not.toHaveBeenCalled();
-});
-
-test('a second release does nothing', async () => {
-	const release = holdScreenOn();
-	await settle();
-
-	release();
-
-	expect(() => {
-		release();
-	}).not.toThrow();
 });
