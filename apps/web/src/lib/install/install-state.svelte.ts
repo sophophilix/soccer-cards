@@ -39,7 +39,6 @@ export class InstallState {
 		return this.#ios ? 'ios-steps' : 'none';
 	}
 
-	/** Starts listening and reads where the game runs. Returns the way to stop. */
 	start(win: InstallWindow): () => void {
 		this.#installed =
 			win.matchMedia('(display-mode: standalone)').matches || win.navigator.standalone === true;
@@ -75,10 +74,8 @@ export class InstallState {
 	}
 }
 
-/** The one state the whole app shares, started from the layout. */
 export const installState = new InstallState();
 
-/** Asks the browser to install the game, from a tap. */
 export function promptInstall(): Promise<void> {
 	return installState.promptInstall();
 }
