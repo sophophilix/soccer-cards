@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { tick } from 'svelte';
 import { render } from 'vitest-browser-svelte';
 import { createRandom, takeKick } from '@soccer-cards/game';
@@ -11,6 +11,7 @@ import { aLead, aSecond } from '../../lib/commentary/commentary-fixtures.ts';
 import type { Sound } from '../../lib/sound/sound.svelte.ts';
 import { createSoundSettings } from '../../lib/sound/settings.svelte.ts';
 import { createSound } from '../../lib/sound/sound.svelte.ts';
+import { BUZZ } from '../../lib/ui/haptics.ts';
 import MatchStage from './MatchStage.svelte';
 
 const kickSeed = vi.hoisted(() => ({ value: 1 }));
@@ -395,4 +396,84 @@ test('a shoot-out with no commentary list says nothing and adds no text', async 
 	await expect.element(screen.getByText(/You shoot left/)).toBeVisible();
 	expect(sound.said).toEqual([]);
 	await expect.element(screen.getByText('Commentator:')).not.toBeInTheDocument();
+});
+
+function aVibrate(): ReturnType<typeof vi.fn> {
+	const vibrate = vi.fn(() => true);
+	Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
+	return vibrate;
+}
+
+afterEach(() => {
+	Reflect.deleteProperty(navigator, 'vibrate');
+});
+
+test('a home goal buzzes the goal, then a win buzzes at full time', async () => {
+	const vibrate = aVibrate();
+	const match = aMatchWith([aGoalFor('home', aMatchWith([]))]);
+	const screen = await render(MatchStage, stageProps(match, aFakeSound()));
+
+	await expect.element(screen.getByTestId('clock'), { timeout: 5000 }).toHaveTextContent('FT');
+
+	expect(vibrate.mock.calls).toEqual([[[...BUZZ.goal]], [[...BUZZ.win]]]);
+});
+
+test('an away goal and a loss do not buzz', async () => {
+	const vibrate = aVibrate();
+	const match = aMatchWith([aGoalFor('away', aMatchWith([]))]);
+	const screen = await render(MatchStage, stageProps(match, aFakeSound()));
+
+	await expect.element(screen.getByTestId('clock'), { timeout: 5000 }).toHaveTextContent('FT');
+
+	expect(vibrate).not.toHaveBeenCalled();
+});
+
+test('with Sounds off a goal does not buzz', async () => {
+	const vibrate = aVibrate();
+	const match = aMatchWith([aGoalFor('home', aMatchWith([]))]);
+	const screen = await render(MatchStage, stageProps(match, { ...aFakeSound(), sounds: false }));
+
+	await expect.element(screen.getByTestId('clock'), { timeout: 5000 }).toHaveTextContent('FT');
+
+	expect(vibrate).not.toHaveBeenCalled();
+});
+
+test('skipping to full time buzzes no goal, only the win', async () => {
+	const vibrate = aVibrate();
+	const played = aMatchWith([]);
+	const match = aMatchWith([aGoalFor('home', played)]);
+	const screen = await render(MatchStage, stageProps(match, aFakeSound()));
+
+	await screen.getByRole('button', { name: 'Skip to full time' }).click();
+
+	await expect.element(screen.getByTestId('score-you')).toHaveTextContent('1');
+	expect(vibrate.mock.calls).toEqual([[[...BUZZ.win]]]);
+});
+
+test('a replay of a save does not buzz the goal again', async () => {
+	const vibrate = aVibrate();
+	const played = aMatchWith([]);
+	const goal = aGoalFor('home', played);
+	const save = { ...aGoalFor('away', played), minute: 20, outcome: 'save' } as Moment;
+	const screen = await render(MatchStage, stageProps(aMatchWith([goal, save]), aFakeSound()));
+	const replay = screen.getByRole('button', { name: 'Replay the save' });
+	await expect.element(replay, { timeout: 5000 }).toBeEnabled();
+
+	await replay.click();
+
+	await expect.element(screen.getByTestId('clock'), { timeout: 8000 }).toHaveTextContent('FT');
+	expect(vibrate.mock.calls.filter(([pattern]) => pattern.length === BUZZ.goal.length)).toEqual([
+		[[...BUZZ.goal]]
+	]);
+});
+
+test('a scored home penalty buzzes the goal', async () => {
+	kickSeed.value = seedForLeftKick('goal');
+	const vibrate = aVibrate();
+	const screen = await aShootOutWith(aFakeSound(), undefined);
+
+	await screen.getByRole('button', { name: 'Left' }).click();
+
+	await expect.element(screen.getByText(/You shoot left/)).toBeVisible();
+	expect(vibrate.mock.calls).toEqual([[[...BUZZ.goal]]]);
 });
