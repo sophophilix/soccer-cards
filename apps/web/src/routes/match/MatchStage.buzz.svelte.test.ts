@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import { createRandom, takeKick } from '@soccer-cards/game';
+import { createRandom } from '@soccer-cards/game';
 import type { Moment, SideName } from '@soccer-cards/game';
 import { aCardSet, aPlan, aState } from '../../lib/match/match-fixtures.ts';
-import { startMatch, startPenalties } from '../../lib/match/play-match.ts';
+import { startMatch } from '../../lib/match/play-match.ts';
 import type { PlayedMatch } from '../../lib/match/play-match.ts';
 import type { Sound } from '../../lib/sound/sound.svelte.ts';
 import { BUZZ } from '../../lib/ui/haptics.ts';
@@ -83,16 +83,11 @@ test('a replay of a save does not buzz the goal again', async () => {
 	await expect.poll(() => vibrate.mock.calls).toEqual([[[...BUZZ.goal]], [[...BUZZ.win]]]);
 });
 
+// With seed 2 the first kick, to the left, scores.
 test('a scored home penalty buzzes the goal', async () => {
+	kickSeed.value = 2;
 	const drawn = aMatchWith([]);
 	const match = { ...drawn, result: { ...drawn.result, score: { home: 0, away: 0 } } };
-	const start = startPenalties(match);
-	const seeds = Array.from({ length: 1000 }, (_, index) => index + 1);
-	kickSeed.value =
-		seeds.find((seed) => {
-			const kicked = start && takeKick(start, 'left', createRandom(seed));
-			return kicked?.ok === true && kicked.value.kicks[0]?.outcome === 'goal';
-		}) ?? 0;
 	const screen = await render(MatchStage, stageProps(match));
 
 	await screen.getByRole('button', { name: 'Left' }).click();
