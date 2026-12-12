@@ -8,10 +8,11 @@ paths:
   - apps/web/static/manifest.webmanifest
   - apps/web/static/icons/**
   - apps/web/scripts/render-icons.ts
+  - apps/web/tsconfig.json
   - apps/web/src/app.html
   - apps/web/tests/install.spec.ts
 dependencies: []
-max_changed_lines: 300
+max_changed_lines: 320
 status: ready
 ---
 
@@ -60,7 +61,9 @@ solid colour on a transparent background, for Android's themed icons.
 Chromium the repo already has (no new package): `icon-192.png`,
 `icon-512.png`, `icon-maskable-512.png`, `icon-monochrome-512.png`,
 `apple-touch-icon-180.png` and `favicon-32.png`. Commit the PNGs. Say in a
-comment at the top how to run it again.
+comment at the top how to run it again. Add `scripts` to the `include`
+list in `apps/web/tsconfig.json`, so the script is type-checked and
+linted (T-0319's screenshot script uses the same folder).
 
 ### The manifest
 
