@@ -182,18 +182,22 @@ describe('navigationKeys', () => {
 
 describe('isKeepable', () => {
 	it('keeps a whole answer', () => {
-		expect(isKeepable({ status: 200, type: 'basic' })).toBe(true);
+		expect(isKeepable({ status: 200, type: 'basic', redirected: false })).toBe(true);
 	});
 
 	it.each([404, 500, 206, 301, 304])('does not keep a %i answer', (status) => {
-		expect(isKeepable({ status, type: 'basic' })).toBe(false);
+		expect(isKeepable({ status, type: 'basic', redirected: false })).toBe(false);
 	});
 
 	it('does not keep an opaque answer', () => {
-		expect(isKeepable({ status: 0, type: 'opaque' })).toBe(false);
+		expect(isKeepable({ status: 0, type: 'opaque', redirected: false })).toBe(false);
+	});
+
+	it('does not keep a 200 that followed a redirect', () => {
+		expect(isKeepable({ status: 200, type: 'basic', redirected: true })).toBe(false);
 	});
 
 	it('does not keep a redirect answer', () => {
-		expect(isKeepable({ status: 200, type: 'opaqueredirect' })).toBe(false);
+		expect(isKeepable({ status: 200, type: 'opaqueredirect', redirected: false })).toBe(false);
 	});
 });

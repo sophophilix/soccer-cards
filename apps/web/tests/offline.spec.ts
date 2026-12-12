@@ -25,6 +25,17 @@ async function fetchStatus(page: Page, path: string): Promise<string> {
 	}, path);
 }
 
+/** Whether any cache of the site holds a copy of the path. */
+async function isCached(page: Page, path: string): Promise<boolean> {
+	return page.evaluate(async (target) => {
+		for (const name of await globalThis.caches.keys()) {
+			const cache = await globalThis.caches.open(name);
+			if ((await cache.match(target)) !== undefined) return true;
+		}
+		return false;
+	}, path);
+}
+
 test.use({ serviceWorkers: 'allow' });
 
 test.describe('after one visit, with no connection', () => {
@@ -61,6 +72,8 @@ test.describe('after one visit, with no connection', () => {
 
 	test('serves a photo that was fetched online', async ({ page, context }) => {
 		expect(await fetchStatus(page, PHOTO_PATH)).toBe('200');
+		// The worker writes its copy after it returns the answer, so wait for it.
+		await expect.poll(() => isCached(page, PHOTO_PATH)).toBe(true);
 
 		await context.setOffline(true);
 
