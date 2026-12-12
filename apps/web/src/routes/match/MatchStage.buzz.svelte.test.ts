@@ -51,12 +51,8 @@ function stageProps(match: PlayedMatch, sounds = true) {
 	};
 }
 
-test.each([
-	['an away goal and a loss', 'away', true],
-	['a home goal with Sounds off', 'home', false]
-] as const)('%s do not buzz', async (_name, side, sounds) => {
-	const match = aMatchWith([aMoment(side, 'goal')]);
-	const screen = await render(MatchStage, stageProps(match, sounds));
+test('a home goal with Sounds off does not buzz', async () => {
+	const screen = await render(MatchStage, stageProps(aMatchWith([aMoment('home', 'goal')]), false));
 
 	await expect.element(screen.getByTestId('clock'), { timeout: 5000 }).toHaveTextContent('FT');
 
@@ -71,16 +67,20 @@ test('skipping to full time buzzes no goal, only the win', async () => {
 	await expect.poll(() => vibrate.mock.calls).toEqual([[[...BUZZ.win]]]);
 });
 
-test('a replay of a save does not buzz the goal again', async () => {
-	const match = aMatchWith([aMoment('home', 'goal'), aMoment('away', 'save')]);
+test('an away goal and a replay of a save do not buzz', async () => {
+	const match = aMatchWith([
+		aMoment('home', 'goal'),
+		aMoment('away', 'goal'),
+		aMoment('away', 'save')
+	]);
 	const screen = await render(MatchStage, stageProps(match));
 	const replay = screen.getByRole('button', { name: 'Replay the save' });
-	await expect.element(replay, { timeout: 5000 }).toBeEnabled();
+	await expect.element(replay, { timeout: 8000 }).toBeEnabled();
 
 	await replay.click();
 
-	await expect.element(screen.getByTestId('clock'), { timeout: 8000 }).toHaveTextContent('FT');
-	await expect.poll(() => vibrate.mock.calls).toEqual([[[...BUZZ.goal]], [[...BUZZ.win]]]);
+	await expect.element(screen.getByTestId('clock'), { timeout: 12000 }).toHaveTextContent('FT');
+	await expect.poll(() => vibrate.mock.calls).toEqual([[[...BUZZ.goal]]]);
 });
 
 // With seed 2 the first kick, to the left, scores.

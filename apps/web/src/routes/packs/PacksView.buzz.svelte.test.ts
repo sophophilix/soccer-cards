@@ -26,7 +26,6 @@ beforeEach(() => {
 		nationalTeamCode: 'ENG',
 		position: 'FORWARD',
 		tier: TIERS[Math.min(index, 3)],
-		cardNumber: index + 1,
 		outfieldRatings: RATINGS,
 		playStats: { attack: 70, defence: 40, control: 60, overall: 60 }
 	}));
