@@ -46,21 +46,27 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-test('asks for the screen lock when held', () => {
-	const release = holdScreenOn();
-
-	expect(request).toHaveBeenCalledWith('screen');
-	release();
-});
-
 test('asks again when the page becomes visible while held', async () => {
 	const release = holdScreenOn();
 	await settle();
 	changeVisibility('hidden');
+	sentinels.forEach((each) => (each.released = true));
 	changeVisibility('visible');
 	await settle();
 
 	expect(request).toHaveBeenCalledTimes(2);
+	release();
+});
+
+test('asks once for the screen lock, not again while held or pending', async () => {
+	const release = holdScreenOn();
+	changeVisibility('visible');
+	await settle();
+	changeVisibility('visible');
+	await settle();
+
+	expect(request).toHaveBeenCalledTimes(1);
+	expect(request).toHaveBeenCalledWith('screen');
 	release();
 });
 

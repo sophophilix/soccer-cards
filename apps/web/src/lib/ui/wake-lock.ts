@@ -1,25 +1,27 @@
-/**
- * Keeps the screen on until the returned function is called.
- *
- * The browser drops the lock when the page is hidden, so it is asked for again when the page
- * comes back. A refused request, or a browser with no wake lock, is not an error: nothing is held.
- */
+/** Keeps the screen on until released, asking again when the page returns. A refusal holds nothing. */
 export function holdScreenOn(): () => void {
 	if (!('wakeLock' in navigator)) return () => undefined;
 
 	let isHeld = true;
 	let sentinel: WakeLockSentinel | undefined;
+	let isRequesting = false;
 
 	function acquire(): void {
+		// One lock at a time: a second one would be lost track of and never let go.
+		if (isRequesting || (sentinel !== undefined && !sentinel.released)) return;
+		isRequesting = true;
 		navigator.wakeLock.request('screen').then(
 			(lock) => {
+				isRequesting = false;
 				if (!isHeld) {
 					void lock.release().catch(() => undefined);
 					return;
 				}
 				sentinel = lock;
 			},
-			() => undefined
+			() => {
+				isRequesting = false;
+			}
 		);
 	}
 

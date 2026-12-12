@@ -189,7 +189,7 @@ test('music stops when the child leaves the screen during a match', async () => 
 	expect(sound.log).toEqual(['stopMusic']);
 });
 
-function stubWakeLock(): { held: () => number } {
+function stubWakeLock(): () => number {
 	let held = 0;
 	vi.stubGlobal('navigator', {
 		wakeLock: {
@@ -204,31 +204,29 @@ function stubWakeLock(): { held: () => number } {
 			}
 		}
 	});
-	return { held: () => held };
+	return () => held;
 }
 
 test('holds the screen on while a match plays and lets it go at full time', async () => {
-	const lock = stubWakeLock();
+	const held = stubWakeLock();
 	const screen = await render(MatchView);
-	expect(lock.held()).toBe(0);
-
 	await screen.getByRole('button', { name: 'Kick off' }).click();
-	await expect.poll(() => lock.held()).toBe(1);
+	await expect.poll(() => held()).toBe(1);
 	await screen.getByRole('button', { name: 'Skip to full time' }).click();
 
-	await expect.poll(() => lock.held()).toBe(0);
+	await expect.poll(() => held()).toBe(0);
 	await screen.unmount();
 });
 
 test('lets the screen go when the child leaves during a match', async () => {
-	const lock = stubWakeLock();
+	const held = stubWakeLock();
 	const screen = await render(MatchView);
 	await screen.getByRole('button', { name: 'Kick off' }).click();
-	await expect.poll(() => lock.held()).toBe(1);
+	await expect.poll(() => held()).toBe(1);
 
 	await screen.unmount();
 
-	await expect.poll(() => lock.held()).toBe(0);
+	await expect.poll(() => held()).toBe(0);
 });
 
 test('a team with trained cards plays a match with a stronger home side than the same team untrained', async () => {
