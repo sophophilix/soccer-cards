@@ -29,7 +29,7 @@ export default defineConfig({
 	reporter: isCi ? [['list'], ['html', { open: 'never' }]] : 'list',
 	use: {
 		baseURL,
-		// A worker answers requests that page.route would fake. Only offline.spec.ts lets it run.
+		// A worker answers requests that page.route would fake. Only the specs that set serviceWorkers: 'allow' let it run.
 		serviceWorkers: 'block',
 		trace: 'on-first-retry',
 		screenshot: 'only-on-failure',
