@@ -1,4 +1,5 @@
 {
 	"extends": ["../../tsconfig.base.json", "$app/tsconfig"],
-	"include": ["src", "tests", "*.ts"]
+	"include": ["src", "tests", "*.ts"],
+	"exclude": ["src/service-worker"]
 }
