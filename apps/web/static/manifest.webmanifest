@@ -26,5 +26,47 @@
 			"type": "image/png",
 			"purpose": "monochrome"
 		}
+	],
+	"shortcuts": [
+		{
+			"name": "Open a pack",
+			"short_name": "Packs",
+			"url": "/packs",
+			"icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+		},
+		{
+			"name": "My cards",
+			"short_name": "Cards",
+			"url": "/cards",
+			"icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+		},
+		{
+			"name": "Play a match",
+			"short_name": "Match",
+			"url": "/match",
+			"icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+		},
+		{
+			"name": "Training",
+			"short_name": "Training",
+			"url": "/games/training",
+			"icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+		}
+	],
+	"screenshots": [
+		{
+			"src": "/screenshots/packs.png",
+			"sizes": "1080x2400",
+			"type": "image/png",
+			"form_factor": "narrow",
+			"label": "The packs screen, with a free pack ready to open and a jumbo pack to buy."
+		},
+		{
+			"src": "/screenshots/games.png",
+			"sizes": "1080x2400",
+			"type": "image/png",
+			"form_factor": "narrow",
+			"label": "The games screen, with Pairs, Transfer Trail, Connections, Guess the Club and Training."
+		}
 	]
 }
