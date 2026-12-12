@@ -49,16 +49,18 @@ test.describe('the installed app feel @engines', () => {
 	});
 
 	test('the page pads by the four safe-area insets', async ({ page }) => {
-		const text = await page.evaluate(() =>
-			[...document.styleSheets]
-				.flatMap((sheet) => [...sheet.cssRules])
-				.map((rule) => rule.cssText)
-				.join('\n')
-		);
+		const body = await page.evaluate(() => {
+			const find = (rules: readonly CSSRule[]): string[] =>
+				rules.flatMap((rule) => {
+					if (rule instanceof CSSStyleRule)
+						return rule.selectorText === 'body' ? [rule.cssText] : [];
+					return rule instanceof CSSGroupingRule ? find([...rule.cssRules]) : [];
+				});
+			return find([...document.styleSheets].flatMap((sheet) => [...sheet.cssRules])).join('\n');
+		});
 
-		for (const side of ['top', 'right', 'bottom', 'left']) {
-			expect(text).toContain(`env(safe-area-inset-${side}`);
-		}
+		expect(body).toMatch(/padding-block:[^;]*safe-area-inset-top[^;]*safe-area-inset-bottom/);
+		expect(body).toMatch(/padding-inline:[^;]*safe-area-inset-left[^;]*safe-area-inset-right/);
 	});
 
 	test('taps are quick and show no grey box', async ({ page }) => {
@@ -72,15 +74,18 @@ test.describe('the installed app feel @engines', () => {
 	});
 
 	test('card art and the pack resist selecting and the long-press menu', async ({ page }) => {
+		const hasCallout = await page.evaluate(() => CSS.supports('-webkit-touch-callout', 'none'));
+		// Chromium has no touch callout, so it reports nothing there. Safari reports `none`.
+		const callout = hasCallout ? 'none' : '';
 		const pack = page.locator('.pack').first();
+		expect(await style(pack, 'user-select')).toBe('none');
+		expect(await style(pack, '-webkit-touch-callout')).toBe(callout);
+
 		await page.getByRole('button', { name: /^Open free pack/ }).click();
 		await page.getByRole('button', { name: 'Skip to all cards' }).click();
 		const card = page.locator('.card').first();
-
-		for (const element of [card, pack]) {
-			expect(await style(element, 'user-select')).toBe('none');
-			expect(await style(element, '-webkit-touch-callout')).toBe('none');
-		}
+		expect(await style(card, 'user-select')).toBe('none');
+		expect(await style(card, '-webkit-touch-callout')).toBe(callout);
 	});
 
 	test('a sentence stays selectable', async ({ page }) => {
