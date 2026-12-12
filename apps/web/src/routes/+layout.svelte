@@ -38,12 +38,16 @@
 		return new Promise<void>((ready) => {
 			const transition = document.startViewTransition(async () => {
 				ready();
-				await navigation.complete;
+				await navigation.complete.catch(() => undefined);
 			});
-			void transition.finished.finally(() => {
-				// A later tap may have set its own direction; only clear our own.
-				if (root.dataset.slide === direction) delete root.dataset.slide;
-			});
+			// A second tap aborts the first navigation and skips its transition. That isn't an error.
+			void transition.ready.catch(() => undefined);
+			void transition.finished
+				.catch(() => undefined)
+				.finally(() => {
+					// A later tap may have set its own direction; only clear our own.
+					if (root.dataset.slide === direction) delete root.dataset.slide;
+				});
 		});
 	});
 
