@@ -96,12 +96,14 @@ test('the manifest names a 192 and a 512 icon, a maskable one and a monochrome o
 	expect(has('512x512', 'monochrome')).toBe(true);
 });
 
-test('every icon the manifest names is served as a PNG of the size it claims', async ({
+test('every icon, the touch icon and the favicon are served as a PNG of the size it claims', async ({
 	request
 }) => {
 	const { icons } = await fetchManifest(request);
+	const touch = { src: '/icons/apple-touch-icon-180.png', sizes: '180x180' };
+	const favicon = { src: '/icons/favicon-32.png', sizes: '32x32' };
 
-	for (const icon of icons) {
+	for (const icon of [...icons, touch, favicon]) {
 		const response = await request.get(icon.src);
 		expect(response.status(), icon.src).toBe(OK_STATUS);
 		expect(response.headers()['content-type'], icon.src).toContain('image/png');
@@ -114,15 +116,7 @@ test('every icon the manifest names is served as a PNG of the size it claims', a
 	}
 });
 
-test('the touch icon and the favicon are served as PNGs of the right size', async ({ request }) => {
-	const touch = await request.get('/icons/apple-touch-icon-180.png');
-	const favicon = await request.get('/icons/favicon-32.png');
-
-	expect(readPngSize(await touch.body())).toEqual({ width: 180, height: 180 });
-	expect(readPngSize(await favicon.body())).toEqual({ width: 32, height: 32 });
-});
-
-test('the maskable icon is only pitch outside the 80% safe circle', async ({
+test('the maskable icon is only pitch or stripe outside the 80% safe circle', async ({
 	request,
 	browser
 }) => {
