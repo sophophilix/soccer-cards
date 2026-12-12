@@ -53,17 +53,13 @@ function stageProps(match: PlayedMatch, sounds = true) {
 
 test('a home goal with Sounds off does not buzz', async () => {
 	const screen = await render(MatchStage, stageProps(aMatchWith([aMoment('home', 'goal')]), false));
-
 	await expect.element(screen.getByTestId('clock'), { timeout: 5000 }).toHaveTextContent('FT');
-
 	expect(vibrate).not.toHaveBeenCalled();
 });
 
 test('skipping to full time buzzes no goal, only the win', async () => {
 	const screen = await render(MatchStage, stageProps(aMatchWith([aMoment('home', 'goal')])));
-
 	await screen.getByRole('button', { name: 'Skip to full time' }).click();
-
 	await expect.poll(() => vibrate.mock.calls).toEqual([[[...BUZZ.win]]]);
 });
 
@@ -76,9 +72,7 @@ test('an away goal and a replay of a save do not buzz', async () => {
 	const screen = await render(MatchStage, stageProps(match));
 	const replay = screen.getByRole('button', { name: 'Replay the save' });
 	await expect.element(replay, { timeout: 8000 }).toBeEnabled();
-
 	await replay.click();
-
 	await expect.element(screen.getByTestId('clock'), { timeout: 12000 }).toHaveTextContent('FT');
 	await expect.poll(() => vibrate.mock.calls).toEqual([[[...BUZZ.goal]]]);
 });
@@ -89,9 +83,7 @@ test('a scored home penalty buzzes the goal', async () => {
 	const drawn = aMatchWith([]);
 	const match = { ...drawn, result: { ...drawn.result, score: { home: 0, away: 0 } } };
 	const screen = await render(MatchStage, stageProps(match));
-
 	await screen.getByRole('button', { name: 'Left' }).click();
-
 	await expect.element(screen.getByText(/You shoot left/)).toBeVisible();
 	expect(vibrate.mock.calls).toEqual([[[...BUZZ.goal]]]);
 });
