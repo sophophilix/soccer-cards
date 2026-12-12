@@ -13,6 +13,12 @@ async function spyOnTransitions(page: Page): Promise<void> {
 	});
 }
 
+/** Opens a page and waits until the app is running, so a tap is a client navigation and not a reload. */
+async function openAndWaitForApp(page: Page, path: string): Promise<void> {
+	await page.goto(path);
+	await expect(page.getByRole('banner').getByText(/\d+ coins?/)).toBeVisible();
+}
+
 async function calls(page: Page): Promise<string[]> {
 	return page.evaluate(() => (window as unknown as { transitionCalls: string[] }).transitionCalls);
 }
@@ -25,7 +31,7 @@ test.describe('sliding between screens', () => {
 
 	test('slides forward to a tab on the right and back to one on the left', async ({ page }) => {
 		await spyOnTransitions(page);
-		await page.goto('/packs');
+		await openAndWaitForApp(page, '/packs');
 		expect(await calls(page)).toEqual([]);
 
 		await page.getByRole('link', { name: 'Cards' }).click();
@@ -38,7 +44,7 @@ test.describe('sliding between screens', () => {
 
 	test('ends on the last tab tapped after two quick taps', async ({ page }) => {
 		await spyOnTransitions(page);
-		await page.goto('/packs');
+		await openAndWaitForApp(page, '/packs');
 
 		await page.getByRole('link', { name: 'Games' }).click();
 		await page.getByRole('link', { name: 'Guide' }).click();
@@ -51,7 +57,7 @@ test.describe('sliding between screens', () => {
 
 		test('starts no transition', async ({ page }) => {
 			await spyOnTransitions(page);
-			await page.goto('/packs');
+			await openAndWaitForApp(page, '/packs');
 
 			await page.getByRole('link', { name: 'Cards' }).click();
 			await expect(page).toHaveURL(/\/cards\/?$/);
