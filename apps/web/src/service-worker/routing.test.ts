@@ -129,7 +129,7 @@ describe('precachePaths', () => {
 		prerendered: ['/', '/packs']
 	};
 
-	it('holds the build, the static files, the pages, the 404 page and the start-up API files', () => {
+	it('holds the build, the static files, the pages, the not-found page and the start-up API files', () => {
 		const paths = precachePaths(built);
 
 		expect(paths).toEqual(
@@ -138,7 +138,7 @@ describe('precachePaths', () => {
 				'/favicon.svg',
 				'/',
 				'/packs',
-				'/404.html',
+				'/404',
 				'/api/v1/index.json',
 				'/api/v1/players.json',
 				'/api/v1/clubs.json',
@@ -162,7 +162,7 @@ describe('precachePaths', () => {
 	});
 
 	it('lists each path once', () => {
-		const paths = precachePaths({ ...built, files: ['/favicon.svg', '/404.html'] });
+		const paths = precachePaths({ ...built, files: ['/favicon.svg', '/404'] });
 
 		expect(new Set(paths).size).toBe(paths.length);
 	});
@@ -170,11 +170,11 @@ describe('precachePaths', () => {
 
 describe('navigationKeys', () => {
 	it('tries the page with and without a trailing slash, then the 404 page', () => {
-		expect(navigationKeys('/packs')).toEqual(['/packs', '/packs/', '/404.html']);
-		expect(navigationKeys('/cards/')).toEqual(['/cards/', '/cards', '/404.html']);
+		expect(navigationKeys('/packs')).toEqual(['/packs', '/packs/', '/404']);
+		expect(navigationKeys('/cards/')).toEqual(['/cards/', '/cards', '/404']);
 	});
 
 	it('tries the home page once', () => {
-		expect(navigationKeys('/')).toEqual(['/', '/404.html']);
+		expect(navigationKeys('/')).toEqual(['/', '/404']);
 	});
 });
