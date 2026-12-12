@@ -2,7 +2,10 @@
 	import { createRandom } from '@soccer-cards/game';
 	import { onMount } from 'svelte';
 	import { randomSeed } from '../../../lib/packs/pack-session.ts';
+	import { prefersStill } from '../../../lib/ui/motion.ts';
 	import {
+		KEEP_PITCH,
+		KEEP_SHOTS,
 		diveKeeper,
 		isKeepOver,
 		keyDirection,
@@ -17,14 +20,8 @@
 
 	const MS_PER_SECOND = 1000;
 	const ROLL_STEPS = 1000;
-	const TOTAL_SHOTS = 8;
-	const REST = { x: 150, y: 150 };
-	const ZONES = {
-		left: { x: 80, y: 150 },
-		right: { x: 220, y: 150 },
-		up: { x: 150, y: 106 },
-		down: { x: 150, y: 182 }
-	} as const;
+	const REST = KEEP_PITCH.rest;
+	const ZONES = KEEP_PITCH.zones;
 	const BALL_START_Y = 64;
 	const DIVE_SECONDS = 0.3;
 	const SLOW_DIVE_SECONDS = 0.7;
@@ -35,6 +32,7 @@
 	let last = 0;
 	let isSlow = $state(false);
 	let isReported = false;
+	let field: SVGSVGElement | undefined;
 	let start: { id: number; x: number; y: number } | undefined;
 
 	const random = createRandom(randomSeed());
@@ -66,7 +64,7 @@
 	}
 
 	onMount(() => {
-		isSlow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		isSlow = prefersStill();
 		run();
 		return stop;
 	});
@@ -85,7 +83,7 @@
 		if (start || !event.isPrimary) return;
 		start = { id: event.pointerId, x: event.clientX, y: event.clientY };
 		try {
-			(event.currentTarget as Element).setPointerCapture(event.pointerId);
+			field?.setPointerCapture(event.pointerId);
 		} catch {
 			// The pointer has gone already; the swipe still ends on pointerup or pointercancel.
 		}
@@ -110,7 +108,7 @@
 		if (!event.repeat) dive(direction);
 	}
 
-	const shown = $derived(Math.min(game.shots + 1, TOTAL_SHOTS));
+	const shown = $derived(Math.min(game.shots + 1, KEEP_SHOTS));
 	const keeper = $derived.by(() => {
 		if (game.dive === null) return `translate(${String(REST.x)} ${String(REST.y)})`;
 		const zone = ZONES[game.dive];
@@ -134,10 +132,11 @@
 
 <svelte:document onvisibilitychange={onVisibility} />
 
-<span class="chip">Shot {shown} of {TOTAL_SHOTS} · Saves {game.saves}</span>
+<span class="chip">Shot {shown} of {KEEP_SHOTS} · Saves {game.saves}</span>
 <p class="muted" role="status" aria-live="polite">{game.say}</p>
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 <svg
+	bind:this={field}
 	class="trfield"
 	viewBox="0 0 300 220"
 	tabindex="0"

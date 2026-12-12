@@ -101,3 +101,41 @@ test('a swipe dives the keeper and a tap does not', async () => {
 	await vi.advanceTimersByTimeAsync(400);
 	expect(keeperAt(screen)).not.toBe(rest);
 });
+
+test('a second pointer neither dives nor takes over the swipe', async () => {
+	const { screen, field } = await start();
+	const box = field.getBoundingClientRect();
+	const x = box.left + box.width / 2;
+	const y = box.top + box.height / 2;
+	const second = { bubbles: true, cancelable: true, pointerId: 2, isPrimary: false };
+	const first = { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true };
+	const rest = keeperAt(screen);
+	field.dispatchEvent(new PointerEvent('pointerdown', { ...second, clientX: x, clientY: y }));
+	field.dispatchEvent(new PointerEvent('pointermove', { ...second, clientX: x + 60, clientY: y }));
+	await vi.advanceTimersByTimeAsync(400);
+	expect(keeperAt(screen)).toBe(rest);
+
+	field.dispatchEvent(new PointerEvent('pointerdown', { ...first, clientX: x, clientY: y }));
+	field.dispatchEvent(new PointerEvent('pointermove', { ...first, clientX: x + 60, clientY: y }));
+	await vi.advanceTimersByTimeAsync(400);
+	expect(keeperAt(screen)).not.toBe(rest);
+});
+
+test('a held arrow key does not dive', async () => {
+	const { screen, field } = await start();
+	const rest = keeperAt(screen);
+	field.dispatchEvent(
+		new KeyboardEvent('keydown', {
+			key: 'ArrowLeft',
+			repeat: true,
+			bubbles: true,
+			cancelable: true
+		})
+	);
+	await vi.advanceTimersByTimeAsync(400);
+	expect(keeperAt(screen)).toBe(rest);
+
+	press(field, 'ArrowLeft');
+	await vi.advanceTimersByTimeAsync(400);
+	expect(keeperAt(screen)).not.toBe(rest);
+});
