@@ -17,10 +17,10 @@
 			<button type="button" class="btn primary" onclick={onprompt}>Add to home screen</button>
 		{:else}
 			<ol>
-				<li>Tap the Share button in Safari.</li>
-				<li>Tap "Add to Home Screen".</li>
+				<li>Tap the Share button.</li>
+				<li>Choose Add to Home Screen.</li>
 			</ol>
-			<p class="muted">The cards you saved in Safari don't move to the home-screen app.</p>
+			<p class="muted">The cards you saved in this browser don't move to the home-screen app.</p>
 		{/if}
 	</section>
 {/if}

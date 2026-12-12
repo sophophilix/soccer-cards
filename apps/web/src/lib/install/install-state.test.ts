@@ -3,6 +3,8 @@ import { InstallState, type InstallWindow } from './install-state.svelte.ts';
 
 const DESKTOP_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0';
 const IPHONE_AGENT = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/605.1.15';
+const CHROME_IPHONE_AGENT =
+	'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 CriOS/130.0.0.0 Mobile/15E148 Safari/604.1';
 const MAC_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15';
 
 interface WindowOptions {
@@ -76,6 +78,7 @@ const ENVIRONMENTS: readonly (readonly [string, WindowOptions, string])[] = [
 	['running standalone', { standalone: true }, 'installed'],
 	['iOS standalone', { ...IPHONE, navigatorStandalone: true }, 'installed'],
 	['an iPhone', IPHONE, 'ios-steps'],
+	['Chrome on an iPhone', { ...IPHONE, userAgent: CHROME_IPHONE_AGENT }, 'ios-steps'],
 	['an iPad posing as a Mac', IPAD, 'ios-steps'],
 	['a Mac without touch', { ...IPAD, maxTouchPoints: 0 }, 'none'],
 	['a desktop browser that cannot install', {}, 'none']

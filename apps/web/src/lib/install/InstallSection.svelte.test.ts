@@ -18,8 +18,14 @@ test('gives the steps on an iPhone and no button', async () => {
 	await expect.element(screen.getByRole('heading', { name: 'Play it like an app' })).toBeVisible();
 	await expect
 		.element(screen.getByRole('listitem').first())
-		.toHaveTextContent('Tap the Share button in Safari.');
-	await expect.element(screen.getByText(/don't move/)).toBeVisible();
+		.toHaveTextContent('Tap the Share button.');
+	await expect
+		.element(screen.getByRole('listitem').nth(1))
+		.toHaveTextContent('Choose Add to Home Screen.');
+	await expect
+		.element(screen.getByText(/don't move/))
+		.toHaveTextContent("The cards you saved in this browser don't move to the home-screen app.");
+	expect(screen.container.textContent).not.toContain('Safari');
 	expect(screen.getByRole('button').elements()).toHaveLength(0);
 });
 
