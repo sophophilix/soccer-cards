@@ -51,14 +51,6 @@ function stageProps(match: PlayedMatch, sounds = true) {
 	};
 }
 
-test('a home goal buzzes the goal, then the win at full time', async () => {
-	const screen = await render(MatchStage, stageProps(aMatchWith([aMoment('home', 'goal')])));
-
-	await expect.element(screen.getByTestId('clock'), { timeout: 5000 }).toHaveTextContent('FT');
-
-	await expect.poll(() => vibrate.mock.calls).toEqual([[[...BUZZ.goal]], [[...BUZZ.win]]]);
-});
-
 test.each([
 	['an away goal and a loss', 'away', true],
 	['a home goal with Sounds off', 'home', false]

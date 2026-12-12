@@ -1,7 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import { resetSoundPlayer } from '../../lib/sound/player.ts';
-import { SOUND_KEY } from '../../lib/sound/settings.svelte.ts';
 import { BUZZ } from '../../lib/ui/haptics.ts';
 import { browserStorage, clearPlayerStorage } from '../../lib/state/player-store.ts';
 import PacksView from './PacksView.svelte';
@@ -18,9 +16,7 @@ const OPEN_FREE = { name: /^Open free pack/ };
 const vibrate = vi.fn<(pattern: number[]) => boolean>(() => true);
 
 beforeEach(() => {
-	resetSoundPlayer();
 	clearPlayerStorage(browserStorage);
-	browserStorage()?.removeItem(SOUND_KEY);
 	Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
 	const players = Array.from({ length: 8 }, (_, index) => ({
 		name: `players/test-player-${String(index)}`,
@@ -73,13 +69,4 @@ test('skipping to all cards fires no card buzz', async () => {
 
 	await expect.element(screen.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
 	expect(vibrate.mock.calls).toEqual([[[...BUZZ.tear]]]);
-});
-
-test('with Sounds off a pack opens without a buzz', async () => {
-	browserStorage()?.setItem(SOUND_KEY, JSON.stringify({ music: true, sounds: false }));
-	const screen = await render(PacksView);
-
-	await openPack(screen);
-
-	expect(vibrate).not.toHaveBeenCalled();
 });

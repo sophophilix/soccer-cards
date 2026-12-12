@@ -19,15 +19,12 @@ test('buzzes the pattern it is given', () => {
 	expect(vibrate).toHaveBeenCalledExactlyOnceWith([...BUZZ.goal]);
 });
 
-test('does nothing with Sounds off', () => {
-	aBrowser();
-	buzz(BUZZ.goal, { sounds: false });
-	expect(vibrate).not.toHaveBeenCalled();
-});
-
-test('does nothing with reduced motion', () => {
-	aBrowser({ reduce: true });
-	buzz(BUZZ.goal, { sounds: true });
+test.each([
+	['Sounds off', false, false],
+	['reduced motion', true, true]
+])('does nothing with %s', (_name, sounds, reduce) => {
+	aBrowser({ reduce });
+	buzz(BUZZ.goal, { sounds });
 	expect(vibrate).not.toHaveBeenCalled();
 });
 
