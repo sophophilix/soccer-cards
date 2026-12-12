@@ -6,6 +6,8 @@
 	import { LUCKY_ODDS, PACK_CONTENTS, createRandom, packCostCoins } from '@soccer-cards/game';
 	import type { CardId, CheckedCardSet, PackKind, PlayerState } from '@soccer-cards/game';
 	import BigCard from '../../lib/cards/BigCard.svelte';
+	import { getSoundPlayer } from '../../lib/sound/player.ts';
+	import { buzz, BUZZ } from '../../lib/ui/haptics.ts';
 	import { tearPack } from '../../lib/ui/motion.ts';
 	import CardSlot from '../../lib/cards/CardSlot.svelte';
 	import { TIER_NAMES } from '../../lib/cards/card-front.ts';
@@ -86,6 +88,8 @@
 	const isSealed = $derived(player?.pendingPack === null || tearing !== undefined);
 
 	onMount(() => {
+		// Loads the Sounds switch, which a buzz follows.
+		getSoundPlayer().listen();
 		const loaded = store.load();
 		player = loaded.state;
 		notice = LOAD_NOTICES[loaded.outcome];
@@ -163,16 +167,24 @@
 		shown = 0;
 		notice = noticeAfter(result.saved);
 		tearing = kind;
+		buzz(BUZZ.tear);
 		const art = packArt[kind];
 		void (art ? tearPack(art) : Promise.resolve()).then(() => {
 			tearing = undefined;
+			buzzForBigCard(0);
 			void focusAfterStep(() => nextButton);
 		});
+	}
+
+	function buzzForBigCard(index: number): void {
+		const tier = pack[index]?.props.front.tier;
+		if (tier === 'LEGEND' || tier === 'ICON') buzz(BUZZ.bigCard);
 	}
 
 	function show(index: number): void {
 		announcement = '';
 		shown = index;
+		buzzForBigCard(index);
 		if (index >= pack.length) void focusAfterStep(() => addButton);
 	}
 

@@ -3,21 +3,18 @@ import { BUZZ, buzz } from './haptics.ts';
 
 const sounds = { sounds: true };
 
-function aVibrate(result = true): ReturnType<typeof vi.fn> {
-	const vibrate = vi.fn(() => result);
-	Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
+function aVibrate(result = true) {
+	const vibrate = vi.fn<(pattern: number[]) => boolean>(() => result);
+	vi.stubGlobal('navigator', { vibrate });
 	return vibrate;
 }
 
 function askForReducedMotion(reduce: boolean): void {
-	vi.spyOn(window, 'matchMedia').mockImplementation(
-		(query) => ({ matches: reduce, media: query }) as MediaQueryList
-	);
+	vi.stubGlobal('window', { matchMedia: () => ({ matches: reduce }) });
 }
 
 afterEach(() => {
-	vi.restoreAllMocks();
-	Reflect.deleteProperty(navigator, 'vibrate');
+	vi.unstubAllGlobals();
 });
 
 test('buzzes the pattern it is given', () => {
@@ -31,7 +28,7 @@ test('buzzes the pattern it is given', () => {
 
 test('does nothing where the browser cannot vibrate', () => {
 	askForReducedMotion(false);
-	Object.defineProperty(navigator, 'vibrate', { value: undefined, configurable: true });
+	vi.stubGlobal('navigator', {});
 
 	expect(() => {
 		buzz(BUZZ.goal, sounds);
@@ -58,11 +55,10 @@ test('does nothing with reduced motion', () => {
 
 test('ignores a browser that throws', () => {
 	askForReducedMotion(false);
-	Object.defineProperty(navigator, 'vibrate', {
-		value: () => {
+	vi.stubGlobal('navigator', {
+		vibrate: () => {
 			throw new Error('blocked');
-		},
-		configurable: true
+		}
 	});
 
 	expect(() => {

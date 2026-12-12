@@ -23,6 +23,7 @@
 	import MomentScene from './MomentScene.svelte';
 	import Penalties from './Penalties.svelte';
 	import { shotOfKick, shotOfMoment } from './scene-shot.ts';
+	import { BUZZ, buzz } from '../../lib/ui/haptics.ts';
 	import { pop } from '../../lib/ui/motion.ts';
 
 	interface Props {
@@ -54,6 +55,7 @@
 	// Long enough for the goal scene to play a shot and the scorer to celebrate.
 	const MOMENT_MS = 2200;
 	const REDUCED_MOTION_MOMENT_MS = 150;
+	const WIN_BUZZ_DELAY_MS = 250;
 	const moments = $derived(match.result.moments);
 	const home = $derived(match.home);
 	const away = $derived(match.away);
@@ -183,6 +185,17 @@
 		onFullTime(won);
 	});
 
+	// A win buzzes a moment after the last goal's buzz, which a new buzz would cut short.
+	$effect(() => {
+		if (!isOver || !won || (isLevel && penaltyWinner === undefined)) return;
+		const timer = setTimeout(() => {
+			buzz(BUZZ.win, sound);
+		}, WIN_BUZZ_DELAY_MS);
+		return () => {
+			clearTimeout(timer);
+		};
+	});
+
 	function say(spoken: readonly SaidLine[] | undefined, cutIn = false): void {
 		const [lead, second] = spoken ?? [];
 		if (lead !== undefined) sound.say(lead.id, second?.id, { cutIn });
@@ -210,8 +223,10 @@
 		untrack(() => {
 			if (!hasSkipped && count === spokenMoments + 1) {
 				const speech = script?.moments[count - 1];
-				const isGoal = moments[count - 1]?.outcome === 'goal';
+				const moment = moments[count - 1];
+				const isGoal = moment?.outcome === 'goal';
 				say(speech?.lines, isGoal);
+				if (isGoal && moment.side === 'home') buzz(BUZZ.goal, sound);
 			}
 			spokenMoments = count;
 		});
@@ -223,7 +238,9 @@
 		const count = shootOut?.kicks.length ?? 0;
 		untrack(() => {
 			if (count === spokenKicks + 1) {
-				say(kickSpeech[count - 1]?.lines, shootOut?.kicks[count - 1]?.outcome === 'goal');
+				const kick = shootOut?.kicks[count - 1];
+				say(kickSpeech[count - 1]?.lines, kick?.outcome === 'goal');
+				if (kick?.outcome === 'goal' && kick.kicker === 'player') buzz(BUZZ.goal, sound);
 			}
 			spokenKicks = count;
 		});

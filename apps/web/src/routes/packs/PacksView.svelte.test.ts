@@ -42,7 +42,7 @@ beforeEach(() => {
 	seed.value = 1;
 	resetSoundPlayer();
 	clearPlayerStorage(browserStorage);
-	localStorage.removeItem(SOUND_KEY);
+	browserStorage()?.removeItem(SOUND_KEY);
 	serveCards();
 });
 afterEach(() => {
@@ -147,7 +147,7 @@ test('skipping to all cards fires no card buzz', async () => {
 });
 
 test('with Sounds off a pack opens without a buzz', async () => {
-	localStorage.setItem(SOUND_KEY, JSON.stringify({ music: true, sounds: false }));
+	browserStorage()?.setItem(SOUND_KEY, JSON.stringify({ music: true, sounds: false }));
 	const vibrate = aVibrate();
 	const screen = await render(PacksView);
 
