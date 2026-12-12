@@ -50,3 +50,22 @@ test('shows nothing when the game runs from the home screen', async ({ page }) =
 
 	await expect(page.getByRole('heading', { name: 'Play it like an app' })).toHaveCount(0);
 });
+
+test('the home screen points to the install steps, and the link lands on them', async ({ page }) => {
+	await fireInstallEvent(page, false);
+	await page.goto('/');
+
+	await expect(page.getByText('Play it like an app:')).toBeVisible();
+	await page.getByRole('link', { name: 'add Soccer Cards to your home screen' }).click();
+
+	await expect(page).toHaveURL(/\/guide#install$/);
+	await expect(page.getByRole('heading', { name: 'Play it like an app' })).toBeVisible();
+});
+
+test('the packs screen shows no install line', async ({ page }) => {
+	await fireInstallEvent(page, false);
+	await page.goto('/packs');
+	await expect(page.getByRole('heading', { level: 1, name: 'Packs' })).toBeVisible();
+
+	await expect(page.getByText('Play it like an app:')).toHaveCount(0);
+});
