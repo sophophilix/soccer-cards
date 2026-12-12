@@ -9,6 +9,7 @@ interface FakeSentinel {
 let sentinels: FakeSentinel[];
 let request: ReturnType<typeof vi.fn>;
 let visibility: DocumentVisibilityState;
+let fakeDocument: EventTarget & { visibilityState: DocumentVisibilityState };
 
 function aSentinel(): FakeSentinel {
 	const sentinel: FakeSentinel = {
@@ -24,7 +25,7 @@ function aSentinel(): FakeSentinel {
 
 function changeVisibility(next: DocumentVisibilityState): void {
 	visibility = next;
-	document.dispatchEvent(new Event('visibilitychange'));
+	fakeDocument.dispatchEvent(new Event('visibilitychange'));
 }
 
 const settle = (): Promise<void> => new Promise((done) => setTimeout(done, 0));
@@ -34,7 +35,10 @@ beforeEach(() => {
 	visibility = 'visible';
 	request = vi.fn(() => Promise.resolve(aSentinel()));
 	vi.stubGlobal('navigator', { wakeLock: { request } });
-	vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => visibility);
+	fakeDocument = Object.defineProperty(new EventTarget(), 'visibilityState', {
+		get: (): DocumentVisibilityState => visibility
+	}) as typeof fakeDocument;
+	vi.stubGlobal('document', fakeDocument);
 });
 
 afterEach(() => {
