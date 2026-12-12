@@ -1,0 +1,62 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** Records each call to startViewTransition and the direction the page set when it ran. */
+async function spyOnTransitions(page: Page): Promise<void> {
+	await page.addInitScript(() => {
+		const calls: string[] = [];
+		(window as unknown as { transitionCalls: string[] }).transitionCalls = calls;
+		const original = document.startViewTransition.bind(document);
+		document.startViewTransition = ((update: () => Promise<void>) => {
+			calls.push(document.documentElement.dataset['slide'] ?? 'none');
+			return original(update);
+		}) as typeof document.startViewTransition;
+	});
+}
+
+async function calls(page: Page): Promise<string[]> {
+	return page.evaluate(() => (window as unknown as { transitionCalls: string[] }).transitionCalls);
+}
+
+test.describe('sliding between screens', () => {
+	test.skip(
+		({ browserName }) => browserName !== 'chromium',
+		'Needs same-document view transitions'
+	);
+
+	test('slides forward to a tab on the right and back to one on the left', async ({ page }) => {
+		await spyOnTransitions(page);
+		await page.goto('/packs');
+		expect(await calls(page)).toEqual([]);
+
+		await page.getByRole('link', { name: 'Cards' }).click();
+		await expect(page).toHaveURL(/\/cards\/?$/);
+		await page.getByRole('link', { name: 'Match' }).click();
+		await expect(page).toHaveURL(/\/match\/?$/);
+
+		expect(await calls(page)).toEqual(['forward', 'back']);
+	});
+
+	test('ends on the last tab tapped after two quick taps', async ({ page }) => {
+		await spyOnTransitions(page);
+		await page.goto('/packs');
+
+		await page.getByRole('link', { name: 'Games' }).click();
+		await page.getByRole('link', { name: 'Guide' }).click();
+
+		await expect(page).toHaveURL(/\/guide\/?$/);
+	});
+
+	test.describe('with reduced motion', () => {
+		test.use({ reducedMotion: 'reduce' });
+
+		test('starts no transition', async ({ page }) => {
+			await spyOnTransitions(page);
+			await page.goto('/packs');
+
+			await page.getByRole('link', { name: 'Cards' }).click();
+			await expect(page).toHaveURL(/\/cards\/?$/);
+
+			expect(await calls(page)).toEqual([]);
+		});
+	});
+});
