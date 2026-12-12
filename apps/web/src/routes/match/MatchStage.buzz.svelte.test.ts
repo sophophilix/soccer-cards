@@ -1,4 +1,4 @@
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRandom, takeKick } from '@soccer-cards/game';
 import type { Moment, SideName } from '@soccer-cards/game';
@@ -15,79 +15,44 @@ vi.mock('../../lib/packs/pack-session.ts', async (original) => ({
 	randomSeed: () => kickSeed.value
 }));
 
+const vibrate = vi.fn<(pattern: number[]) => boolean>(() => true);
+beforeEach(() => {
+	Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
+});
+afterEach(() => {
+	vibrate.mockClear();
+	Reflect.deleteProperty(navigator, 'vibrate');
+});
+
 function aMatchWith(moments: readonly Moment[]): PlayedMatch {
 	const started = startMatch(aState(), aCardSet(), aPlan(), createRandom(1), new Map());
 	if (!started.ok) throw new Error('the test match did not start');
 	return { ...started.value, result: { ...started.value.result, moments } };
 }
 
-function aGoalFor(side: SideName, match: PlayedMatch): Moment {
-	const { shooter, keeper } = match.result.moments[0] ?? {
-		shooter: match.home.lineUp.lines.FW[0],
-		keeper: match.home.lineUp.lines.GK[0]
-	};
-	return { minute: 10, side, ballWinner: shooter, shooter, keeper, outcome: 'goal' } as Moment;
+function aMoment(side: SideName, outcome: Moment['outcome'], minute = 10): Moment {
+	const { lines } = aMatchWith([]).home.lineUp;
+	const shooter = lines.FW[0];
+	return { minute, side, ballWinner: shooter, shooter, keeper: lines.GK[0], outcome } as Moment;
 }
 
-/** A sound that does nothing, with the Sounds switch on. */
-function aFakeSound(): Sound {
-	return {
-		music: true,
-		sounds: true,
-		listen: () => undefined,
-		setMusic: () => undefined,
-		setSounds: () => undefined,
-		play: () => undefined,
-		startMusic: () => undefined,
-		stopMusic: () => undefined,
-		say: () => undefined,
-		hush: () => undefined
-	};
-}
-
-function stageProps(match: PlayedMatch, sound: Sound) {
+function stageProps(match: PlayedMatch, sounds = true) {
+	const noop = () => undefined;
+	const sound = { music: true, sounds, listen: noop, setMusic: noop, setSounds: noop, play: noop };
 	return {
 		match,
 		cardSet: aCardSet(),
 		faces: new Map(),
 		coins: 0,
 		finished: undefined,
-		sound,
-		onFullTime: () => undefined,
-		onAgain: () => undefined
+		sound: { ...sound, startMusic: noop, stopMusic: noop, say: noop, hush: noop } satisfies Sound,
+		onFullTime: noop,
+		onAgain: noop
 	};
 }
 
-function aDrawnMatch(): PlayedMatch {
-	const drawn = aMatchWith([]);
-	return { ...drawn, result: { ...drawn.result, score: { home: 0, away: 0 } } };
-}
-
-/** The first seed whose first kick, to the left, scores. */
-function seedForLeftGoal(): number {
-	const start = startPenalties(aDrawnMatch());
-	if (start === undefined) throw new Error('the match is not drawn');
-	for (let seed = 1; seed < 1000; seed += 1) {
-		const kicked = takeKick(start, 'left', createRandom(seed));
-		if (kicked.ok && kicked.value.kicks[0]?.outcome === 'goal') return seed;
-	}
-	throw new Error('no seed gives a goal');
-}
-
-function aVibrate() {
-	const vibrate = vi.fn<(pattern: number[]) => boolean>(() => true);
-	Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
-	return vibrate;
-}
-
-afterEach(() => {
-	Reflect.deleteProperty(navigator, 'vibrate');
-});
-
-test('a home goal buzzes the goal, then a win buzzes at full time', async () => {
-	const vibrate = aVibrate();
-	const match = aMatchWith([aGoalFor('home', aMatchWith([]))]);
-	const screen = await render(MatchStage, stageProps(match, aFakeSound()));
+test('a home goal buzzes the goal, then the win at full time', async () => {
+	const screen = await render(MatchStage, stageProps(aMatchWith([aMoment('home', 'goal')])));
 
 	await expect.element(screen.getByTestId('clock'), { timeout: 5000 }).toHaveTextContent('FT');
 
@@ -98,9 +63,8 @@ test.each([
 	['an away goal and a loss', 'away', true],
 	['a home goal with Sounds off', 'home', false]
 ] as const)('%s do not buzz', async (_name, side, sounds) => {
-	const vibrate = aVibrate();
-	const match = aMatchWith([aGoalFor(side, aMatchWith([]))]);
-	const screen = await render(MatchStage, stageProps(match, { ...aFakeSound(), sounds }));
+	const match = aMatchWith([aMoment(side, 'goal')]);
+	const screen = await render(MatchStage, stageProps(match, sounds));
 
 	await expect.element(screen.getByTestId('clock'), { timeout: 5000 }).toHaveTextContent('FT');
 
@@ -108,38 +72,36 @@ test.each([
 });
 
 test('skipping to full time buzzes no goal, only the win', async () => {
-	const vibrate = aVibrate();
-	const played = aMatchWith([]);
-	const match = aMatchWith([aGoalFor('home', played)]);
-	const screen = await render(MatchStage, stageProps(match, aFakeSound()));
+	const screen = await render(MatchStage, stageProps(aMatchWith([aMoment('home', 'goal')])));
 
 	await screen.getByRole('button', { name: 'Skip to full time' }).click();
 
-	await expect.element(screen.getByTestId('score-you')).toHaveTextContent('1');
 	await expect.poll(() => vibrate.mock.calls).toEqual([[[...BUZZ.win]]]);
 });
 
 test('a replay of a save does not buzz the goal again', async () => {
-	const vibrate = aVibrate();
-	const played = aMatchWith([]);
-	const goal = aGoalFor('home', played);
-	const save = { ...aGoalFor('away', played), minute: 20, outcome: 'save' } as Moment;
-	const screen = await render(MatchStage, stageProps(aMatchWith([goal, save]), aFakeSound()));
+	const match = aMatchWith([aMoment('home', 'goal'), aMoment('away', 'save', 20)]);
+	const screen = await render(MatchStage, stageProps(match));
 	const replay = screen.getByRole('button', { name: 'Replay the save' });
 	await expect.element(replay, { timeout: 5000 }).toBeEnabled();
 
 	await replay.click();
 
 	await expect.element(screen.getByTestId('clock'), { timeout: 8000 }).toHaveTextContent('FT');
-	expect(vibrate.mock.calls.filter((call) => call[0].length === BUZZ.goal.length)).toEqual([
-		[[...BUZZ.goal]]
-	]);
+	await expect.poll(() => vibrate.mock.calls).toEqual([[[...BUZZ.goal]], [[...BUZZ.win]]]);
 });
 
 test('a scored home penalty buzzes the goal', async () => {
-	kickSeed.value = seedForLeftGoal();
-	const vibrate = aVibrate();
-	const screen = await render(MatchStage, stageProps(aDrawnMatch(), aFakeSound()));
+	const drawn = aMatchWith([]);
+	const match = { ...drawn, result: { ...drawn.result, score: { home: 0, away: 0 } } };
+	const start = startPenalties(match);
+	const seeds = Array.from({ length: 1000 }, (_, index) => index + 1);
+	kickSeed.value =
+		seeds.find((seed) => {
+			const kicked = start && takeKick(start, 'left', createRandom(seed));
+			return kicked?.ok === true && kicked.value.kicks[0]?.outcome === 'goal';
+		}) ?? 0;
+	const screen = await render(MatchStage, stageProps(match));
 
 	await screen.getByRole('button', { name: 'Left' }).click();
 

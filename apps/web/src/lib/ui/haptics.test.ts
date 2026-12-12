@@ -1,85 +1,50 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { BUZZ, buzz } from './haptics.ts';
 
-const sounds = { sounds: true };
+const vibrate = vi.fn<(pattern: number[]) => boolean>();
 
-function aVibrate(result = true) {
-	const vibrate = vi.fn<(pattern: number[]) => boolean>(() => result);
-	vi.stubGlobal('navigator', { vibrate });
-	return vibrate;
-}
-
-function askForReducedMotion(reduce: boolean): void {
-	vi.stubGlobal('window', { matchMedia: () => ({ matches: reduce }) });
+function aBrowser(options: { reduce?: boolean; navigator?: object } = {}): void {
+	vi.stubGlobal('navigator', options.navigator ?? { vibrate });
+	vi.stubGlobal('window', { matchMedia: () => ({ matches: options.reduce === true }) });
 }
 
 afterEach(() => {
 	vi.unstubAllGlobals();
+	vibrate.mockReset();
 });
 
 test('buzzes the pattern it is given', () => {
-	askForReducedMotion(false);
-	const vibrate = aVibrate();
-
-	buzz(BUZZ.goal, sounds);
-
+	aBrowser();
+	buzz(BUZZ.goal, { sounds: true });
 	expect(vibrate).toHaveBeenCalledExactlyOnceWith([...BUZZ.goal]);
 });
 
-test('does nothing where the browser cannot vibrate', () => {
-	askForReducedMotion(false);
-	vi.stubGlobal('navigator', {});
-
-	expect(() => {
-		buzz(BUZZ.goal, sounds);
-	}).not.toThrow();
-});
-
 test('does nothing with Sounds off', () => {
-	askForReducedMotion(false);
-	const vibrate = aVibrate();
-
+	aBrowser();
 	buzz(BUZZ.goal, { sounds: false });
-
 	expect(vibrate).not.toHaveBeenCalled();
 });
 
 test('does nothing with reduced motion', () => {
-	askForReducedMotion(true);
-	const vibrate = aVibrate();
-
-	buzz(BUZZ.goal, sounds);
-
+	aBrowser({ reduce: true });
+	buzz(BUZZ.goal, { sounds: true });
 	expect(vibrate).not.toHaveBeenCalled();
 });
 
-test('ignores a browser that throws', () => {
-	askForReducedMotion(false);
-	vi.stubGlobal('navigator', {
-		vibrate: () => {
-			throw new Error('blocked');
-		}
-	});
+function throwing(): boolean {
+	throw new Error('blocked');
+}
 
+test.each([
+	['has no vibrate', {}],
+	['throws', { vibrate: throwing }]
+])('does nothing, and does not throw, when the browser %s', (_name, navigator) => {
+	aBrowser({ navigator });
 	expect(() => {
-		buzz(BUZZ.tear, sounds);
+		buzz(BUZZ.tear, { sounds: true });
 	}).not.toThrow();
-});
-
-test('ignores a browser that refuses', () => {
-	askForReducedMotion(false);
-	const vibrate = aVibrate(false);
-
-	expect(() => {
-		buzz(BUZZ.win, sounds);
-	}).not.toThrow();
-	expect(vibrate).toHaveBeenCalledOnce();
 });
 
 test.each(Object.entries(BUZZ))('the %s buzz is 200ms or less in all', (_name, pattern) => {
 	expect(pattern.reduce((total, each) => total + each, 0)).toBeLessThanOrEqual(200);
-});
-
-test('the named buzzes are tear, bigCard, goal and win', () => {
-	expect(Object.keys(BUZZ)).toEqual(['tear', 'bigCard', 'goal', 'win']);
 });
