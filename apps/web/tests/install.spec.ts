@@ -13,6 +13,20 @@ const COLOUR_TOLERANCE = 2;
 
 interface Manifest {
 	readonly description: string;
+	readonly scope: string;
+	readonly shortcuts?: readonly {
+		name: string;
+		short_name: string;
+		url: string;
+		icons: readonly { src: string }[];
+	}[];
+	readonly screenshots?: readonly {
+		src: string;
+		sizes: string;
+		type: string;
+		form_factor: string;
+		label: string;
+	}[];
 	readonly icons: readonly { src: string; sizes: string; purpose?: string }[];
 }
 
@@ -173,4 +187,48 @@ test('the theme colour follows the colour scheme', async ({ page }) => {
 	const dark = page.locator('meta[name="theme-color"][media="(prefers-color-scheme: dark)"]');
 	await expect(light).toHaveAttribute('content', '#e7f0ea');
 	await expect(dark).toHaveAttribute('content', PITCH_COLOUR);
+});
+
+const EXPECTED_SHORTCUTS = [
+	['Open a pack', '/packs'],
+	['My cards', '/cards'],
+	['Play a match', '/match'],
+	['Training', '/games/training']
+] as const;
+
+test('the manifest has the four shortcuts, each inside the scope and each loading', async ({
+	request,
+	page
+}) => {
+	const { shortcuts, scope } = await fetchManifest(request);
+
+	expect(shortcuts?.map((shortcut) => [shortcut.name, shortcut.url])).toEqual(EXPECTED_SHORTCUTS);
+	for (const shortcut of shortcuts ?? []) {
+		expect(shortcut.short_name.length, shortcut.url).toBeGreaterThan(0);
+		expect(shortcut.icons.map((icon) => icon.src)).toEqual(['/icons/icon-192.png']);
+		expect(shortcut.url.startsWith(scope), shortcut.url).toBe(true);
+		const response = await page.goto(shortcut.url);
+		expect(response?.status(), shortcut.url).toBe(OK_STATUS);
+	}
+});
+
+test('every screenshot is a portrait PNG of the size it claims, with a label', async ({
+	request
+}) => {
+	const { screenshots } = await fetchManifest(request);
+
+	expect(screenshots?.length).toBeGreaterThanOrEqual(2);
+	expect(screenshots?.length).toBeLessThanOrEqual(3);
+	for (const shot of screenshots ?? []) {
+		expect(shot.form_factor).toBe('narrow');
+		expect(shot.type).toBe('image/png');
+		expect(shot.label.length, shot.src).toBeGreaterThan(0);
+
+		const response = await request.get(shot.src);
+		expect(response.status(), shot.src).toBe(OK_STATUS);
+		const [claimedWidth, claimedHeight] = shot.sizes.split('x').map(Number);
+		const size = readPngSize(await response.body());
+		expect(size, shot.src).toEqual({ width: claimedWidth, height: claimedHeight });
+		expect(size.height, shot.src).toBeGreaterThan(size.width);
+	}
 });
