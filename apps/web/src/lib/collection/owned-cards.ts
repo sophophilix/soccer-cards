@@ -1,8 +1,11 @@
 import { TIERS, toCardId } from '@soccer-cards/game';
 import type { Card, CardId, Tier } from '@soccer-cards/game';
-import { backFor, type CardBackProps } from '../cards/card-back.ts';
+import { backFor, type CardBackProps, type RatingBonus } from '../cards/card-back.ts';
 import type { CardFrontProps } from '../cards/card-front.ts';
 import type { CardFace } from '../data/card-face-from-summary.ts';
+
+/** A card's face with the training bonus the child has earned on it, when any. */
+export type OwnedFace = CardFace & { readonly bonus?: RatingBonus };
 
 /** One kind of card the player owns, and how many copies. An unknown card is kept in the save but has no face. */
 export type OwnedCard =
@@ -11,7 +14,7 @@ export type OwnedCard =
 			readonly id: CardId;
 			readonly count: number;
 			readonly card: Card;
-			readonly face: CardFace;
+			readonly face: OwnedFace;
 	  }
 	| { readonly kind: 'unknown'; readonly id: CardId; readonly count: number };
 
@@ -50,7 +53,8 @@ function compareOwned(a: OwnedCard, b: OwnedCard): number {
 export function listOwnedCards(
 	collection: Readonly<Record<CardId, number>>,
 	cards: readonly Card[],
-	faces: ReadonlyMap<CardId, CardFace>
+	faces: ReadonlyMap<CardId, CardFace>,
+	bonusOf: (id: CardId) => RatingBonus = () => ({})
 ): readonly OwnedCard[] {
 	const byId = new Map(cards.map((card) => [card.id, card]));
 	const owned: OwnedCard[] = [];
@@ -59,9 +63,16 @@ export function listOwnedCards(
 		if (!Number.isInteger(count) || count < 1) continue;
 		const card = byId.get(id);
 		const face = faces.get(id);
+		const bonus = bonusOf(id);
 		owned.push(
 			card !== undefined && face !== undefined
-				? { kind: 'known', id, count, card, face }
+				? {
+						kind: 'known',
+						id,
+						count,
+						card,
+						face: Object.keys(bonus).length > 0 ? { ...face, bonus } : face
+					}
 				: { kind: 'unknown', id, count }
 		);
 	}
@@ -69,7 +80,7 @@ export function listOwnedCards(
 }
 
 /** Maps a card and its face onto what the card front and back show. */
-export function cardViewProps(card: Card, face: CardFace): CardViewProps {
+export function cardViewProps(card: Card, face: OwnedFace): CardViewProps {
 	const front: CardFrontProps = {
 		displayName: face.displayName,
 		position: API_POSITION[card.position],
@@ -88,5 +99,5 @@ export function cardViewProps(card: Card, face: CardFace): CardViewProps {
 		})
 	};
 	if (face.ratings === undefined) return { front };
-	return { front, back: backFor(front, face.ratings, face.photo?.credit, card.id) };
+	return { front, back: backFor(front, face.ratings, face.photo?.credit, card.id, face.bonus) };
 }

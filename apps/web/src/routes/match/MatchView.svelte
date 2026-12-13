@@ -9,13 +9,21 @@
 		TEAM_SIZE,
 		WINS_TO_GO_UP
 	} from '@soccer-cards/game';
-	import type { CardId, CheckedCardSet, Formation, PlayerState, Tactic } from '@soccer-cards/game';
+	import type {
+		CardId,
+		CheckedCardSet,
+		Formation,
+		PlayRatings,
+		PlayerState,
+		Tactic
+	} from '@soccer-cards/game';
 	import { resolve } from '$app/paths';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
 	import { loadCardSet } from '../../lib/data/load-card-set.ts';
 	import { finishMatchAndSave, ownedCardIds, startMatch } from '../../lib/match/play-match.ts';
 	import type { FinishedMatch, PlayedMatch } from '../../lib/match/play-match.ts';
 	import { randomSeed } from '../../lib/packs/pack-session.ts';
+	import { holdScreenOn } from '../../lib/ui/wake-lock.ts';
 	import { getSoundPlayer } from '../../lib/sound/player.ts';
 	import SoundToggle from '../../lib/sound/SoundToggle.svelte';
 	import type { Sound } from '../../lib/sound/sound.svelte.ts';
@@ -44,6 +52,7 @@
 		readonly status: 'ready';
 		readonly cardSet: CheckedCardSet;
 		readonly faces: ReadonlyMap<CardId, CardFace>;
+		readonly ratings: ReadonlyMap<CardId, PlayRatings>;
 	}
 	type Data = { readonly status: 'loading' } | { readonly status: 'failed' } | Ready;
 	let data = $state.raw<Data>({ status: 'loading' });
@@ -77,6 +86,12 @@
 		void fetchCards();
 	});
 
+	// The screen stays on from kick-off to full time, and when the child leaves it is let go.
+	$effect(() => {
+		if (match === undefined || finished !== undefined) return;
+		return holdScreenOn();
+	});
+
 	function chooseFormation(next: Formation): void {
 		formation = next;
 	}
@@ -95,7 +110,8 @@
 			player,
 			data.cardSet,
 			{ formation, tactic, team: picked },
-			createRandom(seed)
+			createRandom(seed),
+			data.ratings
 		);
 		if (started.ok) {
 			match = started.value;
@@ -123,7 +139,7 @@
 		data = { status: 'loading' };
 		const result = await loadCardSet((path) => fetch(path));
 		data = result.ok
-			? { status: 'ready', cardSet: result.value, faces: result.faces }
+			? { status: 'ready', cardSet: result.value, faces: result.faces, ratings: result.ratings }
 			: { status: 'failed' };
 	}
 </script>
@@ -151,11 +167,11 @@
 		<div class="empty">
 			<h2>Match is locked</h2>
 			<p>{lockedText(owned.length, player.freePacks)}</p>
-			<a class="btn primary" href={resolve('/packs')}
-				>{player.freePacks > 0 || player.coins >= STANDARD_PACK_COST_COINS
+			<a class="btn primary" href={resolve('/packs')}>
+				{player.freePacks > 0 || player.coins >= STANDARD_PACK_COST_COINS
 					? 'Open packs'
-					: 'Go to packs'}</a
-			>
+					: 'Go to packs'}
+			</a>
 		</div>
 	{:else if match !== undefined && sound !== undefined}
 		{@render heading('The match')}
@@ -174,11 +190,11 @@
 	{:else}
 		{@render heading('Pick your team')}
 		<div class="row">
-			<span class="chip legend"
-				>{DIVISION_NAMES[division.id]} · {division.id === 'champions-league'
+			<span class="chip legend">
+				{DIVISION_NAMES[division.id]} · {division.id === 'champions-league'
 					? 'top division'
-					: `${String(player.divisionWins)} of ${String(WINS_TO_GO_UP)} wins to go up`}</span
-			>
+					: `${String(player.divisionWins)} of ${String(WINS_TO_GO_UP)} wins to go up`}
+			</span>
 			<span class="chip">The AI opens {division.packs} packs · win {division.winCoins} coins</span>
 			<span class="muted">Wins {player.wins} · Losses {player.losses}</span>
 		</div>

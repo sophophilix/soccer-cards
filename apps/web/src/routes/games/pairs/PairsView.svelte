@@ -88,8 +88,10 @@
 				class="btn small"
 				onclick={() => {
 					stage = 'picking';
-				}}>Change board</button
+				}}
 			>
+				Change board
+			</button>
 			<div class="switches">
 				<SoundToggle {sound} />
 			</div>
@@ -136,8 +138,10 @@
 						disabled={!playable.includes(option)}
 						onclick={() => {
 							start(option);
-						}}>{option} pairs</button
+						}}
 					>
+						{option} pairs
+					</button>
 					<span class="muted">{sizeNote(option, owned)}</span>
 				</div>
 			{/each}

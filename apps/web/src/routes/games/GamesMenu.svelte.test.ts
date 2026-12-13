@@ -39,7 +39,8 @@ test('offers Pairs first, as a link to its own page', async () => {
 		'/games/pairs',
 		'/games/transfer-trail',
 		'/games/connections',
-		'/games/guess-the-club'
+		'/games/guess-the-club',
+		'/games/training'
 	]);
 });
 
@@ -53,4 +54,14 @@ test('offers Guess the Club with its line', async () => {
 			})
 		)
 		.toBeVisible();
+});
+
+test('offers Training with its line, as a link to its own page', async () => {
+	const screen = await render(GamesMenu);
+
+	const link = screen.getByRole('link', {
+		name: /Training.*Train your favourite cards with short sessions\./
+	});
+
+	await expect.element(link).toHaveAttribute('href', '/games/training');
 });

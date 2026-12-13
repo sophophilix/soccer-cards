@@ -107,7 +107,9 @@ check-web: ## Gates for apps/web, including the end-to-end tests
 	@if [ "$(SCOPE)" != affected ]; then pnpm --dir $(WEB) run test:e2e $(E2E_LOCAL); \
 	else specs="$$(bin/sdlc e2e-specs $(BASE))"; \
 		if [ "$$specs" = all ] && [ -n "$(CI)" ]; then pnpm --dir $(WEB) run test:e2e; \
-		elif [ "$$specs" = all ]; then echo "check-web: the change reaches every end-to-end spec, so CI runs them (ADR 0012 D1)"; \
+		elif [ "$$specs" = all ]; then own="$$(bin/sdlc e2e-specs --own $(BASE))"; \
+			if [ -n "$$own" ]; then echo "check-web: the change's own end-to-end specs:" $$own; pnpm --dir $(WEB) run test:e2e $(E2E_LOCAL) $$own || exit 1; fi; \
+			echo "check-web: the change reaches every end-to-end spec, so CI runs the rest (ADR 0012 D1)"; \
 		elif [ -z "$$specs" ]; then echo "check-web: no end-to-end spec reaches this change"; \
 		else echo "check-web: end-to-end specs for this change:" $$specs; pnpm --dir $(WEB) run test:e2e $(E2E_LOCAL) $$specs; fi; \
 	fi

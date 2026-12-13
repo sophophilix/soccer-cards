@@ -169,3 +169,27 @@ test('goal tiles come from the player record the loader reads', async () => {
 	expect(fetchRecord).toHaveBeenCalledWith('/api/v1/players/p-1.json');
 	vi.unstubAllGlobals();
 });
+
+test('a trained rating shows its bonus and says so to a screen reader', async () => {
+	const screen = await render(CardBack, aBack({ bonus: { shooting: 3 } }));
+
+	await expect.element(screen.getByText('Shooting 91, plus 3 from training')).toBeInTheDocument();
+	expect(rows(screen.container, '.ratings > div')[1]).toContain('91 +3');
+});
+
+test('the bar of a trained rating runs as far as the rating plus its bonus, up to the end', async () => {
+	const screen = await render(CardBack, aBack({ bonus: { shooting: 3, pace: 5 } }));
+
+	const share = [...screen.container.querySelectorAll('.track')].map((track) => {
+		const bar = track.querySelector('rect')?.getBoundingClientRect().width ?? 0;
+		return Math.round((bar / track.getBoundingClientRect().width) * 100);
+	});
+	expect(share.slice(0, 2)).toEqual([100, 94]);
+});
+
+test('a back with no bonus shows no plus sign', async () => {
+	const screen = await render(CardBack, aBack());
+
+	expect(screen.container.textContent).not.toContain('+');
+	expect(screen.container.textContent).not.toContain('training');
+});

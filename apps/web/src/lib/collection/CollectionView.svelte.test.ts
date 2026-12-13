@@ -119,3 +119,25 @@ test('a refused trade shows its words', async () => {
 	await refused.getByRole('button', { name: /Trade Ann Example/ }).click({ force: true });
 	await expect.element(refused.getByRole('status')).toHaveTextContent('That is a favourite.');
 });
+
+test('a trained card shows its bonus on the back', async () => {
+	const face = {
+		displayName: 'Ann Example',
+		bonus: { pace: 2 },
+		ratings: {
+			kind: 'outfield',
+			pace: 70,
+			shooting: 60,
+			passing: 60,
+			dribbling: 60,
+			defending: 60,
+			physical: 60
+		}
+	} as const;
+	const screen = await render(CollectionView, { owned: [{ ...known, face }] });
+
+	await screen.getByRole('button', { name: /Ann Example/ }).click();
+	await screen.getByRole('button', { name: 'Flip' }).click();
+
+	await expect.element(screen.getByText('+2')).toBeInTheDocument();
+});

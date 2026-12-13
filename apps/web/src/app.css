@@ -133,8 +133,17 @@
 
 /* ---------- Base ---------- */
 @layer base {
+	/* The installed app draws edge to edge, so the pitch fills the screen and the content sits
+	   inside the system bars. Dragging past an edge neither reloads nor bounces. */
+	html {
+		background: var(--bg);
+		overscroll-behavior: none;
+	}
+
 	body {
-		padding-block: 18px 72px;
+		overscroll-behavior: none;
+		padding-block: max(18px, env(safe-area-inset-top, 0px))
+			max(72px, calc(env(safe-area-inset-bottom, 0px) + 24px));
 		padding-inline: max(16px, env(safe-area-inset-left, 0px))
 			max(16px, env(safe-area-inset-right, 0px));
 		background: var(--bg);
@@ -199,6 +208,22 @@
 		cursor: pointer;
 	}
 
+	/* A tap acts at once with no grey flash, and a long press on a card or pack opens no menu. */
+	a,
+	button,
+	.card,
+	.pack {
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.card,
+	.pack {
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
+	}
+
 	a {
 		color: inherit;
 	}
@@ -253,5 +278,62 @@
 	*::after {
 		animation: none !important;
 		transition: none !important;
+	}
+}
+
+/*
+ * Sliding between tabs. The browser runs this animation, so it is CSS rather than GSAP (ADR 0007).
+ * +layout.svelte sets data-slide on the root only when a slide should play. Only transform and
+ * opacity move, in 0.2s. The masthead and the tab bar have their own names, so they stay still.
+ */
+.masthead {
+	view-transition-name: masthead;
+}
+
+.masthead nav {
+	view-transition-name: tab-bar;
+}
+
+:root[data-slide='forward']::view-transition-old(root) {
+	animation: 0.2s ease-in both slide-out-left;
+}
+
+:root[data-slide='forward']::view-transition-new(root) {
+	animation: 0.2s ease-out both slide-in-right;
+}
+
+:root[data-slide='back']::view-transition-old(root) {
+	animation: 0.2s ease-in both slide-out-right;
+}
+
+:root[data-slide='back']::view-transition-new(root) {
+	animation: 0.2s ease-out both slide-in-left;
+}
+
+@keyframes slide-out-left {
+	to {
+		transform: translateX(-30%);
+		opacity: 0;
+	}
+}
+
+@keyframes slide-in-right {
+	from {
+		transform: translateX(30%);
+		opacity: 0;
+	}
+}
+
+@keyframes slide-out-right {
+	to {
+		transform: translateX(30%);
+		opacity: 0;
+	}
+}
+
+@keyframes slide-in-left {
+	from {
+		transform: translateX(-30%);
+		opacity: 0;
 	}
 }

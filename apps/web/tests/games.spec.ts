@@ -39,7 +39,7 @@ test('every game name and blurb starts at the same left edge inside its button',
 		})
 	);
 
-	expect(edges).toHaveLength(4);
+	expect(edges).toHaveLength(5);
 	for (const edge of edges) {
 		expect(edge.name).toBeCloseTo(edge.button + BORDER_PX + PADDING_PX, 0);
 		expect(edge.blurb).toBeCloseTo(edge.name, 0);

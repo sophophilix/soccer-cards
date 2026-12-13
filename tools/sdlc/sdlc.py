@@ -659,6 +659,23 @@ def e2e_specs(root: Path, paths: list[str]) -> list[str] | None:
     return sorted(picked)
 
 
+def e2e_own_specs(root: Path, paths: list[str]) -> list[str]:
+    """Return the Playwright specs the change adds or edits, relative to apps/web.
+
+    These run locally even when the change reaches every spec, so a new or
+    edited spec is seen to pass before review, not first in CI (ADR 0012 D1).
+    """
+    web = root / WEB
+    own: set[str] = set()
+    for path in paths:
+        if not path.startswith(WEB + "/tests/") or not path.endswith(".spec.ts"):
+            continue
+        rel = path[len(WEB) + 1 :]
+        if (web / rel).is_file():
+            own.add(rel)
+    return sorted(own)
+
+
 # ---------- machine budget and process ownership (ADR 0012) ----------
 
 # Gates that start browsers, a build or a type checker. They queue for a slot
@@ -1416,6 +1433,7 @@ USAGE = """usage: sdlc <command>
   commit-msg FILE      check a commit message (Conventional Commits)
   changes BASE [HEAD]  print name=true|false for each CI gate a diff needs
   e2e-specs BASE       print the Playwright specs the working tree's change reaches, or 'all'
+  e2e-specs --own BASE print only the Playwright specs the change adds or edits
   touched BASE DIR...  exit 0 if the working tree changes a path under one of the folders
   capacity             print this machine's profile, agent ceiling and heavy-gate slots
   reap [--dry-run]     stop gate processes whose owner is gone
@@ -1486,6 +1504,13 @@ def main(argv: list[str]) -> int:
         needed = EVERY_COMPONENT if paths is None else components_for(paths)
         for name in CI_COMPONENTS:
             print(f"{name}={'true' if name in needed else 'false'}")
+        return 0
+    if command == "e2e-specs" and len(args) == 2 and args[0] == "--own":
+        root = find_root(Path.cwd() / "AGENTS.md")
+        paths = worktree_changes(root, args[1]) if root is not None else None
+        # If git can't say what changed, there is nothing of the change's own to add.
+        own = [] if paths is None or root is None else e2e_own_specs(root, paths)
+        print("\n".join(own))
         return 0
     if command in ("e2e-specs", "touched") and args:
         root = find_root(Path.cwd() / "AGENTS.md")

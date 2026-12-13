@@ -1,10 +1,14 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
+	import { onNavigate } from '$app/navigation';
 	import type { PlayerState } from '@soccer-cards/game';
 	import { page } from '$app/state';
+	import { installState } from '../lib/install/install-state.svelte.ts';
 	import TabBar from '../lib/ui/TabBar.svelte';
 	import { SAVED_EVENT, browserStorage, createPlayerStore } from '../lib/state/player-store.ts';
+	import { prefersStill } from '../lib/ui/motion.ts';
+	import { slideDirection } from '../lib/ui/view-transition.ts';
 	import '../app.css';
 
 	interface Props {
@@ -21,6 +25,33 @@
 			: Object.values(player.collection).reduce((sum, copies) => sum + copies, 0)
 	);
 
+	// The browser runs the slide (see the view-transition rules in app.css), so a browser without
+	// startViewTransition, or a player who wants less motion, just gets the new screen.
+	onNavigate((navigation) => {
+		if (!('startViewTransition' in document) || prefersStill()) return;
+		const from = navigation.from?.url.pathname;
+		const to = navigation.to?.url.pathname;
+		if (from === undefined || to === undefined) return;
+		const direction = slideDirection(from, to);
+		if (direction === 'none') return;
+		const root = document.documentElement;
+		root.dataset.slide = direction;
+		return new Promise<void>((ready) => {
+			const transition = document.startViewTransition(async () => {
+				ready();
+				await navigation.complete.catch(() => undefined);
+			});
+			// A second tap aborts the first navigation and skips its transition. That isn't an error.
+			void transition.ready.catch(() => undefined);
+			void transition.finished
+				.catch(() => undefined)
+				.finally(() => {
+					// A later tap may have set its own direction; only clear our own.
+					if (root.dataset.slide === direction) delete root.dataset.slide;
+				});
+		});
+	});
+
 	onMount(() => {
 		const store = createPlayerStore(browserStorage);
 		player = store.load().state;
@@ -32,9 +63,11 @@
 		const stop = store.subscribe((change) => {
 			if (change.outcome !== 'not-saving') player = change.state;
 		});
+		const stopInstall = installState.start(window);
 		return () => {
 			window.removeEventListener(SAVED_EVENT, onSaved);
 			stop();
+			stopInstall();
 		};
 	});
 </script>

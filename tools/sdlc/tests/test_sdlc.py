@@ -615,6 +615,16 @@ class E2eSpecsTest(unittest.TestCase):
     def test_a_change_the_site_doesnt_read_runs_nothing(self) -> None:
         self.assertEqual(self.specs("apps/api/src/app.py", "docs/tasks/T-0001-x.md", "infra/main.tf"), [])
 
+    def test_own_specs_are_the_specs_the_change_adds_or_edits(self) -> None:
+        # Shared code reaches every spec, but the change's own spec still runs locally (ADR 0012 D1).
+        paths = ["apps/web/src/routes/+layout.svelte", "apps/web/tests/match.spec.ts", "apps/web/tests/privacy/journeys.spec.ts"]
+        self.assertIsNone(self.specs(*paths))
+        self.assertEqual(sdlc.e2e_own_specs(self.root, paths), ["tests/match.spec.ts", "tests/privacy/journeys.spec.ts"])
+
+    def test_own_specs_leave_out_deleted_specs_helpers_and_unit_tests(self) -> None:
+        paths = ["apps/web/tests/gone.spec.ts", "apps/web/tests/helpers.ts", "apps/web/src/lib/ui/haptics.test.ts", "packages/game/tests/x.spec.ts"]
+        self.assertEqual(sdlc.e2e_own_specs(self.root, paths), [])
+
 
 class VerifyScopeTest(unittest.TestCase):
     """verify runs each touched component's gate in the affected scope."""

@@ -74,8 +74,10 @@
 				aria-disabled={isShowingKick || isOver}
 				onclick={() => {
 					pick(corner);
-				}}>{LABELS[corner]}</button
+				}}
 			>
+				{LABELS[corner]}
+			</button>
 		{/each}
 	</div>
 </div>

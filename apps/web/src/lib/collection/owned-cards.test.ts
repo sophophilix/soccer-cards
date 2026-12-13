@@ -79,3 +79,39 @@ it('prints the card number as the shirt number, and puts the credit on the back'
 	expect(view.back?.photoCredit).toEqual(credit);
 	expect(cardViewProps(aCard('a'), { displayName: 'A' }).back).toBeUndefined();
 });
+
+const ratedFace = {
+	displayName: 'Ann Example',
+	ratings: {
+		kind: 'outfield',
+		pace: 1,
+		shooting: 2,
+		passing: 3,
+		dribbling: 4,
+		defending: 5,
+		physical: 6
+	}
+} as const;
+
+it('gives an owned card that was trained a back with its bonus', () => {
+	const cards = [aCard('a')];
+	const faces = new Map([[cards[0]?.id ?? toCardId('a'), ratedFace]]);
+	const bonusOf = (id: Card['id']): { pace?: number } => (id === 'a' ? { pace: 3 } : {});
+
+	const [entry] = listOwnedCards({ [toCardId('a')]: 1 }, cards, faces, bonusOf);
+
+	expect(entry?.kind === 'known' && cardViewProps(entry.card, entry.face).back?.bonus).toEqual({
+		pace: 3
+	});
+});
+
+it('gives a card that was never trained a back with no bonus', () => {
+	const cards = [aCard('a')];
+	const faces = new Map([[cards[0]?.id ?? toCardId('a'), ratedFace]]);
+
+	const [entry] = listOwnedCards({ [toCardId('a')]: 1 }, cards, faces, () => ({}));
+
+	expect(entry?.kind === 'known' && cardViewProps(entry.card, entry.face).back?.bonus).toBe(
+		undefined
+	);
+});

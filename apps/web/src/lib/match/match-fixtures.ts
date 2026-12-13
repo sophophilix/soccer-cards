@@ -1,5 +1,12 @@
 import { checkCardSet, createPlayerState, toCardId } from '@soccer-cards/game';
-import type { Card, CardId, CheckedCardSet, PlayerState, Position } from '@soccer-cards/game';
+import type {
+	Card,
+	CardId,
+	CheckedCardSet,
+	PlayRatings,
+	PlayerState,
+	Position
+} from '@soccer-cards/game';
 import type { MatchPlan } from './play-match.ts';
 
 /** An invented card for the match tests. */
@@ -38,4 +45,54 @@ export function aState(overrides: Partial<PlayerState> = {}): PlayerState {
 /** A plan for `team`. */
 export function aPlan(team: readonly CardId[] = TEAM): MatchPlan {
 	return { formation: '4-4-2', tactic: 'attack', team };
+}
+
+/** Six ratings of 80 for every card in the set, the keeper kind for a goalkeeper. */
+export function aRatingsMap(cardSet: CheckedCardSet): ReadonlyMap<CardId, PlayRatings> {
+	const outfield = {
+		pace: 80,
+		shooting: 80,
+		passing: 80,
+		dribbling: 80,
+		defending: 80,
+		physical: 80
+	};
+	const keeper = {
+		diving: 80,
+		handling: 80,
+		kicking: 80,
+		reflexes: 80,
+		speed: 80,
+		positioning: 80
+	};
+	return new Map(
+		cardSet.map((card) => [
+			card.id,
+			card.position === 'GK'
+				? ({ kind: 'goalkeeper', ...keeper } as const)
+				: ({ kind: 'outfield', ...outfield } as const)
+		])
+	);
+}
+
+/** A state whose every card in the set has the full bonus on every rating. */
+export function aTrainedState(cardSet: CheckedCardSet): PlayerState {
+	const bonus = {
+		pace: 5,
+		shooting: 5,
+		passing: 5,
+		dribbling: 5,
+		defending: 5,
+		physical: 5,
+		diving: 5,
+		handling: 5,
+		kicking: 5,
+		reflexes: 5,
+		speed: 5,
+		positioning: 5
+	};
+	const training = Object.fromEntries(
+		cardSet.map((card) => [card.id, { points: 0, level: 5, bonus }])
+	);
+	return aState({ training });
 }

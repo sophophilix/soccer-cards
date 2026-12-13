@@ -1,8 +1,8 @@
 import { checkCardSet } from '@soccer-cards/game';
-import type { Card, CardId, CardSetResult, CheckedCardSet } from '@soccer-cards/game';
+import type { Card, CardId, CardSetResult, CheckedCardSet, PlayRatings } from '@soccer-cards/game';
 import { cardFaceFromSummary, clubNamesFromList } from './card-face-from-summary.ts';
 import type { CardFace } from './card-face-from-summary.ts';
-import { cardFromSummary } from './card-from-summary.ts';
+import { cardFromSummary, ratingsFromSummary } from './card-from-summary.ts';
 
 /** Where the site serves the list of players, on its own origin (ADR 0003 D5, ADR 0005 D8). */
 export const PLAYERS_PATH = '/api/v1/players.json';
@@ -18,6 +18,8 @@ export type LoadCardSetResult =
 			readonly ok: true;
 			readonly value: CheckedCardSet;
 			readonly faces: ReadonlyMap<CardId, CardFace>;
+			/** Each card's six ratings, for the cards whose summary has them. */
+			readonly ratings: ReadonlyMap<CardId, PlayRatings>;
 			readonly leftOutCount: number;
 	  }
 	| { readonly ok: false; readonly reason: 'network-error' | 'bad-response' | 'not-a-player-list' }
@@ -61,6 +63,7 @@ export async function loadCardSet(fetchFile: FetchFile): Promise<LoadCardSetResu
 	// Without clubs.json the cards still show, with no club name.
 	const clubNames = clubNamesFromList(fetchedClubs.ok ? fetchedClubs.body : undefined);
 	const faces = new Map<CardId, CardFace>();
+	const ratings = new Map<CardId, PlayRatings>();
 	const cards: Card[] = [];
 	for (const summary of summaries) {
 		const card = withNationalTeam(cardFromSummary(summary), summary);
@@ -68,8 +71,16 @@ export async function loadCardSet(fetchFile: FetchFile): Promise<LoadCardSetResu
 		if (card === undefined || face === undefined) continue;
 		cards.push(card);
 		faces.set(card.id, face);
+		const cardRatings = ratingsFromSummary(summary);
+		if (cardRatings !== undefined) ratings.set(card.id, cardRatings);
 	}
 	const checked = checkCardSet(cards);
 	if (!checked.ok) return checked;
-	return { ok: true, value: checked.value, faces, leftOutCount: summaries.length - cards.length };
+	return {
+		ok: true,
+		value: checked.value,
+		faces,
+		ratings,
+		leftOutCount: summaries.length - cards.length
+	};
 }

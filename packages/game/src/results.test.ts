@@ -34,8 +34,8 @@ describe('a new player', () => {
 		});
 	});
 
-	it('has state version 2', () => {
-		expect([STATE_VERSION, createPlayerState().version]).toEqual([2, 2]);
+	it('has state version 3', () => {
+		expect([STATE_VERSION, createPlayerState().version]).toEqual([3, 3]);
 	});
 
 	it('names 3 wins to go up a division', () => {

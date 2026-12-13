@@ -28,8 +28,10 @@
 		aria-controls={isOpen ? switchesId : undefined}
 		onclick={() => {
 			isOpen = !isOpen;
-		}}>{label}</button
+		}}
 	>
+		{label}
+	</button>
 	{#if isOpen}
 		<div id={switchesId} class="switches">
 			<label>

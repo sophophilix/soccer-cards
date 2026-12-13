@@ -66,8 +66,10 @@
 				type="button"
 				onclick={() => {
 					onAction(action);
-				}}>{label}</button
+				}}
 			>
+				{label}
+			</button>
 		{/each}
 		<button class="btn" type="button" onclick={onPause}>Pause</button>
 	</div>

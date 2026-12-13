@@ -32,9 +32,9 @@
 <nav aria-label="Views">
 	{#each VIEWS as view (view.path)}
 		{@const href = resolve(view.path)}
-		<a {href} aria-current={isCurrent(href) ? 'page' : undefined}
-			>{view.name}{#if view.name === 'Cards' && cardCount !== undefined}&nbsp;({cardCount}){/if}</a
-		>
+		<a {href} aria-current={isCurrent(href) ? 'page' : undefined}>
+			{view.name}{#if view.name === 'Cards' && cardCount !== undefined}&nbsp;({cardCount}){/if}
+		</a>
 	{/each}
 </nav>
 

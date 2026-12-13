@@ -38,6 +38,47 @@
 	box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.18);
 }
 
+/* ---------- Game buttons: a name in bold with its blurb under it ---------- */
+.gamelist {
+	display: grid;
+	gap: 12px;
+	max-width: 520px;
+}
+.gamebtn {
+	display: grid;
+	justify-content: stretch;
+	gap: 6px;
+	box-sizing: border-box;
+	padding: 14px 16px;
+	border: 2px solid var(--fg);
+	border-radius: 14px;
+	background: var(--surface);
+	box-shadow: 0 3px 0 var(--fg);
+	color: var(--fg);
+	font: inherit;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+.gamebtn b {
+	font: 400 22px/1.1 var(--font-display);
+}
+.gamebtn span {
+	color: var(--muted);
+}
+
+/* A rating's training bonus, in green. Dark enough on white and light enough on the dark page. */
+.gain {
+	--gain: #0a6b2a;
+	color: var(--gain);
+	font-style: normal;
+}
+@media (prefers-color-scheme: dark) {
+	.gain {
+		--gain: #8dffa0;
+	}
+}
+
 /* ---------- Buttons ---------- */
 .btn {
 	padding: 12px 18px 11px;

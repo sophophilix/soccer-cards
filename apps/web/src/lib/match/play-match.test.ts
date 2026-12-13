@@ -1,14 +1,22 @@
 import { checkCardSet, createPlayerState, createRandom, toCardId } from '@soccer-cards/game';
 import type { PlayerState } from '@soccer-cards/game';
 import { describe, expect, it } from 'vitest';
-import { TEAM, aCard, aCardSet, aPlan, aState } from './match-fixtures.ts';
+import {
+	TEAM,
+	aCard,
+	aCardSet,
+	aPlan,
+	aRatingsMap,
+	aState,
+	aTrainedState
+} from './match-fixtures.ts';
 import { finishMatchAndSave, ownedCardIds, startMatch, startPenalties } from './play-match.ts';
 import type { PlayedMatch } from './play-match.ts';
 
 const first = TEAM[0] ?? toCardId('x');
 const ten = TEAM.slice(0, 10);
 const play = (team = TEAM, state = aState()): ReturnType<typeof startMatch> =>
-	startMatch(state, aCardSet(), aPlan(team), createRandom(3));
+	startMatch(state, aCardSet(), aPlan(team), createRandom(3), new Map());
 
 function aPlayedMatch(): PlayedMatch {
 	const played = play();
@@ -55,9 +63,47 @@ describe('startMatch', () => {
 		const set = checkCardSet(TEAM.map((id) => aCard(id, 'FW')));
 		if (!set.ok) throw new Error('the test card set is invalid');
 
-		const played = startMatch(aState(), set.value, aPlan(), createRandom(1));
+		const played = startMatch(aState(), set.value, aPlan(), createRandom(1), new Map());
 
 		expect(played).toEqual({ ok: false, reason: 'not-enough-cards' });
+	});
+});
+
+describe('startMatch with training', () => {
+	const cardSet = aCardSet();
+	const ratings = aRatingsMap(cardSet);
+	const played = (state: PlayerState, withRatings = ratings): PlayedMatch => {
+		const result = startMatch(state, cardSet, aPlan(), createRandom(3), withRatings);
+		if (!result.ok) throw new Error('the test match did not start');
+		return result.value;
+	};
+
+	it('raises the strength of the child side with trained cards', () => {
+		const plain = played(aState());
+		const trained = played(aTrainedState(cardSet));
+
+		expect(trained.home.strength.attack).toBeGreaterThan(plain.home.strength.attack);
+		expect(trained.home.strength.defence).toBeGreaterThan(plain.home.strength.defence);
+	});
+
+	it('leaves the computer side on the published stats, even for cards the child trained', () => {
+		const plain = played(aState());
+		const trained = played(aTrainedState(cardSet));
+
+		expect(trained.away.strength).toEqual(plain.away.strength);
+	});
+
+	it('plays a child with no training as it did without ratings, for the same seed', () => {
+		const before = startMatch(aState(), cardSet, aPlan(), createRandom(3), new Map());
+
+		expect(before).toEqual({ ok: true, value: played(aState()) });
+	});
+
+	it('plays a trained card with no ratings on its published stats', () => {
+		const plain = played(aState());
+		const noRatings = played(aTrainedState(cardSet), new Map());
+
+		expect(noRatings.home.strength).toEqual(plain.home.strength);
 	});
 });
 

@@ -23,7 +23,7 @@ Published guidance puts fast, reliable tests before a change lands and slower, b
 
 Off CI, `make check` and `make e2e` pass `--project=phone-chromium --workers=2` to Playwright. `E2E_ALL=1` runs every browser locally.
 
-In the affected scope, `make check COMPONENT=web` runs only the specs the change targets. When the targeting says "all", it skips the end-to-end tests and prints that CI runs them. The CI web job is then the only end-to-end evidence, and the lead merges only after it passes.
+In the affected scope, `make check COMPONENT=web` runs only the specs the change targets. When the targeting says "all", it still runs every spec file the change adds or edits (`bin/sdlc e2e-specs --own BASE`), then prints that CI runs the rest. The CI web job is then the only evidence for the rest, and the lead merges only after it passes.
 
 This amends ADR 0001 D8 and ADR 0004 D4. The web gate still includes end-to-end tests. Locally it includes the targeted ones only.
 
@@ -69,3 +69,4 @@ A fuller "one verdict per commit", where every later actor reads the commit's sa
 | Reviewed at          | Decision | Notes                                                                                                                                                                                                                                                                                         |
 | -------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-11-27T21:48:16Z | Approved | Phase 1 of `docs/reviews/local-machine-crashes-20261123T195453Z.md`. Tech lead: "approve, do phase 1 first then the test tasks". Measured after the change: two web gates started together queue for one slot, run 197 tests each in one browser in about 78 s, and add about 2.9 GB at peak. |
+| 2026-12-13 | Amended | D1: a change that reaches every spec still runs its own new or edited specs locally. T-0317 added a spec that failed 3 of 3, and `verify` passed because its layout change made the targeting say "all". Tech lead: "yes make verify run new specs". |

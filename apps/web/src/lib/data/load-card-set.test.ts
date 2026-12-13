@@ -71,6 +71,20 @@ describe('loadCardSet', () => {
 		expect(result.ok && result.leftOutCount).toBe(0);
 	});
 
+	it("keeps each card's ratings by card id, and none for a card without them", async () => {
+		const noRatings: Partial<typeof outfield> = { ...outfield, name: 'players/no-ratings' };
+		delete noRatings.outfieldRatings;
+
+		const result = await loadCardSet(aPlayerList([outfield, goalkeeper, noRatings]));
+
+		expect(result.ok && result.ratings.get(toCardId('tavi-brightwell'))).toEqual({
+			kind: 'outfield',
+			...outfield.outfieldRatings
+		});
+		expect(result.ok && result.ratings.get(toCardId('juno-marshwick'))?.kind).toBe('goalkeeper');
+		expect(result.ok && result.ratings.has(toCardId('no-ratings'))).toBe(false);
+	});
+
 	it('gives each card the national team code of its player', async () => {
 		const result = await loadCardSet(
 			aPlayerList([{ ...outfield, nationalTeamCode: 'AUS' }, goalkeeper])
