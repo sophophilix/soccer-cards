@@ -10,7 +10,7 @@ async function expectView(
 	shown: { path: string; title: string } = { path: name.toLowerCase(), title: name }
 ): Promise<void> {
 	await expect(page).toHaveURL(new RegExp(`/${shown.path}$`));
-	await expect(page).toHaveTitle(`${shown.title} · Soccer Cards`);
+	await expect(page).toHaveTitle(`${shown.title} · Ball Mastery`);
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText(shown.title);
 	await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
 	const current = page.getByRole('navigation', { name: 'Views' }).locator('[aria-current="page"]');

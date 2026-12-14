@@ -12,7 +12,7 @@
 {#if status === 'can-prompt' || status === 'ios-steps'}
 	<section id="install" class="install" aria-labelledby="install-title">
 		<h2 id="install-title">Play it like an app</h2>
-		<p>Add Soccer Cards to your home screen. It opens full screen and works with no internet.</p>
+		<p>Add Ball Mastery to your home screen. It opens full screen and works with no internet.</p>
 		{#if status === 'can-prompt'}
 			<button type="button" class="btn primary" onclick={onprompt}>Add to home screen</button>
 		{:else}

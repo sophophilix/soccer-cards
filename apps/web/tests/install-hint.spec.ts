@@ -58,7 +58,7 @@ test('the home screen points to the install steps, and the link lands on them', 
 	await page.goto('/');
 
 	await expect(page.getByText('Play it like an app:')).toBeVisible();
-	await page.getByRole('link', { name: 'add Soccer Cards to your home screen' }).click();
+	await page.getByRole('link', { name: 'add Ball Mastery to your home screen' }).click();
 
 	await expect(page).toHaveURL(/\/guide#install$/);
 	await expect(page.getByRole('heading', { name: 'Play it like an app' })).toBeVisible();

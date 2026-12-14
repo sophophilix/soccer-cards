@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-	<title>Credits and licences · Soccer Cards</title>
+	<title>Credits and licences · Ball Mastery</title>
 </svelte:head>
 
 <main>

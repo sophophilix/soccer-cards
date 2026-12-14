@@ -1,7 +1,7 @@
 {
 	"id": "/",
-	"name": "Soccer Cards",
-	"short_name": "Soccer Cards",
+	"name": "Ball Mastery",
+	"short_name": "Ball Mastery",
 	"description": "Open packs, collect football cards and play matches.",
 	"start_url": "/",
 	"scope": "/",

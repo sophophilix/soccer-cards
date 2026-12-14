@@ -152,7 +152,7 @@
 </script>
 
 <svelte:head>
-	<title>Training · Soccer Cards</title>
+	<title>Training · Ball Mastery</title>
 </svelte:head>
 
 <main>

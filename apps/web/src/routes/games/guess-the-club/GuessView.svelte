@@ -143,7 +143,7 @@
 </script>
 
 <svelte:head>
-	<title>Guess the Club · Soccer Cards</title>
+	<title>Guess the Club · Ball Mastery</title>
 </svelte:head>
 
 <main>

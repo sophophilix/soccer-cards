@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>{heading} · Soccer Cards</title>
+	<title>{heading} · Ball Mastery</title>
 </svelte:head>
 
 <main>

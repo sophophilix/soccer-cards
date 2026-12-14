@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>Games · Soccer Cards</title>
+	<title>Games · Ball Mastery</title>
 </svelte:head>
 
 <main>

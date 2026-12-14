@@ -42,7 +42,7 @@
 </script>
 
 <svelte:head>
-	<title>Guide · Soccer Cards</title>
+	<title>Guide · Ball Mastery</title>
 </svelte:head>
 
 <main>

@@ -13,7 +13,7 @@
 {#if canInstall}
 	<p class="install-hint">
 		Play it like an app: <a href="{resolve('/guide')}#install">
-			add Soccer Cards to your home screen
+			add Ball Mastery to your home screen
 		</a>.
 	</p>
 {/if}

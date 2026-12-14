@@ -152,7 +152,7 @@
 {/snippet}
 
 <svelte:head>
-	<title>Match · Soccer Cards</title>
+	<title>Match · Ball Mastery</title>
 </svelte:head>
 
 <main>

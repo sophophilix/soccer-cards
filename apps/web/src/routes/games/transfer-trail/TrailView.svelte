@@ -151,7 +151,7 @@
 </script>
 
 <svelte:head>
-	<title>Transfer Trail · Soccer Cards</title>
+	<title>Transfer Trail · Ball Mastery</title>
 </svelte:head>
 
 <main>

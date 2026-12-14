@@ -15,8 +15,14 @@ test('the home page shows the Packs view, with a heading and a way to open a pac
 test('the home page has a title and a language', async ({ page }) => {
 	await page.goto('/');
 
-	await expect(page).toHaveTitle('Packs · Soccer Cards');
+	await expect(page).toHaveTitle('Packs · Ball Mastery');
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('the free pack on the home page is named Ball Mastery', async ({ page }) => {
+	await page.goto('/');
+
+	await expect(page.locator('.packzone .name').first()).toHaveText(/Ball\s*Mastery/);
 });
 
 test('a path that does not exist shows the not-found page', async ({ page }) => {
