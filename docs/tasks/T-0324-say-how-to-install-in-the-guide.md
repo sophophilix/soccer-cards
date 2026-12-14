@@ -11,7 +11,7 @@ paths:
   - apps/web/tests/install-hint.spec.ts
 dependencies: []
 max_changed_lines: 300
-status: ready
+status: done
 ---
 
 ## Goal

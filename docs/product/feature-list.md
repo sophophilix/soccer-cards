@@ -2,7 +2,7 @@
 
 > Status: In review
 > Created: 2026-11-28T05:10:40Z
-> Last reviewed: 2026-11-28T05:10:40Z
+> Last reviewed: 2026-12-13T13:10:14Z
 > Next review: Not scheduled
 
 This is the one list of what Soccer Cards does, what is decided but not
@@ -45,7 +45,12 @@ same day.
 | Games: Connections    | Names a club two players both played for                                |                                          |
 | Games: Guess the Club | Picks the club hidden in a player's career                              | 1 coin per right answer, 2 for finishing |
 | Guide                 | Reads how the game works                                                |                                          |
-| Player data           | 144 players with licensed photos and credits                            | Static API, `data/api/v1/`               |
+| Match: Live           | Moves one player, passes, shoots and tackles in a live five-a-side match | ADR 0014; 2 minutes, two halves; beside the card match |
+| Sound and commentary  | Hears music, crowd sounds and recorded lines in matches and games       | ADR 0015; mute button always visible     |
+| Training              | Trains a favourite card at juggling, shooting, goalkeeping and dribbling; its bar fills, its level rises and its ratings gain a bonus | Opens from the Games menu for now; moves under Play with the new tabs |
+| Offline play          | Plays after the first visit with no connection                          | T-0315, T-0321; photos and sounds cached on the device |
+| Install               | Adds the game to the home screen from the Guide or from home            | T-0314 to T-0326; works offline once installed |
+| Player data           | 292 players with licensed photos and credits                            | Static API, `data/api/v1/`               |
 | Pack mix              | Opens packs with at most 3 cards from one country (15 in a jumbo)       | T-0208, T-0209                           |
 
 ### Fixes in progress (prototype parity)
@@ -61,21 +66,23 @@ same day.
 ## Decided, not built
 
 These come from accepted decision records. ADR 0010 D7 and D9 say the
-prototype is redrawn and approved before each one is built.
+prototype is redrawn and approved before each one is built. Card levels,
+the juggling, shooting, goalkeeping and dribbling sessions are built and
+live in the Games menu; they move under Play with the new tabs in row 1.
 
 | Order | Feature                                | Source          | What a child does                                                                          |
 | ----- | -------------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
 | 1     | New tabs: Shop, Cards, Play, Me, Guide | ADR 0010 D7     | Finds games, training and the character under Play and Me                                  |
 | 2     | Shop with odds shown                   | ADR 0010 D2     | Buys packs, jumbos, team packs, special editions and clothes                               |
 | 3     | Team packs                             | ADR 0010 D4     | Buys 10 cards of one club's current players, for 10 coins                                  |
-| 4     | Card levels and juggling               | ADR 0010 D3, D8 | Trains a card to raise its level, which adds a small match bonus                           |
-| 5     | Other training sessions                | ADR 0010 D8     | Goal scoring, headers, dribbling, basic skills, goalkeeping                                |
+| 4     | Training points from duplicates        | ADR 0010 D3     | Gives a duplicate card to a card as training points instead of trading it                   |
+| 5     | Headers and basic skills sessions      | ADR 0010 D8     | Headers and basic skills join the training ground                                          |
 | 6     | My player                              | ADR 0010 D6     | Builds a drawn character and buys clothes for it                                           |
 | 7     | Special editions                       | ADR 0010 D5     | Earns or buys a gold-foil second card of a real player                                     |
 | Any   | Larger player set                      | ADR 0008 D6     | Waves: top five European leagues, then other leagues and national teams, then the A-League |
 
 The player API in ADR 0008 has started: `GET /api/v2/players/{player}`
-answers from the database (T-0136). The site still reads the 64-player
+answers from the database (T-0136). The site still reads the 292-player
 static files.
 
 ADR 0009 is still in review. It proposes a career journey with search,
@@ -95,6 +102,9 @@ The data agrees. Of 64 players, 19 play for Australia, 11 for England, 6 for
 France and 5 for Germany. Argentina and Croatia have one each.
 
 ### P1. A mix of countries in every pack
+
+**Built.** Wave 1 shipped: 292 players (T-0203 to T-0207), and the pack
+country limit is live (T-0208, T-0209).
 
 More players come from the ADR 0008 D6 waves. A pack rule could also limit
 how many cards from one country a pack holds.
@@ -159,6 +169,9 @@ for the tech lead.
 
 ### P4. A live match the child plays
 
+**Built.** ADR 0014 is accepted and the live match is on the site, beside
+the card match.
+
 The tech lead said on 2026-11-28 that the match "is not that interactive"
 and asked for a game where a child can "make passes, kick a goal, and be
 able to manoeuvre the players".
@@ -176,6 +189,9 @@ and a Slow speed for accessibility. It waits for the tech lead. The screen
 is drawn in the prototype before it is built.
 
 ### P5. Music, sound and commentary
+
+**Built.** ADR 0015 is accepted and the music, sounds and commentary are
+on the site.
 
 Children asked for background music "like how they have in FIFA", and for
 commentary.
@@ -231,3 +247,4 @@ decision record after the answers (ADR 0010 D1).
 | 2026-11-28T06:22:35Z | Answered | The tech lead answered P1, P2 question 1 and P3 question 1. Briefs T-0203 to T-0209 added. |
 | 2026-11-28T20:45:00Z | Added    | P4 live match and P5 music, sound and commentary, from the tech lead's answers. Built list updated after the deploy. |
 | 2026-11-28T20:45:34Z | Added    | P6 buying several packs and selling duplicates, from a child's request passed on by the tech lead. |
+| 2026-12-13T13:10:14Z | Updated  | Built list brought to date: live match, sound and commentary, training, offline play and install; player set to 292; rows 4 and 5 narrowed; P1, P4 and P5 marked built. |
