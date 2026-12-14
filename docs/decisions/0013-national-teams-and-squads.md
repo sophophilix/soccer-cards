@@ -1,8 +1,8 @@
 # ADR 0013: National teams and squads
 
-> Status: Proposed
+> Status: Accepted
 > Created: 2026-11-28T08:00:19Z
-> Last reviewed: 2026-11-30T06:00:00Z
+> Last reviewed: 2026-12-14T01:29:14Z
 > Next review: Not scheduled
 
 ## Review guide
@@ -132,3 +132,4 @@ can't be traded.
 | -------------------- | -------- | ---------------------------------------------------------------- |
 | 2026-11-28T08:00:19Z | Drafted  | From the tech lead's answers of 2026-11-28 and the feature list. |
 | 2026-11-30T06:00:00Z | Revised  | D4 and D8 from the tech lead's answer of 2026-11-30 ("a mix of these": badge, match and coins). Still proposed: the tech lead approves by merging. |
+| 2026-12-14T01:29:14Z | Accepted | Approved by the tech lead in the main session: "approve ADR 0013". |
