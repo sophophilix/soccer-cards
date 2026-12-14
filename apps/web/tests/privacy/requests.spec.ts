@@ -40,6 +40,6 @@ test('a move between pages without a reload breaks no security policy', async ({
 	await page.getByRole('link', { name: 'Go to Packs' }).press('Enter');
 
 	// SvelteKit fills its announcer, the element with the hashed style, only on such a move.
-	await expect(page.locator('#svelte-announcer')).toHaveText('Packs · Soccer Cards');
+	await expect(page.locator('#svelte-announcer')).toHaveText('Packs · Ball Mastery');
 	expect(consoleMessages.join('\n')).not.toContain('Content Security Policy');
 });

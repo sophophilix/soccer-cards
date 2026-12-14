@@ -35,7 +35,7 @@ test.each(['can-prompt', 'ios-steps'] as const)(
 
 		await expect.element(screen.getByText(/Play it like an app:/)).toBeVisible();
 		await expect
-			.element(screen.getByRole('link', { name: 'add Soccer Cards to your home screen' }))
+			.element(screen.getByRole('link', { name: 'add Ball Mastery to your home screen' }))
 			.toHaveAttribute('href', expect.stringMatching(/\/guide#install$/));
 	}
 );

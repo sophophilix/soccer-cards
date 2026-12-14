@@ -83,8 +83,8 @@ test('the preview serves a manifest with the fields an installed game needs', as
 
 	expect(manifest).toMatchObject({
 		id: '/',
-		name: 'Soccer Cards',
-		short_name: 'Soccer Cards',
+		name: 'Ball Mastery',
+		short_name: 'Ball Mastery',
 		start_url: '/',
 		scope: '/',
 		display: 'standalone',
