@@ -1,4 +1,4 @@
-# Soccer Cards brand kit and design guide
+# Ball Mastery brand kit and design guide
 
 > Status: In review
 > Created: 2026-11-21T11:28:06Z
@@ -55,7 +55,7 @@ The type scale grows with the screen between a phone and a laptop:
 
 | Token                               | Size                      | Use                                 |
 | ----------------------------------- | ------------------------- | ----------------------------------- |
-| `text-masthead`                     | `clamp(24px, 6vw, 36px)`  | "Soccer Cards"                      |
+| `text-masthead`                     | `clamp(24px, 6vw, 36px)`  | "Ball Mastery"                      |
 | `text-heading`                      | `clamp(20px, 5vw, 26px)`  | A view's title and section headings |
 | `text-result`                       | `clamp(28px, 8vw, 44px)`  | "You win!"                          |
 | `text-score`                        | `clamp(34px, 10vw, 52px)` | The score, italic                   |
@@ -110,6 +110,17 @@ GSAP runs every animation a player starts, through `lib/ui/motion.ts`. CSS runs 
 With reduced motion, every GSAP function finishes at once, the tilt stays still and every CSS loop stops.
 
 Animate only `transform` and `opacity`. Nothing flashes more than three times a second. Every reveal has a skip.
+
+## App icon
+
+The icon is a ball in motion, drawn once on a 512 grid. The prototype's "App icon" panel shows it at 192, 48 and 32 pixels, in a circle and a rounded square, and in one colour.
+
+- Background: the dark pitch `#0c1914` with mown stripes in `#10211a`, full bleed, because Android crops it to its own shape.
+- One bold football, about 55% of the width: white, with `card-ink` panels, a thick `card-ink` outline and a solid offset shadow like `shadow-press`.
+- Speed streaks trail down-left behind it, in `booking` and `ctrl`, with rounded ends. The ball reads as moving up and to the right.
+- Everything that matters sits inside the central circle of 80% diameter.
+- No text, and no crest, logo or badge. It must read at 32 pixels.
+- The one-colour version draws the ball outline, panels and streaks as one solid colour on a transparent background, for Android themed icons.
 
 ## Rules the look must keep
 

@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>Soccer Cards Prototype</title>
+<title>Ball Mastery Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&family=Saira+Condensed:ital,wght@0,600;0,800;1,800&display=swap">
 <style>
@@ -465,12 +465,56 @@ p { margin: 0; max-width: 60ch; }
 .trfield:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .trpower { height: 14px; border: 2px solid var(--fg); border-radius: 7px; background: var(--surface); overflow: hidden; max-width: 520px; }
 .trpower i { display: block; height: 100%; width: 0; background: var(--booking); }
+.iconpanel { border-top: 2px solid var(--line); padding-top: 14px; }
+.iconpanel summary { cursor: pointer; font: 800 15px/1.2 var(--font-data); letter-spacing: .12em; text-transform: uppercase; min-height: 44px; display: flex; align-items: center; }
+.iconpanel summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.iconsets { display: grid; gap: 16px; margin-top: 12px; }
+.iconset { border: 2px solid var(--fg); border-radius: 14px; padding: 14px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 22px; }
+.iconset.lightpitch { background: #E7F0EA; color: #10231C; }
+.iconset.darkpitch { background: #0C1914; color: #EAF4EE; }
+.iconset figure { margin: 0; display: grid; gap: 6px; justify-items: center; font: 700 13px/1.2 var(--font-data); letter-spacing: .08em; text-transform: uppercase; }
+.iconset svg { display: block; }
+.mask-circle { border-radius: 50%; overflow: hidden; display: block; }
+.mask-square { border-radius: 22%; overflow: hidden; display: block; }
 </style>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bm-icon" viewBox="0 0 512 512">
+      <rect width="512" height="512" fill="#0c1914"/>
+      <g fill="#10211a"><rect y="64" width="512" height="64"/><rect y="192" width="512" height="64"/><rect y="320" width="512" height="64"/><rect y="448" width="512" height="64"/></g>
+      <g fill="none" stroke-width="24" stroke-linecap="round">
+        <path d="M205 290 L135 360" stroke="#ffc93c"/>
+        <path d="M190 215 L110 295" stroke="#2fcb7a"/>
+        <path d="M255 330 L205 380" stroke="#2fcb7a"/>
+      </g>
+      <g transform="translate(276 236)" stroke="#0e1512" stroke-linejoin="round" stroke-linecap="round">
+        <circle r="128" cx="14" cy="14" fill="#0e1512" stroke-width="16"/>
+        <circle r="128" fill="#ffffff" stroke-width="16"/>
+        <g transform="scale(2.2)" stroke-width="4.5">
+          <path d="M0 -24 L23 -7 L14 20 L-14 20 L-23 -7 Z" fill="#0e1512"/>
+          <path d="M0 -24 V-58 M23 -7 L55 -18 M14 20 L34 47 M-14 20 L-34 47 M-23 -7 L-55 -18" fill="none"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="bm-mono" viewBox="0 0 512 512">
+      <g fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round">
+        <path d="M205 290 L135 360"/><path d="M190 215 L110 295"/><path d="M255 330 L205 380"/>
+      </g>
+      <g transform="translate(276 236)" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <circle r="128" stroke-width="16"/>
+        <g transform="scale(2.2)" stroke-width="4.5">
+          <path d="M0 -24 L23 -7 L14 20 L-14 20 L-23 -7 Z" fill="currentColor"/>
+          <path d="M0 -24 V-58 M23 -7 L55 -18 M14 20 L34 47 M-14 20 L-34 47 M-23 -7 L-55 -18"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 <div class="page">
   <header class="masthead">
     <div class="titlerow">
-      <h1>Soccer Cards</h1>
+      <h1>Ball Mastery</h1>
       <span class="coins" aria-live="polite"><span class="coin" aria-hidden="true"></span><span id="coins">0 coins</span></span>
     </div>
     <nav class="tabs" aria-label="Sections">
@@ -489,7 +533,7 @@ p { margin: 0; max-width: 60ch; }
       <div class="shelf">
         <div class="offer">
           <button class="pack" id="pack-pack" type="button" aria-label="Pack of 10 cards: 8 base and 2 lucky cards">
-            <span class="name">Soccer<br>Cards</span>
+            <span class="name">Ball<br>Mastery</span>
             <span class="ten">10 CARDS</span>
             <span class="mix">8 BASE<br>2 LUCKY</span>
           </button>
@@ -775,6 +819,15 @@ p { margin: 0; max-width: 60ch; }
       <span class="muted">Your cards are saved on this device only.</span>
     </div>
   </section>
+
+  <details class="iconpanel" id="iconpanel">
+    <summary>App icon</summary>
+    <div class="iconsets">
+      <p class="muted">The Ball Mastery icon: a ball in motion. The full icon, small sizes, the two masks a phone may cut it to, and the one-colour version for themed icons.</p>
+      <div class="iconset lightpitch" role="group" aria-label="On the light pitch"><figure><span class="plain"><svg width="192" height="192" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-icon"/></svg></span><figcaption>192px</figcaption></figure><figure><span class="plain"><svg width="48" height="48" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-icon"/></svg></span><figcaption>48px</figcaption></figure><figure><span class="plain"><svg width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-icon"/></svg></span><figcaption>32px</figcaption></figure><figure><span class="mask-circle"><svg width="96" height="96" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-icon"/></svg></span><figcaption>Circle</figcaption></figure><figure><span class="mask-square"><svg width="96" height="96" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-icon"/></svg></span><figcaption>Rounded square</figcaption></figure><figure><span class="plain"><svg width="96" height="96" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-mono"/></svg></span><figcaption>One colour</figcaption></figure></div>
+      <div class="iconset darkpitch" role="group" aria-label="On the dark pitch"><figure><span class="plain"><svg width="192" height="192" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-icon"/></svg></span><figcaption>192px</figcaption></figure><figure><span class="plain"><svg width="48" height="48" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-icon"/></svg></span><figcaption>48px</figcaption></figure><figure><span class="plain"><svg width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-icon"/></svg></span><figcaption>32px</figcaption></figure><figure><span class="mask-circle"><svg width="96" height="96" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-icon"/></svg></span><figcaption>Circle</figcaption></figure><figure><span class="mask-square"><svg width="96" height="96" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-icon"/></svg></span><figcaption>Rounded square</figcaption></figure><figure><span class="plain"><svg width="96" height="96" viewBox="0 0 512 512" aria-hidden="true"><use href="#bm-mono"/></svg></span><figcaption>One colour</figcaption></figure></div>
+    </div>
+  </details>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="sheetbox" id="modalbody"></div></div>
@@ -1024,7 +1077,7 @@ p { margin: 0; max-width: 60ch; }
         return '<div class="bar"><dt>' + (p.pos === 'GK' ? GK_RATING_NAMES : RATING_NAMES)[i] + '</dt><dd class="track"><i style="width:' + Math.min(100, v + (bs[i] || 0)) + '%"></i></dd><dd class="num">' + v + plus + '</dd></div>';
       }).join('');
       html += '<div class="face back"><div class="ground"></div><div class="sheet">' +
-        '<div class="brand"><span>Soccer Cards</span><i>' + serial + '</i></div>' +
+        '<div class="brand"><span>Ball Mastery</span><i>' + serial + '</i></div>' +
         '<p class="fullname">' + fullName(p) + '</p>' +
         '<p class="meta">' + POSITIONS[p.pos] + ' · ' + p.club + ' · ' + COUNTRY[p.nat] + '</p>' +
         '<dl class="bars">' + bars + '</dl>' +
