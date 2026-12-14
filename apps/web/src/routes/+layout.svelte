@@ -75,7 +75,7 @@
 <div class="page">
 	<header class="masthead">
 		<div class="titlerow">
-			<p class="game-name">Soccer Cards</p>
+			<p class="game-name">Ball Mastery</p>
 			{#if coins !== undefined}
 				<span class="coins" aria-live="polite">
 					<span class="coin" aria-hidden="true"></span>

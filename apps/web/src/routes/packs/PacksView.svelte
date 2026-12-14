@@ -26,7 +26,7 @@
 
 	const KINDS: readonly PackKind[] = ['standard', 'jumbo'];
 	// The words on the pack art, two lines each, as in the prototype.
-	const PACK_ART = { standard: ['Soccer', 'Cards'], jumbo: ['Jumbo', 'Pack'] } as const;
+	const PACK_ART = { standard: ['Ball', 'Mastery'], jumbo: ['Jumbo', 'Pack'] } as const;
 	const NOT_SAVING = "Your cards can't be saved on this device. You can still open packs.";
 	const LOAD_NOTICES: Record<LoadOutcome, string> = {
 		loaded: '',
@@ -200,7 +200,7 @@
 </script>
 
 <svelte:head>
-	<title>Packs · Soccer Cards</title>
+	<title>Packs · Ball Mastery</title>
 </svelte:head>
 
 <main class="view">

@@ -57,7 +57,7 @@
 	<div class="back">
 		{#if about}
 			<div class="brand">
-				<span>Soccer Cards</span>
+				<span>Ball Mastery</span>
 				{#if about.cardNumber !== undefined}<i>{formatCardNumber(about.cardNumber)}</i>{/if}
 			</div>
 			<p class="fullname">{about.displayName}</p>

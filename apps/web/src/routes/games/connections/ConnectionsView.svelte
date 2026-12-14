@@ -159,7 +159,7 @@
 </script>
 
 <svelte:head>
-	<title>Connections · Soccer Cards</title>
+	<title>Connections · Ball Mastery</title>
 </svelte:head>
 
 <main>

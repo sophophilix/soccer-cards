@@ -64,7 +64,7 @@
 </script>
 
 <svelte:head>
-	<title>Pairs · Soccer Cards</title>
+	<title>Pairs · Ball Mastery</title>
 </svelte:head>
 
 <main>
