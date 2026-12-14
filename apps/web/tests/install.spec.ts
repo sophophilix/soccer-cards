@@ -10,6 +10,9 @@ const PNG_HEIGHT_OFFSET = 20;
 const SAFE_ZONE_RATIO = 0.8;
 const MASKABLE_SIZE = 512;
 const COLOUR_TOLERANCE = 2;
+const BALL_WHITE_RGB = [255, 255, 255];
+// A point on the ball's white panel, right of the dark centre patch.
+const BALL_WHITE_POINT = [366, 236] as const;
 
 interface Manifest {
 	readonly description: string;
@@ -160,6 +163,16 @@ test('the maskable icon is only pitch or stripe outside the 80% safe circle', as
 			rgb.every((channel, index) => Math.abs((pixel[index] ?? 0) - channel) <= COLOUR_TOLERANCE);
 		expect(isNear(PITCH_RGB) || isNear(STRIPE_RGB), `pixel ${pixel.join(',')}`).toBe(true);
 	}
+});
+
+test('the 512 icon shows the ball in motion, white at the ball and not the old yellow card', async ({
+	request,
+	browser
+}) => {
+	const response = await request.get('/icons/icon-512.png');
+	const [pixel] = await readPixels(browser, await response.body(), [BALL_WHITE_POINT]);
+
+	expect(pixel?.slice(0, 3)).toEqual(BALL_WHITE_RGB);
 });
 
 for (const path of ['/', '/guide']) {
