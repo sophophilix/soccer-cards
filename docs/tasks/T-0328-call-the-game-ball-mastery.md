@@ -49,7 +49,9 @@ it (2026-12-14).
 - `prototype/soccer-cards-prototype.html` after T-0327: the masthead and
   the card-back brand line.
 - `grep -rn "Soccer Cards" apps/web/src apps/web/static apps/web/tests`
-  lists every use. Each file in `paths` has at least one.
+  lists every use. Each file in `paths` has at least one. The free pack's
+  art splits the name in two (`['Soccer', 'Cards']` in `PacksView.svelte`),
+  so that grep misses it.
 - `apps/web/static/manifest.webmanifest`: `name` and `short_name` become
   "Ball Mastery". Keep `id: "/"`, so a phone that installed the old name
   updates the same app rather than adding a second one.
@@ -65,6 +67,8 @@ it (2026-12-14).
 - Every page title reads `<Page> · Ball Mastery`.
 - The header and the card back say "Ball Mastery" and match the
   prototype's fit at 360px.
+- The free pack's art (`PACK_ART.standard` in `PacksView.svelte`) reads
+  "Ball" / "Mastery", as the prototype's pack does.
 - The home-screen hint reads "Play it like an app: add Ball Mastery to
   your home screen." with the same link.
 
@@ -79,7 +83,7 @@ it (2026-12-14).
 - end-to-end: `tests/install.spec.ts`: the manifest names "Ball Mastery"
   and keeps `id: "/"`.
 - end-to-end: `tests/home.spec.ts` and `tests/views.spec.ts`: the titles
-  end in "· Ball Mastery".
+  end in "· Ball Mastery", and the free pack on `/` reads "Ball Mastery".
 - component: `routes/page.svelte.test.ts` and `tests/install-hint.spec.ts`:
   the hint's link text names Ball Mastery.
 - Update any other test in `paths` that quotes the old name.
