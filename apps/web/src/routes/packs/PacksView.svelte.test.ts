@@ -50,6 +50,21 @@ test('a double tap on Open opens one pack', async () => {
 	expect(saved.freePacks).toBe(1);
 });
 
+test('a second tap during the tear does not open another pack', async () => {
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+
+	const cover = screen
+		.getByRole('button', { name: /^Pack of 10 cards/ })
+		.element() as HTMLButtonElement;
+	cover.click();
+	cover.click();
+
+	await expect.element(screen.getByText('Card 1 of 10')).toBeVisible();
+	const saved = JSON.parse(browserStorage()?.getItem(STATE_KEY) ?? '{}') as { freePacks?: number };
+	expect(saved.freePacks).toBe(1);
+});
+
 test('says so when the device cannot save progress, and still opens the pack', async () => {
 	vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
 		throw new Error('blocked');

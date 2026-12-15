@@ -10,7 +10,6 @@ import {
 	prefersStill,
 	springBack,
 	springButtonsBack,
-	tearPack,
 	tiltToPointer
 } from './motion.ts';
 import type { ShotScene } from './motion.ts';
@@ -62,24 +61,6 @@ test('players do not all share one celebration', () => {
 	const ids = ['a', 'bb', 'ccc', 'dddd', 'eeeee', 'ffffff', 'ggggggg', 'hhhhhhhh'];
 
 	expect(new Set(ids.map((id) => celebrationOf(id))).size).toBeGreaterThan(1);
-});
-
-test('a pack tears at once with reduced motion', async () => {
-	askForReducedMotion(true);
-	const timeline = vi.spyOn(gsap, 'timeline');
-
-	await tearPack(aBox());
-
-	expect(timeline).not.toHaveBeenCalled();
-});
-
-test('a pack tears over time without reduced motion', () => {
-	askForReducedMotion(false);
-	const timeline = vi.spyOn(gsap, 'timeline');
-
-	void tearPack(aBox());
-
-	expect(timeline).toHaveBeenCalledOnce();
 });
 
 test('a replay resolves at once with reduced motion', async () => {
