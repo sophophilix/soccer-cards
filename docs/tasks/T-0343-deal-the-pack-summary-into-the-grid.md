@@ -5,7 +5,7 @@ component: web
 kind: feature
 agent: web-implementer
 paths:
-  - apps/web/src/routes/packs/PacksView.svelte
+  - apps/web/src/routes/packs/PackReveal.svelte
   - apps/web/src/routes/packs/PacksView.svelte.test.ts
   - apps/web/src/lib/ui/motion.ts
   - apps/web/src/lib/ui/motion.test.ts
@@ -20,12 +20,12 @@ status: ready
 ## Goal
 
 The pack summary deals its cards into the grid one after another, as
-drawn in the prototype (T-0332). Starts after T-0342 and T-0339.
+drawn in the prototype (T-0332). Starts after T-0345 and T-0339.
 
 ## Context
 
 - Prototype: `dealIn`.
-- Site: `.grid.summary` in `apps/web/src/routes/packs/PacksView.svelte`;
+- Site: `.grid.summary` in `apps/web/src/routes/packs/PackReveal.svelte` (after T-0344);
   `staggerIn` from T-0339 in `stagger.ts`.
 
 - `motion.ts` is at the 400-line lint limit since T-0335 (2026-12-16). Put this
