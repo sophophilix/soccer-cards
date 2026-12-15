@@ -80,7 +80,7 @@ test.describe('sliding between screens', () => {
 			const side = (name: string): { transform: unknown; duration: unknown } | undefined => {
 				const e = found.find((f) => f.pseudoElement === name);
 				if (e === undefined) return undefined;
-				const frames = e.getKeyframes().map((k) => String(k['transform']));
+				const frames = e.getKeyframes().map((k) => String(k.transform));
 				return { transform: frames.join('|'), duration: e.getTiming().duration };
 			};
 			const incoming = side('::view-transition-new(root)');
