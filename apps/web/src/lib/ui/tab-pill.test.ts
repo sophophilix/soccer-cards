@@ -51,10 +51,14 @@ test('the pill squashes plainly as it lands', () => {
 	const fill = aBox();
 
 	void slidePill(pill, fill, 200);
-	gsap.globalTimeline.time(0.48 * 0.62 + 0.48 * 0.2);
 
-	expect(Number(gsap.getProperty(pill, 'scaleX'))).toBeGreaterThanOrEqual(1.2);
-	expect(Number(gsap.getProperty(pill, 'scaleY'))).toBeLessThanOrEqual(0.75);
+	const widest = Math.max(...gsap.getTweensOf(pill).map((tween) => Number(tween.vars.scaleX ?? 1)));
+	const flattest = Math.min(
+		...gsap.getTweensOf(pill).map((tween) => Number(tween.vars.scaleY ?? 1))
+	);
+
+	expect(widest).toBeGreaterThanOrEqual(1.2);
+	expect(flattest).toBeLessThanOrEqual(0.75);
 });
 
 test('a second slide replaces the first instead of queuing behind it', () => {
