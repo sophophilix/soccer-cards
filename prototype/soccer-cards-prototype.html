@@ -53,7 +53,7 @@ body {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.page { max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
+.page { position: relative; max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
 .masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
 .titlerow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 h1 { font: 400 clamp(24px, 6vw, 36px)/1 var(--font-display); margin: 0; letter-spacing: .01em; }
@@ -69,7 +69,7 @@ p { margin: 0; max-width: 60ch; }
 .coinroll > .dg > .ghost { position: absolute; left: 0; top: 0; }
 .coins { position: relative; }
 .spark { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--booking); border: 2px solid var(--booking-ink); pointer-events: none; }
-.page.swiping { position: relative; overflow-x: clip; }
+.page.swiping { overflow-x: clip; }
 .view.leaving { position: absolute; left: 0; right: 0; pointer-events: none; }
 .coin { width: 20px; height: 20px; border-radius: 50%; background: var(--booking); border: 2px solid var(--booking-ink); box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .18); }
 
