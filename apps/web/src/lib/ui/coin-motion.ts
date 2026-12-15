@@ -37,11 +37,15 @@ export function planRoll(from: number | null, to: number): RollPlan {
 	const next = String(to);
 	const before = from === null ? '' : String(from);
 	const moves = from !== null && from !== to;
-	const digits = [...next].map((char, index) => {
+	const digits = Array.from(next).map((char, index) => {
 		const fromRight = next.length - 1 - index;
 		const old = before.charAt(before.length - 1 - fromRight);
 		const changed = moves && old !== char;
-		return { char, old: changed ? old : undefined, delay: changed ? fromRight * COIN_MOTION.rollGap : 0 };
+		return {
+			char,
+			old: changed ? old : undefined,
+			delay: changed ? fromRight * COIN_MOTION.rollGap : 0
+		};
 	});
 	const up = from !== null && to > from;
 	return { digits, moves, direction: up ? 1 : -1, celebrate: up };
@@ -61,7 +65,14 @@ function sparkRing(box: HTMLElement): void {
 		gsap.to(spark, {
 			keyframes: [
 				{ x, y, scale: 1, duration: sparkTime * 0.6, ease: 'power2.out' },
-				{ x: x * 1.15, y: y * 1.15, scale: 0.2, opacity: 0, duration: sparkTime * 0.4, ease: 'none' }
+				{
+					x: x * 1.15,
+					y: y * 1.15,
+					scale: 0.2,
+					opacity: 0,
+					duration: sparkTime * 0.4,
+					ease: 'none'
+				}
 			],
 			onComplete: () => {
 				spark.remove();
