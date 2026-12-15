@@ -45,3 +45,21 @@ test.describe('a button answers the finger @engines', () => {
 		});
 	}
 });
+
+test('the tab pill ends under the tab that was tapped @engines', async ({ page }) => {
+	await page.goto('/packs');
+	const nav = page.getByRole('navigation', { name: 'Views' });
+
+	await nav.getByRole('link', { name: 'Games' }).click();
+
+	const tab = nav.getByRole('link', { name: 'Games' });
+	await expect(tab).toHaveAttribute('aria-current', 'page');
+	const pill = nav.locator('[data-tab-pill]');
+	await expect
+		.poll(async () => {
+			const [pillBox, tabBox] = [await pill.boundingBox(), await tab.boundingBox()];
+			if (!pillBox || !tabBox) return Number.NaN;
+			return Math.abs(pillBox.x - tabBox.x) + Math.abs(pillBox.width - tabBox.width);
+		})
+		.toBeLessThan(3);
+});
