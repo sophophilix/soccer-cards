@@ -8,7 +8,7 @@ paths:
   - prototype/soccer-cards-prototype.html
   - docs/design/brand-kit.md
 dependencies: []
-max_changed_lines: 300
+max_changed_lines: 400
 status: ready
 ---
 
@@ -45,17 +45,35 @@ first and the tech lead approves it before the site is built.
 
 ## Acceptance criteria
 
-- Buttons squash on press (scale and the press shadow closing) and spring
-  back with a small overshoot on release.
-- The tab bar has one selected pill that slides to the tapped tab, and the
-  views slide in from the side of the tab that was tapped.
-- The coin counter rolls its number and bumps when coins change.
-- Cards and list items enter with a short stagger, not all at once.
+The first build (#570) met the first version of these criteria, but the
+tech lead watched it and saw no difference from the live app. They chose
+"go bold" (2026-12-15). The numbers below are minimums: the motion must be
+plain to see on a phone at normal speed.
+
+- Buttons are chunky and 3D, like Duolingo's: a solid bottom edge 5px to
+  6px deep in a darker shade of the button colour. On press, the button
+  moves down by the full edge depth and the edge disappears. On release,
+  it springs back up with a visible overshoot (about 0.35s, a spring or
+  `back.out` with an overshoot of at least 1.7). Primary, secondary and
+  small buttons, and the game tiles, all get this.
+- Tabs: the selected pill slides to the tapped tab with a springy
+  overshoot, and squashes slightly as it lands. The pill keeps its round
+  ends while it moves (animate a box that is the target's width, not a
+  `scaleX` stretch).
+- Views: the new view slides the full width of the screen (100%) in from
+  the side of the tapped tab over about 0.35s, with a slight settle, while
+  the old view slides out the other way. Nothing scrolls sideways
+  (overflow is clipped).
+- Coins: the counter rolls each digit, and the pill pops to about 1.25x
+  and back with a short ring of small coin sparks around it.
+- Cards, tiles and list items pop in from about 0.8x scale and 20px lower
+  with an overshoot, 0.06s apart (first 12 only), so the stagger is plain
+  to see.
 - On a device that supports it, a short `navigator.vibrate` pulse
   answers the main actions (open pack, kick off, a win). A "Buzz" switch
   in the Guide's settings, on by default, turns it off.
 - `brand-kit.md`'s Motion table gains a row for each new moment, with its
-  timing and easing.
+  timing and easing, and a short "Buttons" note on the 3D edge.
 
 ## Edge cases
 
@@ -65,7 +83,9 @@ first and the tech lead approves it before the site is built.
 
 ## Tests
 
-The prototype has no test suite. The lead opens it at 360px in Chromium,
+The prototype has no test suite. The lead records a side-by-side video
+(main's prototype next to this branch, at normal speed and at half speed),
+and opens it at 360px in Chromium,
 taps through every tab and button, repeats with reduced motion, and checks
 each criterion by eye before sending it to the tech lead.
 
