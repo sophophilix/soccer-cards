@@ -92,8 +92,8 @@ test.describe('sliding between screens', () => {
 			outgoing: { transform: string; duration: number };
 		};
 
-		expect(incoming.transform).toContain('translateX(100%)');
-		expect(outgoing.transform).toContain('translateX(-100%)');
+		expect(incoming.transform).toMatch(/^translate(X)?\(100%\)/);
+		expect(outgoing.transform).toMatch(/\|translate(X)?\(-100%\)/);
 		expect(incoming.duration).toBe(350);
 		expect(outgoing.duration).toBe(350);
 
