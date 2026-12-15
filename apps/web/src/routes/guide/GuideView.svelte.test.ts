@@ -55,7 +55,7 @@ test('Start again turns Buzz back on in the page', async () => {
 	vi.stubGlobal('navigator', { vibrate: () => true });
 	const screen = await render(GuideView, {
 		...props,
-		onreset: () => clearPlayerStorage(browserStorage)
+		onreset: () => clearPlayerStorage(browserStorage).ok
 	});
 	await screen.getByRole('switch', { name: 'Buzz: on' }).click();
 	await screen.getByRole('button', { name: 'Start again' }).click();
