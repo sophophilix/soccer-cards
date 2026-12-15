@@ -4,29 +4,33 @@ import type { ItemStorage } from '../state/player-store.ts';
 /** Where the Music and Sounds choices are kept. "Start again" removes it with the saved game. */
 export const SOUND_KEY = `${STATE_KEY}:sound`;
 
-/** The two switches a player sets, kept on the device. */
+/** The three switches a player sets, kept on the device. */
 export interface SoundSettings {
 	readonly music: boolean;
 	readonly sounds: boolean;
+	readonly buzz: boolean;
 	/** Reads the saved choices, once. Anything missing or unreadable stays on. */
 	readonly load: () => void;
 	readonly setMusic: (on: boolean) => void;
 	readonly setSounds: (on: boolean) => void;
+	readonly setBuzz: (on: boolean) => void;
 }
 
 interface Choices {
 	music: boolean;
 	sounds: boolean;
+	buzz: boolean;
 }
 
 function readChoices(storage: ItemStorage | undefined): Choices {
-	const choices = { music: true, sounds: true };
+	const choices = { music: true, sounds: true, buzz: true };
 	try {
 		const parsed: unknown = JSON.parse(storage?.getItem(SOUND_KEY) ?? 'null');
 		if (typeof parsed !== 'object' || parsed === null) return choices;
-		const found = parsed as { music?: unknown; sounds?: unknown };
+		const found = parsed as { music?: unknown; sounds?: unknown; buzz?: unknown };
 		if (typeof found.music === 'boolean') choices.music = found.music;
 		if (typeof found.sounds === 'boolean') choices.sounds = found.sounds;
+		if (typeof found.buzz === 'boolean') choices.buzz = found.buzz;
 	} catch {
 		// Missing, unreadable or private storage: the defaults stand.
 	}
@@ -37,6 +41,7 @@ function readChoices(storage: ItemStorage | undefined): Choices {
 export function createSoundSettings(getStorage: () => ItemStorage | undefined): SoundSettings {
 	let music = $state(true);
 	let sounds = $state(true);
+	let buzz = $state(true);
 	let loaded = false;
 
 	const load = (): void => {
@@ -45,11 +50,14 @@ export function createSoundSettings(getStorage: () => ItemStorage | undefined): 
 		const choices = readChoices(getStorage());
 		music = choices.music;
 		sounds = choices.sounds;
+		buzz = choices.buzz;
 	};
 
-	const save = (): void => {
+	/** Merges one changed choice into what is stored, so the others are never erased. */
+	const save = (changed: Partial<Choices>): void => {
 		try {
-			getStorage()?.setItem(SOUND_KEY, JSON.stringify({ music, sounds }));
+			const storage = getStorage();
+			storage?.setItem(SOUND_KEY, JSON.stringify({ ...readChoices(storage), ...changed }));
 		} catch {
 			// Storage that throws still lets the switches work for this visit.
 		}
@@ -62,16 +70,24 @@ export function createSoundSettings(getStorage: () => ItemStorage | undefined): 
 		get sounds() {
 			return sounds;
 		},
+		get buzz() {
+			return buzz;
+		},
 		load,
 		setMusic(on) {
 			load();
 			music = on;
-			save();
+			save({ music: on });
 		},
 		setSounds(on) {
 			load();
 			sounds = on;
-			save();
+			save({ sounds: on });
+		},
+		setBuzz(on) {
+			load();
+			buzz = on;
+			save({ buzz: on });
 		}
 	};
 }

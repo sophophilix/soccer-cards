@@ -45,9 +45,11 @@ export interface SoundDeps {
 export interface Sound {
 	readonly music: boolean;
 	readonly sounds: boolean;
+	readonly buzz: boolean;
 	readonly listen: () => void;
 	readonly setMusic: (on: boolean) => void;
 	readonly setSounds: (on: boolean) => void;
+	readonly setBuzz: (on: boolean) => void;
 	readonly play: (name: SoundName) => void;
 	readonly startMusic: (name?: TuneName) => void;
 	readonly stopMusic: () => void;
@@ -347,6 +349,9 @@ export function createSound(deps: SoundDeps): Sound {
 		get sounds() {
 			return settings.sounds;
 		},
+		get buzz() {
+			return settings.buzz;
+		},
 		listen() {
 			settings.load();
 			deps.input.addEventListener('pointerdown', unlock);
@@ -361,6 +366,9 @@ export function createSound(deps: SoundDeps): Sound {
 		setSounds(on) {
 			settings.setSounds(on);
 			if (!on) stopEffects();
+		},
+		setBuzz(on) {
+			settings.setBuzz(on);
 		},
 		play(name) {
 			if (context === undefined || !settings.sounds || deps.page.isHidden()) return;
