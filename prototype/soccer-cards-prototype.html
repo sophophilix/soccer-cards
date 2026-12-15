@@ -455,6 +455,7 @@ p { margin: 0; max-width: 60ch; }
 
 @media (prefers-reduced-motion: reduce) {
   .inner, .slot, .face, .btn, .tabpill { transition: none; }
+  .btn:active { transform: translateY(3px); }
   .card.big.idle, .spot .card.big.idle, .pack.tearing, .pack.tearing::before, .grid.trading .slot, .spot.legend::before, .spot.icon::before { animation: none; }
 }
 
@@ -1160,20 +1161,23 @@ p { margin: 0; max-width: 60ch; }
   // ---------- Motion (Web Animations; transform and opacity only; names match lib/ui/motion.ts) ----------
   var MOTION = { slideView: 200, slideDist: 28, stagger: 30, staggerRise: 260, staggerMax: 24, rollCoins: 260, bumpCoins: 300, buzz: 30 };
   function still() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  // A new animation on a node replaces the one still running, so fast taps never queue.
+  // A new animation on a node replaces the last one this code started, so fast taps never queue.
+  // CSS animations and transitions on the node are left alone.
+  var running = new WeakMap();
   function play(node, frames, options) {
-    node.getAnimations().forEach(function (a) { a.cancel(); });
-    return node.animate(frames, options);
+    var prev = running.get(node); if (prev) prev.cancel();
+    var a = node.animate(frames, options); running.set(node, a);
+    return a;
   }
   function slideView(node, dir) {
     if (still() || !dir) return;
-    play(node, [{ transform: 'translateX(' + dir * MOTION.slideDist + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: MOTION.slideView, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    play(node, [{ transform: 'translateX(' + dir * MOTION.slideDist + 'px)', opacity: 0 }], { duration: MOTION.slideView, easing: 'cubic-bezier(.2,.9,.3,1)' });
   }
   function staggerIn(nodes) {
     if (still()) return;
     var shown = Array.prototype.filter.call(nodes, function (n) { return n.offsetParent !== null; }).slice(0, MOTION.staggerMax);
     shown.forEach(function (n, i) {
-      play(n, [{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: MOTION.staggerRise, delay: 60 + i * MOTION.stagger, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' });
+      play(n, [{ transform: 'translateY(10px)', opacity: 0 }], { duration: MOTION.staggerRise, delay: 60 + i * MOTION.stagger, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' });
     });
   }
   var shownCoins = null;
@@ -1196,7 +1200,7 @@ p { margin: 0; max-width: 60ch; }
     num.appendChild(ghost);
     var out = ghost.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + -dir * 100 + '%)', opacity: 0 }], { duration: MOTION.rollCoins, easing: 'ease-in' });
     out.onfinish = function () { ghost.remove(); };
-    play(cur, [{ transform: 'translateY(' + dir * 100 + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: MOTION.rollCoins, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    play(cur, [{ transform: 'translateY(' + dir * 100 + '%)', opacity: 0 }], { duration: MOTION.rollCoins, easing: 'cubic-bezier(.2,.9,.3,1)' });
     play(el.parentElement, [{ transform: 'none' }, { transform: 'scale(1.14)' }, { transform: 'none' }], { duration: MOTION.bumpCoins, easing: 'cubic-bezier(.34, 1.7, .5, 1)' });
   }
   // One pill slides to the tapped tab. It is placed with no motion on load, on resize and when a tab's width changes.
