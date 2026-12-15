@@ -1,0 +1,72 @@
+---
+id: T-0339
+title: Pop cards and tiles in with a stagger on the site
+component: web
+kind: feature
+agent: web-implementer
+paths:
+  - apps/web/src/lib/ui/motion.ts
+  - apps/web/src/lib/ui/motion.test.ts
+  - apps/web/src/lib/collection/CollectionView.svelte
+  - apps/web/src/routes/games/GamesMenu.svelte
+  - apps/web/src/routes/match/PickTeam.svelte
+  - apps/web/src/routes/guide/GuideView.svelte
+  - apps/web/tests/tap-motion.spec.ts
+dependencies: []
+max_changed_lines: 250
+status: ready
+---
+
+## Goal
+
+Cards, game tiles and list items pop in one after another when a view
+opens, as drawn in the prototype (T-0331). Starts after T-0338.
+
+## Context
+
+- Prototype: `staggerIn` (from 0.8x scale and 20px lower, with an
+  overshoot, 0.06s apart, the first 12 only; from-only keyframes so dimmed
+  slots don't flash).
+- Site: the Cards grid (`CollectionView.svelte`), the Games menu, the team picker and the Guide's
+  tier list. Add one `staggerIn` (a Svelte action or a function) to
+  `motion.ts` and use it in each.
+
+## Motion rules (every site motion task)
+
+- Match the approved prototype (`prototype/soccer-cards-prototype.html`,
+  T-0331 and T-0332, approved by the tech lead on 2026-12-16 after the
+  side-by-side videos). Timings and easings come from the Motion table in
+  `docs/design/brand-kit.md`.
+- Animate only `transform` and `opacity`. Nothing flashes more than three
+  times a second. With `prefers-reduced-motion` every animation finishes at
+  once and loops stop (`prefersStill()` in `motion.ts`).
+- No new package and no third-party request. GSAP is already a dependency.
+- A tap answers within 100ms, a celebration ends within 2s, and nothing
+  blocks the next tap. Fast repeated taps never queue animations.
+- Honest mechanics (child-safety skill): no streaks, no nudges, no
+  animation that pushes a purchase.
+
+## Acceptance criteria
+
+- Each listed grid's items pop in from about 0.8x and 20px lower with an
+  overshoot, 0.06s apart, first 12 only; the rest appear with the 12th.
+- Items that are dimmed (not owned, locked) keep their dimmed opacity at
+  the end and never flash to full.
+- The stagger runs when the view opens, not when an item updates.
+
+## Edge cases
+
+- An empty grid: nothing runs.
+- Filtering or sorting the Cards grid doesn't replay the stagger.
+- Reduced motion: everything shows at once.
+
+## Tests
+
+- unit: `motion.test.ts`: the stagger touches at most 12 nodes and does
+  nothing with reduced motion.
+- end-to-end: `tests/tap-motion.spec.ts`: the Cards grid ends with every
+  card visible and dimmed cards still dimmed.
+
+## Out of scope
+
+- The pack summary deal-in (T-0343).
