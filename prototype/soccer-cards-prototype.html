@@ -519,7 +519,7 @@ p { margin: 0; max-width: 60ch; }
     </div>
     <nav class="tabs" aria-label="Sections">
       <button class="tab" type="button" data-go="packs">Packs</button>
-      <button class="tab" type="button" data-go="battle">Battle</button>
+      <button class="tab" type="button" data-go="battle">Match</button>
       <button class="tab" type="button" data-go="games">Games</button>
       <button class="tab" type="button" data-go="cards" id="tab-cards">Cards</button>
       <button class="tab" type="button" data-go="guide">Guide</button>
@@ -615,7 +615,7 @@ p { margin: 0; max-width: 60ch; }
       </div>
     </div>
     <div class="empty" id="battlelocked" hidden>
-      <h2>Battle is locked</h2>
+      <h2>Match is locked</h2>
       <p id="lockedtext"></p>
       <button class="btn primary" type="button" data-go="packs" id="lockedbtn">Open packs</button>
     </div>
@@ -1216,7 +1216,7 @@ p { margin: 0; max-width: 60ch; }
       $('buy-jumbo').textContent = S.coins >= PACKS.jumbo.cost ? 'Open jumbo · ' + PACKS.jumbo.cost + ' coins' : 'Need ' + PACKS.jumbo.cost + ' coins';
       $('buy-pack').disabled = !canOpen('pack'); $('buy-jumbo').disabled = !canOpen('jumbo');
       $('packodds').textContent = ODDS_TEXT;
-      $('packnote').textContent = S.free > 0 ? 'You start with 2 free packs. After that, win battles to earn coins.' : 'Win battles to earn coins. Higher divisions pay more. Packs opened so far: ' + S.opened + '.';
+      $('packnote').textContent = S.free > 0 ? 'You start with 2 free packs. After that, win matches to earn coins.' : 'Win matches to earn coins. Higher divisions pay more. Packs opened so far: ' + S.opened + '.';
     }
     if (packStage === 'reveal') showReveal();
     if (packStage === 'summary') {
@@ -1227,7 +1227,7 @@ p { margin: 0; max-width: 60ch; }
   }
   function openPack(type) {
     if (packStage !== 'sealed' || tearing) return;
-    if (!canOpen(type)) { toast('You need ' + PACKS[type].cost + ' coins. Win battles to earn them.'); return; }
+    if (!canOpen(type)) { toast('You need ' + PACKS[type].cost + ' coins. Win matches to earn them.'); return; }
     if (type === 'pack' && S.free > 0) S.free--; else S.coins -= PACKS[type].cost;
     S.pending = { type: type, ids: drawPack(type) };
     save(); packIdx = 0; tearing = true;
