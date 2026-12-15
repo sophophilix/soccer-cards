@@ -9,6 +9,8 @@ paths:
   - apps/web/src/lib/ui/controls.css
   - apps/web/src/lib/ui/motion.ts
   - apps/web/src/lib/ui/motion.test.ts
+  - apps/web/src/lib/ui/coin-motion.ts
+  - apps/web/src/lib/ui/coin-motion.test.ts
   - apps/web/src/lib/ui/CoinCounter.svelte
   - apps/web/src/lib/ui/CoinCounter.svelte.test.ts
   - apps/web/tests/tap-motion.spec.ts
@@ -28,6 +30,11 @@ drawn in the prototype (T-0331). Starts after T-0336.
 - Site: `<span class="coins" aria-live="polite">` in
   `apps/web/src/routes/+layout.svelte`; `.coins` and `.coin` in
   `controls.css`. Move the counter into `CoinCounter.svelte`.
+
+- `motion.ts` is at the 400-line lint limit since T-0335 (2026-12-16). Put this
+  task's new motion in `apps/web/src/lib/ui/coin-motion.ts` with its own test file. `motion.ts` keeps
+  `prefersStill()`, the `MOTION` timings and its existing functions; add
+  only a timing line there if one is needed.
 
 ## Motion rules (every site motion task)
 

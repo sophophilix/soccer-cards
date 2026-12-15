@@ -9,6 +9,8 @@ paths:
   - apps/web/src/routes/packs/PacksView.svelte.test.ts
   - apps/web/src/lib/ui/motion.ts
   - apps/web/src/lib/ui/motion.test.ts
+  - apps/web/src/lib/ui/pack-motion.ts
+  - apps/web/src/lib/ui/pack-motion.test.ts
   - apps/web/tests/packs.spec.ts
 dependencies: []
 max_changed_lines: 300
@@ -26,6 +28,11 @@ Opening a pack builds up before it tears, as drawn in the prototype
 - Site: `tearPack` in `apps/web/src/lib/ui/motion.ts`, called from
   `open` in `apps/web/src/routes/packs/PacksView.svelte`. The pack is
   saved before the tear, so a reload mid-tear keeps the cards.
+
+- `motion.ts` is at the 400-line lint limit since T-0335 (2026-12-16). Put this
+  task's new motion in `apps/web/src/lib/ui/pack-motion.ts` with its own test file. `motion.ts` keeps
+  `prefersStill()`, the `MOTION` timings and its existing functions; add
+  only a timing line there if one is needed.
 
 ## Motion rules (every site motion task)
 
