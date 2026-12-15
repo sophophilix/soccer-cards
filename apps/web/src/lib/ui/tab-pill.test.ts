@@ -3,21 +3,19 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { slidePill } from './tab-pill.ts';
 
 afterEach(() => {
-	vi.restoreAllMocks();
+	vi.unstubAllGlobals();
 	gsap.globalTimeline.clear();
 });
 
 /** Stubs the player's motion setting. */
 function askForReducedMotion(reduce: boolean): void {
-	vi.spyOn(window, 'matchMedia').mockImplementation(
-		(query) => ({ matches: reduce, media: query }) as MediaQueryList
-	);
+	vi.stubGlobal('window', {
+		matchMedia: (query: string) => ({ matches: reduce, media: query })
+	});
 }
 
-function aBox(): HTMLElement {
-	const box = document.createElement('div');
-	document.body.append(box);
-	return box;
+function aBox(): object {
+	return {};
 }
 
 test('with reduced motion the pill jumps to its tab at once', async () => {

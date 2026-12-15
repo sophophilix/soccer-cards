@@ -3,10 +3,10 @@ import { prefersStill } from './motion.ts';
 
 /** The slide's length in seconds, from the Motion table in docs/design/brand-kit.md. */
 const PILL_SECONDS = 0.48;
-const slides = new WeakMap<HTMLElement, gsap.core.Timeline>();
+const slides = new WeakMap<object, gsap.core.Timeline>();
 
 /** Puts the tab pill at `x` with no motion, for the first placement and for a resize. */
-export function jumpPill(pill: HTMLElement, fill: HTMLElement, x: number): void {
+export function jumpPill(pill: object, fill: object, x: number): void {
 	slides.get(pill)?.kill();
 	gsap.set(pill, { x, scaleX: 1, scaleY: 1 });
 	gsap.set(fill, { opacity: 1 });
@@ -18,7 +18,7 @@ export function jumpPill(pill: HTMLElement, fill: HTMLElement, x: number): void 
  * one under way. `fill` is the pill's inner colour, hidden while it moves so the ring shows. Resolves
  * when the text may take its resting colour, at once with reduced motion.
  */
-export function slidePill(pill: HTMLElement, fill: HTMLElement, x: number): Promise<void> {
+export function slidePill(pill: object, fill: object, x: number): Promise<void> {
 	if (prefersStill()) {
 		jumpPill(pill, fill, x);
 		return Promise.resolve();
