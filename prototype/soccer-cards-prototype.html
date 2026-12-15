@@ -79,8 +79,9 @@ p { margin: 0; max-width: 60ch; }
   padding: 10px 13px 9px; border-radius: 999px; color: var(--fg); white-space: nowrap;
 }
 .tab { position: relative; z-index: 1; }
-.tab[aria-current="page"] { color: var(--bg); }
-.tabpill { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; background: var(--fg); pointer-events: none; transform-origin: 50% 100%; opacity: 0; }
+.tabs:not(.sliding) .tab[aria-current="page"] { color: var(--bg); }
+.tabpill { position: absolute; left: 0; top: 0; z-index: 0; box-sizing: border-box; border: 2px solid var(--fg); border-radius: 999px; pointer-events: none; transform-origin: 50% 100%; opacity: 0; }
+.tabpill i { position: absolute; inset: -2px; border-radius: inherit; background: var(--fg); }
 @media (max-width: 480px) {
   .tabs { gap: 0; padding: 3px; }
   .tab { flex: 1 1 auto; text-align: center; font-size: 13px; letter-spacing: .02em; padding: 10px 5px 9px; }
@@ -529,7 +530,7 @@ p { margin: 0; max-width: 60ch; }
       <span class="coins" aria-live="polite"><span class="coin" aria-hidden="true"></span><span id="coins">0 coins</span></span>
     </div>
     <nav class="tabs" aria-label="Sections">
-      <span class="tabpill" id="tabpill" aria-hidden="true"></span>
+      <span class="tabpill" id="tabpill" aria-hidden="true"><i></i></span>
       <button class="tab" type="button" data-go="packs">Packs</button>
       <button class="tab" type="button" data-go="battle">Match</button>
       <button class="tab" type="button" data-go="games">Games</button>
@@ -1189,8 +1190,8 @@ p { margin: 0; max-width: 60ch; }
     if (still() || !dir) return;
     document.querySelector('.page').classList.add('swiping');
     old.hidden = false; old.classList.add('leaving'); old.style.top = top + 'px';
-    play(old, [{ transform: 'none' }, { transform: 'translateX(' + -dir * 100 + '%)' }], { duration: MOTION.swipe, easing: EASE.easeIn });
-    var a = play(node, [{ transform: 'translateX(' + dir * 100 + '%)' }], { duration: MOTION.swipe, easing: EASE.settle });
+    play(old, [{ transform: 'none' }, { transform: 'translateX(' + -dir * 100 + '%)' }], { duration: MOTION.swipe, easing: EASE.settle });
+    var a = play(node, [{ transform: 'translateX(' + dir * 100 + '%)', offset: 0 }], { duration: MOTION.swipe, easing: EASE.settle });
     a.onfinish = endSwipe;
   }
   function endSwipe() {
@@ -1202,7 +1203,7 @@ p { margin: 0; max-width: 60ch; }
     if (still()) return;
     var shown = Array.prototype.filter.call(nodes, function (n) { return n.offsetParent !== null; }).slice(0, MOTION.popMax);
     shown.forEach(function (n, i) {
-      play(n, [{ transform: 'translateY(' + MOTION.popRise + 'px) scale(' + MOTION.popFrom + ')', opacity: 0 }], { duration: MOTION.popTime, delay: 120 + i * MOTION.popGap, easing: EASE.springOut, fill: 'backwards' });
+      play(n, [{ transform: 'translateY(' + MOTION.popRise + 'px) scale(' + MOTION.popFrom + ')', opacity: 0, offset: 0 }], { duration: MOTION.popTime, delay: 120 + i * MOTION.popGap, easing: EASE.springOut, fill: 'backwards' });
     });
   }
   // Each digit that changes rolls. The pill pops, and a ring of sparks flies out when coins are won.
@@ -1229,7 +1230,7 @@ p { margin: 0; max-width: 60ch; }
       dg.appendChild(ghost);
       var out = ghost.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + -dir * 100 + '%)', opacity: 0 }], { duration: MOTION.roll, delay: delay, easing: EASE.easeIn, fill: 'both' });
       out.onfinish = function () { ghost.remove(); };
-      cur.animate([{ transform: 'translateY(' + dir * 100 + '%)', opacity: 0 }], { duration: MOTION.roll, delay: delay, easing: EASE.springOut, fill: 'backwards' });
+      cur.animate([{ transform: 'translateY(' + dir * 100 + '%)', opacity: 0, offset: 0 }], { duration: MOTION.roll, delay: delay, easing: EASE.springOut, fill: 'backwards' });
     });
     if (!move) return;
     play(el.parentElement, [{ transform: 'none' }, { transform: 'scale(1.25)', offset: .35 }, { transform: 'none' }], { duration: MOTION.bump, easing: EASE.springOut });
@@ -1246,7 +1247,7 @@ p { margin: 0; max-width: 60ch; }
   }
   // One pill, the width of the tapped tab, springs to it and squashes as it lands. It is placed with no
   // motion on load, on resize and when a tab's width changes.
-  var pillX = 0;
+  var pillX = 0, landTimer = 0;
   function placePill(slide) {
     var pill = $('tabpill'), tab = document.querySelector('.tab[aria-current="page"]');
     if (!tab) return;
@@ -1254,7 +1255,11 @@ p { margin: 0; max-width: 60ch; }
     pill.style.top = tab.offsetTop + 'px'; pill.style.height = tab.offsetHeight + 'px';
     pill.style.width = tab.offsetWidth + 'px'; pill.style.opacity = '1';
     pill.style.transform = 'translateX(' + x + 'px)'; pillX = x;
+    var tabs = pill.parentElement; clearTimeout(landTimer); tabs.classList.remove('sliding');
     if (!slide || still() || from === x) return;
+    tabs.classList.add('sliding');
+    landTimer = setTimeout(function () { tabs.classList.remove('sliding'); }, MOTION.pill * .66);
+    play(pill.firstChild, [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .45 }, { opacity: 1, offset: .62 }], { duration: MOTION.pill });
     play(pill, [
       { transform: 'translateX(' + from + 'px)', easing: 'cubic-bezier(.3, 1.6, .55, 1)' },
       { transform: 'translateX(' + x + 'px)', offset: .62, easing: EASE.easeOut },
