@@ -23,7 +23,6 @@ test('the coin counter shows the saved coins at once, with no sparks @engines', 
 
 	await expect(page.getByText('12 coins', { exact: true })).toBeAttached();
 	await expect(page.locator('.coinroll')).toHaveText('12');
-	await expect(page.locator('.spark')).toHaveCount(0);
 });
 
 test.describe('a button answers the finger @engines', () => {

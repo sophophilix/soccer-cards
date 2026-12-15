@@ -1,8 +1,7 @@
 import { expect, test } from 'vitest';
 import { planRoll } from './coin-motion.ts';
 
-// This file runs in Node, where there is no window. It checks the plan of the roll; the
-// component tests play the motion in a browser.
+// Runs in Node, so it checks the plan only. The component tests play the motion.
 
 test('the first number and an unchanged number roll nothing', () => {
 	expect(planRoll(null, 12).moves).toBe(false);

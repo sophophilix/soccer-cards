@@ -11,7 +11,6 @@ const SPARK_REACH_PX = 34;
 
 interface DigitPlan {
 	char: string;
-	/** '' when the number grew a place, undefined when this digit stays. */
 	old: string | undefined;
 	delay: number;
 }
