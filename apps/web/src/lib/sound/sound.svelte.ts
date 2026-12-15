@@ -22,7 +22,7 @@ import {
 } from './sound-files.ts';
 import type { FetchFile } from './sound-files.ts';
 import { clipSeconds, createSpeech } from './speech.ts';
-import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES, soundLengthMs } from './tones.ts';
+import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES, soundSeconds } from './tones.ts';
 import type { Note, SoundName, TuneName } from './tones.ts';
 
 const MS_PER_SECOND = 1000;
@@ -150,14 +150,6 @@ const defaultLater = (fn: () => void, ms: number): (() => void) => {
 		clearTimeout(handle);
 	};
 };
-
-/** How long a sound lasts, in seconds: the decoded file's length, or the tone's. */
-function soundSeconds(name: SoundName, file: object | undefined): number {
-	if (file !== undefined && 'duration' in file && typeof file.duration === 'number') {
-		return file.duration;
-	}
-	return soundLengthMs(name) / MS_PER_SECOND;
-}
 
 /** Creates a sound module. Nothing touches the browser until `listen` is called. */
 export function createSound(deps: SoundDeps): Sound {

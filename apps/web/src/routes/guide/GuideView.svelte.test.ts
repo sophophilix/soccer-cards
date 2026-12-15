@@ -27,14 +27,14 @@ afterEach(() => {
 });
 
 test('shows no Buzz switch where the browser cannot vibrate', async () => {
-	vi.stubGlobal('navigator', { ...navigator, vibrate: undefined });
+	vi.stubGlobal('navigator', { vibrate: undefined });
 	const screen = await render(GuideView, props);
 
 	expect(screen.getByRole('switch', { name: /Buzz/ }).elements()).toHaveLength(0);
 });
 
 test('the Buzz switch is on at first and its label follows a tap', async () => {
-	vi.stubGlobal('navigator', { ...navigator, vibrate: () => true });
+	vi.stubGlobal('navigator', { vibrate: () => true });
 	const screen = await render(GuideView, props);
 	const control = screen.getByRole('switch', { name: 'Buzz: on' });
 
@@ -51,7 +51,7 @@ test('the Buzz switch is on at first and its label follows a tap', async () => {
 
 test('turning Buzz on gives one short buzz', async () => {
 	const vibrate = vi.fn(() => true);
-	vi.stubGlobal('navigator', { ...navigator, vibrate });
+	vi.stubGlobal('navigator', { vibrate });
 	const screen = await render(GuideView, props);
 	await screen.getByRole('switch', { name: 'Buzz: on' }).click();
 	expect(vibrate).not.toHaveBeenCalled();
