@@ -53,6 +53,14 @@ a build-up, fans the cards out and gives each lucky tier its own burst.
 - The summary screen deals the cards into the grid with a stagger.
 - A "Skip" button shows every card at once, at any point.
 - `brand-kit.md`'s Motion table is updated.
+- The two open `should_fix` findings from T-0331's review (#570) are
+  fixed in `brand-kit.md`:
+  - The Motion intro and rows match what exists. Rows name the
+    prototype's real functions (`placePill`, `setCoins` and the others),
+    not `motion.ts` names that don't exist yet. The intro allows the CSS
+    press on `.btn`, and so no longer says that CSS runs only loops.
+  - Every row, including stagger, button press and tab, names its
+    easing.
 
 ## Edge cases
 
