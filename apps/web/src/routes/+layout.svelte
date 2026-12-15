@@ -5,6 +5,7 @@
 	import type { PlayerState } from '@soccer-cards/game';
 	import { page } from '$app/state';
 	import { installState } from '../lib/install/install-state.svelte.ts';
+	import CoinCounter from '../lib/ui/CoinCounter.svelte';
 	import TabBar from '../lib/ui/TabBar.svelte';
 	import { SAVED_EVENT, browserStorage, createPlayerStore } from '../lib/state/player-store.ts';
 	import { prefersStill, springButtonsBack } from '../lib/ui/motion.ts';
@@ -79,10 +80,7 @@
 		<div class="titlerow">
 			<p class="game-name">Ball Mastery</p>
 			{#if coins !== undefined}
-				<span class="coins" aria-live="polite">
-					<span class="coin" aria-hidden="true"></span>
-					<span>{coins} {coins === 1 ? 'coin' : 'coins'}</span>
-				</span>
+				<CoinCounter {coins} />
 			{/if}
 		</div>
 		<TabBar pathname={page.url.pathname} {cardCount} />

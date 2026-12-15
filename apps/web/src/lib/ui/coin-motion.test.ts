@@ -39,7 +39,7 @@ test('only the digits that changed roll, the last one first', () => {
 test('a digit that stays the same does not roll', () => {
 	const plan = planRoll(10, 11);
 
-	expect(plan.digits[0]).toEqual({ char: '1', old: undefined, delay: 0.05 });
+	expect(plan.digits[0]).toEqual({ char: '1', old: undefined, delay: 0 });
 });
 
 test('a new leading digit rolls in with no old digit to send away', () => {
