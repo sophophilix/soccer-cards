@@ -8,7 +8,7 @@
 	import BigCard from '../../lib/cards/BigCard.svelte';
 	import { getSoundPlayer } from '../../lib/sound/player.ts';
 	import { buzz, BUZZ } from '../../lib/ui/haptics.ts';
-	import { tearPack } from '../../lib/ui/motion.ts';
+	import { chargePack, relaxPack, tearPack } from '../../lib/ui/pack-motion.ts';
 	import CardSlot from '../../lib/cards/CardSlot.svelte';
 	import { TIER_NAMES } from '../../lib/cards/card-front.ts';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
@@ -226,6 +226,7 @@
 							<!-- Decorative lettering, left out of contrast scans like the card art. -->
 							<span class="contents" aria-hidden="true" data-art>
 								<span class="strip"></span>
+								<span class="seam"></span>
 								<span class="name">{PACK_ART[kind][0]}<br />{PACK_ART[kind][1]}</span>
 								<span class="ten">{contents.base + contents.lucky} CARDS</span>
 								<span class="mix">{contents.base} BASE<br />{contents.lucky} LUCKY</span>
@@ -234,6 +235,22 @@
 								type="button"
 								class="cover"
 								aria-label={packLabel(kind)}
+								onpointerdown={() => {
+									const art = packArt[kind];
+									if (art && tearing === undefined) chargePack(art);
+								}}
+								onpointerup={() => {
+									const art = packArt[kind];
+									if (art) relaxPack(art);
+								}}
+								onpointercancel={() => {
+									const art = packArt[kind];
+									if (art) relaxPack(art);
+								}}
+								onpointerleave={() => {
+									const art = packArt[kind];
+									if (art) relaxPack(art);
+								}}
 								disabled={!canOpen(player, kind) || tearing !== undefined}
 								onclick={() =>
 									void runStep(() => {
@@ -355,6 +372,17 @@
 {/if}
 
 <style>
+	/* The glow at the seam, grown by chargePack and the tear (lib/ui/pack-motion.ts). */
+	.seam {
+		position: absolute;
+		top: 5%;
+		right: 0;
+		left: 0;
+		height: 7%;
+		opacity: 0;
+		pointer-events: none;
+		background: radial-gradient(closest-side, #fff 15%, var(--booking) 55%, transparent);
+	}
 	.cardtap {
 		all: unset;
 		display: grid;
