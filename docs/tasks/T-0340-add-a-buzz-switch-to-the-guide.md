@@ -7,13 +7,16 @@ agent: web-implementer
 paths:
   - apps/web/src/lib/ui/haptics.ts
   - apps/web/src/lib/ui/haptics.test.ts
-  - apps/web/src/lib/sound/settings.svelte.ts
-  - apps/web/src/lib/sound/settings.svelte.test.ts
+  - apps/web/src/lib/sound/**
+  - apps/web/src/routes/match/MatchStage.buzz.svelte.test.ts
+  - apps/web/src/routes/match/MatchStage.svelte.test.ts
+  - apps/web/src/routes/match/Penalties.svelte.test.ts
+  - apps/web/src/routes/games/pairs/PairsPlay.svelte.test.ts
   - apps/web/src/routes/guide/GuideView.svelte
   - apps/web/src/routes/guide/GuideView.svelte.test.ts
   - apps/web/tests/guide.spec.ts
 dependencies: []
-max_changed_lines: 250
+max_changed_lines: 400
 status: ready
 ---
 
@@ -28,6 +31,18 @@ the prototype (T-0331). Today the buzz follows the Sounds switch.
 - Site: `buzz` in `apps/web/src/lib/ui/haptics.ts` checks
   `sound.sounds`. The switches are kept under `SOUND_KEY` in
   `apps/web/src/lib/sound/settings.svelte.ts`.
+- How to build it (the first implementer found the original paths too
+  narrow, 2026-12-16): add `buzz` and `setBuzz` to `SoundSettings`
+  and to `Sound` (`sound.svelte.ts`). `buzz()` in `haptics.ts`
+  checks `sound.buzz` instead of `sound.sounds`, so its callers in
+  `MatchStage.svelte` and `PacksView.svelte` don't change. The Guide
+  reads and sets the switch through `getSoundPlayer()` in
+  `player.ts`, loading it on mount as `SoundToggle.svelte` does.
+- Every fake `Sound` built with `satisfies Sound` gains `buzz`:
+  `sound-fakes.ts`, `MatchStage.svelte.test.ts`,
+  `MatchStage.buzz.svelte.test.ts`, `Penalties.svelte.test.ts` and
+  `PairsPlay.svelte.test.ts`. In `MatchStage.buzz.svelte.test.ts` the
+  "Sounds off does not buzz" test becomes "Buzz off does not buzz".
 
 ## Motion rules (every site motion task)
 
@@ -59,6 +74,8 @@ the prototype (T-0331). Today the buzz follows the Sounds switch.
 - A browser without `navigator.vibrate` (iPhone Safari) shows no switch.
 - A saved file from before this task (no buzz field) reads as on.
 - Unreadable storage: on.
+- Changing Music or Sounds never erases the Buzz choice: saving merges the
+  changed field into what is stored.
 
 ## Tests
 
