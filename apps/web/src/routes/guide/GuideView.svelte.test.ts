@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+import { browserStorage, clearPlayerStorage } from '../../lib/state/player-store.ts';
 import { resetSoundPlayer } from '../../lib/sound/player.ts';
 import GuideView from './GuideView.svelte';
 
@@ -24,6 +25,7 @@ const props = { player, cardSet: [] as never, faces: new Map(), onreset: () => t
 afterEach(() => {
 	vi.unstubAllGlobals();
 	resetSoundPlayer();
+	clearPlayerStorage(browserStorage);
 });
 
 test('shows no Buzz switch where the browser cannot vibrate', async () => {
