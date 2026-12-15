@@ -24,17 +24,24 @@ test.describe('a button answers the finger @engines', () => {
 	for (const key of ['Space', 'Enter']) {
 		test(`${key} presses a button down while held and lets it return`, async ({ page }) => {
 			const button = page.locator('.btn.primary:not(:disabled)').first();
-			// The key may also activate the button and move the page, so read the button's own
-			// transform and not its place on screen.
-			const shift = (): Promise<number> =>
-				button.evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).m42);
+			// The key may also activate the button and replace it, so read the pressed button's own
+			// transform in the same key event, and keep hold of that one node.
+			const node = await button.elementHandle();
 			await button.focus();
+			await page.evaluate(() => {
+				document.addEventListener('keydown', () => {
+					const pressed = document.querySelector('[data-pressed]');
+					const matrix = new DOMMatrix(pressed ? getComputedStyle(pressed).transform : 'none');
+					Object.assign(window, { pressedShift: matrix.m42 });
+				});
+			});
 
 			await page.keyboard.down(key);
-			await expect.poll(shift).toBeGreaterThanOrEqual(5);
+			const shift = await page.evaluate(() => Reflect.get(window, 'pressedShift') as number);
 			await page.keyboard.up(key);
 
-			await expect.poll(shift).toBe(0);
+			expect(shift).toBeGreaterThanOrEqual(5);
+			await expect.poll(() => node?.evaluate((el) => el.hasAttribute('data-pressed'))).toBe(false);
 		});
 	}
 });
