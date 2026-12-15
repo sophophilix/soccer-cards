@@ -40,3 +40,14 @@ test('each of the five tabs links to its own view', async () => {
 		['Guide', '/guide']
 	]);
 });
+
+test('one pill sits under the tabs and is hidden from screen readers', async () => {
+	const screen = await render(TabBar, { pathname: '/games' });
+
+	const bar = screen.getByRole('navigation', { name: 'Views' }).element();
+	const pills = bar.querySelectorAll('[data-tab-pill]');
+
+	expect(pills).toHaveLength(1);
+	expect(pills[0]?.getAttribute('aria-hidden')).toBe('true');
+	expect(bar.querySelectorAll('a')).toHaveLength(5);
+});
