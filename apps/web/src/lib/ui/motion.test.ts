@@ -256,6 +256,36 @@ test('a page hidden mid-press lets go of the held button', () => {
 	stop();
 });
 
+test('a second press lets go of the first held button', () => {
+	askForReducedMotion(true);
+	const first = aBox();
+	const second = aBox();
+	first.className = 'btn';
+	second.className = 'btn';
+	const stop = springButtonsBack(document);
+
+	first.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+	second.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+
+	expect(first.hasAttribute('data-pressed')).toBe(false);
+	expect(second.hasAttribute('data-pressed')).toBe(true);
+	stop();
+});
+
+test('a disabled button is not pressed', () => {
+	askForReducedMotion(true);
+	const button = document.createElement('button');
+	button.className = 'btn';
+	button.disabled = true;
+	document.body.append(button);
+	const stop = springButtonsBack(document);
+
+	button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+
+	expect(button.hasAttribute('data-pressed')).toBe(false);
+	stop();
+});
+
 test('a second release cancels the first spring', () => {
 	askForReducedMotion(false);
 	const button = aBox();
