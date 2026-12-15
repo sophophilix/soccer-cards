@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { jumpPill, slidePill } from './motion.ts';
 
 	interface Props {
 		pathname: string;
@@ -27,9 +28,58 @@
 	function isCurrent(href: string): boolean {
 		return currentPath === href || currentPath.startsWith(`${href}/`);
 	}
+
+	let bar: HTMLElement | undefined;
+	let pill: HTMLElement | undefined;
+	let fill: HTMLElement | undefined;
+	let placed = false;
+	let pillX = 0;
+
+	// One pill, the box of the current tab, moves to it. It is placed with no motion on the first
+	// pass, on a resize and when a tab's width changes, and slides when the current tab changes.
+	function placePill(slide: boolean): void {
+		if (!bar || !pill || !fill) return;
+		const tab = bar.querySelector<HTMLElement>('a[aria-current="page"]');
+		if (!tab) {
+			pill.style.opacity = '0';
+			return;
+		}
+		pill.style.top = `${tab.offsetTop}px`;
+		pill.style.height = `${tab.offsetHeight}px`;
+		pill.style.width = `${tab.offsetWidth}px`;
+		pill.style.opacity = '1';
+		bar.dataset.pill = '';
+		const x = tab.offsetLeft;
+		const from = pillX;
+		pillX = x;
+		if (!slide || from === x) {
+			jumpPill(pill, fill, x);
+			return;
+		}
+		const nav = bar;
+		nav.dataset.sliding = '';
+		void slidePill(pill, fill, x).then(() => {
+			delete nav.dataset.sliding;
+		});
+	}
+
+	$effect(() => {
+		void currentPath;
+		placePill(placed);
+		placed = true;
+		if (!bar || typeof ResizeObserver === 'undefined') return;
+		const watch = new ResizeObserver(() => {
+			placePill(false);
+		});
+		for (const link of bar.querySelectorAll('a')) watch.observe(link);
+		return () => {
+			watch.disconnect();
+		};
+	});
 </script>
 
-<nav aria-label="Views">
+<nav aria-label="Views" bind:this={bar}>
+	<span class="pill" data-tab-pill aria-hidden="true" bind:this={pill}><i bind:this={fill}></i></span>
 	{#each VIEWS as view (view.path)}
 		{@const href = resolve(view.path)}
 		<a {href} aria-current={isCurrent(href) ? 'page' : undefined}>
@@ -40,6 +90,7 @@
 
 <style>
 	nav {
+		position: relative;
 		display: flex;
 		gap: 4px;
 		padding: 4px;
@@ -60,9 +111,38 @@
 		white-space: nowrap;
 	}
 
-	a[aria-current='page'] {
-		background: var(--fg);
+	a {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* The pill is the ring and the fill. The text turns light once it has landed, and stays dark
+	   while the pill moves, so it reads on the ring. Without the script the tab fills itself. */
+	nav:not([data-sliding]) a[aria-current='page'] {
 		color: var(--bg);
+	}
+
+	nav:not([data-pill]) a[aria-current='page'] {
+		background: var(--fg);
+	}
+
+	.pill {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 0;
+		box-sizing: border-box;
+		border: 2px solid var(--fg);
+		border-radius: 999px;
+		pointer-events: none;
+		opacity: 0;
+	}
+
+	.pill i {
+		position: absolute;
+		inset: -2px;
+		border-radius: inherit;
+		background: var(--fg);
 	}
 
 	/* On phones the tabs tighten, and their text shrinks with the screen so the bar
