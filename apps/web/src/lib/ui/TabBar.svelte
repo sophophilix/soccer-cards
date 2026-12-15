@@ -29,6 +29,8 @@
 		return currentPath === href || currentPath.startsWith(`${href}/`);
 	}
 
+	const currentHref = $derived(VIEWS.map((view) => resolve(view.path)).find(isCurrent));
+
 	let bar: HTMLElement | undefined;
 	let pill: HTMLElement | undefined;
 	let fill: HTMLElement | undefined;
@@ -37,16 +39,16 @@
 
 	// One pill, the box of the current tab, moves to it. It is placed with no motion on the first
 	// pass, on a resize and when a tab's width changes, and slides when the current tab changes.
-	function placePill(slide: boolean): void {
+	function placePill(slide: boolean, href: string | undefined): void {
 		if (!bar || !pill || !fill) return;
-		const tab = bar.querySelector<HTMLElement>('a[aria-current="page"]');
+		const tab = href ? bar.querySelector<HTMLElement>(`a[href="${href}"]`) : null;
 		if (!tab) {
 			pill.style.opacity = '0';
 			return;
 		}
-		pill.style.top = `${tab.offsetTop}px`;
-		pill.style.height = `${tab.offsetHeight}px`;
-		pill.style.width = `${tab.offsetWidth}px`;
+		pill.style.top = `${String(tab.offsetTop)}px`;
+		pill.style.height = `${String(tab.offsetHeight)}px`;
+		pill.style.width = `${String(tab.offsetWidth)}px`;
 		pill.style.opacity = '1';
 		bar.dataset.pill = '';
 		const x = tab.offsetLeft;
@@ -64,12 +66,12 @@
 	}
 
 	$effect(() => {
-		void currentPath;
-		placePill(placed);
+		const href = currentHref;
+		placePill(placed, href);
 		placed = true;
 		if (!bar || typeof ResizeObserver === 'undefined') return;
 		const watch = new ResizeObserver(() => {
-			placePill(false);
+			placePill(false, currentHref);
 		});
 		for (const link of bar.querySelectorAll('a')) watch.observe(link);
 		return () => {
@@ -79,7 +81,9 @@
 </script>
 
 <nav aria-label="Views" bind:this={bar}>
-	<span class="pill" data-tab-pill aria-hidden="true" bind:this={pill}><i bind:this={fill}></i></span>
+	<span class="pill" data-tab-pill aria-hidden="true" bind:this={pill}>
+		<i bind:this={fill}></i>
+	</span>
 	{#each VIEWS as view (view.path)}
 		{@const href = resolve(view.path)}
 		<a {href} aria-current={isCurrent(href) ? 'page' : undefined}>
