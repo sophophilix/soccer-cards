@@ -41,7 +41,7 @@ test.describe('a button answers the finger @engines', () => {
 			await page.keyboard.up(key);
 
 			expect(shift).toBeGreaterThanOrEqual(5);
-			await expect.poll(() => node?.evaluate((el) => el.hasAttribute('data-pressed'))).toBe(false);
+			await expect.poll(() => node.evaluate((el) => el.hasAttribute('data-pressed'))).toBe(false);
 		});
 	}
 });
