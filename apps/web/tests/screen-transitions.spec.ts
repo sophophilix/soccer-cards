@@ -68,6 +68,43 @@ test.describe('sliding between screens', () => {
 		expect(errors).toEqual([]);
 	});
 
+	test('pushes the whole width in 0.35s and leaves no sideways scroll', async ({ page }) => {
+		await openAndWaitForApp(page, '/packs');
+
+		await page.getByRole('link', { name: 'Cards' }).click();
+		const slide = await page.waitForFunction(() => {
+			const found = document
+				.getAnimations()
+				.map((a) => a.effect as KeyframeEffect)
+				.filter((e) => e.pseudoElement?.startsWith('::view-transition-') === true);
+			const side = (name: string): { transform: unknown; duration: unknown } | undefined => {
+				const e = found.find((f) => f.pseudoElement === name);
+				if (e === undefined) return undefined;
+				const frames = e.getKeyframes().map((k) => String(k.transform));
+				return { transform: frames.join('|'), duration: e.getTiming().duration };
+			};
+			const incoming = side('::view-transition-new(root)');
+			const outgoing = side('::view-transition-old(root)');
+			return incoming && outgoing ? { incoming, outgoing } : false;
+		});
+		const { incoming, outgoing } = (await slide.jsonValue()) as {
+			incoming: { transform: string; duration: number };
+			outgoing: { transform: string; duration: number };
+		};
+
+		expect(incoming.transform).toMatch(/^translate(X)?\(100%\)/);
+		expect(outgoing.transform).toMatch(/\|translate(X)?\(-100%\)/);
+		expect(incoming.duration).toBe(350);
+		expect(outgoing.duration).toBe(350);
+
+		await expect(page).toHaveURL(/\/cards\/?$/);
+		await page.waitForFunction(() => document.getAnimations().length === 0);
+		const overflow = await page.evaluate(
+			() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+		);
+		expect(overflow).toBeLessThanOrEqual(0);
+	});
+
 	test.describe('with reduced motion', () => {
 		test.use({ reducedMotion: 'reduce' });
 
