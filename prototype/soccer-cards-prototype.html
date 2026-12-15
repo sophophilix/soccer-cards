@@ -63,9 +63,14 @@ p { margin: 0; max-width: 60ch; }
 .muted { color: var(--muted); }
 .label { font: 800 15px/1.2 var(--font-data); letter-spacing: .12em; text-transform: uppercase; }
 .coins { display: inline-flex; align-items: center; gap: 7px; font: 800 18px/1 var(--font-data); letter-spacing: .06em; text-transform: uppercase; background: var(--surface); border: 2px solid var(--fg); border-radius: 999px; padding: 6px 12px 5px 7px; }
-.coinroll { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; }
-.coinroll > span { display: inline-block; }
-.coinroll > .ghost { position: absolute; left: 0; top: 0; }
+.coinroll { display: inline-flex; vertical-align: bottom; }
+.coinroll > .dg { position: relative; display: inline-block; overflow: hidden; }
+.coinroll > .dg > span { display: inline-block; }
+.coinroll > .dg > .ghost { position: absolute; left: 0; top: 0; }
+.coins { position: relative; }
+.spark { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--booking); border: 2px solid var(--booking-ink); pointer-events: none; }
+.page.swiping { position: relative; overflow-x: clip; }
+.view.leaving { position: absolute; left: 0; right: 0; pointer-events: none; }
 .coin { width: 20px; height: 20px; border-radius: 50%; background: var(--booking); border: 2px solid var(--booking-ink); box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .18); }
 
 .tabs { position: relative; display: flex; gap: 4px; background: var(--surface); border: 2px solid var(--fg); border-radius: 999px; padding: 4px; }
@@ -75,7 +80,7 @@ p { margin: 0; max-width: 60ch; }
 }
 .tab { position: relative; z-index: 1; }
 .tab[aria-current="page"] { color: var(--bg); }
-.tabpill { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; background: var(--fg); pointer-events: none; transform-origin: 0 0; opacity: 0; transition: transform .32s cubic-bezier(.34, 1.3, .5, 1); }
+.tabpill { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; background: var(--fg); pointer-events: none; transform-origin: 50% 100%; opacity: 0; }
 @media (max-width: 480px) {
   .tabs { gap: 0; padding: 3px; }
   .tab { flex: 1 1 auto; text-align: center; font-size: 13px; letter-spacing: .02em; padding: 10px 5px 9px; }
@@ -85,14 +90,14 @@ p { margin: 0; max-width: 60ch; }
 .btn {
   font: 800 17px/1 var(--font-data); letter-spacing: .08em; text-transform: uppercase;
   padding: 12px 18px 11px; border-radius: 999px; border: 2px solid var(--fg);
+  --lift: 6px; --edge: color-mix(in srgb, var(--surface) 68%, #000);
   background: var(--surface); color: var(--fg); cursor: pointer;
-  box-shadow: 0 3px 0 var(--fg); transition: transform .34s cubic-bezier(.34, 1.7, .5, 1);
+  box-shadow: 0 var(--lift) 0 var(--edge);
 }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
-.btn[aria-pressed="true"] { background: var(--booking); color: var(--booking-ink); }
-.btn.small { font-size: 15px; padding: 9px 13px 8px; }
-.btn:active { transform: translateY(3px) scale(.95, .92); box-shadow: 0 0 0 var(--fg); transition-duration: .06s; }
-.btn[role="switch"][aria-checked="true"] { background: var(--booking); color: var(--booking-ink); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); --edge: color-mix(in srgb, var(--accent) 62%, #000); }
+.btn[aria-pressed="true"], .btn[role="switch"][aria-checked="true"] { background: var(--booking); color: var(--booking-ink); --edge: color-mix(in srgb, var(--booking) 62%, #000); }
+.btn.small { font-size: 15px; padding: 9px 13px 8px; --lift: 5px; }
+.btn:active { transform: translateY(var(--lift)); box-shadow: 0 0 0 var(--edge); }
 .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; transform: none; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .row.center { justify-content: center; }
@@ -427,8 +432,8 @@ p { margin: 0; max-width: 60ch; }
 .cnpair { display: grid; grid-template-columns: repeat(2, minmax(0, 190px)); gap: 16px; justify-content: start; }
 .cnpair .card { width: 100%; }
 .cnopts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 520px; }
-.cnopts .btn.hit { border-color: var(--ctrl); background: color-mix(in srgb, var(--ctrl) 18%, var(--surface)); }
-.cnopts .btn.miss { border-color: var(--accent); }
+.cnopts .btn.hit { border-color: var(--ctrl); background: color-mix(in srgb, var(--ctrl) 18%, var(--surface)); --edge: color-mix(in srgb, var(--ctrl) 60%, #000); }
+.cnopts .btn.miss { border-color: var(--accent); --edge: color-mix(in srgb, var(--accent) 62%, #000); }
 .cnyears { display: grid; gap: 4px; }
 .cnyears p { margin: 0; }
 .sronly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -454,8 +459,7 @@ p { margin: 0; max-width: 60ch; }
 .livebtns .btn { min-height: 56px; min-width: 64px; padding-inline: 10px; touch-action: manipulation; }
 
 @media (prefers-reduced-motion: reduce) {
-  .inner, .slot, .face, .btn, .tabpill { transition: none; }
-  .btn:active { transform: translateY(3px); }
+  .inner, .slot, .face { transition: none; }
   .card.big.idle, .spot .card.big.idle, .pack.tearing, .pack.tearing::before, .grid.trading .slot, .spot.legend::before, .spot.icon::before { animation: none; }
 }
 
@@ -1159,7 +1163,8 @@ p { margin: 0; max-width: 60ch; }
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- Motion (Web Animations; transform and opacity only; names match lib/ui/motion.ts) ----------
-  var MOTION = { slideView: 200, slideDist: 28, stagger: 30, staggerRise: 260, staggerMax: 24, rollCoins: 260, bumpCoins: 300, buzz: 30 };
+  var EASE = { springOut: 'cubic-bezier(.34, 1.7, .5, 1)', settle: 'cubic-bezier(.2, 1.15, .4, 1)', easeOut: 'cubic-bezier(.2, .9, .3, 1)', easeIn: 'cubic-bezier(.5, 0, .9, .5)' };
+  var MOTION = { release: 350, lift: 6, pill: 480, swipe: 350, popFrom: 0.8, popRise: 20, popGap: 60, popMax: 12, popTime: 420, roll: 320, rollGap: 50, bump: 420, sparks: 8, sparkTime: 650, sparkReach: 34, buzz: 30 };
   function still() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
   // A new animation on a node replaces the last one this code started, so fast taps never queue.
   // CSS animations and transitions on the node are left alone.
@@ -1169,58 +1174,94 @@ p { margin: 0; max-width: 60ch; }
     var a = node.animate(frames, options); running.set(node, a);
     return a;
   }
-  function slideView(node, dir) {
-    if (still() || !dir) return;
-    play(node, [{ transform: 'translateX(' + dir * MOTION.slideDist + 'px)', opacity: 0 }], { duration: MOTION.slideView, easing: 'cubic-bezier(.2,.9,.3,1)' });
+  // A button springs up past its rest place when let go. The press itself is the CSS :active rule.
+  var pressedBtn = null;
+  document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.btn'); pressedBtn = b && !b.disabled ? b : null; });
+  function releaseButton() {
+    var b = pressedBtn; pressedBtn = null;
+    if (!b || still()) return;
+    var d = b.classList.contains('small') ? 5 : MOTION.lift;
+    play(b, [{ transform: 'translateY(' + d + 'px)' }, { transform: 'translateY(' + -d * .8 + 'px)', offset: .55, easing: EASE.easeOut }, { transform: 'none' }], { duration: MOTION.release, easing: EASE.easeOut });
   }
+  document.addEventListener('pointerup', releaseButton); document.addEventListener('pointercancel', releaseButton);
+  // The new view slides in the full width from the tapped side while the old one slides out the other way.
+  function slideView(node, old, dir, top) {
+    if (still() || !dir) return;
+    document.querySelector('.page').classList.add('swiping');
+    old.hidden = false; old.classList.add('leaving'); old.style.top = top + 'px';
+    play(old, [{ transform: 'none' }, { transform: 'translateX(' + -dir * 100 + '%)' }], { duration: MOTION.swipe, easing: EASE.easeIn });
+    var a = play(node, [{ transform: 'translateX(' + dir * 100 + '%)' }], { duration: MOTION.swipe, easing: EASE.settle });
+    a.onfinish = endSwipe;
+  }
+  function endSwipe() {
+    Array.prototype.forEach.call(document.querySelectorAll('.view.leaving'), function (v) { v.classList.remove('leaving'); v.style.top = ''; v.hidden = v.id !== 'view-' + view; });
+    document.querySelector('.page').classList.remove('swiping');
+  }
+  // Cards, tiles and list items pop in one after another.
   function staggerIn(nodes) {
     if (still()) return;
-    var shown = Array.prototype.filter.call(nodes, function (n) { return n.offsetParent !== null; }).slice(0, MOTION.staggerMax);
+    var shown = Array.prototype.filter.call(nodes, function (n) { return n.offsetParent !== null; }).slice(0, MOTION.popMax);
     shown.forEach(function (n, i) {
-      play(n, [{ transform: 'translateY(10px)', opacity: 0 }], { duration: MOTION.staggerRise, delay: 60 + i * MOTION.stagger, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' });
+      play(n, [{ transform: 'translateY(' + MOTION.popRise + 'px) scale(' + MOTION.popFrom + ')', opacity: 0 }], { duration: MOTION.popTime, delay: 120 + i * MOTION.popGap, easing: EASE.springOut, fill: 'backwards' });
     });
   }
+  // Each digit that changes rolls. The pill pops, and a ring of sparks flies out when coins are won.
   var shownCoins = null;
   function setCoins() {
-    var el = $('coins'), prev = shownCoins; shownCoins = S.coins;
-    var num = el.firstChild && el.firstChild.className === 'coinroll' ? el.firstChild : null;
-    if (!num) {
+    var el = $('coins'), prev = shownCoins, now = String(S.coins); shownCoins = S.coins;
+    var roll = el.firstChild && el.firstChild.className === 'coinroll' ? el.firstChild : null;
+    if (!roll) {
       el.textContent = '';
-      num = document.createElement('span'); num.className = 'coinroll';
-      num.appendChild(document.createElement('span'));
-      el.appendChild(num); el.appendChild(document.createTextNode(''));
+      roll = document.createElement('span'); roll.className = 'coinroll';
+      el.appendChild(roll); el.appendChild(document.createTextNode(''));
     }
-    var cur = num.firstChild;
-    cur.textContent = String(S.coins);
+    var before = Array.prototype.map.call(roll.children, function (d) { return d.firstChild.textContent; }).join('');
+    roll.textContent = '';
     el.lastChild.textContent = S.coins === 1 ? ' coin' : ' coins';
-    if (prev === null || prev === S.coins || still()) return;
-    var dir = S.coins > prev ? 1 : -1;
-    Array.prototype.forEach.call(num.querySelectorAll('.ghost'), function (g) { g.remove(); });
-    var ghost = document.createElement('span'); ghost.className = 'ghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.textContent = String(prev);
-    num.appendChild(ghost);
-    var out = ghost.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + -dir * 100 + '%)', opacity: 0 }], { duration: MOTION.rollCoins, easing: 'ease-in' });
-    out.onfinish = function () { ghost.remove(); };
-    play(cur, [{ transform: 'translateY(' + dir * 100 + '%)', opacity: 0 }], { duration: MOTION.rollCoins, easing: 'cubic-bezier(.2,.9,.3,1)' });
-    play(el.parentElement, [{ transform: 'none' }, { transform: 'scale(1.14)' }, { transform: 'none' }], { duration: MOTION.bumpCoins, easing: 'cubic-bezier(.34, 1.7, .5, 1)' });
+    var up = prev !== null && S.coins > prev, move = prev !== null && prev !== S.coins && !still();
+    now.split('').forEach(function (ch, i) {
+      var dg = document.createElement('span'); dg.className = 'dg';
+      var cur = document.createElement('span'); cur.textContent = ch; dg.appendChild(cur); roll.appendChild(dg);
+      var old = before.charAt(before.length - (now.length - i));
+      if (!move || old === ch) return;
+      var dir = up ? 1 : -1, delay = (now.length - 1 - i) * MOTION.rollGap;
+      var ghost = document.createElement('span'); ghost.className = 'ghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.textContent = old || ' ';
+      dg.appendChild(ghost);
+      var out = ghost.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + -dir * 100 + '%)', opacity: 0 }], { duration: MOTION.roll, delay: delay, easing: EASE.easeIn, fill: 'both' });
+      out.onfinish = function () { ghost.remove(); };
+      cur.animate([{ transform: 'translateY(' + dir * 100 + '%)', opacity: 0 }], { duration: MOTION.roll, delay: delay, easing: EASE.springOut, fill: 'backwards' });
+    });
+    if (!move) return;
+    play(el.parentElement, [{ transform: 'none' }, { transform: 'scale(1.25)', offset: .35 }, { transform: 'none' }], { duration: MOTION.bump, easing: EASE.springOut });
+    if (up) sparkRing(el.parentElement);
   }
-  // One pill slides to the tapped tab. It is placed with no motion on load, on resize and when a tab's width changes.
-  var pillW = 0;
+  function sparkRing(box) {
+    for (var i = 0; i < MOTION.sparks; i++) {
+      var ang = i / MOTION.sparks * Math.PI * 2, sp = document.createElement('span'); sp.className = 'spark'; sp.setAttribute('aria-hidden', 'true');
+      box.appendChild(sp);
+      var x = Math.cos(ang) * MOTION.sparkReach * 1.5, y = Math.sin(ang) * MOTION.sparkReach;
+      var a = sp.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 1 }, { transform: 'translate(' + x + 'px,' + y + 'px) scale(1)', opacity: 1, offset: .6 }, { transform: 'translate(' + x * 1.15 + 'px,' + y * 1.15 + 'px) scale(.2)', opacity: 0 }], { duration: MOTION.sparkTime, easing: EASE.easeOut });
+      a.onfinish = (function (n) { return function () { n.remove(); }; })(sp);
+    }
+  }
+  // One pill, the width of the tapped tab, springs to it and squashes as it lands. It is placed with no
+  // motion on load, on resize and when a tab's width changes.
+  var pillX = 0;
   function placePill(slide) {
     var pill = $('tabpill'), tab = document.querySelector('.tab[aria-current="page"]');
     if (!tab) return;
-    var x = tab.offsetLeft, w = tab.offsetWidth;
-    if (slide && !still() && pillW) {
-      pill.style.transform = 'translateX(' + x + 'px) scaleX(' + w / pillW + ')';
-      return;
-    }
-    pill.style.transition = 'none';
+    var x = tab.offsetLeft, from = pillX;
     pill.style.top = tab.offsetTop + 'px'; pill.style.height = tab.offsetHeight + 'px';
-    pill.style.width = w + 'px'; pillW = w;
-    pill.style.transform = 'translateX(' + x + 'px)'; pill.style.opacity = '1';
-    void pill.offsetWidth;
-    pill.style.transition = '';
+    pill.style.width = tab.offsetWidth + 'px'; pill.style.opacity = '1';
+    pill.style.transform = 'translateX(' + x + 'px)'; pillX = x;
+    if (!slide || still() || from === x) return;
+    play(pill, [
+      { transform: 'translateX(' + from + 'px)', easing: 'cubic-bezier(.3, 1.6, .55, 1)' },
+      { transform: 'translateX(' + x + 'px)', offset: .62, easing: EASE.easeOut },
+      { transform: 'translateX(' + x + 'px) scale(1.12, .84)', offset: .78, easing: EASE.springOut },
+      { transform: 'translateX(' + x + 'px)' }
+    ], { duration: MOTION.pill });
   }
-  $('tabpill').addEventListener('transitionend', function () { placePill(false); });
   if (window.ResizeObserver) {
     var tabWatch = new ResizeObserver(function () { placePill(false); });
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) { tabWatch.observe(t); });
@@ -1235,7 +1276,8 @@ p { margin: 0; max-width: 60ch; }
     if (battle && !battle.done && v !== 'battle') finishBattle();
     if (v !== 'games') gamesStop();
     if (v !== 'battle') liveStop();
-    var from = view, entered = viewShown;
+    var from = view, entered = viewShown, oldTop = $('view-' + from).offsetTop;
+    endSwipe();
     view = VIEWS.indexOf(v) < 0 ? 'packs' : v;
     VIEWS.forEach(function (name) { $('view-' + name).hidden = name !== view; });
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
@@ -1244,7 +1286,7 @@ p { margin: 0; max-width: 60ch; }
     if (location.hash.slice(1) !== view) { try { history.replaceState(null, '', '#' + view); } catch (e) { location.hash = view; } }
     render();
     placePill(entered && from !== view);
-    if (entered && from !== view) slideView($('view-' + view), VIEWS.indexOf(view) > VIEWS.indexOf(from) ? 1 : -1);
+    if (entered && from !== view) slideView($('view-' + view), $('view-' + from), VIEWS.indexOf(view) > VIEWS.indexOf(from) ? 1 : -1, oldTop);
     if (from !== view || !entered) staggerIn($('view-' + view).querySelectorAll('.slot, .btn.tile, .tier'));
     viewShown = true;
   }
