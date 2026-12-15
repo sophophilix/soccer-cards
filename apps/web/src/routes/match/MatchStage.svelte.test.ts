@@ -40,9 +40,12 @@ function aFakeSound(): Sound & { readonly log: string[] } {
 		log,
 		music: true,
 		sounds: true,
+		buzz: true,
 		listen: () => undefined,
 		setMusic: () => undefined,
 		setSounds: () => undefined,
+		setBuzz: () => undefined,
+		reload: () => undefined,
 		play: (name) => log.push(`play:${name}`),
 		startMusic: () => log.push('startMusic'),
 		stopMusic: () => log.push('stopMusic'),
@@ -361,7 +364,6 @@ test('a kick says its lines after the kick sound', async () => {
 	};
 	const screen = await aShootOutWith(sound, KICK_LINES);
 	order.length = 0;
-
 	await screen.getByRole('button', { name: 'Left' }).click();
 
 	await expect.element(screen.getByText(/You shoot left/)).toBeVisible();

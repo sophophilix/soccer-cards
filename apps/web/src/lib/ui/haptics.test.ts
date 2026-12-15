@@ -15,16 +15,16 @@ afterEach(() => {
 
 test('buzzes the pattern it is given', () => {
 	aBrowser();
-	buzz(BUZZ.goal, { sounds: true });
+	buzz(BUZZ.goal, { buzz: true });
 	expect(vibrate).toHaveBeenCalledExactlyOnceWith([...BUZZ.goal]);
 });
 
 test.each([
-	['Sounds off', false, false],
+	['Buzz off', false, false],
 	['reduced motion', true, true]
-])('does nothing with %s', (_name, sounds, reduce) => {
+])('does nothing with %s', (_name, isOn, reduce) => {
 	aBrowser({ reduce });
-	buzz(BUZZ.goal, { sounds });
+	buzz(BUZZ.goal, { buzz: isOn });
 	expect(vibrate).not.toHaveBeenCalled();
 });
 
@@ -38,8 +38,14 @@ test.each([
 ])('does nothing, and does not throw, when the browser %s', (_name, navigator) => {
 	aBrowser({ navigator });
 	expect(() => {
-		buzz(BUZZ.tear, { sounds: true });
+		buzz(BUZZ.tear, { buzz: true });
 	}).not.toThrow();
+});
+
+test('Sounds off does not stop the buzz', () => {
+	aBrowser();
+	buzz(BUZZ.goal, { sounds: false, buzz: true } as { buzz: boolean });
+	expect(vibrate).toHaveBeenCalledOnce();
 });
 
 test.each(Object.entries(BUZZ))('the %s buzz is 200ms or less in all', (_name, pattern) => {

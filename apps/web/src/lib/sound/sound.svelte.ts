@@ -12,17 +12,10 @@ import type { Ramp } from './fades.ts';
 import type { BufferSourceLike, ContextLike, OscillatorLike } from './audio-types.ts';
 export type { BufferSourceLike, ContextLike, OscillatorLike };
 import type { SoundSettings } from './settings.svelte.ts';
-import {
-	CALM_FILE_MUSIC_LEVEL,
-	EFFECT_ROLES,
-	FILE_MUSIC_LEVEL,
-	MUSIC_ROLE,
-	loadCommentary,
-	loadSounds
-} from './sound-files.ts';
+import { EFFECT_ROLES, MUSIC_ROLE, fileLevel, loadCommentary, loadSounds } from './sound-files.ts';
 import type { FetchFile } from './sound-files.ts';
 import { clipSeconds, createSpeech } from './speech.ts';
-import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES, soundLengthMs } from './tones.ts';
+import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES, soundSeconds } from './tones.ts';
 import type { Note, SoundName, TuneName } from './tones.ts';
 
 const MS_PER_SECOND = 1000;
@@ -45,9 +38,13 @@ export interface SoundDeps {
 export interface Sound {
 	readonly music: boolean;
 	readonly sounds: boolean;
+	readonly buzz: boolean;
 	readonly listen: () => void;
 	readonly setMusic: (on: boolean) => void;
 	readonly setSounds: (on: boolean) => void;
+	readonly setBuzz: (on: boolean) => void;
+	/** Reads the saved choices again, after "Start again" has cleared them. */
+	readonly reload: () => void;
 	readonly play: (name: SoundName) => void;
 	readonly startMusic: (name?: TuneName) => void;
 	readonly stopMusic: () => void;
@@ -139,23 +136,12 @@ interface Music {
 	cancelStop: (() => void) | undefined;
 }
 
-const fileLevel = (name: TuneName): number =>
-	name === 'calm' ? CALM_FILE_MUSIC_LEVEL : FILE_MUSIC_LEVEL;
-
 const defaultLater = (fn: () => void, ms: number): (() => void) => {
 	const handle = setTimeout(fn, ms);
 	return () => {
 		clearTimeout(handle);
 	};
 };
-
-/** How long a sound lasts, in seconds: the decoded file's length, or the tone's. */
-function soundSeconds(name: SoundName, file: object | undefined): number {
-	if (file !== undefined && 'duration' in file && typeof file.duration === 'number') {
-		return file.duration;
-	}
-	return soundLengthMs(name) / MS_PER_SECOND;
-}
 
 /** Creates a sound module. Nothing touches the browser until `listen` is called. */
 export function createSound(deps: SoundDeps): Sound {
@@ -347,6 +333,9 @@ export function createSound(deps: SoundDeps): Sound {
 		get sounds() {
 			return settings.sounds;
 		},
+		get buzz() {
+			return settings.buzz;
+		},
 		listen() {
 			settings.load();
 			deps.input.addEventListener('pointerdown', unlock);
@@ -361,6 +350,12 @@ export function createSound(deps: SoundDeps): Sound {
 		setSounds(on) {
 			settings.setSounds(on);
 			if (!on) stopEffects();
+		},
+		setBuzz(on) {
+			settings.setBuzz(on);
+		},
+		reload() {
+			settings.reload();
 		},
 		play(name) {
 			if (context === undefined || !settings.sounds || deps.page.isHidden()) return;

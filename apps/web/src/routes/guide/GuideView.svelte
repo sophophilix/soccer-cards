@@ -1,11 +1,15 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { onMount } from 'svelte';
 	import { LUCKY_ODDS, PACK_CONTENTS } from '@soccer-cards/game';
 	import type { CardId, CheckedCardSet, PlayerState, Tier } from '@soccer-cards/game';
 	import CardSlot from '../../lib/cards/CardSlot.svelte';
 	import CardDetail from '../../lib/collection/CardDetail.svelte';
 	import { cardViewProps, type KnownCard } from '../../lib/collection/owned-cards.ts';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
+	import { getSoundPlayer } from '../../lib/sound/player.ts';
+	import type { Sound } from '../../lib/sound/sound.svelte.ts';
+	import { BUZZ, buzz } from '../../lib/ui/haptics.ts';
 
 	interface Props {
 		player: PlayerState;
@@ -25,6 +29,23 @@
 	const ODDS = `Each lucky card: Rare ${String(LUCKY_ODDS.rare)} in 100 · Legend ${String(LUCKY_ODDS.legend)} in 100 · Icon ${String(LUCKY_ODDS.icon)} in 100`;
 	const { standard, jumbo } = PACK_CONTENTS;
 	const PACKS = `A pack has ${String(standard.base)} base cards and ${String(standard.lucky)} lucky cards. A jumbo pack has ${String(jumbo.base)} base cards and ${String(jumbo.lucky)} lucky cards.`;
+
+	// The player is made in the browser only, so prerendering never touches `window`.
+	let sound = $state<Sound>();
+	const canBuzz = $derived(sound !== undefined && typeof navigator.vibrate === 'function');
+	const isBuzzOn = $derived(sound?.buzz ?? true);
+
+	onMount(() => {
+		const player = getSoundPlayer();
+		player.listen();
+		sound = player;
+	});
+
+	function toggleBuzz(): void {
+		if (sound === undefined) return;
+		sound.setBuzz(!sound.buzz);
+		buzz(BUZZ.tear, sound);
+	}
 
 	let resetArmed = $state(false);
 	let openedId = $state<CardId>();
@@ -61,6 +82,7 @@
 		}
 		resetArmed = false;
 		onreset();
+		sound?.reload();
 	}
 </script>
 
@@ -129,6 +151,20 @@
 	Wikimedia Commons under free licences, and the back of each card names the photographer.
 </p>
 <p><a href={resolve('/credits')}>Credits and licences</a></p>
+{#if canBuzz}
+	<div class="row">
+		<button
+			class="btn small"
+			type="button"
+			role="switch"
+			aria-checked={isBuzzOn}
+			onclick={toggleBuzz}
+		>
+			{isBuzzOn ? 'Buzz: on' : 'Buzz: off'}
+		</button>
+		<span class="muted">A short buzz when you open a pack, kick off or win.</span>
+	</div>
+{/if}
 <div class="row">
 	<button class="btn small" type="button" onclick={reset}>
 		{resetArmed ? 'Tap again to delete all cards' : 'Start again'}

@@ -1,4 +1,4 @@
-import type { SoundName } from './tones.ts';
+import type { SoundName, TuneName } from './tones.ts';
 
 interface FileReply {
 	readonly ok: boolean;
@@ -21,8 +21,12 @@ const CLIP_URI = /^commentary\/[a-z0-9-]+\.mp3$/;
 const DROPPED_ROLES: readonly string[] = ['goal-roar'];
 
 export const MUSIC_ROLE = 'music-match';
-export const FILE_MUSIC_LEVEL = 0.15;
-export const CALM_FILE_MUSIC_LEVEL = 0.07;
+const FILE_MUSIC_LEVEL = 0.15;
+const CALM_FILE_MUSIC_LEVEL = 0.07;
+
+/** How loud the music file plays for a tune. */
+export const fileLevel = (name: TuneName): number =>
+	name === 'calm' ? CALM_FILE_MUSIC_LEVEL : FILE_MUSIC_LEVEL;
 
 export const EFFECT_ROLES: Partial<Record<SoundName, string>> = {
 	whistle: 'whistle',

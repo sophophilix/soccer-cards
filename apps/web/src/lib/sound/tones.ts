@@ -74,3 +74,11 @@ export const TUNES = {
 export function soundLengthMs(name: SoundName): number {
 	return Math.max(...SOUNDS[name].map((n) => n.atMs + n.durationMs));
 }
+
+/** How long a sound lasts, in seconds: the decoded file's length, or the tone's. */
+export function soundSeconds(name: SoundName, file: object | undefined): number {
+	if (file !== undefined && 'duration' in file && typeof file.duration === 'number') {
+		return file.duration;
+	}
+	return soundLengthMs(name) / 1000;
+}

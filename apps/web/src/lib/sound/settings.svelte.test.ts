@@ -29,6 +29,63 @@ test('both switches are on by default', () => {
 	expect([settings.music, settings.sounds]).toEqual([true, true]);
 });
 
+test('Buzz is on by default', () => {
+	expect(load(new FakeStorage()).buzz).toBe(true);
+});
+
+test('the Buzz choice is saved and read back on the next visit', () => {
+	const storage = new FakeStorage();
+	load(storage).setBuzz(false);
+
+	expect(load(storage).buzz).toBe(false);
+});
+
+test('a file saved before Buzz existed reads Buzz as on', () => {
+	const storage = new FakeStorage();
+	storage.setItem(SOUND_KEY, '{"music":false,"sounds":false}');
+
+	expect(load(storage).buzz).toBe(true);
+});
+
+test('changing Music or Sounds keeps the Buzz choice', () => {
+	const storage = new FakeStorage();
+	load(storage).setBuzz(false);
+	const later = load(storage);
+	later.setMusic(false);
+	later.setSounds(false);
+
+	expect(JSON.parse(storage.getItem(SOUND_KEY) ?? '{}')).toEqual({
+		music: false,
+		sounds: false,
+		buzz: false
+	});
+});
+
+test('reload reads the cleared choices as on', () => {
+	const storage = new FakeStorage();
+	const settings = load(storage);
+	settings.setBuzz(false);
+	storage.removeItem(SOUND_KEY);
+
+	settings.reload();
+
+	expect(settings.buzz).toBe(true);
+});
+
+test('unreadable storage leaves Buzz on', () => {
+	const settings = createSoundSettings(() => ({
+		getItem: (): never => {
+			throw new Error('blocked');
+		},
+		setItem: (): never => {
+			throw new Error('blocked');
+		}
+	}));
+	settings.load();
+
+	expect(settings.buzz).toBe(true);
+});
+
 test('the sound key sits under the player state prefix', () => {
 	expect(SOUND_KEY).toBe(`${STATE_KEY}:sound`);
 });
@@ -68,7 +125,8 @@ for (const [stored, music, sounds] of [
 	['[]', true, true],
 	['null', true, true],
 	['{"music":false}', false, true],
-	['{"sounds":false}', true, false]
+	['{"sounds":false}', true, false],
+	['{"buzz":"no"}', true, true]
 ] as const) {
 	test(`stored ${stored} reads as music ${String(music)} and sounds ${String(sounds)}`, () => {
 		const storage = new FakeStorage();

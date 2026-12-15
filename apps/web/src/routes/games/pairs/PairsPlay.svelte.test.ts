@@ -35,9 +35,12 @@ function fakeSound() {
 	const sound: Sound = {
 		music: true,
 		sounds: true,
+		buzz: true,
 		listen: () => log.push('listen'),
 		setMusic: () => undefined,
 		setSounds: () => undefined,
+		setBuzz: () => undefined,
+		reload: () => undefined,
 		play: (name) => log.push(`play:${name}`),
 		startMusic: (name) => log.push(`startMusic:${name ?? ''}`),
 		stopMusic: () => log.push('stopMusic'),

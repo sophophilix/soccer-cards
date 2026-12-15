@@ -9,14 +9,14 @@ export const BUZZ = {
 	win: [40, 30, 40, 30, 40]
 } as const satisfies Readonly<Record<string, readonly number[]>>;
 
-/** Buzzes the phone, unless Sounds is off, motion is reduced or the browser can't. */
+/** Buzzes the phone, unless Buzz is off, motion is reduced or the browser can't. */
 export function buzz(
 	pattern: (typeof BUZZ)[keyof typeof BUZZ],
-	sound: { readonly sounds: boolean } = getSoundPlayer()
+	sound: { readonly buzz: boolean } = getSoundPlayer()
 ): void {
 	try {
 		if (typeof navigator.vibrate !== 'function' || prefersStill()) return;
-		if (!sound.sounds) return;
+		if (!sound.buzz) return;
 		navigator.vibrate([...pattern]);
 	} catch {
 		// A buzz is a nicety: a browser that refuses it changes nothing.
