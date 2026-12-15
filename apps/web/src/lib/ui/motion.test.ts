@@ -13,6 +13,7 @@ import {
 	tiltToPointer
 } from './motion.ts';
 import type { ShotScene } from './motion.ts';
+import { chargePack, relaxPack, tearPack } from './pack-motion.ts';
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -61,6 +62,65 @@ test('players do not all share one celebration', () => {
 	const ids = ['a', 'bb', 'ccc', 'dddd', 'eeeee', 'ffffff', 'ggggggg', 'hhhhhhhh'];
 
 	expect(new Set(ids.map((id) => celebrationOf(id))).size).toBeGreaterThan(1);
+});
+
+function aPack(): HTMLElement {
+	const pack = aBox();
+	pack.innerHTML = '<span class="strip"></span><span class="seam"></span>';
+	return pack;
+}
+
+test('a pack tears at once with reduced motion', async () => {
+	askForReducedMotion(true);
+	const timeline = vi.spyOn(gsap, 'timeline');
+
+	await tearPack(aPack());
+
+	expect(timeline).not.toHaveBeenCalled();
+});
+
+test('a pack does not charge or relax with reduced motion', () => {
+	askForReducedMotion(true);
+	const to = vi.spyOn(gsap, 'to');
+
+	chargePack(aPack());
+	relaxPack(aPack());
+
+	expect(to).not.toHaveBeenCalled();
+});
+
+test('a held pack charges, and letting go relaxes it', () => {
+	askForReducedMotion(false);
+	const pack = aPack();
+	const to = vi.spyOn(gsap, 'to');
+
+	chargePack(pack);
+	const charged = to.mock.calls.length;
+	relaxPack(pack);
+
+	expect(charged).toBeGreaterThan(0);
+	expect(to.mock.calls.length).toBeGreaterThan(charged);
+});
+
+test('letting go of a pack that was not held does nothing', () => {
+	askForReducedMotion(false);
+	const to = vi.spyOn(gsap, 'to');
+
+	relaxPack(aPack());
+
+	expect(to).not.toHaveBeenCalled();
+});
+
+test('a tear takes 1.2 seconds or less and resolves when it ends', async () => {
+	askForReducedMotion(false);
+	const timeline = vi.spyOn(gsap, 'timeline');
+
+	const done = tearPack(aPack());
+	const built = timeline.mock.results[0]?.value as gsap.core.Timeline;
+	expect(built.duration()).toBeLessThanOrEqual(1.2);
+	built.progress(1);
+
+	await expect(done).resolves.toBeUndefined();
 });
 
 test('a replay resolves at once with reduced motion', async () => {

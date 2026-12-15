@@ -38,7 +38,13 @@ export function chargePack(pack: HTMLElement): void {
 	});
 	const seam = seamOf(pack);
 	if (seam) {
-		gsap.to(seam, { opacity: 1, scaleX: 1.15, scaleY: 1.6, duration: PACK_MOTION.charge, ease: 'power1.in' });
+		gsap.to(seam, {
+			opacity: 1,
+			scaleX: 1.15,
+			scaleY: 1.6,
+			duration: PACK_MOTION.charge,
+			ease: 'power1.in'
+		});
 	}
 }
 
@@ -99,7 +105,14 @@ export function tearPack(pack: HTMLElement): Promise<void> {
 		}
 		timeline.to(
 			pack,
-			{ y: 160, rotation: 10, scale: 0.7, opacity: 0, duration: PACK_MOTION.drop, ease: 'power1.in' },
+			{
+				y: 160,
+				rotation: 10,
+				scale: 0.7,
+				opacity: 0,
+				duration: PACK_MOTION.drop,
+				ease: 'power1.in'
+			},
 			PACK_MOTION.dropDelay
 		);
 	});
