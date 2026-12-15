@@ -115,8 +115,7 @@ const DEFAULT_EDGE_PX = 6;
 function pressableAt(target: EventTarget | null): HTMLElement | undefined {
 	const button = target instanceof Element ? target.closest<HTMLElement>(PRESSABLE) : null;
 	if (!button) return undefined;
-	const isDisabled =
-		button.matches(':disabled') || button.getAttribute('aria-disabled') === 'true';
+	const isDisabled = button.matches(':disabled') || button.getAttribute('aria-disabled') === 'true';
 	return isDisabled ? undefined : button;
 }
 
