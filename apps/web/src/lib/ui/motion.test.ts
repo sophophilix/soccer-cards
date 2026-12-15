@@ -8,6 +8,7 @@ import {
 	pop,
 	replay,
 	prefersStill,
+	springBack,
 	tearPack,
 	tiltToPointer
 } from './motion.ts';
@@ -203,4 +204,34 @@ test('prefersStill reads the reduced-motion media query', () => {
 	expect(prefersStill()).toBe(true);
 	askForReducedMotion(false);
 	expect(prefersStill()).toBe(false);
+});
+
+test('a released button does not spring with reduced motion', () => {
+	askForReducedMotion(true);
+	const button = aBox();
+
+	springBack(button, 6);
+
+	expect(gsap.getTweensOf(button)).toHaveLength(0);
+});
+
+test('a released button springs from its pressed place back to rest', () => {
+	askForReducedMotion(false);
+	const button = aBox();
+
+	springBack(button, 6);
+
+	const [tween] = gsap.getTweensOf(button);
+	expect(tween?.duration()).toBe(0.35);
+	expect(gsap.getProperty(button, 'y')).toBe(6);
+});
+
+test('a second release cancels the first spring', () => {
+	askForReducedMotion(false);
+	const button = aBox();
+
+	springBack(button, 6);
+	springBack(button, 6);
+
+	expect(gsap.getTweensOf(button)).toHaveLength(1);
 });
