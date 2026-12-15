@@ -96,20 +96,35 @@ Don't name a shared class after a Tailwind utility. A class called `fixed`, `hid
 
 GSAP runs every animation a player starts, through `lib/ui/motion.ts`. CSS runs only the loops that play on their own.
 
-| Moment                                 | Where                                           | Timing                                        |
-| -------------------------------------- | ----------------------------------------------- | --------------------------------------------- |
-| Pack tear: shake, rip the strip, drop  | `tearPack`                                      | 0.7s shake, rip at 0.35s for 0.45s, 0.3s drop |
-| A new card rises in                    | `arrive`                                        | 0.5s, `back.out`                              |
-| Card flip                              | `turnCard`                                      | 0.55s, `back.out`                             |
-| Tilt toward the pointer, glare follows | `tiltToPointer`                                 | Follows in 0.08s, settles in 0.55s            |
-| A result lands                         | `pop`                                           | 0.35s                                         |
-| Foil sheen on a still big card         | `animate-sheen` (CSS)                           | 5s, back and forth                            |
-| Legend glow, Icon prism                | `animate-pulse-glow`, `animate-spin-glow` (CSS) | 1.2s, 3s                                      |
-| Cards wobble while trading             | `animate-wiggle` (CSS)                          | 0.32s                                         |
+| Moment                                                          | Where                                           | Timing                                                                             |
+| --------------------------------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Pack tear: shake, rip the strip, drop                           | `tearPack`                                      | 0.7s `sine.inOut` shake, rip at 0.35s for 0.45s `power2.in`, 0.3s `power1.in` drop |
+| A new card rises in                                             | `arrive`                                        | 0.5s, `back.out(1.8)`                                                              |
+| Card flip                                                       | `turnCard`                                      | 0.55s, `back.out(1.4)`                                                             |
+| Tilt toward the pointer, glare follows                          | `tiltToPointer`                                 | Follows in 0.08s, `none`; settles in 0.55s, `back.out(1.6)`                        |
+| A result lands                                                  | `pop`                                           | 0.35s, `back.out(2)`                                                               |
+| Foil sheen on a still big card                                  | `animate-sheen` (CSS)                           | 5s, `ease-in-out`, back and forth                                                  |
+| Legend glow, Icon prism                                         | `animate-pulse-glow`, `animate-spin-glow` (CSS) | 1.2s `ease-in-out`, 3s `linear`                                                    |
+| Cards wobble while trading                                      | `animate-wiggle` (CSS)                          | 0.32s, `ease-in-out`                                                               |
+| A button presses down its full edge and springs back            | `.btn` (CSS press), `releaseButton`             | Press at once, spring back 0.35s, `springOut`                                      |
+| The tab pill springs to the tapped tab and squashes as it lands | `placePill`                                     | 0.48s, `springOut`                                                                 |
+| Views swipe the full width, the old one out the other way       | `slideView`                                     | 0.35s in with `settle`, out with `easeIn`                                          |
+| Cards, tiles and list items pop in from 0.8x and 20px lower     | `staggerIn`                                     | 0.42s each, 0.06s apart, first 12, `springOut`                                     |
+| Each changed coin digit rolls, the pill pops to 1.25x           | `setCoins`                                      | Roll 0.32s, 0.05s apart, pop 0.42s, `springOut`                                    |
+| A ring of eight sparks flies out when coins are won             | `sparkRing`                                     | 0.65s, `easeOut`                                                                   |
+| A short buzz answers a main action                              | `buzz`                                          | 30ms, 40-60-80ms on a win, no easing, Guide switch                                 |
+
+The prototype names its easings in `EASE`: `springOut` is `cubic-bezier(.34, 1.7, .5, 1)`, `settle` is `cubic-bezier(.2, 1.15, .4, 1)`, `easeOut` is `cubic-bezier(.2, .9, .3, 1)` and `easeIn` is `cubic-bezier(.5, 0, .9, .5)`. On the site, `springOut` is `back.out(1.7)`.
+
+A new press, tap or coin change replaces the motion still running, so fast taps never queue. The buzz needs `navigator.vibrate`, so the switch shows only where it exists, and it is on by default.
 
 With reduced motion, every GSAP function finishes at once, the tilt stays still and every CSS loop stops.
 
 Animate only `transform` and `opacity`. Nothing flashes more than three times a second. Every reveal has a skip.
+
+### Buttons
+
+Every `.btn` has a solid bottom edge, 6px deep (5px on `small`), in a darker shade of its own colour. A press moves the button down by the full edge and the edge disappears. Letting go springs it up past its rest place and settles it. With reduced motion the press still moves down and the spring is skipped.
 
 ## App icon
 
