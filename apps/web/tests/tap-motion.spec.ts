@@ -24,15 +24,17 @@ test.describe('a button answers the finger @engines', () => {
 	for (const key of ['Space', 'Enter']) {
 		test(`${key} presses a button down while held and lets it return`, async ({ page }) => {
 			const button = page.locator('.btn.primary:not(:disabled)').first();
-			const top = async (): Promise<number> => (await button.boundingBox())?.y ?? Number.NaN;
+			// The key may also activate the button and move the page, so read the button's own
+			// transform and not its place on screen.
+			const shift = (): Promise<number> =>
+				button.evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).m42);
 			await button.focus();
-			const rest = await top();
 
 			await page.keyboard.down(key);
-			await expect.poll(top).toBeGreaterThanOrEqual(rest + 5);
+			await expect.poll(shift).toBeGreaterThanOrEqual(5);
 			await page.keyboard.up(key);
 
-			await expect.poll(top).toBeCloseTo(rest, 0);
+			await expect.poll(shift).toBe(0);
 		});
 	}
 });
