@@ -9,6 +9,7 @@ import {
 	replay,
 	prefersStill,
 	springBack,
+	springButtonsBack,
 	tearPack,
 	tiltToPointer
 } from './motion.ts';
@@ -225,6 +226,34 @@ test('a released button springs from its pressed place back to rest', () => {
 	expect(tween?.duration()).toBe(0.35);
 	tween?.progress(0);
 	expect(gsap.getProperty(button, 'y')).toBe(6);
+});
+
+test('a window blur lets go of a held button', () => {
+	askForReducedMotion(true);
+	const button = aBox();
+	button.className = 'btn';
+	const stop = springButtonsBack(document);
+	button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+	expect(button.hasAttribute('data-pressed')).toBe(true);
+
+	window.dispatchEvent(new Event('blur'));
+
+	expect(button.hasAttribute('data-pressed')).toBe(false);
+	stop();
+});
+
+test('a page hidden mid-press lets go of the held button', () => {
+	askForReducedMotion(true);
+	const button = aBox();
+	button.className = 'btn';
+	const stop = springButtonsBack(document);
+	button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+	vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+
+	document.dispatchEvent(new Event('visibilitychange'));
+
+	expect(button.hasAttribute('data-pressed')).toBe(false);
+	stop();
 });
 
 test('a second release cancels the first spring', () => {
