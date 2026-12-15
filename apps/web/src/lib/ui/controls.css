@@ -18,6 +18,7 @@
 
 /* ---------- Coins ---------- */
 .coins {
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	gap: 7px;
@@ -29,12 +30,8 @@
 	letter-spacing: var(--tracking-data);
 	text-transform: uppercase;
 }
-.coins {
-	position: relative;
-}
 .coinroll {
 	display: inline-flex;
-	vertical-align: bottom;
 	font-variant-numeric: tabular-nums;
 }
 .coinroll > .dg {
@@ -60,7 +57,6 @@
 	border: 2px solid var(--booking-ink);
 	border-radius: 50%;
 	background: var(--booking);
-	pointer-events: none;
 }
 .coin {
 	width: 20px;
@@ -315,7 +311,6 @@
 .badge {
 	position: absolute;
 	z-index: 4;
-	pointer-events: none;
 	padding: 0.28em 0.45em 0.2em;
 	border: 2px solid var(--card-ink);
 	border-radius: var(--radius-pill);

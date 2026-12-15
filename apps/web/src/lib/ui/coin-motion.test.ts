@@ -9,11 +9,8 @@ test('the first number and an unchanged number roll nothing', () => {
 	expect(planRoll(12, 12).moves).toBe(false);
 });
 
-test('winning coins rolls up and celebrates', () => {
+test('winning coins rolls up and celebrates, and spending rolls down and never does', () => {
 	expect(planRoll(12, 17)).toMatchObject({ moves: true, direction: 1, celebrate: true });
-});
-
-test('spending coins rolls down and never celebrates', () => {
 	expect(planRoll(17, 12)).toMatchObject({ moves: true, direction: -1, celebrate: false });
 });
 

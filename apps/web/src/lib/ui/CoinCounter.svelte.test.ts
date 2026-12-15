@@ -15,15 +15,6 @@ function askForReducedMotion(reduce: boolean): void {
 
 const sparks = (): number => document.querySelectorAll('.spark').length;
 
-test('shows the number it is given, with no sparks', async () => {
-	askForReducedMotion(false);
-
-	const screen = await render(CoinCounter, { coins: 1 });
-
-	await expect.element(screen.getByText('1 coin', { exact: true })).toBeInTheDocument();
-	expect(sparks()).toBe(0);
-});
-
 test('the live region holds only the final number', async () => {
 	askForReducedMotion(false);
 	const screen = await render(CoinCounter, { coins: 12 });

@@ -11,7 +11,7 @@ const SPARK_REACH_PX = 34;
 
 interface DigitPlan {
 	char: string;
-	/** The digit it replaces: '' when the number grew a place, undefined when this one stays. */
+	/** '' when the number grew a place, undefined when this digit stays. */
 	old: string | undefined;
 	delay: number;
 }
@@ -19,9 +19,7 @@ interface DigitPlan {
 interface RollPlan {
 	digits: DigitPlan[];
 	moves: boolean;
-	/** 1 rolls up and -1 rolls down. */
 	direction: 1 | -1;
-	/** Only a win is celebrated. Spending coins never is. */
 	celebrate: boolean;
 }
 
@@ -52,7 +50,6 @@ function sparkRing(box: HTMLElement): void {
 		const y = Math.sin(angle) * SPARK_REACH_PX;
 		const spark = document.createElement('span');
 		spark.className = 'spark';
-		spark.setAttribute('aria-hidden', 'true');
 		box.append(spark);
 		gsap.set(spark, { scale: 0.4 });
 		gsap.to(spark, {
@@ -73,7 +70,6 @@ function rollDigit(digit: DigitPlan, cell: HTMLElement, dir: 1 | -1): void {
 	if (digit.old !== '') {
 		const ghost = document.createElement('span');
 		ghost.className = 'ghost';
-		ghost.setAttribute('aria-hidden', 'true');
 		ghost.textContent = digit.old;
 		cell.append(ghost);
 		gsap.to(ghost, {
@@ -87,8 +83,13 @@ function rollDigit(digit: DigitPlan, cell: HTMLElement, dir: 1 | -1): void {
 			}
 		});
 	}
-	const options = { yPercent: dir * 100, opacity: 0, duration: roll, delay: digit.delay };
-	gsap.from(cell.firstElementChild, { ...options, ease: 'back.out(1.7)' });
+	gsap.from(cell.firstElementChild, {
+		yPercent: dir * 100,
+		opacity: 0,
+		duration: roll,
+		delay: digit.delay,
+		ease: 'back.out(1.7)'
+	});
 }
 
 /**
