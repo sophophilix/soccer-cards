@@ -58,7 +58,9 @@ test('a second tap during the tear does not open another pack', async () => {
 		.getByRole('button', { name: /^Pack of 10 cards/ })
 		.element() as HTMLButtonElement;
 	cover.click();
+	await expect.element(screen.getByRole('button', { name: /^Pack of 10 cards/ })).toBeDisabled();
 	cover.click();
+	(screen.getByRole('button', { name: /^Open free pack/ }).element() as HTMLElement).click();
 
 	await expect.element(screen.getByText('Card 1 of 10')).toBeVisible();
 	const saved = JSON.parse(browserStorage()?.getItem(STATE_KEY) ?? '{}') as { freePacks?: number };
