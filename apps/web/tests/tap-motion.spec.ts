@@ -68,6 +68,8 @@ test('the tab pill passes between the two tabs on its way @engines', async ({ pa
 	await page.goto('/packs');
 	const nav = page.getByRole('navigation', { name: 'Views' });
 	const pill = nav.locator('[data-tab-pill]');
+	// The pill is placed once the page has hydrated, so a tap now is a client-side move.
+	await expect(nav).toHaveAttribute('data-pill');
 	const startX = (await pill.boundingBox())?.x ?? Number.NaN;
 	const endX = (await nav.getByRole('link', { name: 'Games' }).boundingBox())?.x ?? Number.NaN;
 
