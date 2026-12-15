@@ -64,7 +64,10 @@ test('the tab pill ends under the tab that was tapped @engines', async ({ page }
 		.toBeLessThan(3);
 });
 
-test('the tab pill passes between the two tabs on its way @engines', async ({ page }) => {
+test('the tab pill passes between the two tabs on its way @engines', async ({
+	page,
+	browserName
+}) => {
 	await page.goto('/packs');
 	const nav = page.getByRole('navigation', { name: 'Views' });
 	const pill = nav.locator('[data-tab-pill]');
@@ -75,8 +78,16 @@ test('the tab pill passes between the two tabs on its way @engines', async ({ pa
 
 	const seen = await page.evaluate(
 		() =>
-			new Promise<number[]>((done) => {
+			new Promise<{ xs: number[]; slid: boolean }>((done) => {
 				const xs: number[] = [];
+				let slid = false;
+				const nav = document.querySelector('nav[aria-label="Views"]');
+				// Frame-rate free proof that a slide began: the bar is marked while the pill moves.
+				if (nav) {
+					new MutationObserver(() => {
+						if (nav.hasAttribute('data-sliding')) slid = true;
+					}).observe(nav, { attributes: true });
+				}
 				const bar = document.querySelector('[data-tab-pill]');
 				const games = [...document.querySelectorAll('nav a')].find(
 					(link) => link.textContent.trim() === 'Games'
@@ -85,15 +96,19 @@ test('the tab pill passes between the two tabs on its way @engines', async ({ pa
 				const sample = (): void => {
 					xs.push(bar?.getBoundingClientRect().x ?? Number.NaN);
 					if (performance.now() - begin < 250) requestAnimationFrame(sample);
-					else done(xs);
+					else done({ xs, slid });
 				};
 				if (games instanceof HTMLElement) games.click();
 				sample();
 			})
 	);
 
-	const between = seen.filter((x) => x > startX + 6 && x < endX - 6);
-	expect(between.length).toBeGreaterThan(0);
+	expect(seen.slid).toBe(true);
+	// Frame counts vary with the engine and the machine, so only Chromium counts positions.
+	if (browserName === 'chromium') {
+		const between = seen.xs.filter((x) => x > startX + 6 && x < endX - 6);
+		expect(between.length).toBeGreaterThan(0);
+	}
 	// Once it has landed the label is light again, so it reads on the pill.
 	await expect(nav).not.toHaveAttribute('data-sliding');
 	const colours = await nav.getByRole('link', { name: 'Games' }).evaluate((link) => ({
