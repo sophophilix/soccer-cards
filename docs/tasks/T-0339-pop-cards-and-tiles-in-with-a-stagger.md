@@ -7,6 +7,8 @@ agent: web-implementer
 paths:
   - apps/web/src/lib/ui/motion.ts
   - apps/web/src/lib/ui/motion.test.ts
+  - apps/web/src/lib/ui/stagger.ts
+  - apps/web/src/lib/ui/stagger.test.ts
   - apps/web/src/lib/collection/CollectionView.svelte
   - apps/web/src/routes/games/GamesMenu.svelte
   - apps/web/src/routes/match/PickTeam.svelte
@@ -30,6 +32,11 @@ opens, as drawn in the prototype (T-0331). Starts after T-0338.
 - Site: the Cards grid (`CollectionView.svelte`), the Games menu, the team picker and the Guide's
   tier list. Add one `staggerIn` (a Svelte action or a function) to
   `motion.ts` and use it in each.
+
+- `motion.ts` is at the 400-line lint limit since T-0335 (2026-12-16). Put this
+  task's new motion in `apps/web/src/lib/ui/stagger.ts` with its own test file. `motion.ts` keeps
+  `prefersStill()`, the `MOTION` timings and its existing functions; add
+  only a timing line there if one is needed.
 
 ## Motion rules (every site motion task)
 

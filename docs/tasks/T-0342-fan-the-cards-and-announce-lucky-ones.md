@@ -9,6 +9,8 @@ paths:
   - apps/web/src/routes/packs/PacksView.svelte.test.ts
   - apps/web/src/lib/ui/motion.ts
   - apps/web/src/lib/ui/motion.test.ts
+  - apps/web/src/lib/ui/pack-motion.ts
+  - apps/web/src/lib/ui/pack-motion.test.ts
   - apps/web/src/app.css
   - apps/web/tests/packs.spec.ts
 dependencies: []
@@ -33,6 +35,11 @@ the prototype (T-0332). Starts after T-0341, which shares its paths.
 - T-0332's review left two suggestions for this build: the pack wobbling
   back when a mouse only passes over it, and a re-render dropping the glow
   during an announcement. Avoid both.
+
+- `motion.ts` is at the 400-line lint limit since T-0335 (2026-12-16). Put this
+  task's new motion in `apps/web/src/lib/ui/pack-motion.ts` with its own test file. `motion.ts` keeps
+  `prefersStill()`, the `MOTION` timings and its existing functions; add
+  only a timing line there if one is needed.
 
 ## Motion rules (every site motion task)
 
