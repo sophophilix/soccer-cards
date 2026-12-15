@@ -46,6 +46,7 @@ function stageProps(match: PlayedMatch, buzz = true) {
 		setMusic: noop,
 		setSounds: noop,
 		setBuzz: noop,
+		reload: noop,
 		play: noop
 	};
 	return {

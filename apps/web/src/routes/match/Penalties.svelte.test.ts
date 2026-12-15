@@ -17,6 +17,7 @@ function aFakeSound(): Sound & { readonly log: string[] } {
 		setMusic: () => undefined,
 		setSounds: () => undefined,
 		setBuzz: () => undefined,
+		reload: () => undefined,
 		play: (name) => log.push(`play:${name}`),
 		startMusic: () => log.push('startMusic'),
 		stopMusic: () => log.push('stopMusic'),

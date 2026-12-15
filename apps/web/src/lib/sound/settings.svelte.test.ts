@@ -61,6 +61,17 @@ test('changing Music or Sounds keeps the Buzz choice', () => {
 	});
 });
 
+test('reload reads the cleared choices as on', () => {
+	const storage = new FakeStorage();
+	const settings = load(storage);
+	settings.setBuzz(false);
+	storage.removeItem(SOUND_KEY);
+
+	settings.reload();
+
+	expect(settings.buzz).toBe(true);
+});
+
 test('unreadable storage leaves Buzz on', () => {
 	const settings = createSoundSettings(() => ({
 		getItem: (): never => {

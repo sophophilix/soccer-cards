@@ -51,6 +51,19 @@ test('the Buzz switch is on at first and its label follows a tap', async () => {
 		.toHaveAttribute('aria-checked', 'false');
 });
 
+test('Start again turns Buzz back on in the page', async () => {
+	vi.stubGlobal('navigator', { vibrate: () => true });
+	const screen = await render(GuideView, {
+		...props,
+		onreset: () => clearPlayerStorage(browserStorage)
+	});
+	await screen.getByRole('switch', { name: 'Buzz: on' }).click();
+	await screen.getByRole('button', { name: 'Start again' }).click();
+	await screen.getByRole('button', { name: 'Tap again to delete all cards' }).click();
+
+	await expect.element(screen.getByRole('switch', { name: 'Buzz: on' })).toBeVisible();
+});
+
 test('turning Buzz on gives one short buzz', async () => {
 	const vibrate = vi.fn(() => true);
 	vi.stubGlobal('navigator', { vibrate });

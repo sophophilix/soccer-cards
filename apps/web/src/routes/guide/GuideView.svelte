@@ -82,6 +82,7 @@
 		}
 		resetArmed = false;
 		onreset();
+		sound?.reload();
 	}
 </script>
 

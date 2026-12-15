@@ -12,14 +12,7 @@ import type { Ramp } from './fades.ts';
 import type { BufferSourceLike, ContextLike, OscillatorLike } from './audio-types.ts';
 export type { BufferSourceLike, ContextLike, OscillatorLike };
 import type { SoundSettings } from './settings.svelte.ts';
-import {
-	CALM_FILE_MUSIC_LEVEL,
-	EFFECT_ROLES,
-	FILE_MUSIC_LEVEL,
-	MUSIC_ROLE,
-	loadCommentary,
-	loadSounds
-} from './sound-files.ts';
+import { EFFECT_ROLES, MUSIC_ROLE, fileLevel, loadCommentary, loadSounds } from './sound-files.ts';
 import type { FetchFile } from './sound-files.ts';
 import { clipSeconds, createSpeech } from './speech.ts';
 import { MUSIC_LEVEL, SOUNDS, SOUND_LEVEL, TUNES, soundSeconds } from './tones.ts';
@@ -50,6 +43,8 @@ export interface Sound {
 	readonly setMusic: (on: boolean) => void;
 	readonly setSounds: (on: boolean) => void;
 	readonly setBuzz: (on: boolean) => void;
+	/** Reads the saved choices again, after "Start again" has cleared them. */
+	readonly reload: () => void;
 	readonly play: (name: SoundName) => void;
 	readonly startMusic: (name?: TuneName) => void;
 	readonly stopMusic: () => void;
@@ -140,9 +135,6 @@ interface Music {
 	done: boolean;
 	cancelStop: (() => void) | undefined;
 }
-
-const fileLevel = (name: TuneName): number =>
-	name === 'calm' ? CALM_FILE_MUSIC_LEVEL : FILE_MUSIC_LEVEL;
 
 const defaultLater = (fn: () => void, ms: number): (() => void) => {
 	const handle = setTimeout(fn, ms);
@@ -361,6 +353,9 @@ export function createSound(deps: SoundDeps): Sound {
 		},
 		setBuzz(on) {
 			settings.setBuzz(on);
+		},
+		reload() {
+			settings.reload();
 		},
 		play(name) {
 			if (context === undefined || !settings.sounds || deps.page.isHidden()) return;

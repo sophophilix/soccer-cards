@@ -14,6 +14,8 @@ export interface SoundSettings {
 	readonly setMusic: (on: boolean) => void;
 	readonly setSounds: (on: boolean) => void;
 	readonly setBuzz: (on: boolean) => void;
+	/** Reads the saved choices again. Anything missing or unreadable goes back to on. */
+	readonly reload: () => void;
 }
 
 interface Choices {
@@ -74,6 +76,10 @@ export function createSoundSettings(getStorage: () => ItemStorage | undefined): 
 			return buzz;
 		},
 		load,
+		reload() {
+			loaded = false;
+			load();
+		},
 		setMusic(on) {
 			load();
 			music = on;
