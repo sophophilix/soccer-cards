@@ -94,33 +94,34 @@ Don't name a shared class after a Tailwind utility. A class called `fixed`, `hid
 
 ## Motion
 
-GSAP runs every animation a player starts, through `lib/ui/motion.ts`. CSS runs only the loops that play on their own.
+On the site, GSAP runs every animation a player starts, through `lib/ui/motion.ts`. CSS runs the loops that play on their own and the press on `.btn`. The prototype builds the same motion with Web Animations, in the functions named in the table, and a few keyframes for the pack.
 
-| Moment                                                          | Where                                           | Timing                                                                             |
-| --------------------------------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Pack tear: shake, rip the strip, drop                           | `tearPack`                                      | 0.7s `sine.inOut` shake, rip at 0.35s for 0.45s `power2.in`, 0.3s `power1.in` drop |
-| A new card rises in                                             | `arrive`                                        | 0.5s, `back.out(1.8)`                                                              |
-| Card flip                                                       | `turnCard`                                      | 0.55s, `back.out(1.4)`                                                             |
-| Tilt toward the pointer, glare follows                          | `tiltToPointer`                                 | Follows in 0.08s, `none`; settles in 0.55s, `back.out(1.6)`                        |
-| A result lands                                                  | `pop`                                           | 0.35s, `back.out(2)`                                                               |
-| Foil sheen on a still big card                                  | `animate-sheen` (CSS)                           | 5s, `ease-in-out`, back and forth                                                  |
-| Legend glow, Icon prism                                         | `animate-pulse-glow`, `animate-spin-glow` (CSS) | 1.2s `ease-in-out`, 3s `linear`                                                    |
-| Cards wobble while trading                                      | `animate-wiggle` (CSS)                          | 0.32s, `ease-in-out`                                                               |
-| A button presses down its full edge and springs back            | `.btn` (CSS press), `releaseButton`             | Press at once, spring back 0.35s, `springOut`                                      |
-| The tab pill springs to the tapped tab and squashes as it lands | `placePill`                                     | 0.48s, `springOut`                                                                 |
-| Views swipe the full width, the old one out the other way       | `slideView`                                     | 0.35s in with `settle`, out with `easeIn`                                          |
-| Cards, tiles and list items pop in from 0.8x and 20px lower     | `staggerIn`                                     | 0.42s each, 0.06s apart, first 12, `springOut`                                     |
-| Each changed coin digit rolls, the pill pops to 1.25x           | `setCoins`                                      | Roll 0.32s, 0.05s apart, pop 0.42s, `springOut`                                    |
-| A ring of eight sparks flies out when coins are won             | `sparkRing`                                     | 0.65s, `easeOut`                                                                   |
-| A short buzz answers a main action                              | `buzz`                                          | 30ms, 40-60-80ms on a win, no easing, Guide switch                                 |
+| Moment                                                          | Where                                           | Timing                                                                                      |
+| --------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Holding a pack shakes it harder                                 | `chargePack`, `relaxPack`                       | 0.5s `ease-in`; letting go eases back in 0.35s, `springOut`                                 |
+| Pack tear: shake harder, glow at the seam, rip the strip, drop  | `.pack.tearing` (CSS `shake`, `seam`, `rip`, `drop`) | 0.6s `ease-in` shake and glow, rip at 0.6s for 0.45s `ease`, 0.3s `ease` drop at 1.05s |
+| The next cards wait as a fanned, face-down stack                | `.deck` (CSS)                                   | Still                                                                                       |
+| A lucky card glows before it flips: Rare ring, Legend gold burst, Icon prism burst with rays | `.deck.rare`, `.deck.legend`, `.deck.icon` (CSS) | One burst of 0.8s to 1s, `easeOut`; Legend and Icon keep a soft glow, 1.2s `ease-in-out` and 3s `linear` |
+| A tap sends the face-up card to the side and flips the next in  | `showReveal`                                    | Out 0.32s, `easeIn`; flip in 0.42s, `springOut`                                             |
+| The summary deals its cards into the grid                       | `dealIn`                                        | 0.38s each, 0.04s apart, first 20, `springOut`                                              |
+| Tilt toward the pointer, glare follows                          | `bigCard` (pointer handlers)                    | Follows in 0.08s, `linear`; settles in 0.55s, `cubic-bezier(.3, 1.3, .5, 1)`                |
+| Foil sheen on a still big card                                  | `sheen` (CSS)                                   | 5s, `ease-in-out`, back and forth                                                           |
+| Cards wobble while trading                                      | `wiggle` (CSS)                                  | 0.32s, `ease-in-out`                                                                        |
+| A button presses down its full edge and springs back            | `.btn` (CSS press), `releaseButton`             | Press at once, spring back 0.35s, `easeOut`                                                 |
+| The tab pill springs to the tapped tab and squashes as it lands | `placePill`                                     | 0.48s, `springOut`                                                                          |
+| Views swipe the full width, the old one out the other way       | `slideView`                                     | 0.35s, `settle` in and out                                                                  |
+| Cards, tiles and list items pop in from 0.8x and 20px lower     | `staggerIn`                                     | 0.42s each, 0.06s apart, first 12, `springOut`                                              |
+| Each changed coin digit rolls, the pill pops to 1.25x           | `setCoins`                                      | Roll 0.32s, 0.05s apart, `easeIn` out and `springOut` in; pop 0.42s, `springOut`            |
+| A ring of eight sparks flies out when coins are won             | `sparkRing`                                     | 0.65s, `easeOut`                                                                            |
+| A short buzz answers a main action                              | `buzz`                                          | 30ms, 40-60-80ms on a win, no easing, Guide switch                                          |
 
 The prototype names its easings in `EASE`: `springOut` is `cubic-bezier(.34, 1.7, .5, 1)`, `settle` is `cubic-bezier(.2, 1.15, .4, 1)`, `easeOut` is `cubic-bezier(.2, .9, .3, 1)` and `easeIn` is `cubic-bezier(.5, 0, .9, .5)`. On the site, `springOut` is `back.out(1.7)`.
 
 A new press, tap or coin change replaces the motion still running, so fast taps never queue. The buzz needs `navigator.vibrate`, so the switch shows only where it exists, and it is on by default.
 
-With reduced motion, every GSAP function finishes at once, the tilt stays still and every CSS loop stops.
+With reduced motion, every animation finishes at once, the tilt stays still and every CSS loop stops. Each tap then shows the next card, with no shake, burst or fan movement.
 
-Animate only `transform` and `opacity`. Nothing flashes more than three times a second. Every reveal has a skip.
+Animate only `transform` and `opacity`. Nothing flashes more than three times a second. Every reveal has a skip: a pack opening has "Skip to all cards" at any point.
 
 ### Buttons
 
