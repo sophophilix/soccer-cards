@@ -153,12 +153,21 @@ export function springButtonsBack(doc: Document): () => void {
 	const onPointerDown = (event: PointerEvent): void => {
 		press(event.target);
 	};
+	// Switching apps can swallow the release, which would leave the button down.
+	const onHidden = (): void => {
+		if (doc.visibilityState === 'hidden') release();
+	};
+	const view = doc.defaultView;
+	view?.addEventListener('blur', release);
+	doc.addEventListener('visibilitychange', onHidden);
 	doc.addEventListener('pointerdown', onPointerDown);
 	doc.addEventListener('pointerup', release);
 	doc.addEventListener('pointercancel', release);
 	doc.addEventListener('keydown', onKeyDown);
 	doc.addEventListener('keyup', onKeyUp);
 	return () => {
+		view?.removeEventListener('blur', release);
+		doc.removeEventListener('visibilitychange', onHidden);
 		doc.removeEventListener('pointerdown', onPointerDown);
 		doc.removeEventListener('pointerup', release);
 		doc.removeEventListener('pointercancel', release);
