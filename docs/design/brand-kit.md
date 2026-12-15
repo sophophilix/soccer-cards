@@ -96,16 +96,24 @@ Don't name a shared class after a Tailwind utility. A class called `fixed`, `hid
 
 GSAP runs every animation a player starts, through `lib/ui/motion.ts`. CSS runs only the loops that play on their own.
 
-| Moment                                 | Where                                           | Timing                                        |
-| -------------------------------------- | ----------------------------------------------- | --------------------------------------------- |
-| Pack tear: shake, rip the strip, drop  | `tearPack`                                      | 0.7s shake, rip at 0.35s for 0.45s, 0.3s drop |
-| A new card rises in                    | `arrive`                                        | 0.5s, `back.out`                              |
-| Card flip                              | `turnCard`                                      | 0.55s, `back.out`                             |
-| Tilt toward the pointer, glare follows | `tiltToPointer`                                 | Follows in 0.08s, settles in 0.55s            |
-| A result lands                         | `pop`                                           | 0.35s                                         |
-| Foil sheen on a still big card         | `animate-sheen` (CSS)                           | 5s, back and forth                            |
-| Legend glow, Icon prism                | `animate-pulse-glow`, `animate-spin-glow` (CSS) | 1.2s, 3s                                      |
-| Cards wobble while trading             | `animate-wiggle` (CSS)                          | 0.32s                                         |
+| Moment                                   | Where                                           | Timing                                        |
+| ---------------------------------------- | ----------------------------------------------- | --------------------------------------------- |
+| Pack tear: shake, rip the strip, drop    | `tearPack`                                      | 0.7s shake, rip at 0.35s for 0.45s, 0.3s drop |
+| A new card rises in                      | `arrive`                                        | 0.5s, `back.out`                              |
+| Card flip                                | `turnCard`                                      | 0.55s, `back.out`                             |
+| Tilt toward the pointer, glare follows   | `tiltToPointer`                                 | Follows in 0.08s, settles in 0.55s            |
+| A result lands                           | `pop`                                           | 0.35s                                         |
+| Foil sheen on a still big card           | `animate-sheen` (CSS)                           | 5s, back and forth                            |
+| Legend glow, Icon prism                  | `animate-pulse-glow`, `animate-spin-glow` (CSS) | 1.2s, 3s                                      |
+| Cards wobble while trading               | `animate-wiggle` (CSS)                          | 0.32s                                         |
+| A button squashes, then springs back     | `.btn` (CSS)                                    | Press 0.06s, spring back 0.34s, overshoot     |
+| The tab pill slides to the tapped tab    | `slideTab`                                      | 0.32s, small overshoot                        |
+| A view slides in from the tapped side    | `slideView`                                     | 0.2s, 28px, `expo.out`                        |
+| Cards and list items enter in turn       | `staggerIn`                                     | 0.26s each, 0.03s apart, first 24 only        |
+| The coin number rolls and the pill bumps | `rollCoins`                                     | Roll 0.26s, bump 0.3s, `back.out`             |
+| A short buzz answers a main action       | `buzz`                                          | 30ms, 40-60-80ms on a win, Guide switch       |
+
+A new press, tap or coin change replaces the motion still running, so fast taps never queue. The buzz needs `navigator.vibrate`, so the switch shows only where it exists, and it is on by default.
 
 With reduced motion, every GSAP function finishes at once, the tilt stays still and every CSS loop stops.
 

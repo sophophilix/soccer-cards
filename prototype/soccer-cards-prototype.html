@@ -63,14 +63,19 @@ p { margin: 0; max-width: 60ch; }
 .muted { color: var(--muted); }
 .label { font: 800 15px/1.2 var(--font-data); letter-spacing: .12em; text-transform: uppercase; }
 .coins { display: inline-flex; align-items: center; gap: 7px; font: 800 18px/1 var(--font-data); letter-spacing: .06em; text-transform: uppercase; background: var(--surface); border: 2px solid var(--fg); border-radius: 999px; padding: 6px 12px 5px 7px; }
+.coinroll { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; }
+.coinroll > span { display: inline-block; }
+.coinroll > .ghost { position: absolute; left: 0; top: 0; }
 .coin { width: 20px; height: 20px; border-radius: 50%; background: var(--booking); border: 2px solid var(--booking-ink); box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .18); }
 
-.tabs { display: flex; gap: 4px; background: var(--surface); border: 2px solid var(--fg); border-radius: 999px; padding: 4px; }
+.tabs { position: relative; display: flex; gap: 4px; background: var(--surface); border: 2px solid var(--fg); border-radius: 999px; padding: 4px; }
 .tab {
   all: unset; cursor: pointer; font: 800 16px/1 var(--font-data); letter-spacing: .08em; text-transform: uppercase;
   padding: 10px 13px 9px; border-radius: 999px; color: var(--fg); white-space: nowrap;
 }
-.tab[aria-current="page"] { background: var(--fg); color: var(--bg); }
+.tab { position: relative; z-index: 1; }
+.tab[aria-current="page"] { color: var(--bg); }
+.tabpill { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; background: var(--fg); pointer-events: none; transform-origin: 0 0; opacity: 0; transition: transform .32s cubic-bezier(.34, 1.3, .5, 1); }
 @media (max-width: 480px) {
   .tabs { gap: 0; padding: 3px; }
   .tab { flex: 1 1 auto; text-align: center; font-size: 13px; letter-spacing: .02em; padding: 10px 5px 9px; }
@@ -81,12 +86,13 @@ p { margin: 0; max-width: 60ch; }
   font: 800 17px/1 var(--font-data); letter-spacing: .08em; text-transform: uppercase;
   padding: 12px 18px 11px; border-radius: 999px; border: 2px solid var(--fg);
   background: var(--surface); color: var(--fg); cursor: pointer;
-  box-shadow: 0 3px 0 var(--fg); transition: transform .08s, box-shadow .08s;
+  box-shadow: 0 3px 0 var(--fg); transition: transform .34s cubic-bezier(.34, 1.7, .5, 1);
 }
 .btn.primary { background: var(--accent); color: var(--accent-ink); }
 .btn[aria-pressed="true"] { background: var(--booking); color: var(--booking-ink); }
 .btn.small { font-size: 15px; padding: 9px 13px 8px; }
-.btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--fg); }
+.btn:active { transform: translateY(3px) scale(.95, .92); box-shadow: 0 0 0 var(--fg); transition-duration: .06s; }
+.btn[role="switch"][aria-checked="true"] { background: var(--booking); color: var(--booking-ink); }
 .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; transform: none; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .row.center { justify-content: center; }
@@ -448,7 +454,7 @@ p { margin: 0; max-width: 60ch; }
 .livebtns .btn { min-height: 56px; min-width: 64px; padding-inline: 10px; touch-action: manipulation; }
 
 @media (prefers-reduced-motion: reduce) {
-  .inner, .slot, .face { transition: none; }
+  .inner, .slot, .face, .btn, .tabpill { transition: none; }
   .card.big.idle, .spot .card.big.idle, .pack.tearing, .pack.tearing::before, .grid.trading .slot, .spot.legend::before, .spot.icon::before { animation: none; }
 }
 
@@ -518,6 +524,7 @@ p { margin: 0; max-width: 60ch; }
       <span class="coins" aria-live="polite"><span class="coin" aria-hidden="true"></span><span id="coins">0 coins</span></span>
     </div>
     <nav class="tabs" aria-label="Sections">
+      <span class="tabpill" id="tabpill" aria-hidden="true"></span>
       <button class="tab" type="button" data-go="packs">Packs</button>
       <button class="tab" type="button" data-go="battle">Match</button>
       <button class="tab" type="button" data-go="games">Games</button>
@@ -814,6 +821,10 @@ p { margin: 0; max-width: 60ch; }
     <div id="guidetiers" class="view"></div>
     <p class="muted" id="guideodds"></p>
     <p class="muted">Icons are all-time greats, picked by hand. Every other card earns its kind from the big number on its front: Legend is 88 or more, Rare is 84 to 87, and Base is 83 or less. Ratings, goals, fees and awards are sample numbers for the prototype, not live data. Photos come from Wikimedia Commons under free licences, and the back of each card names the photographer.</p>
+    <div class="row" id="buzzrow" hidden>
+      <button class="btn small" type="button" role="switch" aria-checked="true" id="buzz">Buzz: on</button>
+      <span class="muted">A short buzz when you open a pack, kick off or win.</span>
+    </div>
     <div class="row">
       <button class="btn small" type="button" id="reset">Start again</button>
       <span class="muted">Your cards are saved on this device only.</span>
@@ -1122,7 +1133,7 @@ p { margin: 0; max-width: 60ch; }
 
   // ---------- State (saved on this device only) ----------
   var KEY = 'soccer-cards-proto-v4';
-  function fresh() { return { owned: {}, favs: {}, cols: 5, opened: 0, coins: 0, free: 2, wins: 0, losses: 0, team: [], pending: null, div: 0, divWins: 0, train: {}, trainPts: 0 }; }
+  function fresh() { return { owned: {}, favs: {}, cols: 5, opened: 0, coins: 0, free: 2, wins: 0, losses: 0, team: [], pending: null, div: 0, divWins: 0, train: {}, trainPts: 0, buzz: true }; }
   var S = fresh();
   try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.owned) { for (var k in saved) S[k] = saved[k]; } } catch (e) {}
   if (!S.train || typeof S.train !== 'object') S.train = {};
@@ -1146,12 +1157,81 @@ p { margin: 0; max-width: 60ch; }
   }
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ---------- Motion (Web Animations; transform and opacity only; names match lib/ui/motion.ts) ----------
+  var MOTION = { slideView: 200, slideDist: 28, stagger: 30, staggerRise: 260, staggerMax: 24, rollCoins: 260, bumpCoins: 300, buzz: 30 };
+  function still() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  // A new animation on a node replaces the one still running, so fast taps never queue.
+  function play(node, frames, options) {
+    node.getAnimations().forEach(function (a) { a.cancel(); });
+    return node.animate(frames, options);
+  }
+  function slideView(node, dir) {
+    if (still() || !dir) return;
+    play(node, [{ transform: 'translateX(' + dir * MOTION.slideDist + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: MOTION.slideView, easing: 'cubic-bezier(.2,.9,.3,1)' });
+  }
+  function staggerIn(nodes) {
+    if (still()) return;
+    var shown = Array.prototype.filter.call(nodes, function (n) { return n.offsetParent !== null; }).slice(0, MOTION.staggerMax);
+    shown.forEach(function (n, i) {
+      play(n, [{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: MOTION.staggerRise, delay: 60 + i * MOTION.stagger, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' });
+    });
+  }
+  var shownCoins = null;
+  function setCoins() {
+    var el = $('coins'), prev = shownCoins; shownCoins = S.coins;
+    var num = el.firstChild && el.firstChild.className === 'coinroll' ? el.firstChild : null;
+    if (!num) {
+      el.textContent = '';
+      num = document.createElement('span'); num.className = 'coinroll';
+      num.appendChild(document.createElement('span'));
+      el.appendChild(num); el.appendChild(document.createTextNode(''));
+    }
+    var cur = num.firstChild;
+    cur.textContent = String(S.coins);
+    el.lastChild.textContent = S.coins === 1 ? ' coin' : ' coins';
+    if (prev === null || prev === S.coins || still()) return;
+    var dir = S.coins > prev ? 1 : -1;
+    Array.prototype.forEach.call(num.querySelectorAll('.ghost'), function (g) { g.remove(); });
+    var ghost = document.createElement('span'); ghost.className = 'ghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.textContent = String(prev);
+    num.appendChild(ghost);
+    var out = ghost.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + -dir * 100 + '%)', opacity: 0 }], { duration: MOTION.rollCoins, easing: 'ease-in' });
+    out.onfinish = function () { ghost.remove(); };
+    play(cur, [{ transform: 'translateY(' + dir * 100 + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: MOTION.rollCoins, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    play(el.parentElement, [{ transform: 'none' }, { transform: 'scale(1.14)' }, { transform: 'none' }], { duration: MOTION.bumpCoins, easing: 'cubic-bezier(.34, 1.7, .5, 1)' });
+  }
+  // One pill slides to the tapped tab. It is placed with no motion on load, on resize and when a tab's width changes.
+  var pillW = 0;
+  function placePill(slide) {
+    var pill = $('tabpill'), tab = document.querySelector('.tab[aria-current="page"]');
+    if (!tab) return;
+    var x = tab.offsetLeft, w = tab.offsetWidth;
+    if (slide && !still() && pillW) {
+      pill.style.transform = 'translateX(' + x + 'px) scaleX(' + w / pillW + ')';
+      return;
+    }
+    pill.style.transition = 'none';
+    pill.style.top = tab.offsetTop + 'px'; pill.style.height = tab.offsetHeight + 'px';
+    pill.style.width = w + 'px'; pillW = w;
+    pill.style.transform = 'translateX(' + x + 'px)'; pill.style.opacity = '1';
+    void pill.offsetWidth;
+    pill.style.transition = '';
+  }
+  $('tabpill').addEventListener('transitionend', function () { placePill(false); });
+  if (window.ResizeObserver) {
+    var tabWatch = new ResizeObserver(function () { placePill(false); });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) { tabWatch.observe(t); });
+  }
+  // A short pulse answers the main actions, where the phone has one and the switch in the Guide is on.
+  var canBuzz = typeof navigator.vibrate === 'function';
+  function buzz(pattern) { if (canBuzz && S.buzz !== false) { try { navigator.vibrate(pattern || MOTION.buzz); } catch (e) {} } }
+
   // ---------- Views ----------
   var VIEWS = ['packs', 'battle', 'games', 'cards', 'guide'], view = 'packs';
   function go(v) {
     if (battle && !battle.done && v !== 'battle') finishBattle();
     if (v !== 'games') gamesStop();
     if (v !== 'battle') liveStop();
+    var from = view, entered = viewShown;
     view = VIEWS.indexOf(v) < 0 ? 'packs' : v;
     VIEWS.forEach(function (name) { $('view-' + name).hidden = name !== view; });
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
@@ -1159,9 +1239,14 @@ p { margin: 0; max-width: 60ch; }
     });
     if (location.hash.slice(1) !== view) { try { history.replaceState(null, '', '#' + view); } catch (e) { location.hash = view; } }
     render();
+    placePill(entered && from !== view);
+    if (entered && from !== view) slideView($('view-' + view), VIEWS.indexOf(view) > VIEWS.indexOf(from) ? 1 : -1);
+    if (from !== view || !entered) staggerIn($('view-' + view).querySelectorAll('.slot, .btn.tile, .tier'));
+    viewShown = true;
   }
+  var viewShown = false;
   function render() {
-    $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+    setCoins();
     $('tab-cards').textContent = 'Cards (' + totalCards() + ')';
     if (view === 'packs') renderPacks();
     if (view === 'battle') renderBattle();
@@ -1230,8 +1315,8 @@ p { margin: 0; max-width: 60ch; }
     if (!canOpen(type)) { toast('You need ' + PACKS[type].cost + ' coins. Win matches to earn them.'); return; }
     if (type === 'pack' && S.free > 0) S.free--; else S.coins -= PACKS[type].cost;
     S.pending = { type: type, ids: drawPack(type) };
-    save(); packIdx = 0; tearing = true;
-    $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+    save(); packIdx = 0; tearing = true; buzz();
+    setCoins();
     $('pack-' + type).classList.add('tearing');
     setTimeout(function () { tearing = false; packStage = 'reveal'; if (view === 'packs') renderPacks(); }, reduceMotion ? 0 : 1000);
   }
@@ -1415,6 +1500,7 @@ p { margin: 0; max-width: 60ch; }
   }
   function startBattle() {
     var mine = teamIds(); if (mine.length !== TEAM) return;
+    buzz();
     var ai = aiSide(), form = formation(), tac = tactic(), lu = lineUp(mine, form);
     var myEdge = TACTICS[tac].beats === ai.tactic, aiEdge = TACTICS[ai.tactic].beats === tac;
     battle = {
@@ -1494,7 +1580,8 @@ p { margin: 0; max-width: 60ch; }
       if (S.divWins >= WINS_TO_GO_UP && (S.div || 0) < DIVISIONS.length - 1) { S.div = (S.div || 0) + 1; S.divWins = 0; up = ' You go up to ' + division().name + '!'; }
     } else { S.losses++; }
     save();
-    $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+    setCoins();
+    if (won) buzz([40, 60, 80]);
     $('skiprow').hidden = true;
     var score = battle.you + ' – ' + battle.them + (onPens ? ' (' + q.you + ' – ' + q.them + ' on penalties)' : '');
     var r = $('result'); r.hidden = false;
@@ -1606,7 +1693,7 @@ p { margin: 0; max-width: 60ch; }
   }
   function memFinish() {
     var n = mem.pairs, bonus = mem.turns <= n * 2 ? 1 : 0, earned = MEM_COINS[n] + bonus;
-    S.coins += earned; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+    S.coins += earned; save(); setCoins();
     memText('Board finished.');
     var box = $('mem-done'); box.hidden = false;
     box.innerHTML = '<h2 tabindex="-1" id="mem-win">All ' + n + ' pairs found!</h2>' +
@@ -1742,7 +1829,7 @@ p { margin: 0; max-width: 60ch; }
     }
     S.train[tr.id] = t;
     S.trainPts += points; var coins = Math.floor(S.trainPts / TR_POINTS_PER_COIN); S.trainPts -= coins * TR_POINTS_PER_COIN;
-    S.coins += coins; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+    S.coins += coins; save(); setCoins();
     var msg = full ? fullName(p) + ' is fully trained at ' + names.join(' and ').toLowerCase() + '.' :
       wentUp ? fullName(p) + ' went up a level! Now ' + names.map(function (n, k) { return n + ' +' + t.b[at[k]]; }).join(', ') + '.' : 'The bar is at ' + t.pts * 10 + '%.';
     trStop(); tr.mode = 'done'; renderTrain();
@@ -2141,7 +2228,7 @@ p { margin: 0; max-width: 60ch; }
     if (!tt || tt.checked) return;
     var spells = ttSpells(), p = BY_ID[tt.ids[tt.i]];
     tt.checked = true; tt.ok = tt.trail.every(function (t, n) { return t.club === spells[n].club; });
-    if (tt.ok) { tt.right++; S.coins += 1; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins'); }
+    if (tt.ok) { tt.right++; S.coins += 1; save(); setCoins(); }
     ttText(tt.ok ? 'Right! That is ' + fullName(p) + '’s trail. You earned 1 coin.' : 'Not this time. Here is ' + fullName(p) + '’s real trail. Each club shows its years.');
     renderTrail(); $('tt-next').focus();
   });
@@ -2152,7 +2239,7 @@ p { margin: 0; max-width: 60ch; }
   });
   function ttFinish() {
     var n = tt.right, earned = n + TT_FINISH_COINS;
-    S.coins += TT_FINISH_COINS; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+    S.coins += TT_FINISH_COINS; save(); setCoins();
     ttText('Round finished.'); $('tt-board').hidden = true;
     var box = $('tt-done'); box.hidden = false;
     box.innerHTML = '<h2 tabindex="-1" id="tt-win">Round finished!</h2>' +
@@ -2213,7 +2300,7 @@ p { margin: 0; max-width: 60ch; }
     if (!cn || cn.answered) return;
     cn.answered = true; cn.picked = club;
     var ok = club === cn.club;
-    if (ok) { cn.right++; S.coins += 1; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins'); }
+    if (ok) { cn.right++; S.coins += 1; save(); setCoins(); }
     cnText(ok ? 'Right! Both played for ' + cn.club + '. You earned 1 coin.' : 'Not this one. Both played for ' + cn.club + '. Their years are below.');
     renderConnect(); $('cn-next').focus();
   }
@@ -2224,7 +2311,7 @@ p { margin: 0; max-width: 60ch; }
   });
   function cnFinish() {
     var n = cn.right, total = cn.pairs.length, earned = n + CN_FINISH_COINS;
-    S.coins += CN_FINISH_COINS; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+    S.coins += CN_FINISH_COINS; save(); setCoins();
     cnText('Round finished.'); $('cn-board').hidden = true;
     var box = $('cn-done'); box.hidden = false;
     box.innerHTML = '<h2 tabindex="-1" id="cn-win">Round finished!</h2>' +
@@ -2292,7 +2379,7 @@ p { margin: 0; max-width: 60ch; }
     if (!gc || gc.answered) return;
     gc.answered = true; gc.picked = club;
     var ok = club === gc.club;
-    if (ok) { gc.right++; S.coins += 1; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins'); }
+    if (ok) { gc.right++; S.coins += 1; save(); setCoins(); }
     gcText(ok ? 'Right! You earned 1 coin. The hidden club was ' + gc.club : 'Not this one. The hidden club was ' + gc.club + ' and it is marked now');
     renderClub(); $('gc-next').focus();
   }
@@ -2303,7 +2390,7 @@ p { margin: 0; max-width: 60ch; }
   });
   function gcFinish() {
     var n = gc.right, total = gc.ids.length, earned = n + GC_FINISH_COINS;
-    S.coins += GC_FINISH_COINS; save(); $('coins').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+    S.coins += GC_FINISH_COINS; save(); setCoins();
     gcText('Round finished.'); $('gc-board').hidden = true;
     var box = $('gc-done'); box.hidden = false;
     box.innerHTML = '<h2 tabindex="-1" id="gc-win">Round finished!</h2>' +
@@ -2397,6 +2484,7 @@ p { margin: 0; max-width: 60ch; }
   // ---------- Collector guide ----------
   var resetArmed = false;
   function renderGuide() {
+    renderBuzz();
     var have = ownedIds().length;
     $('guidecount').textContent = have + ' of ' + PLAYERS.length + ' collected';
     $('guidemeter').style.width = (have / PLAYERS.length * 100) + '%';
@@ -2424,6 +2512,12 @@ p { margin: 0; max-width: 60ch; }
     });
     resetArmed = false; $('reset').textContent = 'Start again';
   }
+  function renderBuzz() {
+    $('buzzrow').hidden = !canBuzz;
+    var on = S.buzz !== false;
+    $('buzz').setAttribute('aria-checked', String(on)); $('buzz').textContent = on ? 'Buzz: on' : 'Buzz: off';
+  }
+  $('buzz').addEventListener('click', function () { S.buzz = S.buzz === false; save(); renderBuzz(); buzz(); });
   $('reset').addEventListener('click', function () {
     if (!resetArmed) { resetArmed = true; $('reset').textContent = 'Tap again to delete all cards'; return; }
     clearInterval(battleTimer); battle = null;
@@ -2456,6 +2550,7 @@ p { margin: 0; max-width: 60ch; }
     });
   }
   function liveStart() {
+    buzz();
     var mine = ownedIds().map(function (id) { return BY_ID[id]; }), mineIds = {};
     mine.forEach(function (p) { mineIds[p.id] = 1; });
     var pool = PLAYERS.filter(function (p) { return !mineIds[p.id]; }).sort(function (a, b) { return b.s.ovr - a.s.ovr; }).slice(0, 40);
@@ -2605,6 +2700,7 @@ p { margin: 0; max-width: 60ch; }
     var L = live; L.state = 'over'; cancelAnimationFrame(liveRaf); L.banner = null;
     var a = L.score[0], c = L.score[1], head = a > c ? 'You win!' : a === c ? 'Draw' : 'You lose';
     liveSay('Full time. ' + liveScoreText() + ' ' + head);
+    if (a > c) buzz([40, 60, 80]);
     $('liveclock').textContent = 'FT'; liveDraw();
     var r = $('liveresult'); r.hidden = false;
     r.innerHTML = '<h2>' + head + '</h2><p>' + a + ' – ' + c + '. ' + (a > c ? 'In the real game this pays coins.' : a === c ? 'In the real game a draw goes to penalties.' : 'Good try. Play again, or switch to Slow.') + '</p>' +
