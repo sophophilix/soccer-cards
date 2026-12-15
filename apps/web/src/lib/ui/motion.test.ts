@@ -223,6 +223,7 @@ test('a released button springs from its pressed place back to rest', () => {
 
 	const [tween] = gsap.getTweensOf(button);
 	expect(tween?.duration()).toBe(0.35);
+	tween?.progress(0);
 	expect(gsap.getProperty(button, 'y')).toBe(6);
 });
 
