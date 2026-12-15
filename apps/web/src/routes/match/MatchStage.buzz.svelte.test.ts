@@ -36,9 +36,18 @@ function aMoment(side: SideName, outcome: Moment['outcome']): Moment {
 	return { minute: 10, side, ballWinner: shooter, shooter, keeper: lines.GK[0], outcome } as Moment;
 }
 
-function stageProps(match: PlayedMatch, sounds = true) {
+function stageProps(match: PlayedMatch, buzz = true) {
 	const noop = () => undefined;
-	const sound = { music: true, sounds, listen: noop, setMusic: noop, setSounds: noop, play: noop };
+	const sound = {
+		music: true,
+		sounds: true,
+		buzz,
+		listen: noop,
+		setMusic: noop,
+		setSounds: noop,
+		setBuzz: noop,
+		play: noop
+	};
 	return {
 		match,
 		cardSet: aCardSet(),
@@ -51,7 +60,7 @@ function stageProps(match: PlayedMatch, sounds = true) {
 	};
 }
 
-test('a home goal with Sounds off does not buzz', async () => {
+test('a home goal with Buzz off does not buzz', async () => {
 	const screen = await render(MatchStage, stageProps(aMatchWith([aMoment('home', 'goal')]), false));
 	await expect.element(screen.getByTestId('clock'), { timeout: 5000 }).toHaveTextContent('FT');
 	expect(vibrate).not.toHaveBeenCalled();
