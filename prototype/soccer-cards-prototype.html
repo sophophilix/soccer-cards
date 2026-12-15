@@ -131,14 +131,56 @@ p { margin: 0; max-width: 60ch; }
 .pack .name { font: 400 15cqw/.92 var(--font-display); text-transform: uppercase; transform: rotate(-5deg); text-shadow: 1cqw 1cqw 0 var(--card-ink); }
 .pack .ten { background: var(--booking); color: var(--booking-ink); font-weight: 800; font-size: 8cqw; line-height: 1; letter-spacing: .08em; padding: 2cqw 4cqw 1.6cqw; transform: rotate(3deg); box-shadow: 1cqw 1cqw 0 var(--card-ink); }
 .pack .mix { font-weight: 800; font-size: 5.4cqw; line-height: 1.25; letter-spacing: .12em; }
-.pack.tearing { animation: shake .7s ease-in-out, drop .3s .7s forwards; }
-.pack.tearing::before { animation: rip .45s .35s forwards; }
-@keyframes shake { 20% { transform: rotate(-4deg); } 40% { transform: rotate(4deg) scale(1.03); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(3deg) scale(1.05); } }
-@keyframes rip { to { transform: translate(40%, -260%) rotate(24deg); opacity: 0; } }
-@keyframes drop { to { transform: translateY(30px) scale(.9); opacity: 0; } }
+.pack.tearing { animation: shake .6s ease-in forwards, drop .4s 1.05s ease-in forwards; }
+.pack.tearing::before { animation: rip .6s .6s ease-out forwards; }
+/* The glow at the seam grows while the pack shakes harder, then the strip rips off it. */
+.pack .seam { position: absolute; left: 0; right: 0; top: 5%; height: 7%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, #fff 15%, var(--booking) 55%, transparent); }
+.pack.tearing .seam { animation: seam .6s ease-in forwards; }
+@keyframes seam { from { opacity: 0; transform: scaleX(.3); } to { opacity: 1; transform: scaleX(1.15) scaleY(1.6); } }
+@keyframes shake { 0% { transform: scale(.94); } 12% { transform: rotate(-3deg) scale(.97); } 26% { transform: rotate(4deg) scale(1); } 40% { transform: rotate(-5deg) scale(1.03); } 55% { transform: rotate(6.5deg) scale(1.05); } 75% { transform: rotate(-8deg) scale(1.08); } 100% { transform: rotate(0) scale(1.08); } }
+@keyframes rip { 30% { opacity: 1; } to { transform: translate(110%, -520%) rotate(70deg); opacity: 0; } }
+@keyframes drop { to { transform: translateY(160px) rotate(10deg) scale(.7); opacity: 0; } }
 
-.reveal { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.reveal { display: grid; justify-items: center; gap: 14px; text-align: center; overflow-x: clip; }
 .spot { position: relative; width: 100%; display: grid; justify-items: center; }
+/* The tier effects stay inside the spot and under the chips and buttons. */
+.spot { isolation: isolate; }
+.reveal > .row { position: relative; z-index: 3; }
+.spot > * { grid-area: 1 / 1; }
+.spot .card.big { z-index: 2; width: min(76%, 290px, 50vh); }
+.spot .card.big.leaving { z-index: 3; pointer-events: none; }
+/* The cards still to flip, fanned face down. A lucky card glows in its tier colour before it turns. */
+.deck { position: relative; z-index: 1; width: min(76%, 290px, 50vh); aspect-ratio: 5 / 7; display: grid; cursor: pointer; }
+.deck > * { grid-area: 1 / 1; }
+.deckcard {
+  position: relative; width: 100%; aspect-ratio: 5 / 7; border-radius: 5% / 3.571%; border: 4px solid var(--card-paper); box-sizing: border-box;
+  box-shadow: 0 6px 16px var(--card-shadow);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .2) 1.5px, transparent 2px) 0 0 / 12px 12px,
+    linear-gradient(160deg, #1FA37A, #0B4F5C 55%, #2B1F7A);
+}
+.deck.jumbo .deckcard { background: radial-gradient(circle, rgba(255, 255, 255, .2) 1.5px, transparent 2px) 0 0 / 12px 12px, linear-gradient(160deg, #F0503C, #8A1F6B 55%, #2B1F7A); }
+.deckcard.f1 { transform: translateX(-5%) rotate(-12deg); }
+.deckcard.f2 { transform: translateX(5%) rotate(12deg); }
+.deckcard.f3 { transform: translate(-2%, 3%) rotate(-5deg); }
+.deck::before, .deck::after { content: ""; position: absolute; pointer-events: none; opacity: 0; }
+.deck.rare::after, .deck.legend::after, .deck.icon::after { opacity: 1; }
+.deck.rare::after { inset: -14% -16%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, #8FD3FF 35%, transparent); opacity: .8; animation: glowout 1.8s linear forwards; }
+.deck.rare::before { inset: 0; border-radius: 5% / 3.571%; border: 10px solid #fff; box-shadow: 0 0 30px 10px #5CC8FF, inset 0 0 30px 10px #5CC8FF; animation: ringout .55s cubic-bezier(.2, .9, .3, 1) 2; }
+.deck.legend { animation: deckshake .6s ease-in-out 2; }
+.deck.legend::before { inset: -35%; border-radius: 50%; background: radial-gradient(closest-side, #fff 10%, var(--booking) 45%, rgba(255, 201, 60, 0)); animation: goldburst .8s cubic-bezier(.2, .9, .3, 1) forwards; }
+.deck.legend::after { inset: -26% -30%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--booking) 30%, transparent); opacity: 1; animation: glowout 1.8s linear forwards; }
+.deck.icon::before {
+  inset: -45%; border-radius: 50%; -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent); mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  background: repeating-conic-gradient(rgba(255, 255, 255, .95) 0 5deg, rgba(255, 255, 255, 0) 5deg 14deg), conic-gradient(#FFD86B, #FF7AD9, #7AD7FF, #8DFFA0, #FFD86B);
+  animation: raysturn 1.8s linear forwards;
+}
+.deck.icon::after { inset: -20% -22%; z-index: -1; border-radius: 50%; background: conic-gradient(#FFD86B, #FF7AD9, #7AD7FF, #8DFFA0, #FFD86B); filter: blur(18px); opacity: .85; animation: spin 3s linear 1, glowout 1.8s linear forwards; }
+@keyframes ringout { from { opacity: 1; transform: scale(1); } 60% { opacity: .9; } to { opacity: 0; transform: scale(1.32); } }
+@keyframes goldburst { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.2); } }
+@keyframes deckshake { 20% { transform: rotate(-2.5deg); } 40% { transform: rotate(2.5deg); } 60% { transform: rotate(-1.5deg); } 80% { transform: rotate(1.5deg); } }
+@keyframes raysturn { 0% { opacity: 0; transform: scale(.4) rotate(0); } 15% { opacity: 1; transform: scale(1) rotate(40deg); } 70% { opacity: .9; } 100% { opacity: 0; transform: scale(1) rotate(200deg); } }
+@keyframes glowout { 0%, 65% { opacity: .9; } 100% { opacity: 0; } }
 .spot.legend::before {
   content: ""; position: absolute; inset: -6% 0; margin: auto; width: min(100%, 460px); border-radius: 50%;
   background: radial-gradient(closest-side, var(--booking), transparent); opacity: .7; animation: pulse 1.2s ease-in-out infinite alternate;
@@ -263,7 +305,6 @@ p { margin: 0; max-width: 60ch; }
 .glare { position: absolute; inset: 0; pointer-events: none; display: none; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .3), transparent 44%); }
 .card.big .glare { display: block; }
 .card.big.idle { animation: sheen 5s ease-in-out infinite alternate; }
-.spot .card.big.idle { animation: arrive .5s cubic-bezier(.2, 1.2, .4, 1) both, sheen 5s ease-in-out infinite alternate; }
 @keyframes sheen { from { --mx: 10%; --my: 20%; } to { --mx: 90%; --my: 80%; } }
 
 .burst { position: absolute; left: 4%; top: 9%; width: 92%; aspect-ratio: 1; background: var(--burst); }
@@ -461,7 +502,7 @@ p { margin: 0; max-width: 60ch; }
 
 @media (prefers-reduced-motion: reduce) {
   .inner, .slot, .face { transition: none; }
-  .card.big.idle, .spot .card.big.idle, .pack.tearing, .pack.tearing::before, .grid.trading .slot, .spot.legend::before, .spot.icon::before { animation: none; }
+  .card.big.idle, .pack.tearing, .pack.tearing::before, .pack.tearing .seam, .deck::before, .deck::after, .deck.legend, .deck.rare::after, .grid.trading .slot, .spot.legend::before, .spot.icon::before { animation: none; }
 }
 
 /* ---------- Training ground ---------- */
@@ -1165,7 +1206,7 @@ p { margin: 0; max-width: 60ch; }
 
   // ---------- Motion (Web Animations; transform and opacity only; names match lib/ui/motion.ts) ----------
   var EASE = { springOut: 'cubic-bezier(.34, 1.7, .5, 1)', settle: 'cubic-bezier(.2, 1.15, .4, 1)', easeOut: 'cubic-bezier(.2, .9, .3, 1)', easeIn: 'cubic-bezier(.5, 0, .9, .5)' };
-  var MOTION = { release: 350, lift: 6, pill: 480, swipe: 350, popFrom: 0.8, popRise: 20, popGap: 60, popMax: 12, popTime: 420, roll: 320, rollGap: 50, bump: 420, sparks: 8, sparkTime: 650, sparkReach: 34, buzz: 30 };
+  var MOTION = { release: 350, lift: 6, pill: 480, swipe: 350, popFrom: 0.8, popRise: 20, popGap: 60, popMax: 12, popTime: 420, roll: 320, rollGap: 50, bump: 420, sparks: 8, sparkTime: 650, sparkReach: 34, buzz: 30, charge: 500, fly: 320, flip: 420, dealGap: 40, dealTime: 380, dealMax: 20, swipe2: 48 };
   function still() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
   // A new animation on a node replaces the last one this code started, so fast taps never queue.
   // CSS animations and transitions on the node are left alone.
@@ -1204,6 +1245,22 @@ p { margin: 0; max-width: 60ch; }
     var shown = Array.prototype.filter.call(nodes, function (n) { return n.offsetParent !== null; }).slice(0, MOTION.popMax);
     shown.forEach(function (n, i) {
       play(n, [{ transform: 'translateY(' + MOTION.popRise + 'px) scale(' + MOTION.popFrom + ')', opacity: 0, offset: 0 }], { duration: MOTION.popTime, delay: 120 + i * MOTION.popGap, easing: EASE.springOut, fill: 'backwards' });
+    });
+  }
+  // A pack held down shakes harder. Letting go without a tap eases it back.
+  function chargePack(pack) {
+    if (still() || packStage !== 'sealed' || tearing || pack.disabled) return;
+    play(pack, [{ transform: 'scale(.96)' }, { transform: 'rotate(-2deg) scale(.97)', offset: .25 }, { transform: 'rotate(3deg) scale(.98)', offset: .5 }, { transform: 'rotate(-4deg) scale(.99)', offset: .75 }, { transform: 'rotate(4deg) scale(1)' }], { duration: MOTION.charge, easing: 'ease-in', fill: 'forwards' });
+  }
+  function relaxPack(pack) {
+    var a = running.get(pack); if (!a || tearing) return;
+    play(pack, [{ transform: 'scale(.98)' }, { transform: 'none' }], { duration: MOTION.release, easing: EASE.springOut });
+  }
+  // The summary deals its cards in, one after another from the bottom of the stack.
+  function dealIn(nodes) {
+    if (still()) return;
+    Array.prototype.slice.call(nodes, 0, MOTION.dealMax).forEach(function (n, i) {
+      play(n, [{ transform: 'translateY(60px) rotate(' + (i % 2 ? 8 : -8) + 'deg) scale(.5)', opacity: 0, offset: 0 }], { duration: MOTION.dealTime, delay: i * MOTION.dealGap, easing: EASE.springOut, fill: 'backwards' });
     });
   }
   // Each digit that changes rolls. The pill pops, and a ring of sparks flies out when coins are won.
@@ -1340,14 +1397,17 @@ p { margin: 0; max-width: 60ch; }
     lucky.sort(function (a, b) { return TIER_ORDER[BY_ID[b].tier] - TIER_ORDER[BY_ID[a].tier]; });
     return ids.concat(lucky);
   }
-  var packIdx = 0, packStage = S.pending ? 'summary' : 'sealed', tearing = false;
+  var dealNext = false, swipeAt = 0, packIdx = -1, packStage = S.pending ? 'summary' : 'sealed', tearing = false;
   function canOpen(type) { return (type === 'pack' && S.free > 0) || S.coins >= PACKS[type].cost; }
   function renderPacks() {
     $('packzone').hidden = packStage !== 'sealed';
     $('reveal').hidden = packStage !== 'reveal';
     $('summary').hidden = packStage !== 'summary';
     if (packStage === 'sealed') {
-      $('pack-pack').classList.remove('tearing'); $('pack-jumbo').classList.remove('tearing');
+      ['pack-pack', 'pack-jumbo'].forEach(function (id) {
+        var el = $(id); el.classList.remove('tearing');
+        var old = el.querySelector('.seam'); if (old) old.remove();
+      });
       $('buy-pack').textContent = S.free > 0 ? 'Open free pack (' + S.free + ' left)' : S.coins >= 5 ? 'Open pack · 5 coins' : 'Need 5 coins';
       $('buy-jumbo').textContent = S.coins >= PACKS.jumbo.cost ? 'Open jumbo · ' + PACKS.jumbo.cost + ' coins' : 'Need ' + PACKS.jumbo.cost + ' coins';
       $('buy-pack').disabled = !canOpen('pack'); $('buy-jumbo').disabled = !canOpen('jumbo');
@@ -1359,6 +1419,7 @@ p { margin: 0; max-width: 60ch; }
       $('summarytitle').textContent = 'Your ' + S.pending.ids.length + ' cards';
       var g = $('summarygrid'); g.innerHTML = '';
       S.pending.ids.forEach(function (id) { var p = BY_ID[id]; g.appendChild(slot(p, function () { openDetail(id); }, 'Look at ' + fullName(p))); });
+      if (dealNext) { dealNext = false; dealIn(g.children); }
     }
   }
   function openPack(type) {
@@ -1366,23 +1427,65 @@ p { margin: 0; max-width: 60ch; }
     if (!canOpen(type)) { toast('You need ' + PACKS[type].cost + ' coins. Win matches to earn them.'); return; }
     if (type === 'pack' && S.free > 0) S.free--; else S.coins -= PACKS[type].cost;
     S.pending = { type: type, ids: drawPack(type) };
-    save(); packIdx = 0; tearing = true; buzz();
+    save(); packIdx = -1; announcing = false; announced = false; tearing = true; buzz();
     setCoins();
-    $('pack-' + type).classList.add('tearing');
-    setTimeout(function () { tearing = false; packStage = 'reveal'; if (view === 'packs') renderPacks(); }, reduceMotion ? 0 : 1000);
+    var pack = $('pack-' + type), held = running.get(pack); if (held) held.cancel();
+    if (!pack.querySelector('.seam')) pack.insertAdjacentHTML('beforeend', '<span class="seam" aria-hidden="true"></span>');
+    pack.classList.add('tearing');
+    setTimeout(function () { tearing = false; packStage = 'reveal'; if (view === 'packs') renderPacks(); }, still() ? 0 : 1500);
   }
-  function showReveal() {
-    var ids = S.pending.ids, p = BY_ID[ids[packIdx]], have = S.owned[p.id] || 0;
-    $('revealchips').innerHTML = '<span class="chip">Card ' + (packIdx + 1) + ' of ' + ids.length + '</span>' +
+  // packIdx is the card face up now. -1 means none yet. Before a lucky card, the face-up card flies away and the face-down card
+  // sits alone with its tier effect ('announce'); the effect then stays behind the card through its flip.
+  var announcing = false, announced = false, announceTimer = 0, announceDir = 1;
+  function luckyAt(i) { return i < S.pending.ids.length && BY_ID[S.pending.ids[i]].tier !== 'base'; }
+  function showReveal(fly, mode) {
+    var ids = S.pending.ids, n = ids.length, announce = mode === 'announce';
+    var p = packIdx >= 0 && !announce ? BY_ID[ids[packIdx]] : null, have = p ? S.owned[p.id] || 0 : 0;
+    var nextP = packIdx + 1 < n ? BY_ID[ids[packIdx + 1]] : null;
+    $('revealchips').innerHTML = p ? '<span class="chip">Card ' + (packIdx + 1) + ' of ' + n + '</span>' +
       '<span class="chip' + (p.tier === 'legend' || p.tier === 'icon' ? ' ' + p.tier : '') + '">' + TIER_NAME[p.tier] + '</span>' +
-      (have ? '<span class="chip">You have ' + have + '</span>' : '<span class="chip new">New!</span>');
-    var spot = $('spot'); spot.innerHTML = ''; spot.className = 'spot' + (p.tier === 'legend' || p.tier === 'icon' ? ' ' + p.tier : '');
-    spot.appendChild(bigCard(p, false, nextCard, 'Press for the next card.'));
-    $('next').textContent = packIdx < ids.length - 1 ? 'Next card' : 'See all ' + ids.length;
-    $('skip').hidden = packIdx >= ids.length - 1;
+      (have ? '<span class="chip">You have ' + have + '</span>' : '<span class="chip new">New!</span>') :
+      announce ? '<span class="chip new">A lucky card!</span>' : '<span class="chip">' + n + ' cards</span>';
+    var spot = $('spot');
+    Array.prototype.forEach.call(spot.querySelectorAll('.leaving'), function (x) { x.remove(); });
+    var old = spot.querySelector('.card.big'), deck = spot.querySelector('.deck');
+    spot.className = 'spot' + (p && (p.tier === 'legend' || p.tier === 'icon') ? ' ' + p.tier : '');
+    if (old) {
+      if (fly && !still()) {
+        old.classList.add('leaving');
+        play(old, [{ transform: 'none', opacity: 1 }, { transform: 'translate(' + fly * 115 + '%, -8%) rotate(' + fly * 18 + 'deg)', opacity: 0 }], { duration: MOTION.fly, easing: EASE.easeIn, fill: 'forwards' }).onfinish = function () { old.remove(); };
+      } else old.remove();
+    }
+    if (!(announced && deck)) {
+      if (deck) deck.remove();
+      if (nextP) {
+        var left = Math.min(4, n - packIdx - 1);
+        deck = document.createElement('div'); deck.className = 'deck' + (S.pending.type === 'jumbo' ? ' jumbo' : '') + (announce && !still() ? ' ' + nextP.tier : '');
+        deck.setAttribute('aria-hidden', 'true');
+        ['f3', 'f2', 'f1', 'f0'].slice(4 - left).forEach(function (c) { deck.insertAdjacentHTML('beforeend', '<div class="deckcard ' + c + '"></div>'); });
+        spot.insertBefore(deck, spot.firstChild);
+      }
+    }
+    if (p) {
+      var card = bigCard(p, false, function () { if (Date.now() - swipeAt > 400) nextCard(); }, 'Press for the next card.');
+      spot.appendChild(card);
+      if (fly && !still()) play(card, [{ transform: 'perspective(1100px) rotateY(' + -fly * 90 + 'deg) scale(.9)', opacity: .4, offset: 0 }], { duration: MOTION.flip, easing: EASE.springOut, fill: 'backwards' });
+    }
+    $('next').textContent = announce ? 'Flip it' : packIdx < 0 ? 'Flip the first card' : packIdx < n - 1 ? 'Next card' : 'See all ' + n;
+    $('skip').hidden = packIdx >= n - 1;
   }
-  function nextCard() {
-    if (packIdx < S.pending.ids.length - 1) { packIdx++; showReveal(); } else { packStage = 'summary'; renderPacks(); }
+  function flipNext(dir) { packIdx++; showReveal(dir || (packIdx % 2 ? 1 : -1)); announced = false; }
+  function nextCard(dir) {
+    if (announcing) { clearTimeout(announceTimer); announcing = false; announced = true; flipNext(announceDir); return; }
+    if (packIdx >= S.pending.ids.length - 1) { packStage = 'summary'; dealNext = true; renderPacks(); return; }
+    if (luckyAt(packIdx + 1) && !still()) {
+      announcing = true; announceDir = dir || ((packIdx + 1) % 2 ? 1 : -1);
+      showReveal(announceDir, 'announce');
+      var tier = BY_ID[S.pending.ids[packIdx + 1]].tier;
+      announceTimer = setTimeout(function () { announcing = false; announced = true; flipNext(announceDir); }, tier === 'rare' ? 1100 : tier === 'legend' ? 1200 : 1300);
+      return;
+    }
+    flipNext(dir);
   }
   function addPack() {
     var n = S.pending.ids.length;
@@ -1394,8 +1497,22 @@ p { margin: 0; max-width: 60ch; }
   $('buy-pack').addEventListener('click', function () { openPack('pack'); });
   $('pack-jumbo').addEventListener('click', function () { openPack('jumbo'); });
   $('buy-jumbo').addEventListener('click', function () { openPack('jumbo'); });
-  $('next').addEventListener('click', nextCard);
-  $('skip').addEventListener('click', function () { packStage = 'summary'; renderPacks(); });
+  $('next').addEventListener('click', function () { nextCard(); });
+  $('skip').addEventListener('click', function () { clearTimeout(announceTimer); announcing = false; announced = false; packStage = 'summary'; dealNext = true; renderPacks(); });
+  // Tap the stack, or swipe either way, to turn the next card.
+  var swipeX = null;
+  $('spot').addEventListener('click', function (e) { if (e.target.closest('.deck') && !e.target.closest('.card') && Date.now() - swipeAt > 400) nextCard(); });
+  $('spot').addEventListener('pointerdown', function (e) { swipeX = e.clientX; });
+  $('spot').addEventListener('pointerup', function (e) {
+    var dx = swipeX === null ? 0 : e.clientX - swipeX; swipeX = null;
+    if (Math.abs(dx) > MOTION.swipe2 && packStage === 'reveal') { swipeAt = Date.now(); nextCard(dx > 0 ? 1 : -1); }
+  });
+  ['pack-pack', 'pack-jumbo'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('pointerdown', function () { chargePack(el); });
+    el.addEventListener('pointerup', function () { relaxPack(el); }); el.addEventListener('pointercancel', function () { relaxPack(el); });
+    el.addEventListener('pointerleave', function () { relaxPack(el); });
+  });
   $('add').addEventListener('click', addPack);
 
   // ---------- Match: formation, positions, tactics, eight moments, penalties on a draw ----------
