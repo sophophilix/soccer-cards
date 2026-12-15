@@ -165,21 +165,22 @@ p { margin: 0; max-width: 60ch; }
 .deckcard.f3 { transform: translate(-2%, 3%) rotate(-5deg); }
 .deck::before, .deck::after { content: ""; position: absolute; pointer-events: none; opacity: 0; }
 .deck.rare::after, .deck.legend::after, .deck.icon::after { opacity: 1; }
-.deck.rare::after { inset: -14% -16%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, #8FD3FF 35%, transparent); opacity: .8; animation: pulse .55s ease-in-out 2 alternate; }
+.deck.rare::after { inset: -14% -16%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, #8FD3FF 35%, transparent); opacity: .8; animation: glowout 1.8s linear forwards; }
 .deck.rare::before { inset: 0; border-radius: 5% / 3.571%; border: 10px solid #fff; box-shadow: 0 0 30px 10px #5CC8FF, inset 0 0 30px 10px #5CC8FF; animation: ringout .55s cubic-bezier(.2, .9, .3, 1) 2; }
 .deck.legend { animation: deckshake .6s ease-in-out 2; }
 .deck.legend::before { inset: -35%; border-radius: 50%; background: radial-gradient(closest-side, #fff 10%, var(--booking) 45%, rgba(255, 201, 60, 0)); animation: goldburst .8s cubic-bezier(.2, .9, .3, 1) forwards; }
-.deck.legend::after { inset: -26% -30%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--booking) 30%, transparent); opacity: 1; animation: pulse 1.2s ease-in-out infinite alternate; }
+.deck.legend::after { inset: -26% -30%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--booking) 30%, transparent); opacity: 1; animation: glowout 1.8s linear forwards; }
 .deck.icon::before {
   inset: -45%; border-radius: 50%; -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent); mask-image: radial-gradient(closest-side, #000 35%, transparent);
   background: repeating-conic-gradient(rgba(255, 255, 255, .95) 0 5deg, rgba(255, 255, 255, 0) 5deg 14deg), conic-gradient(#FFD86B, #FF7AD9, #7AD7FF, #8DFFA0, #FFD86B);
-  animation: raysturn 4s linear forwards;
+  animation: raysturn 1.8s linear forwards;
 }
-.deck.icon::after { inset: -20% -22%; z-index: -1; border-radius: 50%; background: conic-gradient(#FFD86B, #FF7AD9, #7AD7FF, #8DFFA0, #FFD86B); filter: blur(18px); opacity: .85; animation: spin 3s linear infinite; }
+.deck.icon::after { inset: -20% -22%; z-index: -1; border-radius: 50%; background: conic-gradient(#FFD86B, #FF7AD9, #7AD7FF, #8DFFA0, #FFD86B); filter: blur(18px); opacity: .85; animation: spin 3s linear 1, glowout 1.8s linear forwards; }
 @keyframes ringout { from { opacity: 1; transform: scale(1); } 60% { opacity: .9; } to { opacity: 0; transform: scale(1.32); } }
 @keyframes goldburst { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.2); } }
 @keyframes deckshake { 20% { transform: rotate(-2.5deg); } 40% { transform: rotate(2.5deg); } 60% { transform: rotate(-1.5deg); } 80% { transform: rotate(1.5deg); } }
-@keyframes raysturn { 0% { opacity: 0; transform: scale(.4) rotate(0); } 15% { opacity: 1; transform: scale(1) rotate(50deg); } 100% { opacity: .9; transform: scale(1) rotate(330deg); } }
+@keyframes raysturn { 0% { opacity: 0; transform: scale(.4) rotate(0); } 15% { opacity: 1; transform: scale(1) rotate(40deg); } 70% { opacity: .9; } 100% { opacity: 0; transform: scale(1) rotate(200deg); } }
+@keyframes glowout { 0%, 65% { opacity: .9; } 100% { opacity: 0; } }
 .spot.legend::before {
   content: ""; position: absolute; inset: -6% 0; margin: auto; width: min(100%, 460px); border-radius: 50%;
   background: radial-gradient(closest-side, var(--booking), transparent); opacity: .7; animation: pulse 1.2s ease-in-out infinite alternate;
