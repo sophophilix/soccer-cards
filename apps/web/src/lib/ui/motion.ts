@@ -129,6 +129,8 @@ export function springButtonsBack(doc: Document): () => void {
 		const button = pressableAt(target);
 		// A touch on something else must not forget the button still held.
 		if (!button) return;
+		// Two fingers, or a held key and a tap: the earlier button is let go, not left down.
+		if (pressed && pressed !== button) release();
 		pressed = button;
 		gsap.killTweensOf(button);
 		gsap.set(button, { clearProps: 'transform' });
