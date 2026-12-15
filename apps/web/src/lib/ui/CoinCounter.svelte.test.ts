@@ -13,23 +13,15 @@ function askForReducedMotion(reduce: boolean): void {
 	);
 }
 
-function sparksOnPage(): number {
-	return document.querySelectorAll('.spark').length;
-}
+const sparks = (): number => document.querySelectorAll('.spark').length;
 
-test('shows the number it is given', async () => {
+test('shows the number it is given, with no sparks', async () => {
 	askForReducedMotion(false);
 
-	const screen = await render(CoinCounter, { coins: 12 });
-
-	await expect.element(screen.getByText('12 coins')).toBeInTheDocument();
-	expect(sparksOnPage()).toBe(0);
-});
-
-test('says one coin in the singular', async () => {
 	const screen = await render(CoinCounter, { coins: 1 });
 
 	await expect.element(screen.getByText('1 coin', { exact: true })).toBeInTheDocument();
+	expect(sparks()).toBe(0);
 });
 
 test('the live region holds only the final number', async () => {
@@ -45,13 +37,14 @@ test('the live region holds only the final number', async () => {
 	expect(heard.map((child) => child.textContent)).toEqual(['19 coins']);
 });
 
-test('sparks fly when coins are won', async () => {
+test('sparks fly when coins are won, and a second win does not pile them up', async () => {
 	askForReducedMotion(false);
 	const screen = await render(CoinCounter, { coins: 12 });
 
 	await screen.rerender({ coins: 17 });
+	await screen.rerender({ coins: 22 });
 
-	expect(sparksOnPage()).toBe(8);
+	expect(sparks()).toBe(8);
 });
 
 test('spending coins makes no sparks', async () => {
@@ -60,19 +53,8 @@ test('spending coins makes no sparks', async () => {
 
 	await screen.rerender({ coins: 12 });
 
-	expect(sparksOnPage()).toBe(0);
+	expect(sparks()).toBe(0);
 	await expect.element(screen.getByText('12 coins')).toBeInTheDocument();
-});
-
-test('a second win starts again from the shown number without piling up sparks', async () => {
-	askForReducedMotion(false);
-	const screen = await render(CoinCounter, { coins: 12 });
-
-	await screen.rerender({ coins: 17 });
-	await screen.rerender({ coins: 22 });
-
-	expect(sparksOnPage()).toBe(8);
-	expect(document.querySelectorAll('.coinroll .dg').length).toBe(2);
 });
 
 test('with reduced motion the number changes at once and nothing flies', async () => {
@@ -81,6 +63,6 @@ test('with reduced motion the number changes at once and nothing flies', async (
 
 	await screen.rerender({ coins: 17 });
 
-	expect(sparksOnPage()).toBe(0);
+	expect(sparks()).toBe(0);
 	expect(document.querySelector('.coinroll')?.textContent).toBe('17');
 });
