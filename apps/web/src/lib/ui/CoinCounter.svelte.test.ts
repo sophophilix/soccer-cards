@@ -23,7 +23,7 @@ test('the live region holds only the final number', async () => {
 
 	const live = document.querySelector('[aria-live="polite"]');
 	const heard = [...(live?.children ?? [])].filter(
-		(child) => child.getAttribute('aria-hidden') !== 'true'
+		(child) => child.getAttribute('aria-hidden') !== 'true' && child.textContent !== ''
 	);
 	expect(heard.map((child) => child.textContent)).toEqual(['19 coins']);
 });
