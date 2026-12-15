@@ -69,6 +69,14 @@ test.describe('with the cards served', () => {
 		await expect(page.getByRole('button', { name: 'Open free pack (1 left)' })).toBeVisible();
 	});
 
+	test('a tap on the pack builds up, tears and reaches the first card', async ({ page }) => {
+		await page.goto('/packs');
+
+		await page.getByRole('button', { name: /^Pack of 10 cards/ }).click();
+
+		await expect(page.getByText('Card 1 of 10')).toBeVisible();
+	});
+
 	test('shows the cards without animation when reduced motion is asked for', async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.goto('/');

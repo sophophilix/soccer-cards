@@ -6,7 +6,6 @@ import { gsap } from 'gsap';
 
 /** Timings from the prototype, in seconds. docs/design/brand-kit.md lists them. */
 const MOTION = {
-	tear: { shake: 0.7, rip: 0.45, ripDelay: 0.35, drop: 0.3 },
 	arrive: 0.5,
 	flip: 0.55,
 	tiltFollow: 0.08,
@@ -23,45 +22,6 @@ export function prefersStill(): boolean {
 	return (
 		typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 	);
-}
-
-/** Shakes a pack, tears its strip off and drops it. Resolves when it's gone, at once with reduced motion. */
-export function tearPack(pack: HTMLElement): Promise<void> {
-	if (prefersStill()) return Promise.resolve();
-	const strip = pack.querySelector<HTMLElement>('.strip');
-	const { shake, rip, ripDelay, drop } = MOTION.tear;
-	return new Promise((done) => {
-		const timeline = gsap.timeline({
-			onComplete: () => {
-				done();
-			}
-		});
-		timeline.to(pack, {
-			keyframes: [
-				{ rotation: -4, duration: shake * 0.2 },
-				{ rotation: 4, scale: 1.03, duration: shake * 0.2 },
-				{ rotation: -3, scale: 1, duration: shake * 0.2 },
-				{ rotation: 3, scale: 1.05, duration: shake * 0.2 },
-				{ rotation: 0, scale: 1, duration: shake * 0.2 }
-			],
-			ease: 'sine.inOut'
-		});
-		if (strip) {
-			timeline.to(
-				strip,
-				{
-					xPercent: 40,
-					yPercent: -260,
-					rotation: 24,
-					opacity: 0,
-					duration: rip,
-					ease: 'power2.in'
-				},
-				ripDelay
-			);
-		}
-		timeline.to(pack, { y: 30, scale: 0.9, opacity: 0, duration: drop, ease: 'power1.in' }, shake);
-	});
 }
 
 /** A new card rises into place with a little spin. */
