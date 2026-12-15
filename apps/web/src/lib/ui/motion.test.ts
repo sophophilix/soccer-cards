@@ -9,7 +9,6 @@ import {
 	replay,
 	prefersStill,
 	springBack,
-	slidePill,
 	springButtonsBack,
 	tiltToPointer
 } from './motion.ts';
@@ -336,43 +335,4 @@ test('a second release cancels the first spring', () => {
 	springBack(button, 6);
 
 	expect(gsap.getTweensOf(button)).toHaveLength(1);
-});
-
-test('with reduced motion the pill jumps to its tab at once', async () => {
-	askForReducedMotion(true);
-	const pill = aBox();
-	const fill = aBox();
-
-	await slidePill(pill, fill, 120);
-
-	expect(gsap.getProperty(pill, 'x')).toBe(120);
-	expect(gsap.getTweensOf(pill)).toHaveLength(0);
-});
-
-test('a sliding pill starts from where it is and lands on its tab, not squashed', () => {
-	askForReducedMotion(false);
-	const pill = aBox();
-	const fill = aBox();
-	gsap.set(pill, { x: 40 });
-
-	void slidePill(pill, fill, 200);
-	gsap.globalTimeline.progress(0);
-	expect(gsap.getProperty(pill, 'x')).toBe(40);
-	gsap.globalTimeline.progress(1);
-
-	expect(gsap.getProperty(pill, 'x')).toBe(200);
-	expect(gsap.getProperty(pill, 'scaleX')).toBe(1);
-	expect(gsap.getProperty(pill, 'scaleY')).toBe(1);
-});
-
-test('a second slide replaces the first instead of queuing behind it', () => {
-	askForReducedMotion(false);
-	const pill = aBox();
-	const fill = aBox();
-
-	void slidePill(pill, fill, 100);
-	void slidePill(pill, fill, 300);
-	gsap.globalTimeline.progress(1);
-
-	expect(gsap.getProperty(pill, 'x')).toBe(300);
 });

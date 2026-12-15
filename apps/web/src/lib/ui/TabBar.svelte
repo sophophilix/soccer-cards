@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { jumpPill, slidePill } from './motion.ts';
+	import { jumpPill, slidePill } from './tab-pill.ts';
 
 	interface Props {
 		pathname: string;
