@@ -62,7 +62,8 @@
 	text-decoration: none;
 	cursor: pointer;
 }
-.gamebtn:active {
+.gamebtn:active,
+.gamebtn[data-pressed] {
 	transform: translateY(var(--lift));
 	box-shadow: 0 0 0 var(--edge);
 }
@@ -116,7 +117,8 @@
 	padding: 9px 13px 8px;
 	font-size: var(--text-button-small);
 }
-.btn:active {
+.btn:active,
+.btn[data-pressed] {
 	transform: translateY(var(--lift));
 	box-shadow: 0 0 0 var(--edge);
 }

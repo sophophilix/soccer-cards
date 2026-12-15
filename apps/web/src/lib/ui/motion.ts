@@ -126,15 +126,20 @@ function pressableAt(target: EventTarget | null): HTMLElement | undefined {
 export function springButtonsBack(doc: Document): () => void {
 	let pressed: HTMLElement | undefined;
 	const press = (target: EventTarget | null): void => {
-		pressed = pressableAt(target);
-		if (!pressed) return;
-		gsap.killTweensOf(pressed);
-		gsap.set(pressed, { clearProps: 'transform' });
+		const button = pressableAt(target);
+		// A touch on something else must not forget the button still held.
+		if (!button) return;
+		pressed = button;
+		gsap.killTweensOf(button);
+		gsap.set(button, { clearProps: 'transform' });
+		// Enter gives no :active, so the press is also this attribute (controls.css).
+		button.dataset.pressed = '';
 	};
 	const release = (): void => {
 		const button = pressed;
 		pressed = undefined;
 		if (!button) return;
+		delete button.dataset.pressed;
 		const edge = Number.parseFloat(getComputedStyle(button).getPropertyValue('--lift'));
 		springBack(button, Number.isFinite(edge) ? edge : DEFAULT_EDGE_PX);
 	};
