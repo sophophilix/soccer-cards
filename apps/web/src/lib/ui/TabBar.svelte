@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { untrack } from 'svelte';
 	import { jumpPill, slidePill } from './tab-pill.ts';
 
 	interface Props {
@@ -55,6 +56,8 @@
 		const from = pillX;
 		pillX = x;
 		if (!slide || from === x) {
+			// A jump cancels a slide under way, which would otherwise leave the label dark.
+			delete bar.dataset.sliding;
 			jumpPill(pill, fill, x);
 			return;
 		}
@@ -69,9 +72,17 @@
 		const href = currentHref;
 		placePill(placed, href);
 		placed = true;
+	});
+
+	// One observer for the life of the bar. Each observe() reports once at once, so an observer made
+	// per address change would jump the pill to its end and cancel the slide that had just begun.
+	$effect(() => {
 		if (!bar || typeof ResizeObserver === 'undefined') return;
 		const watch = new ResizeObserver(() => {
-			placePill(false, currentHref);
+			placePill(
+				false,
+				untrack(() => currentHref)
+			);
 		});
 		for (const link of bar.querySelectorAll('a')) watch.observe(link);
 		return () => {

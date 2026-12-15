@@ -63,3 +63,40 @@ test('the tab pill ends under the tab that was tapped @engines', async ({ page }
 		})
 		.toBeLessThan(3);
 });
+
+test('the tab pill passes between the two tabs on its way @engines', async ({ page }) => {
+	await page.goto('/packs');
+	const nav = page.getByRole('navigation', { name: 'Views' });
+	const pill = nav.locator('[data-tab-pill]');
+	const startX = (await pill.boundingBox())?.x ?? Number.NaN;
+	const endX = (await nav.getByRole('link', { name: 'Games' }).boundingBox())?.x ?? Number.NaN;
+
+	const seen = await page.evaluate(
+		() =>
+			new Promise<number[]>((done) => {
+				const xs: number[] = [];
+				const bar = document.querySelector('[data-tab-pill]');
+				const games = [...document.querySelectorAll('nav a')].find(
+					(link) => link.textContent.trim() === 'Games'
+				);
+				const begin = performance.now();
+				const sample = (): void => {
+					xs.push(bar?.getBoundingClientRect().x ?? Number.NaN);
+					if (performance.now() - begin < 250) requestAnimationFrame(sample);
+					else done(xs);
+				};
+				if (games instanceof HTMLElement) games.click();
+				sample();
+			})
+	);
+
+	const between = seen.filter((x) => x > startX + 6 && x < endX - 6);
+	expect(between.length).toBeGreaterThan(0);
+	// Once it has landed the label is light again, so it reads on the pill.
+	await expect(nav).not.toHaveAttribute('data-sliding');
+	const colours = await nav.getByRole('link', { name: 'Games' }).evaluate((link) => ({
+		text: getComputedStyle(link).color,
+		fill: getComputedStyle(document.querySelector('[data-tab-pill] i') ?? link).backgroundColor
+	}));
+	expect(colours.text).not.toBe(colours.fill);
+});
