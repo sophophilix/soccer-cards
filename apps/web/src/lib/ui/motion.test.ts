@@ -8,6 +8,8 @@ import {
 	pop,
 	replay,
 	prefersStill,
+	springBack,
+	springButtonsBack,
 	tearPack,
 	tiltToPointer
 } from './motion.ts';
@@ -203,4 +205,93 @@ test('prefersStill reads the reduced-motion media query', () => {
 	expect(prefersStill()).toBe(true);
 	askForReducedMotion(false);
 	expect(prefersStill()).toBe(false);
+});
+
+test('a released button does not spring with reduced motion', () => {
+	askForReducedMotion(true);
+	const button = aBox();
+
+	springBack(button, 6);
+
+	expect(gsap.getTweensOf(button)).toHaveLength(0);
+});
+
+test('a released button springs from its pressed place back to rest', () => {
+	askForReducedMotion(false);
+	const button = aBox();
+
+	springBack(button, 6);
+
+	const [tween] = gsap.getTweensOf(button);
+	expect(tween?.duration()).toBe(0.35);
+	tween?.progress(0);
+	expect(gsap.getProperty(button, 'y')).toBe(6);
+});
+
+test('a window blur lets go of a held button', () => {
+	askForReducedMotion(true);
+	const button = aBox();
+	button.className = 'btn';
+	const stop = springButtonsBack(document);
+	button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+	expect(button.hasAttribute('data-pressed')).toBe(true);
+
+	window.dispatchEvent(new Event('blur'));
+
+	expect(button.hasAttribute('data-pressed')).toBe(false);
+	stop();
+});
+
+test('a page hidden mid-press lets go of the held button', () => {
+	askForReducedMotion(true);
+	const button = aBox();
+	button.className = 'btn';
+	const stop = springButtonsBack(document);
+	button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+	vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+
+	document.dispatchEvent(new Event('visibilitychange'));
+
+	expect(button.hasAttribute('data-pressed')).toBe(false);
+	stop();
+});
+
+test('a second press lets go of the first held button', () => {
+	askForReducedMotion(true);
+	const first = aBox();
+	const second = aBox();
+	first.className = 'btn';
+	second.className = 'btn';
+	const stop = springButtonsBack(document);
+
+	first.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+	second.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+
+	expect(first.hasAttribute('data-pressed')).toBe(false);
+	expect(second.hasAttribute('data-pressed')).toBe(true);
+	stop();
+});
+
+test('a disabled button is not pressed', () => {
+	askForReducedMotion(true);
+	const button = document.createElement('button');
+	button.className = 'btn';
+	button.disabled = true;
+	document.body.append(button);
+	const stop = springButtonsBack(document);
+
+	button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+
+	expect(button.hasAttribute('data-pressed')).toBe(false);
+	stop();
+});
+
+test('a second release cancels the first spring', () => {
+	askForReducedMotion(false);
+	const button = aBox();
+
+	springBack(button, 6);
+	springBack(button, 6);
+
+	expect(gsap.getTweensOf(button)).toHaveLength(1);
 });

@@ -12,6 +12,7 @@ const MOTION = {
 	tiltFollow: 0.08,
 	tiltRest: 0.55,
 	pop: 0.35,
+	release: 0.35,
 	shot: { flight: 0.45, dive: 0.35, diveDelay: 0.08, ripple: 0.12, word: 0.3 },
 	celebrate: 1.1,
 	replaySpeed: 0.35
@@ -95,6 +96,86 @@ export function pop(node: HTMLElement): void {
 		ease: 'back.out(2)',
 		clearProps: 'transform'
 	});
+}
+
+/** Springs a pressed button from its edge depth back to rest. A second release replaces the first. */
+export function springBack(button: HTMLElement, depthPx: number): void {
+	if (prefersStill()) return;
+	gsap.killTweensOf(button);
+	gsap.fromTo(
+		button,
+		{ y: depthPx },
+		{ y: 0, duration: MOTION.release, ease: 'back.out(1.7)', clearProps: 'transform' }
+	);
+}
+
+const PRESSABLE = '.btn, .gamebtn';
+const DEFAULT_EDGE_PX = 6;
+
+function pressableAt(target: EventTarget | null): HTMLElement | undefined {
+	const button = target instanceof Element ? target.closest<HTMLElement>(PRESSABLE) : null;
+	if (!button) return undefined;
+	const isDisabled = button.matches(':disabled') || button.getAttribute('aria-disabled') === 'true';
+	return isDisabled ? undefined : button;
+}
+
+/**
+ * Springs every `.btn` and `.gamebtn` back when it is let go, from one listener on the document.
+ * The press itself is the CSS `:active` rule. Returns the clean-up.
+ */
+export function springButtonsBack(doc: Document): () => void {
+	let pressed: HTMLElement | undefined;
+	const press = (target: EventTarget | null): void => {
+		const button = pressableAt(target);
+		// A touch on something else must not forget the button still held.
+		if (!button) return;
+		// Two fingers, or a held key and a tap: the earlier button is let go, not left down.
+		if (pressed && pressed !== button) release();
+		pressed = button;
+		gsap.killTweensOf(button);
+		gsap.set(button, { clearProps: 'transform' });
+		// Enter gives no :active, so the press is also this attribute (controls.css).
+		button.dataset.pressed = '';
+	};
+	const release = (): void => {
+		const button = pressed;
+		pressed = undefined;
+		if (!button) return;
+		delete button.dataset.pressed;
+		const edge = Number.parseFloat(getComputedStyle(button).getPropertyValue('--lift'));
+		springBack(button, Number.isFinite(edge) ? edge : DEFAULT_EDGE_PX);
+	};
+	const onKeyDown = (event: KeyboardEvent): void => {
+		if (event.repeat || (event.key !== ' ' && event.key !== 'Enter')) return;
+		press(event.target);
+	};
+	const onKeyUp = (event: KeyboardEvent): void => {
+		if (event.key === ' ' || event.key === 'Enter') release();
+	};
+	const onPointerDown = (event: PointerEvent): void => {
+		press(event.target);
+	};
+	// Switching apps can swallow the release, which would leave the button down.
+	const onHidden = (): void => {
+		if (doc.visibilityState === 'hidden') release();
+	};
+	const view = doc.defaultView;
+	view?.addEventListener('blur', release);
+	doc.addEventListener('visibilitychange', onHidden);
+	doc.addEventListener('pointerdown', onPointerDown);
+	doc.addEventListener('pointerup', release);
+	doc.addEventListener('pointercancel', release);
+	doc.addEventListener('keydown', onKeyDown);
+	doc.addEventListener('keyup', onKeyUp);
+	return () => {
+		view?.removeEventListener('blur', release);
+		doc.removeEventListener('visibilitychange', onHidden);
+		doc.removeEventListener('pointerdown', onPointerDown);
+		doc.removeEventListener('pointerup', release);
+		doc.removeEventListener('pointercancel', release);
+		doc.removeEventListener('keydown', onKeyDown);
+		doc.removeEventListener('keyup', onKeyUp);
+	};
 }
 
 /**

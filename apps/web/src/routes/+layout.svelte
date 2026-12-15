@@ -7,7 +7,7 @@
 	import { installState } from '../lib/install/install-state.svelte.ts';
 	import TabBar from '../lib/ui/TabBar.svelte';
 	import { SAVED_EVENT, browserStorage, createPlayerStore } from '../lib/state/player-store.ts';
-	import { prefersStill } from '../lib/ui/motion.ts';
+	import { prefersStill, springButtonsBack } from '../lib/ui/motion.ts';
 	import { slideDirection } from '../lib/ui/view-transition.ts';
 	import '../app.css';
 
@@ -64,7 +64,9 @@
 			if (change.outcome !== 'not-saving') player = change.state;
 		});
 		const stopInstall = installState.start(window);
+		const stopSpring = springButtonsBack(document);
 		return () => {
+			stopSpring();
 			window.removeEventListener(SAVED_EVENT, onSaved);
 			stop();
 			stopInstall();
