@@ -1,4 +1,45 @@
 import { expect, test } from '@playwright/test';
+import { createPlayerState } from '@soccer-cards/game';
+import { STATE_KEY, createPlayerStore } from '../src/lib/state/player-store.ts';
+
+/** The saved text of a player holding this many coins. */
+function savedWith(coins: number): string {
+	let saved = '';
+	const store = createPlayerStore(() => ({
+		getItem: () => (saved === '' ? null : saved),
+		setItem: (_key, text) => (saved = text)
+	}));
+	store.load();
+	store.save({ ...createPlayerState(), coins });
+	return saved;
+}
+
+test.describe('the coin counter @engines', () => {
+	test('shows the saved coins at once and ends on the new number after a change', async ({
+		page
+	}) => {
+		await page.addInitScript(
+			([key, text]) => {
+				localStorage.setItem(key, text);
+			},
+			[STATE_KEY, savedWith(12)] as const
+		);
+		await page.goto('/packs');
+		await expect(page.getByText('12 coins', { exact: true })).toBeAttached();
+
+		await page.evaluate(
+			([key, text]) => {
+				localStorage.setItem(key, text);
+				window.dispatchEvent(new CustomEvent('soccer-cards:saved'));
+			},
+			[STATE_KEY, savedWith(7)] as const
+		);
+
+		await expect(page.getByText('7 coins', { exact: true })).toBeAttached();
+		await expect(page.locator('.coinroll')).toHaveText('7');
+		await expect(page.locator('.spark')).toHaveCount(0);
+	});
+});
 
 test.describe('a button answers the finger @engines', () => {
 	test.beforeEach(async ({ page }) => {
