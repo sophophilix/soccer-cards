@@ -64,6 +64,7 @@
 	let announcing = $state.raw<LuckyTier>();
 	let glowing = $state.raw<{ readonly tier: LuckyTier }>();
 	let glowBox = $state<HTMLElement>();
+	let deckBox = $state<HTMLElement>();
 
 	$effect(() => {
 		const tier = announcing;
@@ -79,7 +80,7 @@
 		const box = glowBox;
 		// Svelte sets a bound element to null when it goes.
 		if (run === undefined || !box) return;
-		void announceDeck(box, run.tier).then(() => {
+		void announceDeck(box, run.tier, deckBox).then(() => {
 			if (glowing === run) glowing = undefined;
 		});
 		return () => {
@@ -165,7 +166,12 @@
 			onpointerup={onSwipeEnd}
 		>
 			{#if fan.length > 0}
-				<div class={['deck', isJumbo && 'jumbo']} aria-hidden="true" onclick={onTap}>
+				<div
+					class={['deck', isJumbo && 'jumbo']}
+					aria-hidden="true"
+					bind:this={deckBox}
+					onclick={onTap}
+				>
 					{#each fan as place (place)}<div class={['deckcard', place]}></div>{/each}
 				</div>
 			{/if}

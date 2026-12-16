@@ -155,6 +155,9 @@ export const ANNOUNCE_MS = { RARE: 1100, LEGEND: 1200, ICON: 1300 } as const sat
 	number
 >;
 
+/** A Legend shakes the stack twice, each shake this long, in seconds. */
+const SHAKE_S = 0.6;
+
 /** Every effect is gone by then, in seconds. */
 const ANNOUNCE_END = 1.8;
 
@@ -201,10 +204,10 @@ function addBurst(timeline: gsap.core.Timeline, burst: Element, tier: LuckyTier)
 
 /**
  * Glows the stack in the lucky card's tier colour with a burst. The box holds a `.glow` and a
- * `.burst`. Resolves when the effects are gone, at once with reduced motion or after
- * `stopAnnounce`.
+ * `.burst`. A Legend also shakes `deck`, the face-down stack. Resolves when the effects are gone,
+ * at once with reduced motion or after `stopAnnounce`.
  */
-export function announceDeck(box: HTMLElement, tier: LuckyTier): Promise<void> {
+export function announceDeck(box: HTMLElement, tier: LuckyTier, deck?: HTMLElement): Promise<void> {
 	if (prefersStill()) return Promise.resolve();
 	announcing.get(box)?.();
 	const glow = box.querySelector('.glow');
@@ -213,7 +216,7 @@ export function announceDeck(box: HTMLElement, tier: LuckyTier): Promise<void> {
 		const timeline = gsap.timeline({ onComplete: done });
 		announcing.set(box, () => {
 			timeline.kill();
-			gsap.set([...box.children], { clearProps: 'all' });
+			gsap.set(deck ? [...box.children, deck] : [...box.children], { clearProps: 'all' });
 			announcing.delete(box);
 			done();
 		});
@@ -235,6 +238,21 @@ export function announceDeck(box: HTMLElement, tier: LuckyTier): Promise<void> {
 			}
 		}
 		if (burst) addBurst(timeline, burst, tier);
+		if (deck && tier === 'LEGEND') {
+			timeline.to(
+				deck,
+				{
+					keyframes: [{ x: -5 }, { x: 5 }, { x: -3 }, { x: 3 }, { x: 0 }].map((step) => ({
+						...step,
+						duration: SHAKE_S / 5
+					})),
+					ease: 'sine.inOut',
+					repeat: 1,
+					clearProps: 'transform'
+				},
+				0
+			);
+		}
 	});
 }
 

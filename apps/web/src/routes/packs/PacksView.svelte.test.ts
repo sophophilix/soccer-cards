@@ -176,7 +176,8 @@ test('Skip during an announcement shows the summary', async () => {
 	await expect.element(screen.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
 });
 
-const stackTransform = (): string => document.querySelector<HTMLElement>('.deck')?.style.transform ?? '';
+const stackTransform = (): string =>
+	document.querySelector<HTMLElement>('.deck')?.style.transform ?? '';
 
 test('a Legend announcement shakes the stack, and a tap leaves it at rest', async () => {
 	serveCards(['BASE', 'LEGEND']);
