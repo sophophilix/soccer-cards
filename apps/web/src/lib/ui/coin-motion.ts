@@ -70,7 +70,7 @@ function rollDigit(digit: DigitPlan, cell: HTMLElement, dir: 1 | -1): void {
 	if (digit.old !== '') {
 		const ghost = document.createElement('span');
 		ghost.className = 'ghost';
-		ghost.dataset['digit'] = digit.old;
+		ghost.dataset.digit = digit.old;
 		cell.append(ghost);
 		gsap.to(ghost, {
 			yPercent: -dir * 100,
