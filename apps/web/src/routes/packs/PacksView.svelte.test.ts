@@ -140,6 +140,31 @@ test('a lucky card shows its chip before its face, then flips by itself', async 
 	expect(screen.getByText('A lucky card!').elements()).toHaveLength(0);
 });
 
+test('with reduced motion a lucky card shows its chip and its face at once, with no burst', async () => {
+	vi.spyOn(window, 'matchMedia').mockImplementation(
+		(query) => ({ matches: true, media: query }) as MediaQueryList
+	);
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+
+	await openAndTapToTheLuckyCard(screen);
+
+	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
+	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+	expect(document.querySelectorAll('.glowbox')).toHaveLength(0);
+});
+
+test('a screen reader hears that a lucky card is next', async () => {
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+
+	await openAndTapToTheLuckyCard(screen);
+
+	expect(document.querySelector('.reveal [role="status"]')?.textContent).toBe(
+		'A lucky card is next.'
+	);
+});
+
 test('a tap during the announcement flips the lucky card', async () => {
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();

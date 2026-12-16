@@ -143,6 +143,7 @@
 	{@const tier = current.props.front.tier}
 	{@const isStar = tier === 'LEGEND' || tier === 'ICON'}
 	<div class="reveal">
+		<p class="sr-only" role="status">{announcing === undefined ? '' : 'A lucky card is next.'}</p>
 		<div class="row center">
 			{#if announcing !== undefined}
 				<span class="chip new">A lucky card!</span>
@@ -252,6 +253,14 @@
 	.reveal {
 		overflow-x: clip;
 	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 	.reveal > .row {
 		position: relative;
 		z-index: 3;
@@ -328,11 +337,9 @@
 	}
 	.glowbox.rare .burst {
 		inset: 0;
-		border: 10px solid #fff;
-		border-radius: 5% / 3.571%;
-		box-shadow:
-			0 0 30px 10px #5cc8ff,
-			inset 0 0 30px 10px #5cc8ff;
+		border: 8px solid #d6f1ff;
+		border-radius: 7% / 5%;
+		box-shadow: 0 0 24px 8px #5cc8ff;
 	}
 	.glowbox.legend .glow {
 		inset: -26% -30%;

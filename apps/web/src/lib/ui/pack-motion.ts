@@ -185,10 +185,17 @@ function addBurst(
 	deck: HTMLElement | undefined
 ): void {
 	if (tier === 'RARE') {
+		// The ring grows fast and stays bright, then fades at the end of each pulse.
 		timeline.fromTo(
 			burst,
-			{ opacity: 1, scale: 1 },
-			{ opacity: 0, scale: 1.32, duration: 0.55, ease: 'power3.out', repeat: 1 },
+			{ scale: 1 },
+			{ scale: 1.3, duration: 0.55, ease: 'power3.out', repeat: 1 },
+			0
+		);
+		timeline.fromTo(
+			burst,
+			{ opacity: 1 },
+			{ opacity: 0, duration: 0.55, ease: 'power2.in', repeat: 1 },
 			0
 		);
 	} else if (tier === 'LEGEND') {
