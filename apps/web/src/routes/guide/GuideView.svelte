@@ -10,6 +10,7 @@
 	import { getSoundPlayer } from '../../lib/sound/player.ts';
 	import type { Sound } from '../../lib/sound/sound.svelte.ts';
 	import { BUZZ, buzz } from '../../lib/ui/haptics.ts';
+	import { staggerIn } from '../../lib/ui/stagger.ts';
 
 	interface Props {
 		player: PlayerState;
@@ -93,10 +94,15 @@
 	them.
 </p>
 
-{#each GROUPS as group (group.tier)}
+{#each GROUPS as group, index (group.tier)}
 	{@const inTier = entries.filter((entry) => entry.card.tier === group.tier)}
 	{#if inTier.length > 0}
-		<section class="tier-group">
+		<section
+			class="tier-group"
+			{@attach (section) => {
+				staggerIn([section], index);
+			}}
+		>
 			<div class="tierhead">
 				<h2 class="group-name">{group.name}</h2>
 				<span class="muted">

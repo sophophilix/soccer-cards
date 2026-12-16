@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { popChildrenIn } from '../../lib/ui/stagger.ts';
 
 	const GAMES = [
 		{
@@ -32,7 +33,7 @@
 
 <h2>Games</h2>
 <p class="muted">Pick a game. You win coins for playing. Nothing is ever taken away.</p>
-<div class="gamelist">
+<div class="gamelist" {@attach popChildrenIn('.gamebtn')}>
 	{#each GAMES as game (game.slug)}
 		<a class="gamebtn" href={resolve(`/games/${game.slug}`)}>
 			<b>{game.name}</b><span>{game.blurb}</span>

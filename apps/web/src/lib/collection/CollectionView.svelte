@@ -4,6 +4,7 @@
 	import BigCard from '../cards/BigCard.svelte';
 	import CardFront from '../cards/CardFront.svelte';
 	import CardSlot from '../cards/CardSlot.svelte';
+	import { popChildrenIn } from '../ui/stagger.ts';
 	import CardDetail from './CardDetail.svelte';
 	import Modal from './Modal.svelte';
 	import Toast from './Toast.svelte';
@@ -35,6 +36,14 @@
 	};
 	// Safari doesn't focus a button when it is tapped, so the tile is kept here to get focus back.
 	let opener: HTMLElement | undefined;
+
+	// The grid pops in when the view opens. Filtering shows and hides it, and must not replay it.
+	let popped = false;
+	function popOnce(grid: Element): void {
+		if (popped) return;
+		popped = true;
+		popChildrenIn('li')(grid);
+	}
 
 	const isFavourite = (id: CardId): boolean => favourites.includes(id);
 	const shown = $derived(favouritesOnly ? owned.filter((entry) => isFavourite(entry.id)) : owned);
@@ -113,7 +122,7 @@
 {/if}
 
 {#if shown.length > 0}
-	<ul class={['grid', `cols-${String(columns)}`, trading && 'trading']}>
+	<ul class={['grid', `cols-${String(columns)}`, trading && 'trading']} {@attach popOnce}>
 		{#each shown as entry (entry.id)}
 			<li>
 				{#if entry.kind === 'known'}
