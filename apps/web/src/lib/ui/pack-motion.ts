@@ -145,3 +145,122 @@ export function flyAside(card: HTMLElement, direction: 1 | -1): void {
 		}
 	});
 }
+
+/** The tiers a lucky card can have. */
+export type LuckyTier = 'RARE' | 'LEGEND' | 'ICON';
+
+/** How long each tier's burst runs before its card flips by itself, in milliseconds. */
+export const ANNOUNCE_MS = { RARE: 1100, LEGEND: 1200, ICON: 1300 } as const satisfies Record<
+	LuckyTier,
+	number
+>;
+
+/** Every effect is gone by then, in seconds. */
+const ANNOUNCE_END = 1.8;
+
+const announcing = new WeakMap<HTMLElement, () => void>();
+
+function shakeDeck(timeline: gsap.core.Timeline, deck: HTMLElement): void {
+	timeline.to(
+		deck,
+		{
+			keyframes: [
+				{ rotation: -2.5, duration: 0.12 },
+				{ rotation: 2.5, duration: 0.12 },
+				{ rotation: -1.5, duration: 0.12 },
+				{ rotation: 1.5, duration: 0.12 },
+				{ rotation: 0, duration: 0.12 }
+			],
+			repeat: 1,
+			ease: 'sine.inOut'
+		},
+		0
+	);
+}
+
+function addBurst(
+	timeline: gsap.core.Timeline,
+	burst: Element,
+	tier: LuckyTier,
+	deck: HTMLElement | undefined
+): void {
+	if (tier === 'RARE') {
+		timeline.fromTo(
+			burst,
+			{ opacity: 1, scale: 1 },
+			{ opacity: 0, scale: 1.32, duration: 0.55, ease: 'power3.out', repeat: 1 },
+			0
+		);
+	} else if (tier === 'LEGEND') {
+		timeline.fromTo(
+			burst,
+			{ opacity: 1, scale: 0.3 },
+			{ opacity: 0, scale: 1.2, duration: 0.8, ease: 'power3.out' },
+			0
+		);
+		if (deck) shakeDeck(timeline, deck);
+	} else {
+		timeline.set(burst, { opacity: 0, scale: 0.4, rotation: 0 }, 0);
+		timeline.to(
+			burst,
+			{
+				keyframes: [
+					{ opacity: 1, scale: 1, rotation: 40, duration: 0.27 },
+					{ opacity: 0.9, rotation: 120, duration: 0.99 },
+					{ opacity: 0, rotation: 200, duration: 0.54 }
+				],
+				ease: 'none'
+			},
+			0
+		);
+	}
+}
+
+/**
+ * Glows the stack in the lucky card's tier colour with a burst. The box holds a `.glow` and a
+ * `.burst`; a deck, when given, shakes for a Legend. Resolves when the effects are gone, at once
+ * with reduced motion or after `stopAnnounce`.
+ */
+export function announceDeck(
+	box: HTMLElement,
+	tier: LuckyTier,
+	deck?: HTMLElement
+): Promise<void> {
+	if (prefersStill()) return Promise.resolve();
+	announcing.get(box)?.();
+	const glow = box.querySelector('.glow');
+	const burst = box.querySelector('.burst');
+	return new Promise((done) => {
+		const timeline = gsap.timeline({ onComplete: done });
+		announcing.set(box, () => {
+			timeline.kill();
+			gsap.set([...box.children], { clearProps: 'all' });
+			if (deck) gsap.set(deck, { clearProps: 'transform' });
+			announcing.delete(box);
+			done();
+		});
+		if (glow) {
+			// The glow holds for two thirds of the time, then fades.
+			timeline.fromTo(
+				glow,
+				{ opacity: tier === 'RARE' ? 0.8 : 0.9 },
+				{ opacity: 0, duration: ANNOUNCE_END * 0.35, ease: 'none' },
+				ANNOUNCE_END * 0.65
+			);
+			if (tier === 'ICON') {
+				timeline.fromTo(
+					glow,
+					{ rotation: 0 },
+					{ rotation: 216, duration: ANNOUNCE_END, ease: 'none' },
+					0
+				);
+			}
+		}
+		if (burst) addBurst(timeline, burst, tier, deck);
+	});
+}
+
+/** Ends an announcement's effects now, such as when the player skips. */
+export function stopAnnounce(box: HTMLElement): void {
+	announcing.get(box)?.();
+}
