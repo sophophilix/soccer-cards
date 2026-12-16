@@ -1,6 +1,5 @@
 <!-- The pack's reveal, one card at a time, and the summary of all its cards. -->
 <script lang="ts">
-	import { untrack } from 'svelte';
 	import { PACK_CONTENTS } from '@soccer-cards/game';
 	import type { CardId } from '@soccer-cards/game';
 	import BigCard from '../../lib/cards/BigCard.svelte';
@@ -65,7 +64,6 @@
 	let announcing = $state.raw<LuckyTier>();
 	let glowing = $state.raw<{ readonly tier: LuckyTier }>();
 	let glowBox = $state<HTMLElement>();
-	let deckBox = $state<HTMLElement>();
 
 	$effect(() => {
 		const tier = announcing;
@@ -81,11 +79,7 @@
 		const box = glowBox;
 		// Svelte sets a bound element to null when it goes.
 		if (run === undefined || !box) return;
-		void announceDeck(
-			box,
-			run.tier,
-			untrack(() => deckBox)
-		).then(() => {
+		void announceDeck(box, run.tier).then(() => {
 			if (glowing === run) glowing = undefined;
 		});
 		return () => {
@@ -143,7 +137,6 @@
 	{@const tier = current.props.front.tier}
 	{@const isStar = tier === 'LEGEND' || tier === 'ICON'}
 	<div class="reveal">
-		<p class="sr-only" role="status">{announcing === undefined ? '' : 'A lucky card is next.'}</p>
 		<div class="row center">
 			{#if announcing !== undefined}
 				<span class="chip new">A lucky card!</span>
@@ -172,12 +165,7 @@
 			onpointerup={onSwipeEnd}
 		>
 			{#if fan.length > 0}
-				<div
-					class={['deck', isJumbo && 'jumbo']}
-					aria-hidden="true"
-					bind:this={deckBox}
-					onclick={onTap}
-				>
+				<div class={['deck', isJumbo && 'jumbo']} aria-hidden="true" onclick={onTap}>
 					{#each fan as place (place)}<div class={['deckcard', place]}></div>{/each}
 				</div>
 			{/if}
@@ -252,14 +240,6 @@
 <style>
 	.reveal {
 		overflow-x: clip;
-	}
-	.sr-only {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
 	}
 	.reveal > .row {
 		position: relative;

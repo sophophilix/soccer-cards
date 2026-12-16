@@ -160,30 +160,7 @@ const ANNOUNCE_END = 1.8;
 
 const announcing = new WeakMap<HTMLElement, () => void>();
 
-function shakeDeck(timeline: gsap.core.Timeline, deck: HTMLElement): void {
-	timeline.to(
-		deck,
-		{
-			keyframes: [
-				{ rotation: -2.5, duration: 0.12 },
-				{ rotation: 2.5, duration: 0.12 },
-				{ rotation: -1.5, duration: 0.12 },
-				{ rotation: 1.5, duration: 0.12 },
-				{ rotation: 0, duration: 0.12 }
-			],
-			repeat: 1,
-			ease: 'sine.inOut'
-		},
-		0
-	);
-}
-
-function addBurst(
-	timeline: gsap.core.Timeline,
-	burst: Element,
-	tier: LuckyTier,
-	deck: HTMLElement | undefined
-): void {
+function addBurst(timeline: gsap.core.Timeline, burst: Element, tier: LuckyTier): void {
 	if (tier === 'RARE') {
 		// The ring grows fast and stays bright, then fades at the end of each pulse.
 		timeline.fromTo(
@@ -205,7 +182,6 @@ function addBurst(
 			{ opacity: 0, scale: 1.2, duration: 0.8, ease: 'power3.out' },
 			0
 		);
-		if (deck) shakeDeck(timeline, deck);
 	} else {
 		timeline.set(burst, { opacity: 0, scale: 0.4, rotation: 0 }, 0);
 		timeline.to(
@@ -225,10 +201,10 @@ function addBurst(
 
 /**
  * Glows the stack in the lucky card's tier colour with a burst. The box holds a `.glow` and a
- * `.burst`; a deck, when given, shakes for a Legend. Resolves when the effects are gone, at once
- * with reduced motion or after `stopAnnounce`.
+ * `.burst`. Resolves when the effects are gone, at once with reduced motion or after
+ * `stopAnnounce`.
  */
-export function announceDeck(box: HTMLElement, tier: LuckyTier, deck?: HTMLElement): Promise<void> {
+export function announceDeck(box: HTMLElement, tier: LuckyTier): Promise<void> {
 	if (prefersStill()) return Promise.resolve();
 	announcing.get(box)?.();
 	const glow = box.querySelector('.glow');
@@ -238,7 +214,6 @@ export function announceDeck(box: HTMLElement, tier: LuckyTier, deck?: HTMLEleme
 		announcing.set(box, () => {
 			timeline.kill();
 			gsap.set([...box.children], { clearProps: 'all' });
-			if (deck) gsap.set(deck, { clearProps: 'transform' });
 			announcing.delete(box);
 			done();
 		});
@@ -259,7 +234,7 @@ export function announceDeck(box: HTMLElement, tier: LuckyTier, deck?: HTMLEleme
 				);
 			}
 		}
-		if (burst) addBurst(timeline, burst, tier, deck);
+		if (burst) addBurst(timeline, burst, tier);
 	});
 }
 

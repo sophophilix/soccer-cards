@@ -154,17 +154,6 @@ test('with reduced motion a lucky card shows its chip and its face at once, with
 	expect(document.querySelectorAll('.glowbox')).toHaveLength(0);
 });
 
-test('a screen reader hears that a lucky card is next', async () => {
-	const screen = await render(PacksView);
-	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
-
-	await openAndTapToTheLuckyCard(screen);
-
-	expect(document.querySelector('.reveal [role="status"]')?.textContent).toBe(
-		'A lucky card is next.'
-	);
-});
-
 test('a tap during the announcement flips the lucky card', async () => {
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
