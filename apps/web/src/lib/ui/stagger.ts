@@ -9,7 +9,7 @@ function popIn(targets: HTMLElement[], turn: number): void {
 	// A card's own CSS transition would smooth the writes and flatten the overshoot.
 	for (const node of targets) {
 		node.style.transition = 'none';
-		node.dataset['popping'] = '';
+		node.dataset.popping = '';
 	}
 	gsap.from(targets, {
 		y: STAGGER.risePx,
@@ -21,7 +21,7 @@ function popIn(targets: HTMLElement[], turn: number): void {
 		immediateRender: true,
 		clearProps: 'transform,opacity,transition',
 		onComplete: () => {
-			for (const node of targets) delete node.dataset['popping'];
+			for (const node of targets) delete node.dataset.popping;
 		}
 	});
 }
