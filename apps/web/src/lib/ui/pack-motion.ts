@@ -12,7 +12,8 @@ const PACK_MOTION = {
 	rip: 0.5,
 	ripDelay: 0.4,
 	drop: 0.3,
-	dropDelay: 0.8
+	dropDelay: 0.8,
+	fly: 0.32
 } as const;
 
 /** The packs held down right now, so a release only eases back a pack that was charged. */
@@ -115,5 +116,32 @@ export function tearPack(pack: HTMLElement): Promise<void> {
 			},
 			PACK_MOTION.dropDelay
 		);
+	});
+}
+
+/** Sends the face-up card to one side (1 right, -1 left). A copy flies, so the next card is in place at once. */
+export function flyAside(card: HTMLElement, direction: 1 | -1): void {
+	const spot = card.parentElement;
+	if (prefersStill() || !spot) return;
+	for (const old of spot.querySelectorAll('.leaving')) {
+		gsap.killTweensOf(old);
+		old.remove();
+	}
+	const copy = card.cloneNode(true);
+	if (!(copy instanceof HTMLElement)) return;
+	copy.classList.add('leaving');
+	copy.setAttribute('aria-hidden', 'true');
+	copy.inert = true;
+	spot.append(copy);
+	gsap.to(copy, {
+		xPercent: direction * 115,
+		yPercent: -8,
+		rotation: direction * 18,
+		opacity: 0,
+		duration: PACK_MOTION.fly,
+		ease: 'power1.in',
+		onComplete: () => {
+			copy.remove();
+		}
 	});
 }

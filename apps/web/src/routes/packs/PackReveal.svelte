@@ -1,9 +1,12 @@
 <!-- The pack's reveal, one card at a time, and the summary of all its cards. -->
 <script lang="ts">
+	import { PACK_CONTENTS } from '@soccer-cards/game';
 	import type { CardId } from '@soccer-cards/game';
 	import BigCard from '../../lib/cards/BigCard.svelte';
 	import CardSlot from '../../lib/cards/CardSlot.svelte';
 	import { TIER_NAMES } from '../../lib/cards/card-front.ts';
+	import { prefersStill } from '../../lib/ui/motion.ts';
+	import { flyAside } from '../../lib/ui/pack-motion.ts';
 	import PackCardDialog from './PackCardDialog.svelte';
 	import type { CardProps } from './card-props.ts';
 
@@ -32,10 +35,41 @@
 		addButton = $bindable()
 	}: Props = $props();
 
+	// The face-down stack shows up to four cards. A tap this soon after a swipe is the swipe's own.
+	const FAN = ['f3', 'f2', 'f1', 'f0'] as const;
+	const SWIPE_PX = 48;
+	const SWIPE_GUARD_MS = 400;
+
 	// The summary card shown large, if any.
 	let detail = $state<CardProps>();
+	let cardTap = $state<HTMLElement>();
+	let swipeFrom: number | undefined;
+	let swipeAt = 0;
 	const current = $derived(pack[shown]);
+	const isJumbo = $derived(pack.length === PACK_CONTENTS.jumbo.base + PACK_CONTENTS.jumbo.lucky);
 	const isLast = $derived(shown >= pack.length - 1);
+	// The cards still to flip, the top few only. None with reduced motion.
+	const fan = $derived(
+		prefersStill() ? [] : FAN.slice(Math.max(0, FAN.length - (pack.length - shown - 1)))
+	);
+
+	/** Sends the face-up card aside, then shows the next. */
+	function advance(direction: 1 | -1 = shown % 2 === 0 ? 1 : -1): void {
+		if (cardTap) flyAside(cardTap, direction);
+		onshow(shown + 1);
+	}
+
+	function onTap(): void {
+		if (Date.now() - swipeAt > SWIPE_GUARD_MS) advance();
+	}
+
+	function onSwipeEnd(event: PointerEvent): void {
+		const distance = swipeFrom === undefined ? 0 : event.clientX - swipeFrom;
+		swipeFrom = undefined;
+		if (Math.abs(distance) <= SWIPE_PX) return;
+		swipeAt = Date.now();
+		advance(distance > 0 ? 1 : -1);
+	}
 </script>
 
 {#if current !== undefined}
@@ -52,28 +86,36 @@
 				<span class="chip new">New!</span>
 			{/if}
 		</div>
-		{#key shown}
-			<div class={['spot', isStar && tier.toLowerCase()]} data-testid="spot">
-				<!-- A tap on the card moves on, as in the prototype. Keyboard and screen reader users
-				     have the Next card button below, so the card itself is not a second control. -->
+		<!-- A tap on the card or the stack, or a swipe either way, moves on, as in the prototype.
+		     Keyboard and screen reader users have the Next card button below. -->
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<div
+			class={['spot', isStar && tier.toLowerCase()]}
+			data-testid="spot"
+			onpointerdown={(event) => {
+				swipeFrom = event.clientX;
+			}}
+			onpointerup={onSwipeEnd}
+		>
+			{#if fan.length > 0}
+				<div class={['deck', isJumbo && 'jumbo']} aria-hidden="true" onclick={onTap}>
+					{#each fan as place (place)}<div class={['deckcard', place]}></div>{/each}
+				</div>
+			{/if}
+			{#key shown}
 				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-				<div
-					class="cardtap"
-					onclick={() => {
-						onshow(shown + 1);
-					}}
-				>
+				<div class="cardtap" bind:this={cardTap} onclick={onTap}>
 					<BigCard front={current.props.front} arrive />
 				</div>
-			</div>
-		{/key}
+			{/key}
+		</div>
 		<div class="row center">
 			<button
 				type="button"
 				class="btn primary"
 				bind:this={nextButton}
 				onclick={() => {
-					onshow(shown + 1);
+					advance();
 				}}
 			>
 				{isLast ? `See all ${String(pack.length)}` : 'Next card'}
@@ -126,15 +168,71 @@
 {/if}
 
 <style>
+	.reveal {
+		overflow-x: clip;
+	}
+	.reveal > .row {
+		position: relative;
+		z-index: 3;
+	}
+	/* The card and the stack sit on top of each other, under the chips and buttons. */
+	.spot {
+		isolation: isolate;
+	}
+	.spot > .cardtap,
+	.spot > .deck {
+		grid-area: 1 / 1;
+	}
 	.cardtap {
 		all: unset;
 		display: grid;
 		justify-items: center;
+		z-index: 2;
 		width: min(100%, 320px, 52vh);
 		border-radius: 5cqw;
 		cursor: pointer;
 	}
 	.cardtap :global(.big) {
 		width: 100%;
+	}
+	.spot > :global(.leaving) {
+		z-index: 3;
+		pointer-events: none;
+	}
+	.deck {
+		display: grid;
+		z-index: 1;
+		width: min(76%, 290px, 50vh);
+		aspect-ratio: 5 / 7;
+		cursor: pointer;
+	}
+	.deck > * {
+		grid-area: 1 / 1;
+	}
+	.deckcard {
+		position: relative;
+		box-sizing: border-box;
+		width: 100%;
+		aspect-ratio: 5 / 7;
+		border: 4px solid var(--card-paper);
+		border-radius: 5% / 3.571%;
+		background:
+			radial-gradient(circle, rgb(255 255 255 / 0.2) 1.5px, transparent 2px) 0 0 / 12px 12px,
+			linear-gradient(160deg, #1fa37a, #0b4f5c 55%, #2b1f7a);
+		box-shadow: 0 6px 16px var(--card-shadow);
+	}
+	.deck.jumbo .deckcard {
+		background:
+			radial-gradient(circle, rgb(255 255 255 / 0.2) 1.5px, transparent 2px) 0 0 / 12px 12px,
+			linear-gradient(160deg, #f0503c, #8a1f6b 55%, #2b1f7a);
+	}
+	.deckcard.f1 {
+		transform: translateX(-5%) rotate(-12deg);
+	}
+	.deckcard.f2 {
+		transform: translateX(5%) rotate(12deg);
+	}
+	.deckcard.f3 {
+		transform: translate(-2%, 3%) rotate(-5deg);
 	}
 </style>
