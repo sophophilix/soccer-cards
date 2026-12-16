@@ -1,4 +1,27 @@
 import { expect, test } from '@playwright/test';
+import { createPlayerState } from '@soccer-cards/game';
+import { STATE_KEY, createPlayerStore } from '../src/lib/state/player-store.ts';
+
+test('the coin counter shows the saved coins at once @engines', async ({ page }) => {
+	let saved = '';
+	const store = createPlayerStore(() => ({
+		getItem: () => (saved === '' ? null : saved),
+		setItem: (_key, text) => (saved = text)
+	}));
+	store.load();
+	store.save({ ...createPlayerState(), coins: 12 });
+	await page.addInitScript(
+		([key, text]) => {
+			localStorage.setItem(key, text);
+		},
+		[STATE_KEY, saved] as const
+	);
+
+	await page.goto('/packs');
+
+	await expect(page.getByText('12 coins', { exact: true })).toBeAttached();
+	await expect(page.locator('.coinroll')).toHaveText('12');
+});
 
 test.describe('a button answers the finger @engines', () => {
 	test.beforeEach(async ({ page }) => {

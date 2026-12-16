@@ -18,6 +18,7 @@
 
 /* ---------- Coins ---------- */
 .coins {
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	gap: 7px;
@@ -28,6 +29,39 @@
 	font: 800 18px / 1 var(--font-data);
 	letter-spacing: var(--tracking-data);
 	text-transform: uppercase;
+}
+.coinroll {
+	display: inline-flex;
+	font-variant-numeric: tabular-nums;
+}
+.coinroll > .dg {
+	position: relative;
+	display: inline-block;
+	overflow: hidden;
+}
+.coinroll > .dg > span {
+	display: inline-block;
+}
+.coinroll > .dg > .ghost {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+/* Drawn by CSS, so a contrast scan never reads a half-hidden digit. */
+.ghost::before {
+	content: attr(data-digit);
+}
+.spark {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 8px;
+	height: 8px;
+	margin: -4px 0 0 -4px;
+	border: 2px solid var(--booking-ink);
+	border-radius: 50%;
+	background: var(--booking);
+	pointer-events: none;
 }
 .coin {
 	width: 20px;
