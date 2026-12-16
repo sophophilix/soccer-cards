@@ -8,7 +8,7 @@ paths:
   - apps/web/src/routes/packs/PackReveal.svelte
   - apps/web/src/routes/packs/PacksView.svelte.test.ts
 dependencies: []
-max_changed_lines: 100
+max_changed_lines: 160
 status: ready
 ---
 
@@ -48,6 +48,11 @@ cut for size.
 
 - component: `PacksView.svelte.test.ts`: the status region holds "A lucky
   card!" during an announcement and is empty after the flip.
+
+- From #590's review (T-0346 should_fix): add a test that the stack has
+  no transform once a Legend shake runs out, and one that Skip during the
+  shake leaves no transform. Seeds 90, 98, 130 and 183 give a Legend at
+  card 9.
 
 ## Out of scope
 
