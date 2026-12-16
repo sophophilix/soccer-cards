@@ -8,9 +8,8 @@ paths:
   - apps/web/src/routes/packs/PackReveal.svelte
   - apps/web/src/routes/packs/PacksView.svelte.test.ts
   - apps/web/src/lib/ui/motion.ts
-  - apps/web/src/lib/ui/motion.test.ts
-  - apps/web/src/lib/ui/pack-motion.ts
-  - apps/web/src/lib/ui/pack-motion.test.ts
+  - apps/web/src/lib/ui/stagger.ts
+  - apps/web/src/lib/ui/stagger.test.ts
   - apps/web/tests/packs.spec.ts
 dependencies: []
 max_changed_lines: 200
@@ -28,8 +27,9 @@ drawn in the prototype (T-0332). Starts after T-0345 and T-0339.
 - Site: `.grid.summary` in `apps/web/src/routes/packs/PackReveal.svelte` (after T-0344);
   `staggerIn` from T-0339 in `stagger.ts`.
 
-- `motion.ts` is at the 400-line lint limit since T-0335 (2026-12-16). Put this
-  task's new motion in `apps/web/src/lib/ui/pack-motion.ts` with its own test file. `motion.ts` keeps
+- `motion.ts` is at the 400-line lint limit since T-0335 (2026-12-16). Put `dealIn`
+  in `apps/web/src/lib/ui/stagger.ts` beside `staggerIn`, and test it in
+  `stagger.test.ts`, which runs in the browser project since T-0339. `motion.ts` keeps
   `prefersStill()`, the `MOTION` timings and its existing functions; add
   only a timing line there if one is needed.
 
@@ -62,7 +62,7 @@ drawn in the prototype (T-0332). Starts after T-0345 and T-0339.
 
 ## Tests
 
-- unit: `motion.test.ts`: `dealIn` touches at most 12 nodes one by one.
+- unit (browser project): `stagger.test.ts`: `dealIn` touches at most 12 nodes one by one.
 - end-to-end: `tests/packs.spec.ts`: the summary ends with every card
   visible.
 
