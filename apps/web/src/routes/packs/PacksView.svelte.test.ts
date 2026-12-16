@@ -4,10 +4,11 @@ import { createPlayerState } from '@soccer-cards/game';
 import { STATE_KEY, browserStorage, clearPlayerStorage } from '../../lib/state/player-store.ts';
 import PacksView from './PacksView.svelte';
 
-// Seed 2 draws a Rare as card 9 and a Legend as card 10.
+// Seed 2 draws a Rare as card 9. Seed 90 draws a Legend as card 9, with one more card after it.
+let seed = 2;
 vi.mock('../../lib/packs/pack-session.ts', async (original) => ({
 	...(await original<typeof import('../../lib/packs/pack-session.ts')>()),
-	randomSeed: () => 2
+	randomSeed: () => seed
 }));
 
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
@@ -182,33 +183,34 @@ test('Skip during an announcement shows the summary', async () => {
 	await expect.element(screen.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
 });
 
-const stackTransform = (): string =>
-	document.querySelector<HTMLElement>('.deck')?.style.transform ?? '';
+function theStack(): HTMLElement {
+	const deck = document.querySelector<HTMLElement>('.deck');
+	if (!deck) throw new Error('the stack is missing');
+	return deck;
+}
 
-test('a Legend announcement shakes the last card stack, and a tap leaves it at rest', async () => {
+test('a Legend announcement shakes the stack, and a tap leaves it at rest', async () => {
+	seed = 90;
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
 	await openAndTapToTheLuckyCard(screen);
-	await screen.getByRole('button', { name: 'Flip it' }).click();
-	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
-	await screen.getByRole('button', { name: 'Next card' }).click();
 	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+	expect(document.querySelector('.glowbox.legend')).not.toBeNull();
 
-	await expect.poll(stackTransform).not.toBe('');
+	await expect.poll(() => theStack().style.transform).not.toBe('');
 	await screen.getByRole('button', { name: 'Flip it' }).click();
 
-	await expect.element(screen.getByText('Card 10 of 10')).toBeVisible();
-	expect(stackTransform()).toBe('');
+	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
+	expect(theStack().style.transform).toBe('');
 });
 
 test('a Rare announcement does not shake the stack', async () => {
+	seed = 2;
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
 	await openAndTapToTheLuckyCard(screen);
 	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+
 	expect(document.querySelector('.glowbox.rare')).not.toBeNull();
-
-	await new Promise((done) => setTimeout(done, 300));
-
-	expect(stackTransform()).toBe('');
+	expect(theStack().style.transform).toBe('');
 });

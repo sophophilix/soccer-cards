@@ -242,7 +242,13 @@ export function announceDeck(box: HTMLElement, tier: LuckyTier, deck?: HTMLEleme
 			timeline.to(
 				deck,
 				{
-					keyframes: [{ x: -5 }, { x: 5 }, { x: -3 }, { x: 3 }, { x: 0 }].map((step) => ({
+					keyframes: [
+						{ rotation: -2.5 },
+						{ rotation: 2.5 },
+						{ rotation: -1.5 },
+						{ rotation: 1.5 },
+						{ rotation: 0 }
+					].map((step) => ({
 						...step,
 						duration: SHAKE_S / 5
 					})),
@@ -254,6 +260,12 @@ export function announceDeck(box: HTMLElement, tier: LuckyTier, deck?: HTMLEleme
 			);
 		}
 	});
+}
+
+/** Stops the Legend shake at once and leaves the stack at rest. The glow carries on. */
+export function stopShake(deck: HTMLElement): void {
+	gsap.killTweensOf(deck);
+	gsap.set(deck, { clearProps: 'transform' });
 }
 
 /** Ends an announcement's effects now, such as when the player skips. */

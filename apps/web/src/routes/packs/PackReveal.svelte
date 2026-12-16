@@ -1,5 +1,6 @@
 <!-- The pack's reveal, one card at a time, and the summary of all its cards. -->
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { PACK_CONTENTS } from '@soccer-cards/game';
 	import type { CardId } from '@soccer-cards/game';
 	import BigCard from '../../lib/cards/BigCard.svelte';
@@ -11,6 +12,7 @@
 		announceDeck,
 		flyAside,
 		stopAnnounce,
+		stopShake,
 		type LuckyTier
 	} from '../../lib/ui/pack-motion.ts';
 	import PackCardDialog from './PackCardDialog.svelte';
@@ -80,7 +82,11 @@
 		const box = glowBox;
 		// Svelte sets a bound element to null when it goes.
 		if (run === undefined || !box) return;
-		void announceDeck(box, run.tier, deckBox).then(() => {
+		void announceDeck(
+			box,
+			run.tier,
+			untrack(() => deckBox)
+		).then(() => {
 			if (glowing === run) glowing = undefined;
 		});
 		return () => {
@@ -94,6 +100,7 @@
 	}
 
 	function flip(): void {
+		if (deckBox) stopShake(deckBox);
 		announcing = undefined;
 		onshow(shown + 1);
 	}
