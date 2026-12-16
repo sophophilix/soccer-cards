@@ -14,6 +14,8 @@ paths:
   - apps/web/src/routes/guide/GuideView.svelte
   - apps/web/tests/tap-motion.spec.ts
   - apps/web/vite.config.ts
+  - apps/web/tests/a11y/home.spec.ts
+  - apps/web/tests/games.spec.ts
 dependencies: []
 max_changed_lines: 250
 status: ready
@@ -78,6 +80,14 @@ opens, as drawn in the prototype (T-0331). Starts after T-0338.
   nothing with reduced motion.
 - end-to-end: `tests/tap-motion.spec.ts`: the Cards grid ends with every
   card visible and dimmed cards still dimmed.
+
+- CI (#589): `tests/a11y/home.spec.ts` (axe on `/games` and `/guide`) and
+  `tests/games.spec.ts` ("every game name and blurb starts at the same left
+  edge") measured items mid-pop and failed. A real child sees the settled
+  view, so these tests wait for the pop-in to finish before they measure.
+  Mark the list while it pops (for example a `data-popping` attribute that
+  `staggerIn` removes when the last tween ends) and wait for that mark to
+  go. Don't switch on reduced motion in these tests and don't drop the fade.
 
 ## Out of scope
 
