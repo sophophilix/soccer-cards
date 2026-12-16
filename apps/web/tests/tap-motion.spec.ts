@@ -2,9 +2,7 @@ import { expect, test } from '@playwright/test';
 import { createPlayerState } from '@soccer-cards/game';
 import { STATE_KEY, createPlayerStore } from '../src/lib/state/player-store.ts';
 
-test('the coin counter shows the saved coins at once, with no sparks @engines', async ({
-	page
-}) => {
+test('the coin counter shows the saved coins at once @engines', async ({ page }) => {
 	let saved = '';
 	const store = createPlayerStore(() => ({
 		getItem: () => (saved === '' ? null : saved),

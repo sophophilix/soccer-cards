@@ -57,6 +57,7 @@
 	border: 2px solid var(--booking-ink);
 	border-radius: 50%;
 	background: var(--booking);
+	pointer-events: none;
 }
 .coin {
 	width: 20px;

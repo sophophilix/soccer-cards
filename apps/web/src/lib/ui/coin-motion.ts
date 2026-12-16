@@ -49,6 +49,7 @@ function sparkRing(box: HTMLElement): void {
 		const y = Math.sin(angle) * SPARK_REACH_PX;
 		const spark = document.createElement('span');
 		spark.className = 'spark';
+		spark.setAttribute('aria-hidden', 'true');
 		box.append(spark);
 		gsap.set(spark, { scale: 0.4 });
 		gsap.to(spark, {
