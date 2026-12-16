@@ -4,11 +4,17 @@ import { createPlayerState } from '@soccer-cards/game';
 import { STATE_KEY, browserStorage, clearPlayerStorage } from '../../lib/state/player-store.ts';
 import PacksView from './PacksView.svelte';
 
+// Seed 2 draws a Rare as card 9 and a Legend as card 10.
+vi.mock('../../lib/packs/pack-session.ts', async (original) => ({
+	...(await original<typeof import('../../lib/packs/pack-session.ts')>()),
+	randomSeed: () => 2
+}));
+
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
 const TIERS = ['BASE', 'RARE', 'LEGEND', 'ICON'] as const;
 const OPEN_FREE = { name: /^Open free pack/ };
 
-function serveCards(tiers: readonly string[] = TIERS): void {
+function serveCards(): void {
 	const players = Array.from({ length: 8 }, (_, index) => ({
 		name: `players/test-player-${String(index)}`,
 		displayName: `Test Player ${String(index)}`,
@@ -16,7 +22,7 @@ function serveCards(tiers: readonly string[] = TIERS): void {
 		club: 'clubs/test-club',
 		nationalTeamCode: 'ENG',
 		position: 'FORWARD',
-		tier: tiers[Math.min(index, tiers.length - 1)],
+		tier: TIERS[Math.min(index, 3)],
 		cardNumber: index + 1,
 		outfieldRatings: RATINGS,
 		playStats: { attack: 70, defence: 40, control: 60, overall: 60 }
@@ -179,26 +185,28 @@ test('Skip during an announcement shows the summary', async () => {
 const stackTransform = (): string =>
 	document.querySelector<HTMLElement>('.deck')?.style.transform ?? '';
 
-test('a Legend announcement shakes the stack, and a tap leaves it at rest', async () => {
-	serveCards(['BASE', 'LEGEND']);
+test('a Legend announcement shakes the last card stack, and a tap leaves it at rest', async () => {
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
 	await openAndTapToTheLuckyCard(screen);
+	await screen.getByRole('button', { name: 'Flip it' }).click();
+	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
+	await screen.getByRole('button', { name: 'Next card' }).click();
 	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
 
 	await expect.poll(stackTransform).not.toBe('');
 	await screen.getByRole('button', { name: 'Flip it' }).click();
 
-	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
+	await expect.element(screen.getByText('Card 10 of 10')).toBeVisible();
 	expect(stackTransform()).toBe('');
 });
 
 test('a Rare announcement does not shake the stack', async () => {
-	serveCards(['BASE', 'RARE']);
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
 	await openAndTapToTheLuckyCard(screen);
 	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+	expect(document.querySelector('.glowbox.rare')).not.toBeNull();
 
 	await new Promise((done) => setTimeout(done, 300));
 
