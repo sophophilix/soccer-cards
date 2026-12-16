@@ -119,3 +119,45 @@ test('the stack of a jumbo pack shows four cards at most', async () => {
 	await expect.element(screen.getByText('Card 1 of 50')).toBeVisible();
 	expect(document.querySelectorAll('.deckcard')).toHaveLength(4);
 });
+
+async function openAndTapToTheLuckyCard(screen: Awaited<ReturnType<typeof render>>): Promise<void> {
+	await screen.getByRole('button', OPEN_FREE).click();
+	await expect.element(screen.getByText('Card 1 of 10')).toBeVisible();
+	for (let tap = 0; tap < 8; tap++) {
+		await screen.getByRole('button', { name: 'Next card' }).click();
+	}
+}
+
+test('a lucky card shows its chip before its face, then flips by itself', async () => {
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+
+	await openAndTapToTheLuckyCard(screen);
+
+	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+	expect(screen.getByText('Card 9 of 10').elements()).toHaveLength(0);
+	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
+	expect(screen.getByText('A lucky card!').elements()).toHaveLength(0);
+});
+
+test('a tap during the announcement flips the lucky card', async () => {
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+	await openAndTapToTheLuckyCard(screen);
+	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+
+	await screen.getByRole('button', { name: 'Flip it' }).click();
+
+	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
+});
+
+test('Skip during an announcement shows the summary', async () => {
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+	await openAndTapToTheLuckyCard(screen);
+	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+
+	await screen.getByRole('button', { name: 'Skip to all cards' }).click();
+
+	await expect.element(screen.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
+});

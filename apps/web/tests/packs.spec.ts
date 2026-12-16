@@ -97,6 +97,18 @@ test.describe('with the cards served', () => {
 		await expect(summary).toBeVisible();
 	});
 
+	test('a lucky card is announced with its chip, then its card shows', async ({ page }) => {
+		await page.goto('/packs');
+		await page.getByRole('button', { name: /^Open free pack/ }).click();
+		await expect(page.getByText('Card 1 of 10')).toBeVisible();
+
+		for (let tap = 0; tap < 8; tap++) await page.locator('.reveal .btn.primary').click();
+
+		await expect(page.getByText('A lucky card!')).toBeVisible();
+		await expect(page.getByText('Card 9 of 10')).toBeVisible();
+		await expect(page.getByText('A lucky card!')).toBeHidden();
+	});
+
 	test('shows the cards without animation when reduced motion is asked for', async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.goto('/');
