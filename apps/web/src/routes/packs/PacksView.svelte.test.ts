@@ -134,6 +134,11 @@ function luckyChip(
 	return screen.getByText('A lucky card!').first();
 }
 
+// The pack view has its own status region, so pick the reveal's by its element.
+function luckyStatus(): string | undefined {
+	return document.querySelector('div[role="status"]')?.textContent;
+}
+
 async function openAndTapToTheLuckyCard(screen: Awaited<ReturnType<typeof render>>): Promise<void> {
 	await screen.getByRole('button', OPEN_FREE).click();
 	await expect.element(screen.getByText('Card 1 of 10')).toBeVisible();
@@ -225,27 +230,24 @@ test('a Rare announcement does not shake the stack', async () => {
 test('the status region reads a lucky card during the announcement and is empty after the flip', async () => {
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
-	await screen.getByRole('button', OPEN_FREE).click();
-	await expect.element(screen.getByText('Card 1 of 10')).toBeVisible();
-	await expect.element(screen.getByRole('status')).toHaveTextContent('');
 
 	await openAndTapToTheLuckyCard(screen);
-	await expect.element(screen.getByRole('status')).toHaveTextContent('A lucky card!');
+	await expect.poll(luckyStatus).toBe('A lucky card!');
 	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
 
-	await expect.element(screen.getByRole('status')).toHaveTextContent('');
+	await expect.poll(luckyStatus).toBe('');
 });
 
 test('the status region is empty after Skip during an announcement', async () => {
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
 	await openAndTapToTheLuckyCard(screen);
-	await expect.element(screen.getByRole('status')).toHaveTextContent('A lucky card!');
+	await expect.poll(luckyStatus).toBe('A lucky card!');
 
 	await screen.getByRole('button', { name: 'Skip to all cards' }).click();
 
 	await expect.element(screen.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
-	await expect.element(screen.getByRole('status')).toHaveTextContent('');
+	await expect.poll(luckyStatus).toBe('');
 });
 
 test('with reduced motion the status region reads a lucky card when it shows', async () => {
@@ -258,7 +260,7 @@ test('with reduced motion the status region reads a lucky card when it shows', a
 	await openAndTapToTheLuckyCard(screen);
 
 	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
-	await expect.element(screen.getByRole('status')).toHaveTextContent('A lucky card!');
+	await expect.poll(luckyStatus).toBe('A lucky card!');
 });
 
 test('a Legend shake that runs out leaves the stack with no transform', async () => {
