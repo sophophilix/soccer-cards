@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { afterEach, expect, test, vi } from 'vitest';
-import { chargePack, relaxPack, tearPack } from './pack-motion.ts';
+import { chargePack, flyAside, relaxPack, tearPack } from './pack-motion.ts';
 
 // This file runs in Node, where there is no window and so no motion to play. The tests that
 // play the motion need a browser, so they sit in motion.test.ts, which runs in one.
@@ -15,6 +15,14 @@ test('a pack tears at once when there is no window to ask', async () => {
 	await tearPack({} as HTMLElement);
 
 	expect(timeline).not.toHaveBeenCalled();
+});
+
+test('a card is not sent aside when there is no window to ask', () => {
+	const to = vi.spyOn(gsap, 'to');
+
+	flyAside({} as HTMLElement, 1);
+
+	expect(to).not.toHaveBeenCalled();
 });
 
 test('a pack does not charge or relax when there is no window to ask', () => {

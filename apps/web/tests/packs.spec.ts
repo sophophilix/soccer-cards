@@ -77,6 +77,26 @@ test.describe('with the cards served', () => {
 		await expect(page.getByText('Card 1 of 10')).toBeVisible();
 	});
 
+	test('tapping through a pack reaches the summary, with no sideways scroll at 360px', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 360, height: 740 });
+		await page.goto('/packs');
+		await page.getByRole('button', { name: /^Open free pack/ }).click();
+		await expect(page.getByText('Card 1 of 10')).toBeVisible();
+
+		const summary = page.getByRole('heading', { name: `Your ${String(CARDS_IN_PACK)} cards` });
+		for (let tap = 0; tap < CARDS_IN_PACK && !(await summary.isVisible()); tap++) {
+			const hasNoSideScroll = await page.evaluate(
+				() => document.documentElement.scrollWidth <= document.documentElement.clientWidth
+			);
+			expect(hasNoSideScroll).toBe(true);
+			await page.locator('.reveal .btn.primary').click();
+		}
+
+		await expect(summary).toBeVisible();
+	});
+
 	test('shows the cards without animation when reduced motion is asked for', async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.goto('/');
