@@ -21,14 +21,29 @@ function someNodes(count: number): HTMLElement[] {
 	});
 }
 
-test('touches at most the first 12 nodes', () => {
+test('gives the first 12 nodes a turn each and the rest one shared tween', () => {
 	askForReducedMotion(false);
 	const nodes = someNodes(20);
 
 	staggerIn(nodes);
 
-	expect(nodes.filter((node) => gsap.getTweensOf(node).length > 0)).toHaveLength(12);
-	expect(nodes.slice(12).flatMap((node) => gsap.getTweensOf(node))).toHaveLength(0);
+	const own = nodes.slice(0, 12).map((node) => gsap.getTweensOf(node));
+	expect(own.every((tweens) => tweens.length === 1)).toBe(true);
+	const [twelfth = [], thirteenth = []] = [nodes[11] ?? [], nodes[12] ?? []].map((node) =>
+		gsap.getTweensOf(node)
+	);
+	expect(nodes.slice(12).every((node) => gsap.getTweensOf(node)[0] === thirteenth[0])).toBe(true);
+	expect(thirteenth[0]?.delay()).toBe(twelfth[0]?.delay());
+});
+
+test('switches the card transition off while it pops', () => {
+	askForReducedMotion(false);
+	const [node] = someNodes(1);
+	if (!node) throw new Error('no node');
+
+	staggerIn([node]);
+
+	expect(node.style.transition).toContain('none');
 });
 
 test('leaves every node alone with reduced motion', () => {
