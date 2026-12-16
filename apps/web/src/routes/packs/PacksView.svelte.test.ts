@@ -128,7 +128,9 @@ test('the stack of a jumbo pack shows four cards at most', async () => {
 });
 
 // The hidden status region says it too, after the visible chip.
-function luckyChip(screen: Awaited<ReturnType<typeof render>>): ReturnType<typeof screen.getByText> {
+function luckyChip(
+	screen: Awaited<ReturnType<typeof render>>
+): ReturnType<typeof screen.getByText> {
 	return screen.getByText('A lucky card!').first();
 }
 
