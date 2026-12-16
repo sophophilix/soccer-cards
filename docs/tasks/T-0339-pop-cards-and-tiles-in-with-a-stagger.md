@@ -16,8 +16,16 @@ paths:
   - apps/web/vite.config.ts
   - apps/web/tests/a11y/home.spec.ts
   - apps/web/tests/games.spec.ts
+  - apps/web/tests/wait-for-pop-in.ts
+  - apps/web/tests/cards.spec.ts
+  - apps/web/tests/a11y/card-art.spec.ts
+  - apps/web/tests/a11y/tap-targets.spec.ts
+  - apps/web/tests/a11y/games.spec.ts
+  - apps/web/tests/match-pick.spec.ts
+  - apps/web/tests/match-team.spec.ts
+  - apps/web/tests/views.spec.ts
 dependencies: []
-max_changed_lines: 250
+max_changed_lines: 350
 status: ready
 ---
 
@@ -88,6 +96,12 @@ opens, as drawn in the prototype (T-0331). Starts after T-0338.
   Mark the list while it pops (for example a `data-popping` attribute that
   `staggerIn` removes when the last tween ends) and wait for that mark to
   go. Don't switch on reduced motion in these tests and don't drop the fade.
+- CI again (#589, second run): `tests/cards.spec.ts:63` ran axe on `/cards`
+  mid-pop. Put the wait in one helper, `tests/wait-for-pop-in.ts`
+  (`waitForPopIn(page)`), use it in `home.spec.ts` and `games.spec.ts`
+  instead of their own copies, and call it before every axe scan or layout
+  measurement on `/cards`, `/games`, `/match` or `/guide` in the other specs
+  in `paths`. Leave a spec unchanged where it doesn't need the wait.
 
 ## Out of scope
 
