@@ -86,7 +86,9 @@ test.describe('with the cards served', () => {
 		await expect(page.getByText('Card 1 of 10')).toBeVisible();
 
 		const summary = page.getByRole('heading', { name: `Your ${String(CARDS_IN_PACK)} cards` });
-		for (let tap = 0; tap < CARDS_IN_PACK && !(await summary.isVisible()); tap++) {
+		// Each of the two lucky cards takes a tap of its own to announce.
+		const tapsToTheSummary = CARDS_IN_PACK + 2;
+		for (let tap = 0; tap < tapsToTheSummary && !(await summary.isVisible()); tap++) {
 			const hasNoSideScroll = await page.evaluate(
 				() => document.documentElement.scrollWidth <= document.documentElement.clientWidth
 			);
