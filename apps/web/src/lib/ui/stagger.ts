@@ -18,6 +18,7 @@ export function staggerIn(nodes: Iterable<HTMLElement>, firstIndex = 0): void {
 			duration: STAGGER.time,
 			delay: STAGGER.start + (firstIndex + index) * STAGGER.gap,
 			ease: 'back.out(2)',
+			immediateRender: true,
 			clearProps: 'transform,opacity'
 		});
 	});

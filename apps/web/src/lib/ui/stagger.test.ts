@@ -27,8 +27,8 @@ test('touches at most the first 12 nodes', () => {
 
 	staggerIn(nodes);
 
-	expect(nodes.filter((node) => node.style.opacity === '0')).toHaveLength(12);
-	expect(nodes.slice(12).every((node) => node.style.opacity === '')).toBe(true);
+	expect(nodes.filter((node) => gsap.getTweensOf(node).length > 0)).toHaveLength(12);
+	expect(nodes.slice(12).flatMap((node) => gsap.getTweensOf(node))).toHaveLength(0);
 });
 
 test('leaves every node alone with reduced motion', () => {
@@ -37,9 +37,7 @@ test('leaves every node alone with reduced motion', () => {
 
 	staggerIn(nodes);
 
-	expect(nodes.every((node) => node.style.opacity === '' && node.style.transform === '')).toBe(
-		true
-	);
+	expect(nodes.flatMap((node) => gsap.getTweensOf(node))).toHaveLength(0);
 });
 
 test('does nothing for an empty list', () => {
@@ -54,7 +52,10 @@ test('hands a dimmed node back to its own opacity', () => {
 	askForReducedMotion(false);
 	const [node] = someNodes(1);
 	if (!node) throw new Error('no node');
-	node.style.opacity = '0.5';
+	const dimmer = document.createElement('style');
+	dimmer.textContent = '.dim { opacity: 0.5; }';
+	document.head.append(dimmer);
+	node.className = 'dim';
 
 	staggerIn([node]);
 	gsap.globalTimeline.getChildren().forEach((tween) => {
