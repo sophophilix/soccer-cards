@@ -8,7 +8,7 @@ const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending:
 const TIERS = ['BASE', 'RARE', 'LEGEND', 'ICON'] as const;
 const OPEN_FREE = { name: /^Open free pack/ };
 
-function serveCards(): void {
+function serveCards(tiers: readonly string[] = TIERS): void {
 	const players = Array.from({ length: 8 }, (_, index) => ({
 		name: `players/test-player-${String(index)}`,
 		displayName: `Test Player ${String(index)}`,
@@ -16,7 +16,7 @@ function serveCards(): void {
 		club: 'clubs/test-club',
 		nationalTeamCode: 'ENG',
 		position: 'FORWARD',
-		tier: TIERS[Math.min(index, 3)],
+		tier: tiers[Math.min(index, tiers.length - 1)],
 		cardNumber: index + 1,
 		outfieldRatings: RATINGS,
 		playStats: { attack: 70, defence: 40, control: 60, overall: 60 }
@@ -174,4 +174,32 @@ test('Skip during an announcement shows the summary', async () => {
 	await screen.getByRole('button', { name: 'Skip to all cards' }).click();
 
 	await expect.element(screen.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
+});
+
+const stackTransform = (): string => document.querySelector<HTMLElement>('.deck')?.style.transform ?? '';
+
+test('a Legend announcement shakes the stack, and a tap leaves it at rest', async () => {
+	serveCards(['BASE', 'LEGEND']);
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+	await openAndTapToTheLuckyCard(screen);
+	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+
+	await expect.poll(stackTransform).not.toBe('');
+	await screen.getByRole('button', { name: 'Flip it' }).click();
+
+	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
+	expect(stackTransform()).toBe('');
+});
+
+test('a Rare announcement does not shake the stack', async () => {
+	serveCards(['BASE', 'RARE']);
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+	await openAndTapToTheLuckyCard(screen);
+	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+
+	await new Promise((done) => setTimeout(done, 300));
+
+	expect(stackTransform()).toBe('');
 });
