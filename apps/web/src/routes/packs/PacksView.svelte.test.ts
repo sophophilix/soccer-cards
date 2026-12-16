@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+import { createPlayerState } from '@soccer-cards/game';
 import { STATE_KEY, browserStorage, clearPlayerStorage } from '../../lib/state/player-store.ts';
 import PacksView from './PacksView.svelte';
 
@@ -94,4 +95,27 @@ test('says so when the device is full, and still shows the pack', async () => {
 		.element(screen.getByText('This device is full, so your cards were not saved.'))
 		.toBeVisible();
 	await expect.element(screen.getByText('Card 1 of 10')).toBeVisible();
+});
+
+test('a tap on the card moves on one card, and the stack waits under it', async () => {
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+	await screen.getByRole('button', OPEN_FREE).click();
+	await expect.element(screen.getByText('Card 1 of 10')).toBeVisible();
+	expect(document.querySelectorAll('.deckcard')).toHaveLength(4);
+
+	document.querySelector<HTMLElement>('.cardtap')?.click();
+
+	await expect.element(screen.getByText('Card 2 of 10')).toBeVisible();
+});
+
+test('the stack of a jumbo pack shows four cards at most', async () => {
+	browserStorage()?.setItem(STATE_KEY, JSON.stringify({ ...createPlayerState(), coins: 20 }));
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', { name: /^Open jumbo/ })).toBeEnabled();
+
+	await screen.getByRole('button', { name: /^Open jumbo/ }).click();
+
+	await expect.element(screen.getByText('Card 1 of 50')).toBeVisible();
+	expect(document.querySelectorAll('.deckcard')).toHaveLength(4);
 });

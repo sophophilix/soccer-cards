@@ -13,7 +13,7 @@ import {
 	tiltToPointer
 } from './motion.ts';
 import type { ShotScene } from './motion.ts';
-import { chargePack, relaxPack, tearPack } from './pack-motion.ts';
+import { chargePack, flyAside, relaxPack, tearPack } from './pack-motion.ts';
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -335,4 +335,32 @@ test('a second release cancels the first spring', () => {
 	springBack(button, 6);
 
 	expect(gsap.getTweensOf(button)).toHaveLength(1);
+});
+
+function aCardInASpot(): HTMLElement {
+	const spot = aBox();
+	const card = document.createElement('div');
+	spot.append(card);
+	return card;
+}
+
+test('a card is not sent aside with reduced motion', () => {
+	askForReducedMotion(true);
+	const card = aCardInASpot();
+
+	flyAside(card, 1);
+
+	expect(card.parentElement?.querySelectorAll('.leaving')).toHaveLength(0);
+});
+
+test('a card sent aside leaves a copy that nobody can reach, and a second tap replaces it', () => {
+	askForReducedMotion(false);
+	const card = aCardInASpot();
+
+	flyAside(card, 1);
+	flyAside(card, -1);
+
+	const copies = card.parentElement?.querySelectorAll('.leaving') ?? [];
+	expect(copies).toHaveLength(1);
+	expect(copies[0]?.getAttribute('aria-hidden')).toBe('true');
 });
