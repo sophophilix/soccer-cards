@@ -94,6 +94,23 @@
 		};
 	});
 
+	// What a screen reader hears. The region stays in the page and its text changes, so each lucky
+	// card is read, even two in a row.
+	let heard = $state('');
+	$effect(() => {
+		const isLucky =
+			announcing !== undefined ||
+			(current !== undefined && current.props.front.tier !== 'BASE' && prefersStill());
+		heard = '';
+		if (!isLucky) return;
+		const timer = setTimeout(() => {
+			heard = 'A lucky card!';
+		}, 0);
+		return () => {
+			clearTimeout(timer);
+		};
+	});
+
 	function luckyTierAfter(index: number): LuckyTier | undefined {
 		const tier = pack[index + 1]?.props.front.tier;
 		return tier === undefined || tier === 'BASE' ? undefined : tier;
@@ -250,7 +267,17 @@
 	{/if}
 {/if}
 
+<div class="sr-only" role="status">{heard}</div>
+
 <style>
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 	.reveal {
 		overflow-x: clip;
 	}
