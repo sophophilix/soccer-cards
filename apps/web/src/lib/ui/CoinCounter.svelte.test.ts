@@ -39,6 +39,17 @@ test('sparks fly when coins are won, and a second win does not pile them up', as
 	expect(sparks()).toBe(8);
 });
 
+test('a rolling digit never fades, so its contrast holds', async () => {
+	askForReducedMotion(false);
+	const screen = await render(CoinCounter, { coins: 12 });
+
+	await screen.rerender({ coins: 19 });
+
+	const digits = [...document.querySelectorAll('.coinroll span')];
+	expect(digits.map((digit) => getComputedStyle(digit).opacity)).not.toContain('0');
+	expect(digits.every((digit) => getComputedStyle(digit).opacity === '1')).toBe(true);
+});
+
 test('the spoken label takes no room on screen', async () => {
 	await render(CoinCounter, { coins: 12 });
 

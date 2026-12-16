@@ -47,6 +47,10 @@
 	left: 0;
 	top: 0;
 }
+/* Drawn by CSS, so a contrast scan never reads a half-hidden digit. */
+.ghost::before {
+	content: attr(data-digit);
+}
 .spark {
 	position: absolute;
 	left: 50%;

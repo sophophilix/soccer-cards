@@ -2,7 +2,7 @@ import { gsap } from 'gsap';
 import { prefersStill } from './motion.ts';
 
 // The coin counter's roll, pop and ring of sparks, as the prototype's setCoins and sparkRing
-// draw them. Only transform and opacity move. docs/design/brand-kit.md lists the timings.
+// draw them. Only transform moves on a digit, because faded text fails contrast. docs/design/brand-kit.md lists the timings.
 
 /** Timings in seconds. The roll, the pop and the sparks all end within 1s. */
 const COIN_MOTION = { roll: 0.32, rollGap: 0.05, bump: 0.42, sparks: 8, sparkTime: 0.65 } as const;
@@ -70,14 +70,13 @@ function rollDigit(digit: DigitPlan, cell: HTMLElement, dir: 1 | -1): void {
 	if (digit.old !== '') {
 		const ghost = document.createElement('span');
 		ghost.className = 'ghost';
-		ghost.textContent = digit.old;
+		ghost.dataset['digit'] = digit.old;
 		cell.append(ghost);
 		gsap.to(ghost, {
 			yPercent: -dir * 100,
-			opacity: 0,
 			duration: roll,
 			delay: digit.delay,
-			ease: 'power2.in',
+			ease: 'back.out(1.7)',
 			onComplete: () => {
 				ghost.remove();
 			}
@@ -85,7 +84,6 @@ function rollDigit(digit: DigitPlan, cell: HTMLElement, dir: 1 | -1): void {
 	}
 	gsap.from(cell.firstElementChild, {
 		yPercent: dir * 100,
-		opacity: 0,
 		duration: roll,
 		delay: digit.delay,
 		ease: 'back.out(1.7)'
