@@ -5,12 +5,9 @@
 	import { resolve } from '$app/paths';
 	import { LUCKY_ODDS, PACK_CONTENTS, createRandom, packCostCoins } from '@soccer-cards/game';
 	import type { CardId, CheckedCardSet, PackKind, PlayerState } from '@soccer-cards/game';
-	import BigCard from '../../lib/cards/BigCard.svelte';
 	import { getSoundPlayer } from '../../lib/sound/player.ts';
 	import { buzz, BUZZ } from '../../lib/ui/haptics.ts';
 	import { chargePack, relaxPack, tearPack } from '../../lib/ui/pack-motion.ts';
-	import CardSlot from '../../lib/cards/CardSlot.svelte';
-	import { TIER_NAMES } from '../../lib/cards/card-front.ts';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
 	import { loadCardSet } from '../../lib/data/load-card-set.ts';
 	import {
@@ -21,8 +18,8 @@
 	} from '../../lib/packs/pack-session.ts';
 	import { browserStorage, createPlayerStore } from '../../lib/state/player-store.ts';
 	import type { LoadOutcome, SaveResult } from '../../lib/state/player-store.ts';
-	import PackCardDialog from './PackCardDialog.svelte';
-	import { cardPropsOf, type CardProps } from './card-props.ts';
+	import PackReveal from './PackReveal.svelte';
+	import { cardPropsOf } from './card-props.ts';
 
 	const KINDS: readonly PackKind[] = ['standard', 'jumbo'];
 	// The words on the pack art, two lines each, as in the prototype.
@@ -66,12 +63,9 @@
 	let tearing = $state<PackKind>();
 	// The pack art, so GSAP can tear the one the player opened.
 	const packArt: Partial<Record<PackKind, HTMLDivElement>> = {};
-	// The summary card shown large, if any.
-	let detail = $state<CardProps>();
 	// The next step's main control or heading, so focus never falls to the page.
 	let nextButton = $state<HTMLButtonElement>();
 	let addButton = $state<HTMLButtonElement>();
-	let shelfHeading = $state<HTMLHeadingElement>();
 	const store = createPlayerStore(browserStorage);
 
 	// Each card of the pending pack with what it shows, the best last.
@@ -83,8 +77,6 @@
 			return face === undefined ? [] : [{ id: card.id, props: cardPropsOf(card, face) }];
 		});
 	});
-	const current = $derived(pack[shown]);
-	const isLast = $derived(shown >= pack.length - 1);
 	const isSealed = $derived(player?.pendingPack === null || tearing !== undefined);
 
 	onMount(() => {
@@ -175,6 +167,13 @@
 		});
 	}
 
+	function onArt(kind: PackKind, act: (art: HTMLDivElement) => void): () => void {
+		return () => {
+			const art = packArt[kind];
+			if (art) act(art);
+		};
+	}
+
 	function buzzForBigCard(index: number): void {
 		const tier = pack[index]?.props.front.tier;
 		if (tier === 'LEGEND' || tier === 'ICON') buzz(BUZZ.bigCard);
@@ -216,10 +215,15 @@
 		<p class="muted">Getting the cards ready…</p>
 	{:else if isSealed}
 		<div class="packzone">
-			<h2 tabindex="-1" bind:this={shelfHeading}>Open a pack</h2>
+			<h2 tabindex="-1">Open a pack</h2>
 			<div class="shelf">
 				{#each KINDS as kind (kind)}
 					{@const contents = PACK_CONTENTS[kind]}
+					{@const openIt = () => {
+						void runStep(() => {
+							open(kind);
+						});
+					}}
 					<div class="offer">
 						<!-- The art sits outside the button, so the button's name is all it says. -->
 						<div class={['pack', kind === 'jumbo' && 'jumbo']} bind:this={packArt[kind]}>
@@ -235,37 +239,21 @@
 								type="button"
 								class="cover"
 								aria-label={packLabel(kind)}
-								onpointerdown={() => {
-									const art = packArt[kind];
-									if (art && tearing === undefined) chargePack(art);
-								}}
-								onpointerup={() => {
-									const art = packArt[kind];
-									if (art) relaxPack(art);
-								}}
-								onpointercancel={() => {
-									const art = packArt[kind];
-									if (art) relaxPack(art);
-								}}
-								onpointerleave={() => {
-									const art = packArt[kind];
-									if (art) relaxPack(art);
-								}}
+								onpointerdown={onArt(kind, (art) => {
+									if (tearing === undefined) chargePack(art);
+								})}
+								onpointerup={onArt(kind, relaxPack)}
+								onpointercancel={onArt(kind, relaxPack)}
+								onpointerleave={onArt(kind, relaxPack)}
 								disabled={!canOpen(player, kind) || tearing !== undefined}
-								onclick={() =>
-									void runStep(() => {
-										open(kind);
-									})}
+								onclick={openIt}
 							></button>
 						</div>
 						<button
 							type="button"
 							class="btn primary"
 							disabled={isBusy || tearing !== undefined || !canOpen(player, kind)}
-							onclick={() =>
-								void runStep(() => {
-									open(kind);
-								})}
+							onclick={openIt}
 						>
 							{buyLabel(player, kind)}
 						</button>
@@ -279,97 +267,22 @@
 					: 'Win matches to earn coins. Higher divisions pay more.'}
 			</p>
 		</div>
-	{:else if current !== undefined}
-		{@const copies = player.collection[current.id] ?? 0}
-		{@const tier = current.props.front.tier}
-		{@const isStar = tier === 'LEGEND' || tier === 'ICON'}
-		<div class="reveal">
-			<div class="row center">
-				<span class="chip">Card {shown + 1} of {pack.length}</span>
-				<span class={['chip', isStar && tier.toLowerCase()]}>{TIER_NAMES[tier]}</span>
-				{#if copies > 0}
-					<span class="chip">You have {copies}</span>
-				{:else}
-					<span class="chip new">New!</span>
-				{/if}
-			</div>
-			{#key shown}
-				<div class={['spot', isStar && tier.toLowerCase()]} data-testid="spot">
-					<!-- A tap on the card moves on, as in the prototype. Keyboard and screen reader users
-					     have the Next card button below, so the card itself is not a second control. -->
-					<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-					<div
-						class="cardtap"
-						onclick={() => {
-							show(shown + 1);
-						}}
-					>
-						<BigCard front={current.props.front} arrive />
-					</div>
-				</div>
-			{/key}
-			<div class="row center">
-				<button
-					type="button"
-					class="btn primary"
-					bind:this={nextButton}
-					onclick={() => {
-						show(shown + 1);
-					}}
-				>
-					{isLast ? `See all ${String(pack.length)}` : 'Next card'}
-				</button>
-				{#if !isLast}
-					<button
-						type="button"
-						class="btn"
-						onclick={() => {
-							show(pack.length);
-						}}
-					>
-						Skip to all cards
-					</button>
-				{/if}
-			</div>
-		</div>
 	{:else}
-		<div class="reveal">
-			<h2>Your {pack.length} cards</h2>
-			<div class="grid summary">
-				{#each pack as card, index (index)}
-					<CardSlot
-						front={card.props.front}
-						label={`Look at ${card.props.front.displayName}`}
-						onclick={() => {
-							detail = card.props;
-						}}
-					/>
-				{/each}
-			</div>
-			<button
-				type="button"
-				class="btn primary"
-				bind:this={addButton}
-				disabled={isBusy}
-				onclick={() =>
-					void runStep(() => {
-						void add();
-					})}
-			>
-				Add to my collection
-			</button>
-		</div>
+		<PackReveal
+			{pack}
+			collection={player.collection}
+			{shown}
+			{isBusy}
+			onshow={show}
+			onadd={() =>
+				void runStep(() => {
+					void add();
+				})}
+			bind:nextButton
+			bind:addButton
+		/>
 	{/if}
 </main>
-
-{#if detail !== undefined}
-	<PackCardDialog
-		card={detail}
-		onclose={() => {
-			detail = undefined;
-		}}
-	/>
-{/if}
 
 <style>
 	/* The glow at the seam, grown by chargePack and the tear (lib/ui/pack-motion.ts). */
@@ -382,16 +295,5 @@
 		opacity: 0;
 		pointer-events: none;
 		background: radial-gradient(closest-side, #fff 15%, var(--booking) 55%, transparent);
-	}
-	.cardtap {
-		all: unset;
-		display: grid;
-		justify-items: center;
-		width: min(100%, 320px, 52vh);
-		border-radius: 5cqw;
-		cursor: pointer;
-	}
-	.cardtap :global(.big) {
-		width: 100%;
 	}
 </style>
