@@ -15,7 +15,7 @@ paths:
   - apps/web/src/lib/ui/CoinCounter.svelte.test.ts
   - apps/web/tests/tap-motion.spec.ts
 dependencies: []
-max_changed_lines: 300
+max_changed_lines: 360
 status: ready
 ---
 
