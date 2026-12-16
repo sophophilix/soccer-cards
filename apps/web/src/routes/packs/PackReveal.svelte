@@ -202,7 +202,11 @@
 					advance();
 				}}
 			>
-				{announcing !== undefined ? 'Flip it' : isLast ? `See all ${String(pack.length)}` : 'Next card'}
+				{announcing !== undefined
+					? 'Flip it'
+					: isLast
+						? `See all ${String(pack.length)}`
+						: 'Next card'}
 			</button>
 			{#if !isLast}
 				<button type="button" class="btn" onclick={skip}> Skip to all cards </button>

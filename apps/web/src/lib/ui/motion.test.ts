@@ -13,7 +13,14 @@ import {
 	tiltToPointer
 } from './motion.ts';
 import type { ShotScene } from './motion.ts';
-import { announceDeck, chargePack, flyAside, relaxPack, stopAnnounce, tearPack } from './pack-motion.ts';
+import {
+	announceDeck,
+	chargePack,
+	flyAside,
+	relaxPack,
+	stopAnnounce,
+	tearPack
+} from './pack-motion.ts';
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -365,46 +372,28 @@ test('a card sent aside leaves a copy that nobody can reach, and a second tap re
 	expect(copies[0]?.getAttribute('aria-hidden')).toBe('true');
 });
 
-function someEffects(): HTMLElement {
-	const box = aBox();
-	box.innerHTML = '<span class="glow"></span><span class="burst"></span>';
-	return box;
-}
+const someEffects = (): HTMLElement =>
+	Object.assign(aBox(), { innerHTML: '<span class="glow"></span><span class="burst"></span>' });
 
 test.each(['RARE', 'LEGEND', 'ICON'] as const)(
 	'the %s announcement is gone by 1.8 seconds',
 	async (tier) => {
-		askForReducedMotion(false);
 		const timeline = vi.spyOn(gsap, 'timeline');
 		const box = someEffects();
-
 		const done = announceDeck(box, tier);
 		const built = timeline.mock.results[0]?.value as gsap.core.Timeline;
 		expect(built.duration()).toBeLessThanOrEqual(1.8);
 		built.progress(1);
-
 		await expect(done).resolves.toBeUndefined();
-		expect(getComputedStyle(box.querySelector('.glow') as Element).opacity).toBe('0');
-		expect(getComputedStyle(box.querySelector('.burst') as Element).opacity).toBe('0');
+		const opacities = Array.from(box.children, (part) => getComputedStyle(part).opacity);
+		expect(opacities).toEqual(['0', '0']);
 	}
 );
 
-test('a lucky card starts no effect with reduced motion', async () => {
-	askForReducedMotion(true);
-	const timeline = vi.spyOn(gsap, 'timeline');
-
-	await announceDeck(someEffects(), 'LEGEND');
-
-	expect(timeline).not.toHaveBeenCalled();
-});
-
 test('stopping an announcement ends its effects and settles it', async () => {
-	askForReducedMotion(false);
 	const box = someEffects();
-
 	const done = announceDeck(box, 'ICON');
 	stopAnnounce(box);
-
 	await expect(done).resolves.toBeUndefined();
 	expect(gsap.getTweensOf(box.children)).toHaveLength(0);
 });

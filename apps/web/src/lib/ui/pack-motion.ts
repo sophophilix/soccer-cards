@@ -221,11 +221,7 @@ function addBurst(
  * `.burst`; a deck, when given, shakes for a Legend. Resolves when the effects are gone, at once
  * with reduced motion or after `stopAnnounce`.
  */
-export function announceDeck(
-	box: HTMLElement,
-	tier: LuckyTier,
-	deck?: HTMLElement
-): Promise<void> {
+export function announceDeck(box: HTMLElement, tier: LuckyTier, deck?: HTMLElement): Promise<void> {
 	if (prefersStill()) return Promise.resolve();
 	announcing.get(box)?.();
 	const glow = box.querySelector('.glow');
