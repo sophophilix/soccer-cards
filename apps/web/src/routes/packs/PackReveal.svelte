@@ -79,7 +79,8 @@
 	$effect(() => {
 		const run = glowing;
 		const box = glowBox;
-		if (run === undefined || box === undefined) return;
+		// Svelte sets a bound element to null when it goes.
+		if (run === undefined || !box) return;
 		void announceDeck(
 			box,
 			run.tier,
