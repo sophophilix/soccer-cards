@@ -86,7 +86,9 @@ test.describe('with the cards served', () => {
 		await expect(page.getByText('Card 1 of 10')).toBeVisible();
 
 		const summary = page.getByRole('heading', { name: `Your ${String(CARDS_IN_PACK)} cards` });
-		for (let tap = 0; tap < CARDS_IN_PACK && !(await summary.isVisible()); tap++) {
+		// Each of the two lucky cards takes a tap of its own to announce.
+		const tapsToTheSummary = CARDS_IN_PACK + 2;
+		for (let tap = 0; tap < tapsToTheSummary && !(await summary.isVisible()); tap++) {
 			const hasNoSideScroll = await page.evaluate(
 				() => document.documentElement.scrollWidth <= document.documentElement.clientWidth
 			);
@@ -95,6 +97,18 @@ test.describe('with the cards served', () => {
 		}
 
 		await expect(summary).toBeVisible();
+	});
+
+	test('a lucky card is announced with its chip, then its card shows', async ({ page }) => {
+		await page.goto('/packs');
+		await page.getByRole('button', { name: /^Open free pack/ }).click();
+		await expect(page.getByText('Card 1 of 10')).toBeVisible();
+
+		for (let tap = 0; tap < 8; tap++) await page.locator('.reveal .btn.primary').click();
+
+		await expect(page.getByText('A lucky card!')).toBeVisible();
+		await expect(page.getByText('Card 9 of 10')).toBeVisible();
+		await expect(page.getByText('A lucky card!')).toBeHidden();
 	});
 
 	test('shows the cards without animation when reduced motion is asked for', async ({ page }) => {
