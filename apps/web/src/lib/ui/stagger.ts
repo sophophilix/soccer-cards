@@ -4,10 +4,13 @@ import { prefersStill } from './motion.ts';
 /** Timings from the prototype's `staggerIn`, in seconds. docs/design/brand-kit.md lists them. */
 const STAGGER = { from: 0.8, risePx: 20, time: 0.42, gap: 0.06, start: 0.12, max: 12 } as const;
 
-/** Pops `targets` in together, after `turn` gaps. */
+/** Pops `targets` in together, after `turn` gaps. Each carries `data-popping` until it lands. */
 function popIn(targets: HTMLElement[], turn: number): void {
 	// A card's own CSS transition would smooth the writes and flatten the overshoot.
-	for (const node of targets) node.style.transition = 'none';
+	for (const node of targets) {
+		node.style.transition = 'none';
+		node.dataset['popping'] = '';
+	}
 	gsap.from(targets, {
 		y: STAGGER.risePx,
 		scale: STAGGER.from,
@@ -16,7 +19,10 @@ function popIn(targets: HTMLElement[], turn: number): void {
 		delay: STAGGER.start + turn * STAGGER.gap,
 		ease: 'back.out(1.7)',
 		immediateRender: true,
-		clearProps: 'transform,opacity,transition'
+		clearProps: 'transform,opacity,transition',
+		onComplete: () => {
+			for (const node of targets) delete node.dataset['popping'];
+		}
 	});
 }
 

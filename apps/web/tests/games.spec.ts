@@ -30,6 +30,14 @@ test('every game name and blurb starts at the same left edge inside its button',
 	const BORDER_PX = 2;
 	const PADDING_PX = 16;
 	await page.goto('/games');
+	// The tiles pop in. Measure them once they have landed.
+	// The pop starts once the page has hydrated, so give it a moment to start.
+	const popping = page.locator('[data-popping]');
+	await popping
+		.first()
+		.waitFor({ state: 'attached', timeout: 1500 })
+		.catch(() => undefined);
+	await expect(popping).toHaveCount(0);
 
 	const edges = await page.locator('a.gamebtn').evaluateAll((buttons) =>
 		buttons.map((button) => {

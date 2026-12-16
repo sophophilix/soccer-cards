@@ -79,3 +79,18 @@ test('hands a dimmed node back to its own opacity', () => {
 
 	expect(getComputedStyle(node).opacity).toBe('0.5');
 });
+
+test('marks a node as popping until its pop lands', () => {
+	askForReducedMotion(false);
+	const [node] = someNodes(1);
+	if (!node) throw new Error('no node');
+
+	staggerIn([node]);
+	const during = node.hasAttribute('data-popping');
+	gsap.getTweensOf(node).forEach((tween) => {
+		tween.progress(1);
+	});
+
+	expect(during).toBe(true);
+	expect(node.hasAttribute('data-popping')).toBe(false);
+});
