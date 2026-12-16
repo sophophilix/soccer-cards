@@ -311,6 +311,7 @@
 .badge {
 	position: absolute;
 	z-index: 4;
+	pointer-events: none;
 	padding: 0.28em 0.45em 0.2em;
 	border: 2px solid var(--card-ink);
 	border-radius: var(--radius-pill);

@@ -1,3 +1,4 @@
+import { gsap } from 'gsap';
 import { afterEach, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import CoinCounter from './CoinCounter.svelte';
@@ -38,13 +39,20 @@ test('sparks fly when coins are won, and a second win does not pile them up', as
 	expect(sparks()).toBe(8);
 });
 
-test('spending coins makes no sparks', async () => {
+test('the spoken label takes no room on screen', async () => {
+	await render(CoinCounter, { coins: 12 });
+
+	expect(document.querySelector('.sr-only')?.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+});
+
+test('spending coins makes no sparks and no pop', async () => {
 	askForReducedMotion(false);
 	const screen = await render(CoinCounter, { coins: 17 });
 
 	await screen.rerender({ coins: 12 });
 
 	expect(sparks()).toBe(0);
+	expect(gsap.getTweensOf(document.querySelector('.coins'))).toHaveLength(0);
 	await expect.element(screen.getByText('12 coins')).toBeInTheDocument();
 });
 

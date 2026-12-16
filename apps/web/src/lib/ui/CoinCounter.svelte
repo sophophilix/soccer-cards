@@ -25,3 +25,14 @@
 	<span aria-hidden="true">{coins === 1 ? 'coin' : 'coins'}</span>
 	<span class="sr-only">{label}</span>
 </span>
+
+<style>
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+</style>

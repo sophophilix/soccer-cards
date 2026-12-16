@@ -115,7 +115,7 @@ export function showCoins(
 		roll.append(cell);
 		if (plan.moves && !still) rollDigit(digit, cell, plan.direction);
 	}
-	if (!plan.moves || still) return;
+	if (!plan.celebrate || still) return;
 	gsap.to(box, {
 		keyframes: [
 			{ scale: BUMP_SCALE, duration: COIN_MOTION.bump * 0.35, ease: 'power2.out' },
@@ -123,5 +123,5 @@ export function showCoins(
 		],
 		clearProps: 'transform'
 	});
-	if (plan.celebrate) sparkRing(box);
+	sparkRing(box);
 }
