@@ -57,7 +57,9 @@ test('hands a dimmed node back to its own opacity', () => {
 	node.style.opacity = '0.5';
 
 	staggerIn([node]);
-	gsap.globalTimeline.getChildren().forEach((tween) => tween.progress(1));
+	gsap.globalTimeline.getChildren().forEach((tween) => {
+		tween.progress(1);
+	});
 
 	expect(getComputedStyle(node).opacity).toBe('0.5');
 });
