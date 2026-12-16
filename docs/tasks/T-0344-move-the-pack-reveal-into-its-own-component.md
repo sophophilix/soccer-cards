@@ -9,7 +9,7 @@ paths:
   - apps/web/src/routes/packs/PackReveal.svelte
 dependencies: []
 max_changed_lines: 400
-status: ready
+status: done
 ---
 
 ## Goal

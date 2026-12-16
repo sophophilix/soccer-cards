@@ -17,7 +17,7 @@ paths:
   - apps/web/tests/guide.spec.ts
 dependencies: []
 max_changed_lines: 400
-status: ready
+status: done
 ---
 
 ## Goal

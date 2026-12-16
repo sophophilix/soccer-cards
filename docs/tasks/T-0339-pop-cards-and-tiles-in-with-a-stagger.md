@@ -6,7 +6,6 @@ kind: feature
 agent: web-implementer
 paths:
   - apps/web/src/lib/ui/motion.ts
-  - apps/web/src/lib/ui/motion.test.ts
   - apps/web/src/lib/ui/stagger.ts
   - apps/web/src/lib/ui/stagger.test.ts
   - apps/web/src/lib/collection/CollectionView.svelte
@@ -14,6 +13,7 @@ paths:
   - apps/web/src/routes/match/PickTeam.svelte
   - apps/web/src/routes/guide/GuideView.svelte
   - apps/web/tests/tap-motion.spec.ts
+  - apps/web/vite.config.ts
 dependencies: []
 max_changed_lines: 250
 status: ready
@@ -37,6 +37,11 @@ opens, as drawn in the prototype (T-0331). Starts after T-0338.
   task's new motion in `apps/web/src/lib/ui/stagger.ts` with its own test file. `motion.ts` keeps
   `prefersStill()`, the `MOTION` timings and its existing functions; add
   only a timing line there if one is needed.
+- `motion.test.ts` is at 399 of 400 lines since T-0345, so it takes no new
+  test. Files ending `.test.ts` run in Node, where `prefersStill()` is always
+  true. Add `src/lib/ui/stagger.test.ts` to `BROWSER_LOGIC_TESTS` in
+  `apps/web/vite.config.ts` so it runs in the browser project, as
+  `motion.test.ts` does. Change nothing else in `vite.config.ts`.
 
 ## Motion rules (every site motion task)
 
@@ -69,7 +74,7 @@ opens, as drawn in the prototype (T-0331). Starts after T-0338.
 
 ## Tests
 
-- unit: `motion.test.ts`: the stagger touches at most 12 nodes and does
+- unit (browser project): `stagger.test.ts`: the stagger touches at most 12 nodes and does
   nothing with reduced motion.
 - end-to-end: `tests/tap-motion.spec.ts`: the Cards grid ends with every
   card visible and dimmed cards still dimmed.

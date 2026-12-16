@@ -12,7 +12,7 @@ paths:
   - apps/web/tests/screen-transitions.spec.ts
 dependencies: []
 max_changed_lines: 250
-status: ready
+status: done
 ---
 
 ## Goal
