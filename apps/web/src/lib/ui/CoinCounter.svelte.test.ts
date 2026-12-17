@@ -78,6 +78,17 @@ test('with reduced motion the number changes at once and nothing flies', async (
 	expect(document.querySelector('.coinroll')?.textContent).toBe('17');
 });
 
+test('the box is marked while a win moves, and not with reduced motion', async () => {
+	askForReducedMotion(false);
+	const screen = await render(CoinCounter, { coins: 12 });
+	await screen.rerender({ coins: 17 });
+	expect(document.querySelector('.coins')?.hasAttribute('data-rolling')).toBe(true);
+
+	askForReducedMotion(true);
+	await screen.rerender({ coins: 22 });
+	expect(document.querySelector('.coins')?.hasAttribute('data-rolling')).toBe(false);
+});
+
 test('the sparks are drawn behind the coins label and the digits', async () => {
 	askForReducedMotion(false);
 	const screen = await render(CoinCounter, { coins: 12 });

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { planRoll } from './coin-motion.ts';
+import { motionSeconds, planRoll } from './coin-motion.ts';
 
 // Runs in Node, so it checks the plan only. The component tests play the motion.
 
@@ -19,6 +19,15 @@ test('only the digits that changed roll, the last one first', () => {
 		{ char: '1', old: '9', delay: 0 }
 	]);
 	expect(planRoll(10, 11).digits[0]).toEqual({ char: '1', old: undefined, delay: 0 });
+});
+
+test('a win moves until its sparks end, and no change moves nothing', () => {
+	expect(motionSeconds(planRoll(12, 17))).toBe(0.65);
+	expect(motionSeconds(planRoll(12, 12))).toBe(0);
+});
+
+test('a spend moves only as long as its digits roll', () => {
+	expect(motionSeconds(planRoll(17, 12))).toBeCloseTo(0.37);
 });
 
 test('a new leading digit rolls in with no old digit to send away', () => {
