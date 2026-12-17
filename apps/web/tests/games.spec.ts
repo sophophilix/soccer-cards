@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { waitForPopIn } from './wait-for-pop-in.ts';
 
 const MIN_TARGET_PX = 44;
 
@@ -30,6 +31,8 @@ test('every game name and blurb starts at the same left edge inside its button',
 	const BORDER_PX = 2;
 	const PADDING_PX = 16;
 	await page.goto('/games');
+	// The tiles pop in. Measure them once they have landed.
+	await waitForPopIn(page);
 
 	const edges = await page.locator('a.gamebtn').evaluateAll((buttons) =>
 		buttons.map((button) => {

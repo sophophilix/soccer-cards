@@ -4,6 +4,7 @@
 	import type { CardId, CheckedCardSet, Formation, Tactic } from '@soccer-cards/game';
 	import CardSlot from '../../lib/cards/CardSlot.svelte';
 	import type { CardFace } from '../../lib/data/card-face-from-summary.ts';
+	import { popChildrenIn } from '../../lib/ui/stagger.ts';
 	import { cardPropsOf } from '../packs/card-props.ts';
 	import {
 		LINES,
@@ -169,7 +170,7 @@
 </div>
 <p class="muted" role="status">{message}</p>
 <h3>Your players</h3>
-<div class="grid deck pickgrid" data-testid="your-players">
+<div class="grid deck pickgrid" data-testid="your-players" {@attach popChildrenIn('.slot')}>
 	{#each players as card (card.id)}
 		{@const face = faces.get(card.id)}
 		{#if face !== undefined}

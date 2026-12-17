@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { waitForPopIn } from '../wait-for-pop-in.ts';
 
 for (const colorScheme of ['light', 'dark'] as const) {
 	test.describe(`with the system in ${colorScheme} mode`, () => {
@@ -12,6 +13,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				// Scan the board, not the line shown while a game loads.
 				await expect(page.getByText('Getting the players ready…')).toHaveCount(0);
 				await expect(page.getByText('Getting your cards ready…')).toHaveCount(0);
+
+				// Cards and tiles pop in on a view. Measure the settled view, as a child sees it.
+				await waitForPopIn(page);
 
 				const results = await new AxeBuilder({ page }).exclude('[data-art]').analyze();
 

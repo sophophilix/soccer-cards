@@ -2,6 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createPlayerState } from '@soccer-cards/game';
 import { STATE_KEY } from '../src/lib/state/player-store.ts';
+import { waitForPopIn } from './wait-for-pop-in.ts';
 
 const OUTFIELD_RATINGS = {
 	pace: 80,
@@ -152,6 +153,7 @@ test.describe('with 11 different cards', () => {
 	}) => {
 		await page.getByRole('button', { name: '3-5-2' }).click();
 		await page.evaluate(async () => document.fonts.ready);
+		await waitForPopIn(page);
 
 		const results = await new AxeBuilder({ page }).exclude('[data-art]').analyze();
 

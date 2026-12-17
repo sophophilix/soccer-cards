@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createPlayerState } from '@soccer-cards/game';
+import { readFile } from 'node:fs/promises';
 import { STATE_KEY, createPlayerStore } from '../src/lib/state/player-store.ts';
 
 test('the coin counter shows the saved coins at once @engines', async ({ page }) => {
@@ -149,4 +150,31 @@ test('the tab pill passes between the two tabs on its way @engines', async ({
 		fill: getComputedStyle(document.querySelector('[data-tab-pill] i') ?? link).backgroundColor
 	}));
 	expect(colours.text).not.toBe(colours.fill);
+});
+
+test('the Cards grid pops in and ends with every card shown @engines', async ({ page }) => {
+	const example = async (name: string): Promise<unknown> =>
+		JSON.parse(await readFile(`../../packages/schema/schemas/v1/examples/${name}`, 'utf8'));
+	const players = [await example('player.outfield.json'), await example('player.goalkeeper.json')];
+	const clubs = [await example('club.example.json')];
+	await page.route('**/api/v1/players.json', (route) => route.fulfill({ json: { players } }));
+	await page.route('**/api/v1/clubs.json', (route) => route.fulfill({ json: { clubs } }));
+	await page.route('**/api/v1/photos/**', (route) => route.fulfill({ status: 404 }));
+	const collection = { 'tavi-brightwell': 2, 'juno-marshwick': 1, 'removed-player': 1 };
+	const text = JSON.stringify({ ...createPlayerState(), collection });
+	await page.addInitScript(
+		([key, value]) => {
+			localStorage.setItem(key, value);
+		},
+		[STATE_KEY, text] as const
+	);
+
+	await page.goto('/cards');
+
+	const items = page.locator('ul.grid > li');
+	await expect(items).toHaveCount(3);
+	for (const item of await items.all()) {
+		await expect(item).toHaveCSS('opacity', '1');
+		await expect(item).toHaveCSS('transform', 'none');
+	}
 });
