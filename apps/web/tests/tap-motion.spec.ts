@@ -101,40 +101,42 @@ test('the tab pill passes between the two tabs on its way @engines', async ({
 
 	const seen = await page.evaluate(
 		() =>
-			new Promise<{ xs: number[]; slid: boolean }>((done) => {
+			new Promise<{ xs: number[]; heldMs: number }>((done) => {
 				const xs: number[] = [];
-				let slid = false;
-				let slidAt = Number.POSITIVE_INFINITY;
+				let setAt = Number.NaN;
 				const nav = document.querySelector('nav[aria-label="Views"]');
-				// Frame-rate free proof that a slide began: the bar is marked while the pill moves. Each
-				// record's old value counts too, so a mark set and cleared in one batch is still seen.
+				// Frame-rate free proof of a slide: the bar is marked while the pill moves, and the mark
+				// is held for the length of the slide. A jump clears it at once, so how long it was held
+				// tells a slide from a jump. The tap starts a client-side navigation that a busy machine
+				// can delay, so nothing here is timed from the tap.
 				if (nav) {
 					new MutationObserver((records) => {
 						for (const record of records) {
-							if (record.attributeName === 'data-sliding' && record.oldValue === null) slid = true;
+							if (record.attributeName !== 'data-sliding') continue;
+							if (record.oldValue === null) setAt = performance.now();
+							else if (!Number.isNaN(setAt)) done({ xs, heldMs: performance.now() - setAt });
 						}
-						if (slid) slidAt = Math.min(slidAt, performance.now());
 					}).observe(nav, { attributes: true, attributeOldValue: true });
 				}
 				const bar = document.querySelector('[data-tab-pill]');
 				const games = [...document.querySelectorAll('nav a')].find(
 					(link) => link.textContent.trim() === 'Games'
 				);
-				// The tap starts a client-side navigation, which a busy machine can delay, so the
-				// sampling window opens when the slide does, not when the tap was made.
-				const begin = performance.now();
 				const sample = (): void => {
 					xs.push(bar?.getBoundingClientRect().x ?? Number.NaN);
-					const now = performance.now();
-					if (now - slidAt < 250 || (!slid && now - begin < 5000)) requestAnimationFrame(sample);
-					else done({ xs, slid });
+					requestAnimationFrame(sample);
 				};
+				// A pill that never slides reports no hold, rather than timing the test out.
+				setTimeout(() => {
+					done({ xs, heldMs: 0 });
+				}, 5000);
 				if (games instanceof HTMLElement) games.click();
 				sample();
 			})
 	);
 
-	expect(seen.slid).toBe(true);
+	// The slide runs 0.32 s, so a mark held for 150 ms or more was a slide, not a jump.
+	expect(seen.heldMs).toBeGreaterThan(150);
 	// Frame counts vary with the engine and the machine, so only Chromium counts positions.
 	if (browserName === 'chromium') {
 		const between = seen.xs.filter((x) => x > startX + 6 && x < endX - 6);
