@@ -26,8 +26,8 @@ test('a win moves until its sparks end, and no change moves nothing', () => {
 	expect(motionSeconds(planRoll(12, 12))).toBe(0);
 });
 
-test('a spend moves only as long as its digits roll', () => {
-	expect(motionSeconds(planRoll(17, 12))).toBeCloseTo(0.37);
+test('a spend moves only as long as its changed digit rolls', () => {
+	expect(motionSeconds(planRoll(17, 12))).toBe(0.32);
 });
 
 test('a new leading digit rolls in with no old digit to send away', () => {

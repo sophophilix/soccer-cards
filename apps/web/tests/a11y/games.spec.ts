@@ -88,6 +88,14 @@ async function scan(page: Page): Promise<void> {
 	expect(results.incomplete.filter((check) => check.id === 'color-contrast')).toEqual([]);
 }
 
+/** Waits for the coin counter's roll, pop and sparks to end, which a child never scans mid-way. */
+async function waitForCoinsToSettle(page: Page): Promise<void> {
+	const moving = page.locator('[data-rolling]');
+	// The award can land after the screen shows, so give the mark a moment to appear.
+	await moving.waitFor({ state: 'attached', timeout: 1000 }).catch(() => undefined);
+	await expect(moving).toHaveCount(0);
+}
+
 /** One game: how to show its board, answer once and play to the finish. */
 interface Game {
 	readonly name: string;
@@ -278,6 +286,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 					await serve(page, true);
 					await game.open(page);
 					await game.finish(page);
+					await waitForCoinsToSettle(page);
 
 					await scan(page);
 				});
