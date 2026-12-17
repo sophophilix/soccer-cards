@@ -13,7 +13,7 @@ paths:
   - apps/web/tests/a11y/games.spec.ts
 dependencies: []
 max_changed_lines: 160
-status: ready
+status: done
 ---
 
 ## Goal

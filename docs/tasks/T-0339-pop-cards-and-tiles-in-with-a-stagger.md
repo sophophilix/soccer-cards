@@ -26,7 +26,7 @@ paths:
   - apps/web/tests/views.spec.ts
 dependencies: []
 max_changed_lines: 350
-status: ready
+status: done
 ---
 
 ## Goal
