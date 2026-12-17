@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createPlayerState } from '@soccer-cards/game';
 import { readFile } from 'node:fs/promises';
 import { STATE_KEY } from '../src/lib/state/player-store.ts';
+import { waitForPopIn } from './wait-for-pop-in.ts';
 
 // No players are published yet (T-0084), so the test serves invented ones from the schema examples.
 const example = async (name: string): Promise<unknown> =>
@@ -53,6 +54,7 @@ test('a card opens large, flips to its back with the credit, and Escape returns 
 	await expect(dialog).toBeVisible();
 	await dialog.getByRole('button', { name: /see the back/ }).click();
 	await expect(dialog).toContainText('Photo:');
+	await waitForPopIn(page);
 	expect((await new AxeBuilder({ page }).exclude('[data-art]').analyze()).violations).toEqual([]);
 	await page.keyboard.press('Escape');
 
@@ -64,6 +66,7 @@ test('the screen has no accessibility violation', async ({ page }) => {
 	await ownCards(page);
 	await page.goto('/cards');
 	await expect(page.getByRole('listitem')).toHaveCount(3);
+	await waitForPopIn(page);
 
 	expect((await new AxeBuilder({ page }).exclude('[data-art]').analyze()).violations).toEqual([]);
 });

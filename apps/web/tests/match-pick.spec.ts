@@ -2,6 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createPlayerState } from '@soccer-cards/game';
 import { STATE_KEY } from '../src/lib/state/player-store.ts';
+import { waitForPopIn } from './wait-for-pop-in.ts';
 
 const OUTFIELD_RATINGS = {
 	pace: 80,
@@ -174,6 +175,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await page.getByRole('button', { name: 'Clear' }).click();
 			await expect(page.getByText('0 of 11 picked')).toBeVisible();
 			await page.evaluate(async () => document.fonts.ready);
+			await waitForPopIn(page);
 
 			const results = await new AxeBuilder({ page }).exclude('[data-art]').analyze();
 
