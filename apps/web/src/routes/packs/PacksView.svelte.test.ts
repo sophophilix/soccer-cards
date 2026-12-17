@@ -127,11 +127,11 @@ test('the stack of a jumbo pack shows four cards at most', async () => {
 	expect(document.querySelectorAll('.deckcard')).toHaveLength(4);
 });
 
-// The hidden status region says it too, after the visible chip.
+// The hidden status region says the same words, so find the visible chip by its test id.
 function luckyChip(
 	screen: Awaited<ReturnType<typeof render>>
 ): ReturnType<typeof screen.getByText> {
-	return screen.getByText('A lucky card!').first();
+	return screen.getByTestId('lucky-chip');
 }
 
 // The pack view has its own status region, so pick the reveal's by its element.
@@ -156,7 +156,7 @@ test('a lucky card shows its chip before its face, then flips by itself', async 
 	await expect.element(luckyChip(screen)).toBeVisible();
 	expect(screen.getByText('Card 9 of 10').elements()).toHaveLength(0);
 	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
-	expect(screen.getByText('A lucky card!').elements()).toHaveLength(0);
+	expect(screen.getByTestId('lucky-chip').elements()).toHaveLength(0);
 });
 
 test('with reduced motion a lucky card shows its chip and its face at once, with no burst', async () => {

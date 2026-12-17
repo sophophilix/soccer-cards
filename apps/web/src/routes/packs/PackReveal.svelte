@@ -164,10 +164,10 @@
 	<div class="reveal">
 		<div class="row center">
 			{#if announcing !== undefined}
-				<span class="chip new">A lucky card!</span>
+				<span class="chip new" data-testid="lucky-chip">A lucky card!</span>
 			{:else}
 				{#if tier !== 'BASE' && prefersStill()}
-					<span class="chip new">A lucky card!</span>
+					<span class="chip new" data-testid="lucky-chip">A lucky card!</span>
 				{/if}
 				<span class="chip">Card {shown + 1} of {pack.length}</span>
 				<span class={['chip', isStar && tier.toLowerCase()]}>{TIER_NAMES[tier]}</span>
