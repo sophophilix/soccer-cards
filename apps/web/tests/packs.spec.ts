@@ -106,9 +106,9 @@ test.describe('with the cards served', () => {
 
 		for (let tap = 0; tap < 8; tap++) await page.locator('.reveal .btn.primary').click();
 
-		await expect(page.getByText('A lucky card!')).toBeVisible();
+		await expect(page.getByTestId('lucky-chip')).toBeVisible();
 		await expect(page.getByText('Card 9 of 10')).toBeVisible();
-		await expect(page.getByText('A lucky card!')).toBeHidden();
+		await expect(page.getByTestId('lucky-chip')).toBeHidden();
 	});
 
 	test('shows the cards without animation when reduced motion is asked for', async ({ page }) => {

@@ -37,6 +37,7 @@ function serveCards(): void {
 }
 
 beforeEach(() => {
+	seed = 2;
 	clearPlayerStorage(browserStorage);
 	serveCards();
 });
@@ -127,6 +128,18 @@ test('the stack of a jumbo pack shows four cards at most', async () => {
 	expect(document.querySelectorAll('.deckcard')).toHaveLength(4);
 });
 
+// The hidden status region says the same words, so find the visible chip by its test id.
+function luckyChip(
+	screen: Awaited<ReturnType<typeof render>>
+): ReturnType<typeof screen.getByText> {
+	return screen.getByTestId('lucky-chip');
+}
+
+// The pack view has its own status region, so pick the reveal's by its element.
+function luckyStatus(): string | undefined {
+	return document.querySelector('div[role="status"]')?.textContent;
+}
+
 async function openAndTapToTheLuckyCard(screen: Awaited<ReturnType<typeof render>>): Promise<void> {
 	await screen.getByRole('button', OPEN_FREE).click();
 	await expect.element(screen.getByText('Card 1 of 10')).toBeVisible();
@@ -141,10 +154,10 @@ test('a lucky card shows its chip before its face, then flips by itself', async 
 
 	await openAndTapToTheLuckyCard(screen);
 
-	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+	await expect.element(luckyChip(screen)).toBeVisible();
 	expect(screen.getByText('Card 9 of 10').elements()).toHaveLength(0);
 	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
-	expect(screen.getByText('A lucky card!').elements()).toHaveLength(0);
+	expect(screen.getByTestId('lucky-chip').elements()).toHaveLength(0);
 });
 
 test('with reduced motion a lucky card shows its chip and its face at once, with no burst', async () => {
@@ -157,7 +170,7 @@ test('with reduced motion a lucky card shows its chip and its face at once, with
 	await openAndTapToTheLuckyCard(screen);
 
 	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
-	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+	await expect.element(luckyChip(screen)).toBeVisible();
 	expect(document.querySelectorAll('.glowbox')).toHaveLength(0);
 });
 
@@ -165,7 +178,7 @@ test('a tap during the announcement flips the lucky card', async () => {
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
 	await openAndTapToTheLuckyCard(screen);
-	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+	await expect.element(luckyChip(screen)).toBeVisible();
 
 	await screen.getByRole('button', { name: 'Flip it' }).click();
 
@@ -176,7 +189,7 @@ test('Skip during an announcement shows the summary', async () => {
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
 	await openAndTapToTheLuckyCard(screen);
-	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+	await expect.element(luckyChip(screen)).toBeVisible();
 
 	await screen.getByRole('button', { name: 'Skip to all cards' }).click();
 
@@ -194,7 +207,7 @@ test('a Legend announcement shakes the stack, and a tap leaves it at rest', asyn
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
 	await openAndTapToTheLuckyCard(screen);
-	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+	await expect.element(luckyChip(screen)).toBeVisible();
 	expect(document.querySelector('.glowbox.legend')).not.toBeNull();
 
 	await expect.poll(() => theStack().style.transform).not.toBe('');
@@ -209,8 +222,70 @@ test('a Rare announcement does not shake the stack', async () => {
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
 	await openAndTapToTheLuckyCard(screen);
-	await expect.element(screen.getByText('A lucky card!')).toBeVisible();
+	await expect.element(luckyChip(screen)).toBeVisible();
 
 	expect(document.querySelector('.glowbox.rare')).not.toBeNull();
 	expect(theStack().style.transform).toBe('');
+});
+
+test('the status region reads a lucky card during the announcement and is empty after the flip', async () => {
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+
+	await openAndTapToTheLuckyCard(screen);
+	await expect.poll(luckyStatus).toBe('A lucky card!');
+	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
+
+	await expect.poll(luckyStatus).toBe('');
+});
+
+test('the status region is empty after Skip during an announcement', async () => {
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+	await openAndTapToTheLuckyCard(screen);
+	await expect.poll(luckyStatus).toBe('A lucky card!');
+
+	await screen.getByRole('button', { name: 'Skip to all cards' }).click();
+
+	await expect.element(screen.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
+	await expect.poll(luckyStatus).toBe('');
+});
+
+test('with reduced motion the status region reads a lucky card when it shows', async () => {
+	vi.spyOn(window, 'matchMedia').mockImplementation(
+		(query) => ({ matches: true, media: query }) as MediaQueryList
+	);
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+
+	await openAndTapToTheLuckyCard(screen);
+
+	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
+	await expect.poll(luckyStatus).toBe('A lucky card!');
+});
+
+test('a Legend shake that runs out leaves the stack with no transform', async () => {
+	seed = 90;
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+	await openAndTapToTheLuckyCard(screen);
+	await expect.poll(() => theStack().style.transform).not.toBe('');
+
+	await expect.element(screen.getByText('Card 9 of 10')).toBeVisible();
+
+	expect(theStack().style.transform).toBe('');
+});
+
+test('Skip during the Legend shake leaves no transform on the stack', async () => {
+	seed = 90;
+	const screen = await render(PacksView);
+	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
+	await openAndTapToTheLuckyCard(screen);
+	await expect.poll(() => theStack().style.transform).not.toBe('');
+	const stack = theStack();
+
+	await screen.getByRole('button', { name: 'Skip to all cards' }).click();
+
+	await expect.element(screen.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
+	expect(stack.style.transform).toBe('');
 });
