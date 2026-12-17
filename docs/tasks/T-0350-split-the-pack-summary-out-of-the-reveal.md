@@ -40,7 +40,9 @@ motion tasks have room. Starts after T-0347 merges.
 - The rendered HTML, class names, test ids, focus order and text of both
   screens are unchanged. Focus still moves to "Add to my collection" when
   the summary opens.
-- `PackReveal.svelte` is at 340 lines or fewer.
+- `PackReveal.svelte` is at 370 lines or fewer, so it has room under the
+  400-line limit. T-0343 changes `PackSummary.svelte`, not the reveal. (The
+  first target, 340, assumed the summary was larger than its 33 lines.)
 - Every existing test passes unchanged: `PacksView.svelte.test.ts`,
   `PacksView.buzz.svelte.test.ts`, `tests/packs.spec.ts` and the a11y
   specs.
