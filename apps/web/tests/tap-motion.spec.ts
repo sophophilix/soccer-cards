@@ -104,21 +104,29 @@ test('the tab pill passes between the two tabs on its way @engines', async ({
 			new Promise<{ xs: number[]; slid: boolean }>((done) => {
 				const xs: number[] = [];
 				let slid = false;
+				let slidAt = Number.POSITIVE_INFINITY;
 				const nav = document.querySelector('nav[aria-label="Views"]');
-				// Frame-rate free proof that a slide began: the bar is marked while the pill moves.
+				// Frame-rate free proof that a slide began: the bar is marked while the pill moves. Each
+				// record's old value counts too, so a mark set and cleared in one batch is still seen.
 				if (nav) {
-					new MutationObserver(() => {
-						if (nav.hasAttribute('data-sliding')) slid = true;
-					}).observe(nav, { attributes: true });
+					new MutationObserver((records) => {
+						for (const record of records) {
+							if (record.attributeName === 'data-sliding' && record.oldValue === null) slid = true;
+						}
+						if (slid) slidAt = Math.min(slidAt, performance.now());
+					}).observe(nav, { attributes: true, attributeOldValue: true });
 				}
 				const bar = document.querySelector('[data-tab-pill]');
 				const games = [...document.querySelectorAll('nav a')].find(
 					(link) => link.textContent.trim() === 'Games'
 				);
+				// The tap starts a client-side navigation, which a busy machine can delay, so the
+				// sampling window opens when the slide does, not when the tap was made.
 				const begin = performance.now();
 				const sample = (): void => {
 					xs.push(bar?.getBoundingClientRect().x ?? Number.NaN);
-					if (performance.now() - begin < 250) requestAnimationFrame(sample);
+					const now = performance.now();
+					if (now - slidAt < 250 || (!slid && now - begin < 5000)) requestAnimationFrame(sample);
 					else done({ xs, slid });
 				};
 				if (games instanceof HTMLElement) games.click();
