@@ -12,7 +12,7 @@ paths:
   - apps/web/src/lib/ui/TabBar.svelte.test.ts
 dependencies: []
 max_changed_lines: 150
-status: ready
+status: done
 ---
 
 ## Goal
