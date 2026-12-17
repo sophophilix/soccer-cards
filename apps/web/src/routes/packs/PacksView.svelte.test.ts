@@ -37,6 +37,7 @@ function serveCards(): void {
 }
 
 beforeEach(() => {
+	seed = 2;
 	clearPlayerStorage(browserStorage);
 	serveCards();
 });
