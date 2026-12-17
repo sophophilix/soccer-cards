@@ -4,7 +4,6 @@
 	import { PACK_CONTENTS } from '@soccer-cards/game';
 	import type { CardId } from '@soccer-cards/game';
 	import BigCard from '../../lib/cards/BigCard.svelte';
-	import CardSlot from '../../lib/cards/CardSlot.svelte';
 	import { TIER_NAMES } from '../../lib/cards/card-front.ts';
 	import { prefersStill } from '../../lib/ui/motion.ts';
 	import {
@@ -15,7 +14,7 @@
 		stopShake,
 		type LuckyTier
 	} from '../../lib/ui/pack-motion.ts';
-	import PackCardDialog from './PackCardDialog.svelte';
+	import PackSummary from './PackSummary.svelte';
 	import type { CardProps } from './card-props.ts';
 
 	interface Props {
@@ -48,8 +47,6 @@
 	const SWIPE_PX = 48;
 	const SWIPE_GUARD_MS = 400;
 
-	// The summary card shown large, if any.
-	let detail = $state<CardProps>();
 	let cardTap = $state<HTMLElement>();
 	let swipeFrom: number | undefined;
 	let swipeAt = 0;
@@ -234,37 +231,7 @@
 		</div>
 	</div>
 {:else}
-	<div class="reveal">
-		<h2>Your {pack.length} cards</h2>
-		<div class="grid summary">
-			{#each pack as card, index (index)}
-				<CardSlot
-					front={card.props.front}
-					label={`Look at ${card.props.front.displayName}`}
-					onclick={() => {
-						detail = card.props;
-					}}
-				/>
-			{/each}
-		</div>
-		<button
-			type="button"
-			class="btn primary"
-			bind:this={addButton}
-			disabled={isBusy}
-			onclick={onadd}
-		>
-			Add to my collection
-		</button>
-	</div>
-	{#if detail !== undefined}
-		<PackCardDialog
-			card={detail}
-			onclose={() => {
-				detail = undefined;
-			}}
-		/>
-	{/if}
+	<PackSummary {pack} {isBusy} {onadd} bind:addButton />
 {/if}
 
 <div class="sr-only" role="status">{heard}</div>
