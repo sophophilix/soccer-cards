@@ -7,6 +7,7 @@ agent: web-implementer
 paths:
   - apps/web/src/routes/packs/PackReveal.svelte
   - apps/web/src/routes/packs/PacksView.svelte.test.ts
+  - apps/web/tests/packs.spec.ts
 dependencies: []
 max_changed_lines: 160
 status: ready
@@ -53,6 +54,10 @@ cut for size.
   no transform once a Legend shake runs out, and one that Skip during the
   shake leaves no transform. Seeds 90, 98, 130 and 183 give a Legend at
   card 9.
+
+- `tests/packs.spec.ts:102` finds the chip with `getByText('A lucky card!')`.
+  The status region holds the same text, so that locator matches two
+  elements. Scope it to the visible chip.
 
 ## Out of scope
 
