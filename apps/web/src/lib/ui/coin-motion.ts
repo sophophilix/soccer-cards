@@ -41,6 +41,30 @@ export function planRoll(from: number | null, to: number): RollPlan {
 	return { digits, moves, direction: up ? 1 : -1, celebrate: up };
 }
 
+/** How long the roll, the pop and the sparks of a plan run in all, in seconds. */
+export function motionSeconds(plan: RollPlan): number {
+	const rolls = plan.digits.filter((digit) => digit.old !== undefined);
+	const rollEnd = Math.max(0, ...rolls.map((digit) => digit.delay + COIN_MOTION.roll));
+	return plan.celebrate ? Math.max(rollEnd, COIN_MOTION.bump, COIN_MOTION.sparkTime) : rollEnd;
+}
+
+// The timer that clears each box's `data-rolling` mark, so a new change can replace it.
+const marks = new WeakMap<HTMLElement, gsap.core.Tween>();
+
+/** Marks `box` as moving until `seconds` pass, so a scan can wait for the settled counter. */
+function markRolling(box: HTMLElement, seconds: number): void {
+	marks.get(box)?.kill();
+	delete box.dataset.rolling;
+	if (seconds <= 0) return;
+	box.dataset.rolling = '';
+	marks.set(
+		box,
+		gsap.delayedCall(seconds, () => {
+			delete box.dataset.rolling;
+		})
+	);
+}
+
 function sparkRing(box: HTMLElement): void {
 	const { sparks, sparkTime } = COIN_MOTION;
 	for (let index = 0; index < sparks; index += 1) {
@@ -105,6 +129,7 @@ export function showCoins(
 	gsap.killTweensOf([box, ...box.querySelectorAll('*')]);
 	for (const spark of box.querySelectorAll('.spark')) spark.remove();
 	gsap.set(box, { clearProps: 'transform' });
+	markRolling(box, plan.moves && !still ? motionSeconds(plan) : 0);
 	roll.replaceChildren();
 	for (const digit of plan.digits) {
 		const cell = document.createElement('span');

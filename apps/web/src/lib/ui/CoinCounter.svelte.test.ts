@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { afterEach, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import CoinCounter from './CoinCounter.svelte';
+import './controls.css';
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -75,4 +76,45 @@ test('with reduced motion the number changes at once and nothing flies', async (
 
 	expect(sparks()).toBe(0);
 	expect(document.querySelector('.coinroll')?.textContent).toBe('17');
+});
+
+test('the box is marked while a win moves, and not with reduced motion', async () => {
+	askForReducedMotion(false);
+	const screen = await render(CoinCounter, { coins: 12 });
+	await screen.rerender({ coins: 17 });
+	expect(document.querySelector('.coins')?.hasAttribute('data-rolling')).toBe(true);
+
+	askForReducedMotion(true);
+	await screen.rerender({ coins: 22 });
+	expect(document.querySelector('.coins')?.hasAttribute('data-rolling')).toBe(false);
+});
+
+test('the sparks are drawn behind the coins label and the digits', async () => {
+	askForReducedMotion(false);
+	const screen = await render(CoinCounter, { coins: 12 });
+
+	await screen.rerender({ coins: 17 });
+
+	const label = [...document.querySelectorAll('.coins > span')].filter(
+		(part) => part.textContent === 'coins'
+	);
+	const targets = [...label, ...document.querySelectorAll('.coinroll .dg')];
+	expect(targets).toHaveLength(3);
+	for (const target of targets) {
+		const { left, top, width, height } = target.getBoundingClientRect();
+		const x = left + width / 2;
+		const y = top + height / 2;
+		// Park every spark on the target's centre, as the ring passes over it in flight.
+		for (const spark of document.querySelectorAll('.spark')) {
+			gsap.killTweensOf(spark);
+			// elementFromPoint skips pointer-events: none, as axe's own scan works around.
+			(spark as HTMLElement).style.pointerEvents = 'auto';
+			const at = spark.getBoundingClientRect();
+			gsap.set(spark, {
+				x: Number(gsap.getProperty(spark, 'x')) + x - (at.left + at.width / 2),
+				y: Number(gsap.getProperty(spark, 'y')) + y - (at.top + at.height / 2)
+			});
+		}
+		expect(document.elementFromPoint(x, y)?.classList.contains('spark')).toBe(false);
+	}
 });
