@@ -50,6 +50,9 @@
 	let cardTap = $state<HTMLElement>();
 	let swipeFrom: number | undefined;
 	let swipeAt = 0;
+	// A pack that is already all shown when this view starts (a reload) is not dealt.
+	// svelte-ignore state_referenced_locally
+	const startedOnSummary = shown >= pack.length;
 	const current = $derived(pack[shown]);
 	const isJumbo = $derived(pack.length === PACK_CONTENTS.jumbo.base + PACK_CONTENTS.jumbo.lucky);
 	const isLast = $derived(shown >= pack.length - 1);
@@ -231,7 +234,7 @@
 		</div>
 	</div>
 {:else}
-	<PackSummary {pack} {isBusy} {onadd} bind:addButton />
+	<PackSummary {pack} {isBusy} {onadd} deal={!startedOnSummary} bind:addButton />
 {/if}
 
 <div class="sr-only" role="status">{heard}</div>
