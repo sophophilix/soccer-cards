@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { afterEach, expect, test, vi } from 'vitest';
-import { staggerIn } from './stagger.ts';
+import { dealIn, staggerIn } from './stagger.ts';
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -93,4 +93,38 @@ test('marks a node as popping until its pop lands', () => {
 
 	expect(during).toBe(true);
 	expect(node.hasAttribute('data-popping')).toBe(false);
+});
+
+test('deals the first 12 nodes one by one and the rest together', () => {
+	askForReducedMotion(false);
+	const nodes = someNodes(50);
+
+	dealIn(nodes);
+
+	expect(nodes.slice(0, 12).every((node) => gsap.getTweensOf(node).length === 1)).toBe(true);
+	const rest = new Set(nodes.slice(12).map((node) => gsap.getTweensOf(node)[0]));
+	expect(rest.size).toBe(1);
+	const first = new Set(nodes.slice(0, 12).map((node) => gsap.getTweensOf(node)[0]));
+	expect(first.size).toBe(12);
+});
+
+test('a deal of 50 cards ends within 2 seconds and marks each card while it deals', () => {
+	askForReducedMotion(false);
+	const nodes = someNodes(50);
+
+	dealIn(nodes);
+
+	expect(gsap.globalTimeline.duration()).toBeLessThan(2);
+	expect(nodes.every((node) => node.dataset.popping !== undefined)).toBe(true);
+	expect(nodes.every((node) => node.style.transition.includes('none'))).toBe(true);
+});
+
+test('leaves every node alone with reduced motion when dealing', () => {
+	askForReducedMotion(true);
+	const nodes = someNodes(5);
+
+	dealIn(nodes);
+
+	expect(nodes.flatMap((node) => gsap.getTweensOf(node))).toHaveLength(0);
+	expect(nodes.every((node) => node.dataset.popping === undefined)).toBe(true);
 });

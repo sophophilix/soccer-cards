@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { waitForPopIn } from './wait-for-pop-in.ts';
 
 const CARDS_IN_PACK = 10;
 const TIERS = ['BASE', 'RARE', 'LEGEND', 'ICON'] as const;
@@ -97,6 +98,19 @@ test.describe('with the cards served', () => {
 		}
 
 		await expect(summary).toBeVisible();
+	});
+
+	test('the summary deals its cards in and ends with every card visible', async ({ page }) => {
+		await page.goto('/packs');
+		await page.getByRole('button', { name: /^Open free pack/ }).click();
+		await page.getByRole('button', { name: 'Skip to all cards' }).click();
+
+		await waitForPopIn(page);
+
+		const cards = page.getByRole('button', { name: /^Look at / });
+		await expect(cards).toHaveCount(CARDS_IN_PACK);
+		for (const card of await cards.all()) await expect(card).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Add to my collection' })).toBeEnabled();
 	});
 
 	test('a lucky card is announced with its chip, then its card shows', async ({ page }) => {
