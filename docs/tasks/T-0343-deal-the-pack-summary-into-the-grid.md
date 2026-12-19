@@ -12,8 +12,12 @@ paths:
   - apps/web/src/lib/ui/stagger.ts
   - apps/web/src/lib/ui/stagger.test.ts
   - apps/web/tests/packs.spec.ts
+  - apps/web/tests/packs-progress.spec.ts
+  - apps/web/tests/masthead.spec.ts
+  - apps/web/tests/privacy/journeys.spec.ts
+  - apps/web/tests/wait-for-pop-in.ts
 dependencies: []
-max_changed_lines: 200
+max_changed_lines: 300
 status: ready
 ---
 
@@ -55,6 +59,9 @@ drawn in the prototype (T-0332). Starts after T-0350.
 - The summary's cards fly in from the stack's place into the grid with a
   stagger and an overshoot, the first 12 one by one, the rest together.
 - The deal ends within 2s; "Add to collection" works at once.
+- Like the pop-in (T-0339), the summary grid carries `data-popping` while it
+  deals, so tests can wait with `waitForPopIn`. A spec that reads or taps
+  the summary cards waits for it rather than for a fixed time.
 
 ## Edge cases
 
