@@ -108,6 +108,37 @@ The hook is not a sandbox. A program an agent is allowed to run can still
 write a file the hook never sees. The pull request diff, CI and the tech
 lead's review are the checks behind it.
 
+## Harnesses
+
+This repository runs under two agent harnesses: Claude Code and pi. The
+rules in this file are the single source for both; `CLAUDE.md` includes it,
+so Claude Code reads the same rules pi reads.
+
+- **Skills** live in `.claude/skills/` and nowhere else. Claude Code finds
+  them there; pi finds them through `.pi/settings.json`, which points pi at
+  the same directory. Never copy a skill to another directory.
+- **Agent definitions** live in `.claude/agents/` and are the canonical set.
+  Pi reads `.pi/agents/`, which holds one thin adapter per agent. An adapter
+  says to read and follow the canonical definition. Change the canonical
+  file, never the adapter alone.
+- **Starting an agent.** Under Claude Code, start one in its worktree with
+  `claude --agent <name>`. Under pi, use the subagent tool with the agent's
+  name and `agentScope: "both"` so the project agents in `.pi/agents/` are
+  visible. Pi asks once to trust a project before it loads project settings
+  and skills from `.pi/`; answer yes only for this repository. An automated
+  (print, JSON or RPC) run cannot show that prompt, so pass `--approve`
+  when starting one in this repository.
+- **Enforcement.** Under Claude Code, `.claude/settings.json` wires
+  `bin/sdlc hook` into the session, so every tool call is checked. Pi has no
+  such wiring yet: `bin/sdlc` runs as a program (`verify`, `review-check`,
+  `merge-check`, `evidence`) and its decisions still apply, but a pi session
+  is not intercepted before each tool call. Until an extension ports the
+  hook, a pi session keeps the rules by reading this file, and the pull
+  request, CI and the tech lead's review stay the checks behind it.
+- **User-level skills** (the `python-*` skills, for example) are installed
+  per machine, not in this repository. Claude Code reads them from
+  `~/.claude/skills/`; pi from `~/.agents/skills/` or `~/.pi/agent/skills/`.
+
 ## Skills
 
 Your agent definition preloads the skills for your role. The full set:
