@@ -106,7 +106,7 @@ class BriefTest(unittest.TestCase):
             sdlc.parse_brief("# no front matter\n")
 
     def test_wide_or_kit_paths_are_refused(self) -> None:
-        for bad in ("**", "../other/**", "/etc/**", ".claude/**", "tools/sdlc/sdlc.py", "AGENTS.md"):
+        for bad in ("**", "../other/**", "/etc/**", ".claude/**", ".pi/extensions/**", "tools/sdlc/sdlc.py", "AGENTS.md"):
             meta, body = sdlc.parse_brief(BRIEF.replace("packages/game/src/packs/**", bad))
             self.assertTrue(sdlc.validate_brief(meta, body, "T-0007-jumbo-pack.md"), bad)
 
@@ -150,7 +150,7 @@ class WriteTest(unittest.TestCase):
             self.assertEqual(self.repo.write("data/api/v1/players.json", agent)[0], "deny")
 
     def test_the_kit_is_closed_to_agents_and_logged_in_the_main_session(self) -> None:
-        for rel in (".claude/settings.json", "tools/sdlc/sdlc.py", "AGENTS.md", "docs/decisions/0001-x.md", "Makefile"):
+        for rel in (".claude/settings.json", ".pi/extensions/sdlc/index.ts", ".pi/settings.json", "tools/sdlc/sdlc.py", "AGENTS.md", "docs/decisions/0001-x.md", "Makefile"):
             self.assertEqual(self.repo.write(rel, "infra-implementer")[0], "deny", rel)
             self.assertEqual(self.repo.write(rel, None)[0], "note", rel)
 
