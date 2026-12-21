@@ -9,6 +9,7 @@
 			"project": ["src/**/*.ts"]
 		}
 	},
+	"ignoreFiles": [".pi/**"],
 	"ignoreIssues": {
 		"apps/web/tsconfig.json": ["unlisted"]
 	}
