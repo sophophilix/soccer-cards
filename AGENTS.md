@@ -129,12 +129,13 @@ so Claude Code reads the same rules pi reads.
   (print, JSON or RPC) run cannot show that prompt, so pass `--approve`
   when starting one in this repository.
 - **Enforcement.** Under Claude Code, `.claude/settings.json` wires
-  `bin/sdlc hook` into the session, so every tool call is checked. Pi has no
-  such wiring yet: `bin/sdlc` runs as a program (`verify`, `review-check`,
-  `merge-check`, `evidence`) and its decisions still apply, but a pi session
-  is not intercepted before each tool call. Until an extension ports the
-  hook, a pi session keeps the rules by reading this file, and the pull
-  request, CI and the tech lead's review stay the checks behind it.
+  `bin/sdlc hook` into the session, so every tool call is checked. Pi runs
+  the same hook through `.pi/extensions/sdlc/index.ts`: session start, every
+  bash/write/edit call, every written file, and every implementer or
+  reviewer stop go through `bin/sdlc hook`. Enforcement inside a subagent's
+  own pi process still depends on that worktree being trusted, and a
+  subagent stop the kit refuses cannot restart the finished agent — the
+  lead sees the refusal and starts the agent again.
 - **User-level skills** (the `python-*` skills, for example) are installed
   per machine, not in this repository. Claude Code reads them from
   `~/.claude/skills/`; pi from `~/.agents/skills/` or `~/.pi/agent/skills/`.

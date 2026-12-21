@@ -8,6 +8,7 @@
 /.github/ @sophophilix
 /infra/ @sophophilix
 /.claude/ @sophophilix
+/.pi/ @sophophilix
 /tools/sdlc/ @sophophilix
 /bin/sdlc @sophophilix
 /docs/decisions/ @sophophilix

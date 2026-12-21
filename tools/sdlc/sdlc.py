@@ -34,6 +34,7 @@ MAX_CHANGED_LINES = 400
 # The kit itself. An agent can't edit the rules that bind it.
 KIT_PATHS = [
     ".claude/**",
+    ".pi/**",
     "tools/sdlc/**",
     "bin/sdlc",
     "AGENTS.md",

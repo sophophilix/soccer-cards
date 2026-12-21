@@ -71,6 +71,8 @@ const noImportOutsidePackage = {
 
 export default defineConfig(
 	globalIgnores([
+		// The pi extension runs under pi's own loader, not this repo's tsconfigs.
+		'.pi/extensions/**',
 		'**/node_modules/',
 		'**/coverage/',
 		'**/dist/',
