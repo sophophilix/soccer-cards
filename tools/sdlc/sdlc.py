@@ -226,6 +226,14 @@ def active_brief(root: Path) -> tuple[Path | None, dict[str, object], list[str]]
 # ---------- writes ----------
 
 
+def check_read(target: str) -> Decision | None:
+    """Refuse a tool read of a file that can hold secret values, for every agent and the lead."""
+    name = os.path.basename(target.rstrip("/"))
+    if is_secret(name) or name == ".dev.vars" or name.endswith(".tfstate") or ".tfstate." in name:
+        return ("deny", f"{target} can hold secret values. Don't read it (AGENTS.md rule 6).")
+    return None
+
+
 def check_write(target: Path, agent: str | None, event: dict[str, object]) -> Decision | None:
     """Decide on a write to `target` by the tool or by a shell command."""
     target = Path(os.path.abspath(target))
@@ -1318,6 +1326,10 @@ def hook_pre(event: dict[str, object]) -> int:
     elif tool in {"Write", "Edit", "MultiEdit", "NotebookEdit"}:
         target = str(tool_input.get("file_path") or tool_input.get("notebook_path") or "")  # type: ignore[union-attr]
         decision = check_write(cwd / target, agent, event) if target else ("deny", "the write has no file path")
+    elif tool == "Read":
+        # Claude Code refuses these through permissions.deny; pi has no such list, so its read tools ask here.
+        target = str(tool_input.get("file_path") or "")  # type: ignore[union-attr]
+        decision = check_read(target) if target else None
     verdict, reason = decision or ("allow", "")
     audit(find_root(cwd / "AGENTS.md"), event="PreToolUse", agent=agent or "lead", tool=tool, target=target[:300], verdict=verdict, reason=reason)
     if verdict == "deny":

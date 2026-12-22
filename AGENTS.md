@@ -94,6 +94,7 @@ covered by tests.
 | When | Check | Rules |
 |---|---|---|
 | Before a shell command | Refuses other package managers, pushes and commits to `main`, force pushes, skipped hooks, merges, approvals, deploys, infrastructure changes, reading secret files and piping a download into a shell | 1, 3, 6, 9 |
+| Before a file read | Refuses files that can hold secrets (`.env`, `.dev.vars`, `*.pem`, `*.tfstate`). Claude Code does this with `permissions.deny`; pi's read, grep, find and ls tools ask `bin/sdlc hook` | 6 |
 | Before a file write | Refuses secrets and generated files. Refuses kit files for subagents. Allows them in the main session and records each change in the audit log. Holds an implementer to its task's paths and a reviewer to its review file | 2, 4, 6, 13 |
 | After a file write | Formats and lints the file with the repository's own tools and returns any errors | 5 |
 | When an implementer finishes | Runs `sdlc verify`: paths, size limit, declared dependencies, tests with the change, and the component's gate. Sends the agent back once with the failures | 4, 5, 9, 10 |
@@ -110,9 +111,10 @@ lead's review are the checks behind it.
 
 ## Harnesses
 
-This repository runs under two agent harnesses: Claude Code and pi. The
-rules in this file are the single source for both; `CLAUDE.md` includes it,
-so Claude Code reads the same rules pi reads.
+This repository runs under two agent harnesses: Claude Code and pi. This
+file is the single source of rules for both. Claude Code reads it through
+`CLAUDE.md`, which includes it. Pi reads it directly, and never reads
+`CLAUDE.md`, so nothing either harness needs goes only in `CLAUDE.md`.
 
 - **Skills** live in `.claude/skills/` and nowhere else. Claude Code finds
   them there; pi finds them through `.pi/settings.json`, which points pi at
@@ -121,24 +123,63 @@ so Claude Code reads the same rules pi reads.
   Pi reads `.pi/agents/`, which holds one thin adapter per agent. An adapter
   says to read and follow the canonical definition. Change the canonical
   file, never the adapter alone.
-- **Starting an agent.** Under Claude Code, start one in its worktree with
-  `claude --agent <name>`. Under pi, use the subagent tool with the agent's
-  name and `agentScope: "both"` so the project agents in `.pi/agents/` are
-  visible. Pi asks once to trust a project before it loads project settings
-  and skills from `.pi/`; answer yes only for this repository. An automated
-  (print, JSON or RPC) run cannot show that prompt, so pass `--approve`
-  when starting one in this repository.
-- **Enforcement.** Under Claude Code, `.claude/settings.json` wires
-  `bin/sdlc hook` into the session, so every tool call is checked. Pi runs
-  the same hook through `.pi/extensions/sdlc/index.ts`: session start, every
-  bash/write/edit call, every written file, and every implementer or
-  reviewer stop go through `bin/sdlc hook`. Enforcement inside a subagent's
-  own pi process still depends on that worktree being trusted, and a
-  subagent stop the kit refuses cannot restart the finished agent — the
-  lead sees the refusal and starts the agent again.
+- **Starting an agent.** Under Claude Code, use the Agent tool with the
+  agent's name. Under pi, use the subagent tool with the agent's name and
+  `agentScope: "both"` so the project agents in `.pi/agents/` are visible.
+- **Worktrees.** Every implementer and the refactorer work in their own git
+  worktree under `.claude/worktrees/`. Claude Code makes it from the
+  definition's `isolation: worktree`. Under pi, the kit's extension makes it
+  when the subagent call gives no `cwd`, or gives the lead's own checkout,
+  and names the path in the tool result. Either way the lead removes it
+  after the pull request merges (ADR 0012 D4).
+- **Trust.** Pi loads `.pi/` (settings, skills, the kit's extension) only
+  in a folder the tech lead has trusted. Trust this repository once, with
+  `/trust`; worktrees under it inherit the decision. The extension refuses
+  to start a subagent in a folder pi does not trust, because the kit would
+  not run inside it.
+- **Enforcement.** Both harnesses call the same `bin/sdlc hook`, so both get
+  the same decisions and one audit log. Under Claude Code,
+  `.claude/settings.json` wires it in. Under pi,
+  `.pi/extensions/sdlc/index.ts` sends it session start, every bash, write,
+  edit and read-tool call, every written file, and every implementer or
+  reviewer stop. Inside a subagent the extension names the agent from
+  `PI_SUBAGENT_NAME`, which the tech lead's user-level subagent tool sets,
+  so the kit holds the agent to its role. Without that variable the kit
+  treats the process as the lead. One gap remains: when the kit refuses a
+  pi subagent's stop it cannot send the finished agent back, as Claude Code
+  does. The refusal is added to the tool result, and the lead fixes the
+  worktree or starts the agent again.
 - **User-level skills** (the `python-*` skills, for example) are installed
   per machine, not in this repository. Claude Code reads them from
   `~/.claude/skills/`; pi from `~/.agents/skills/` or `~/.pi/agent/skills/`.
+  Plugin skills such as `svelte:*` and `astral:*` come from Claude Code
+  plugins. Under pi they may be missing: carry on with the team skills and
+  say so in the report.
+
+## Working here
+
+- In the main session you are the lead. Use the `delivery-lead` skill for
+  any change to product code. Don't write product code yourself.
+- The tech lead is the person you are talking to. Ask them for anything
+  rule 1 reserves.
+- Never start the `svelte-file-editor` agent. Svelte work goes to
+  `web-implementer` (ADR 0004 D13).
+
+### Commands
+
+- Check one component: `make check COMPONENT=<web|game|schema|data|infra|ci|docs|sdlc>`
+- Check everything: `make check-all`
+- Check the working tree against the active task: `bin/sdlc verify`
+- Validate a task brief: `bin/sdlc task-check docs/tasks/T-0001-<slug>.md`
+- How many agents and heavy gates this machine runs at once: `bin/sdlc capacity`
+- Stop processes a dead session left behind: `bin/sdlc reap` (add `--dry-run` to only list them)
+
+### Where things are
+
+- Decisions: `docs/decisions/` (start with 0001 and 0004)
+- Task briefs: `docs/tasks/`, from `docs/tasks/TEMPLATE.md`
+- The approved look and game rules: `prototype/soccer-cards-prototype.html`
+- Agent run state, never committed: `.sdlc/`
 
 ## Skills
 

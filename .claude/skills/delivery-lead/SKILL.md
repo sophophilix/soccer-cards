@@ -58,7 +58,10 @@ feature task. It gets its own brief for the `refactorer`.
 
 For each ready task whose dependencies are merged:
 
-1. Start the agent named in the brief with the Agent tool. Give it only:
+1. Start the agent named in the brief with the Agent tool. Under pi, use
+   the subagent tool with `agentScope: "both"` and no `cwd`: the kit's
+   extension makes the worktree and names it in the result (`AGENTS.md`,
+   "Harnesses"). Give the agent only:
    - the brief's path
    - "Follow `AGENTS.md`. Write the task id to `.sdlc/active-task` before
      any other file."
