@@ -725,6 +725,14 @@ class HookTest(unittest.TestCase):
     def test_an_unreadable_event_refuses(self) -> None:
         self.assertEqual(self.run_hook("not json").returncode, 2)
 
+    def test_a_read_of_a_secret_file_is_refused_for_the_lead_too(self) -> None:
+        for path in ("apps/web/.env", ".env.local", "infra/.dev.vars", "certs/site.pem", "infra/terraform.tfstate", "infra/terraform.tfstate.backup"):
+            result = self.run_hook({"hook_event_name": "PreToolUse", "tool_name": "Read", "tool_input": {"file_path": path}, "cwd": "/tmp"})
+            self.assertEqual(result.returncode, 2, path)
+        for path in ("apps/web/.env.example", "README.md", "infra/main.tf", "apps/web"):
+            result = self.run_hook({"hook_event_name": "PreToolUse", "tool_name": "Read", "tool_input": {"file_path": path}, "cwd": "/tmp"})
+            self.assertEqual(result.returncode, 0, path)
+
     def test_a_kit_edit_in_the_main_session_is_allowed_and_logged(self) -> None:
         repo = Repo()
         self.addCleanup(repo.close)

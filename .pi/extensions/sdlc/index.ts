@@ -8,6 +8,8 @@
  * Event mapping:
  *   session_start              -> SessionStart    reap stale gate processes; never blocks
  *   tool_call bash|write|edit  -> PreToolUse      exit 2 blocks; an "ask" verdict asks the user
+ *   tool_call read|grep|find|ls -> PreToolUse (Read) refuses secret files, as Claude's permissions.deny does
+ *   tool_call subagent         -> (isolation)     a worktree for each implementer, like `isolation: worktree`
  *   tool_result write|edit     -> PostToolUse     format and lint the file just written
  *   tool_result subagent       -> SubagentStop    verify implementers, review-check reviewers
  *
@@ -15,22 +17,27 @@
  * (AGENTS.md as a fallback marker). Outside the kit repository the
  * extension stays silent.
  *
+ * Inside a subagent's own pi process the agent's name comes from
+ * PI_SUBAGENT_NAME, which the subagent tool sets on the child. The kit then
+ * holds that agent to its role, as Claude Code's agent_type does. Without
+ * it a call is audited as "lead".
+ *
  * Known gaps against the Claude Code wiring:
- *   - agent_type is unknown for tool calls inside a subagent's pi process
- *     (the subagent tool does not pass it down), so the kit audits those
- *     as "lead".
  *   - A SubagentStop refusal cannot restart a finished subagent process.
  *     The refusal is appended to the tool result so the lead fixes the
  *     worktree or starts the agent again; the kit re-checks on that stop.
  */
 
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import {
+	getAgentDir,
 	isEditToolResult,
 	isToolCallEventType,
 	isWriteToolResult,
+	ProjectTrustStore,
 	type ExtensionAPI
 } from '@earendil-works/pi-coding-agent';
 
@@ -44,6 +51,23 @@ const KIT_AGENTS = new Set([
 	'reviewer',
 	'security-reviewer'
 ]);
+
+// The agents whose canonical definition sets `isolation: worktree`.
+const WORKTREE_AGENTS = new Set([
+	'web-implementer',
+	'data-implementer',
+	'infra-implementer',
+	'refactorer'
+]);
+
+// Set by the subagent tool on a child pi process. Only a kit agent's name counts.
+const SELF_AGENT = KIT_AGENTS.has(process.env.PI_SUBAGENT_NAME ?? '')
+	? (process.env.PI_SUBAGENT_NAME as string)
+	: undefined;
+
+function withAgent(event: Record<string, unknown>): Record<string, unknown> {
+	return SELF_AGENT === undefined ? event : { ...event, agent_type: SELF_AGENT };
+}
 
 // Timeouts match the .claude/settings.json wiring. SubagentStop runs
 // `sdlc verify` with gates, which is heavy: it gets a long timeout and the
@@ -194,12 +218,33 @@ function askReason(stdout: string): string | null {
 	return null;
 }
 
+/** True when pi would load this folder's project extensions, so the kit runs inside the agent. */
+function isTrusted(cwd: string): boolean {
+	try {
+		return new ProjectTrustStore(getAgentDir()).get(cwd) === true;
+	} catch {
+		return false;
+	}
+}
+
+/** A detached worktree of root's HEAD under .claude/worktrees/, where ADR 0012 D4's reaper looks. */
+function addWorktree(root: string, agent: string): { path: string } | { error: string } {
+	const path = join(root, '.claude', 'worktrees', `pi-${agent}-${randomBytes(4).toString('hex')}`);
+	const result = spawnSync('git', ['-C', root, 'worktree', 'add', '--detach', path, 'HEAD'], {
+		encoding: 'utf8',
+		timeout: 60_000
+	});
+	if (result.status !== 0)
+		return { error: (result.stderr || result.error?.message || 'git failed').trim() };
+	return { path };
+}
+
 /** Resolve the worktree cwd a subagent tool call ran in, mirroring the subagent tool's own resolution. */
 function subagentCwds(
 	input: Record<string, unknown>,
 	fallbackCwd: string
 ): { agent: unknown; cwd: string }[] {
-	const entries: { agent: unknown; cwd?: unknown }[] = [];
+	const entries: { agent?: unknown; cwd?: unknown }[] = [];
 	const asRecord = (value: unknown): { agent?: unknown; cwd?: unknown } | null =>
 		typeof value === 'object' && value !== null
 			? (value as { agent?: unknown; cwd?: unknown })
@@ -243,9 +288,55 @@ export default function (pi: ExtensionAPI) {
 		});
 	});
 
+	// Worktrees made for a subagent call, by tool call id, reported with its result.
+	const madeWorktrees = new Map<string, string[]>();
+	// Where each kit agent of a subagent call runs, as decided above, for its SubagentStop check.
+	const subagentRuns = new Map<string, { agent: string; cwd: string }[]>();
+
 	pi.on('tool_call', async (event, ctx) => {
 		const root = findKitRoot(ctx.cwd);
 		if (root === null) return undefined;
+
+		if (event.toolName === 'subagent') {
+			const input = event.input as Record<string, unknown>;
+			const steps: Record<string, unknown>[] = Array.isArray(input.tasks)
+				? (input.tasks as Record<string, unknown>[])
+				: Array.isArray(input.chain)
+					? (input.chain as Record<string, unknown>[])
+					: [input];
+			const made: string[] = [];
+			const ran: { agent: string; cwd: string }[] = [];
+			for (const step of steps) {
+				if (typeof step !== 'object' || step === null || typeof step.agent !== 'string') continue;
+				if (!KIT_AGENTS.has(step.agent)) continue;
+				const own = typeof step.cwd === 'string' && step.cwd ? step.cwd : undefined;
+				const target = resolve(ctx.cwd, own ?? '.');
+				if (WORKTREE_AGENTS.has(step.agent) && relative(root, target) === '') {
+					const worktree = addWorktree(root, step.agent);
+					if ('error' in worktree) {
+						return {
+							block: true,
+							reason: `SDLC kit: could not make a worktree for ${step.agent}: ${worktree.error}`
+						};
+					}
+					step.cwd = worktree.path;
+					made.push(`${step.agent}: ${worktree.path}`);
+				}
+				const runsIn = typeof step.cwd === 'string' ? resolve(ctx.cwd, step.cwd) : target;
+				ran.push({ agent: step.agent, cwd: runsIn });
+				if (!isTrusted(runsIn)) {
+					return {
+						block: true,
+						reason:
+							`SDLC kit: pi does not trust ${runsIn}, so the kit would not load inside ${step.agent}. ` +
+							'Start the agent in a worktree under this repository, or ask the tech lead to trust the folder with /trust.'
+					};
+				}
+			}
+			if (made.length > 0) madeWorktrees.set(event.toolCallId, made);
+			if (ran.length > 0) subagentRuns.set(event.toolCallId, ran);
+			return undefined;
+		}
 
 		let sdlcTool: string;
 		let toolInput: Record<string, unknown>;
@@ -258,13 +349,30 @@ export default function (pi: ExtensionAPI) {
 		} else if (isToolCallEventType('edit', event)) {
 			sdlcTool = 'Edit';
 			toolInput = { file_path: event.input.path };
+		} else if (isToolCallEventType('read', event)) {
+			sdlcTool = 'Read';
+			toolInput = { file_path: event.input.path };
+		} else if (
+			isToolCallEventType('grep', event) ||
+			isToolCallEventType('find', event) ||
+			isToolCallEventType('ls', event)
+		) {
+			const path = (event.input as { path?: unknown }).path;
+			if (typeof path !== 'string' || !path) return undefined;
+			sdlcTool = 'Read';
+			toolInput = { file_path: path };
 		} else {
 			return undefined;
 		}
 
 		const result = await runKitHook(
 			root,
-			{ hook_event_name: 'PreToolUse', tool_name: sdlcTool, tool_input: toolInput, cwd: ctx.cwd },
+			withAgent({
+				hook_event_name: 'PreToolUse',
+				tool_name: sdlcTool,
+				tool_input: toolInput,
+				cwd: ctx.cwd
+			}),
 			{ timeoutMs: TIMEOUT_MS.preToolUse, signal: ctx.signal }
 		);
 		if (result.aborted) return undefined; // Esc is already cancelling the call
@@ -304,12 +412,12 @@ export default function (pi: ExtensionAPI) {
 			if (path === null) return undefined;
 			const result = await runKitHook(
 				root,
-				{
+				withAgent({
 					hook_event_name: 'PostToolUse',
 					tool_name: event.toolName === 'write' ? 'Write' : 'Edit',
 					tool_input: { file_path: path },
 					cwd: ctx.cwd
-				},
+				}),
 				{ timeoutMs: TIMEOUT_MS.postToolUse, signal: ctx.signal }
 			);
 			if (result.code === 2 && result.stderr.trim()) {
@@ -326,18 +434,34 @@ export default function (pi: ExtensionAPI) {
 		}
 
 		if (event.toolName !== 'subagent') return undefined;
+		const made = madeWorktrees.get(event.toolCallId) ?? [];
+		madeWorktrees.delete(event.toolCallId);
+		const worktreeNote: { type: 'text'; text: string }[] =
+			made.length > 0
+				? [
+						{
+							type: 'text',
+							text:
+								'SDLC kit: worktrees made for this call (remove each with `git worktree remove` after its pull request merges):\n' +
+								made.join('\n')
+						}
+					]
+				: [];
 		const details = event.details as { results?: { agent?: string }[] } | undefined;
 		const results = Array.isArray(details?.results) ? details.results : [];
 		const ours = results.filter((r) => typeof r.agent === 'string' && KIT_AGENTS.has(r.agent));
-		if (ours.length === 0) return undefined;
+		if (ours.length === 0)
+			return worktreeNote.length > 0 ? { content: [...event.content, ...worktreeNote] } : undefined;
 
-		const cwds = subagentCwds(event.input, ctx.cwd);
+		const cwds = subagentRuns.get(event.toolCallId) ?? subagentCwds(event.input, ctx.cwd);
+		subagentRuns.delete(event.toolCallId);
 		const run = async (): Promise<string | null> => {
 			const refusals: string[] = [];
 			for (const result of ours) {
 				const agent = result.agent as string;
-				const match = cwds.find((entry) => entry.agent === agent);
-				const cwd = match?.cwd ?? ctx.cwd;
+				// Take each match once, so two runs of one agent are checked in their own worktrees.
+				const index = cwds.findIndex((entry) => entry.agent === agent);
+				const cwd = index >= 0 ? cwds.splice(index, 1)[0].cwd : ctx.cwd;
 				if (ctx.hasUI)
 					ctx.ui.setStatus('sdlc', `SubagentStop: the kit is checking ${agent}'s work`);
 				const hook = await runKitHook(
@@ -360,10 +484,12 @@ export default function (pi: ExtensionAPI) {
 		const checked = subagentStopQueue.then(run, run);
 		subagentStopQueue = checked.catch(() => undefined);
 		const refusal = await checked;
-		if (refusal === null) return undefined;
+		if (refusal === null)
+			return worktreeNote.length > 0 ? { content: [...event.content, ...worktreeNote] } : undefined;
 		return {
 			content: [
 				...event.content,
+				...worktreeNote,
 				{
 					type: 'text',
 					text:
