@@ -88,9 +88,9 @@ site.
 
 ## Agent skills in use
 
-| Skill set                                                                                                                            | Source                     | Licence                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- | --------------------------------------------------------------- |
-| `python-standards`, `python-style-guide`, `python-testing`, `python-architecture`, `python-review`, `technical-writing`, `humanizer` | `sophophilix/agent-skills` | MIT. `humanizer` and `ste-lint.py` keep their own notices there |
+| Skill set                                                                                                                            | Source                                                            | Licence                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- | --------------------------------------------------------------- |
+| `python-standards`, `python-style-guide`, `python-testing`, `python-architecture`, `python-review`, `technical-writing`, `humanizer` | `sophophilix/agent-skills`, a private repository since 2026-12-22 | MIT. `humanizer` and `ste-lint.py` keep their own notices there |
 
 ## Practices drawn on
 
