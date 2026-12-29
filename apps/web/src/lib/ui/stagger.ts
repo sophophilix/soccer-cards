@@ -42,7 +42,7 @@ export function staggerIn(nodes: Iterable<HTMLElement>, firstIndex = 0): void {
 }
 
 /** Timings from the prototype's `dealIn`, in seconds. docs/design/brand-kit.md lists them. */
-const DEAL = { fromY: 60, tilt: 8, from: 0.5, time: 0.38, gap: 0.04 } as const;
+const DEAL = { fromY: 60, tilt: 8, from: 0.5, time: 0.38, gap: 0.04, max: 20 } as const;
 
 /** Deals `targets` in together, after `turn` gaps. A card tilts to the side its place in the row picks. */
 function dealTogether(targets: HTMLElement[], firstIndex: number, turn: number): void {
@@ -67,18 +67,18 @@ function dealTogether(targets: HTMLElement[], firstIndex: number, turn: number):
 }
 
 /**
- * Deals a summary's cards into their grid from the stack's place. The first 12 each get their own
- * turn and the rest land together with the 12th, so even 50 cards end well within 2s. Reduced
+ * Deals a summary's cards into their grid from the stack's place. The first 20 each get their own
+ * turn and the rest land together with the 20th, so even 50 cards end well within 2s. Reduced
  * motion shows them at once.
  */
 export function dealIn(nodes: Iterable<HTMLElement>): void {
 	if (prefersStill()) return;
 	const all = [...nodes];
-	all.slice(0, STAGGER.max).forEach((node, index) => {
+	all.slice(0, DEAL.max).forEach((node, index) => {
 		dealTogether([node], index, index);
 	});
-	const rest = all.slice(STAGGER.max);
-	if (rest.length > 0) dealTogether(rest, STAGGER.max, STAGGER.max - 1);
+	const rest = all.slice(DEAL.max);
+	if (rest.length > 0) dealTogether(rest, DEAL.max, DEAL.max - 1);
 }
 
 /** A Svelte attachment that deals in the children of its element that match `selector`. */
