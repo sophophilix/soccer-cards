@@ -95,17 +95,17 @@ test('marks a node as popping until its pop lands', () => {
 	expect(node.hasAttribute('data-popping')).toBe(false);
 });
 
-test('deals the first 12 nodes one by one and the rest together', () => {
+test('deals the first 20 nodes one by one and the rest together', () => {
 	askForReducedMotion(false);
 	const nodes = someNodes(50);
 
 	dealIn(nodes);
 
-	expect(nodes.slice(0, 12).every((node) => gsap.getTweensOf(node).length === 1)).toBe(true);
-	const rest = new Set(nodes.slice(12).map((node) => gsap.getTweensOf(node)[0]));
+	expect(nodes.slice(0, 20).every((node) => gsap.getTweensOf(node).length === 1)).toBe(true);
+	const rest = new Set(nodes.slice(20).map((node) => gsap.getTweensOf(node)[0]));
 	expect(rest.size).toBe(1);
-	const first = new Set(nodes.slice(0, 12).map((node) => gsap.getTweensOf(node)[0]));
-	expect(first.size).toBe(12);
+	const first = new Set(nodes.slice(0, 20).map((node) => gsap.getTweensOf(node)[0]));
+	expect(first.size).toBe(20);
 });
 
 test('a deal of 50 cards ends within 2 seconds and marks each card while it deals', () => {
