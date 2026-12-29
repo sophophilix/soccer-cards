@@ -89,6 +89,9 @@ Use these classes from `controls.css`, and Tailwind utilities for layout around 
 - **Panels:** `.empty`, `.banner`, `.meter`, `.missing`.
 - **Match:** `.board`, `.lines` and `.line`, `.log` (`li.goal` for goals), `.pens`, `.result`, `.teams`.
 - **Overlays:** `.modal` with `.sheetbox`, and `.toast`.
+- **Tabs:** five, in this order: Shop (the packs and jumbos, with a muted "More packs coming" row), Cards, Play, Me and Guide. Play is a menu of `.gamebtn` buttons: Match, Training, Pairs, Transfer Trail, Connections and Guess the Club. Each screen has "Back to Play". Match keeps Play lit. Me holds a player silhouette in the kit colours, "Your player is coming soon" and an empty cabinet of three shelves, with no field a child types in.
+- **Tab bar on a phone (up to 767px wide):** fixed to the bottom of the screen, full width, with the bottom safe area added to its padding. Each tab is 56px tall, with a 24px outline icon above a short label in `font-data`. The active tab has the filled pill and an underline, so colour is not the only signal. At 340px wide and below the labels drop to the icon and stay as the accessible name. From 768px the bar is the pill row at the top and the icons are hidden.
+- **Tab icons:** 24px, 2.2px round stroke, `currentColor`. Shop is a bag, Cards a card with a second behind it, Play a circle with a triangle, Me a head and shoulders, Guide an open book.
 
 Don't name a shared class after a Tailwind utility. A class called `fixed`, `hidden`, `block` or `static` gets that utility's style too.
 
