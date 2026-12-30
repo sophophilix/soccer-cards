@@ -7,9 +7,10 @@ agent: infra-implementer
 paths:
   - pnpm-workspace.yaml
   - pnpm-lock.yaml
+  - .github/workflows/scans.yml
   - docs/tasks/T-0357-lift-js-yaml-ws-and-minimatch.md
 dependencies: []
-max_changed_lines: 80
+max_changed_lines: 90
 status: ready
 ---
 
@@ -44,6 +45,14 @@ This task lifts all three, so the scan passes again with no new waiver.
 - GHSA-p9q2-3w37-w9wr (`minimatch`, fixed in 11.0.25) stays waived in
   `osv-scanner.toml` until its fix clears the release age at
   2027-01-01T21:29Z. That is a separate follow-up. Don't touch it here.
+- `dependency-review` (round 2, found in CI on #627): it has no allow
+  list, so the tech lead's waiver of GHSA-p9q2-3w37-w9wr (until
+  2027-01-02) reached only OSV-Scanner. Because `minimatch` now changes
+  version, `dependency-review` flags 11.0.22 for that advisory. In
+  `.github/workflows/scans.yml`, give the pinned
+  `actions/dependency-review-action` step `allow-ghsas:
+  GHSA-p9q2-3w37-w9wr`, with a comment naming the waiver, its end date
+  and that the 11.0.25 follow-up removes it. No other advisory.
 - `minimumReleaseAge: 10080` stays.
 - Skills: `ci-supply-chain`, `ts-standards`.
 
@@ -55,6 +64,9 @@ This task lifts all three, so the scan passes again with no new waiver.
 - No other package changes version.
 - `osv-scanner scan source --config=osv-scanner.toml
 --lockfile=pnpm-lock.yaml` reports no advisory.
+- `dependency-review` passes on the pull request, with only
+  GHSA-p9q2-3w37-w9wr allowed.
+- `make check COMPONENT=ci` passes for the workflow change.
 - `make check COMPONENT=web` and `make check COMPONENT=schema` pass,
   or the browser part is reported unavailable if the sandbox stops it.
 
