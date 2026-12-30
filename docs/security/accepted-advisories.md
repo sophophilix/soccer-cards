@@ -2,7 +2,7 @@
 
 > Status: Draft
 > Created: 2026-11-16T20:49:05Z
-> Last reviewed: 2026-12-22T05:58:00Z
+> Last reviewed: 2026-12-30T10:00:00Z
 > Next review: 2026-11-23
 
 Only the tech lead accepts a security risk (AGENTS.md rule 1). This page
@@ -15,10 +15,11 @@ reviewed.
 
 ## Open
 
-| Item                                                                               | Package                               | Scope                                                                                                        | Accepted   | Tech lead's words                                                       | Recheck                                                                      |
-| ---------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9), moderate | `pillow` 13.0.0, in the data pipeline | Offline build only. The flaw is in `ImageMath`, which the pipeline never imports. The worst case is a crash. | 2026-12-22 | "fix everything", in reply to the lead's offer of a time-limited waiver | 2027-01-05. Upgrade when a fixed release exists. None existed on 2026-12-22. |
-| Release age under seven days                                                       | `pnpm` 12.21.0, published 2026-11-13  | The package manager pin                                                                                      | 2026-11-16 | "keep pnpm 12.21.0"                                                     | Closes by itself on 2026-11-20, when the release is seven days old.          |
+| Item                                                                               | Package                                                   | Scope                                                                                                        | Accepted   | Tech lead's words                                                       | Recheck                                                                                                                   |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9), moderate | `pillow` 13.0.0, in the data pipeline                     | Offline build only. The flaw is in `ImageMath`, which the pipeline never imports. The worst case is a crash. | 2026-12-22 | "fix everything", in reply to the lead's offer of a time-limited waiver | 2027-01-05. Upgrade when a fixed release exists. None existed on 2026-12-22.                                              |
+| [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr), moderate | `minimatch` 11.0.10, through ESLint and typescript-eslint | Development tools only. The globs come from this repository, and nothing reaches the browser.                | 2026-12-30 | "yes, add the waiver", to the lead's offer of a waiver until 2027-01-02 | 2027-01-02. After 2027-01-01T21:29Z, when 11.0.25 is seven days old, raise the override to `^11.0.25` and close this row. |
+| Release age under seven days                                                       | `pnpm` 12.21.0, published 2026-11-13                      | The package manager pin                                                                                      | 2026-11-16 | "keep pnpm 12.21.0"                                                     | Closes by itself on 2026-11-20, when the release is seven days old.                                                       |
 
 ## Closed
 

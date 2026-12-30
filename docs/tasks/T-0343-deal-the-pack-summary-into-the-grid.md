@@ -57,7 +57,8 @@ drawn in the prototype (T-0332). Starts after T-0350.
 ## Acceptance criteria
 
 - The summary's cards fly in from the stack's place into the grid with a
-  stagger and an overshoot, the first 12 one by one, the rest together.
+  stagger and an overshoot, the first 20 one by one, 0.04s apart (the
+  prototype's `MOTION.dealMax` and the brand kit), the rest together.
 - The deal ends within 2s; "Add to collection" works at once.
 - Like the pop-in (T-0339), the summary grid carries `data-popping` while it
   deals, so tests can wait with `waitForPopIn`. A spec that reads or taps
@@ -71,7 +72,7 @@ drawn in the prototype (T-0332). Starts after T-0350.
 
 ## Tests
 
-- unit (browser project): `stagger.test.ts`: `dealIn` touches at most 12 nodes one by one.
+- unit (browser project): `stagger.test.ts`: `dealIn` touches at most 20 nodes one by one.
 - end-to-end: `tests/packs.spec.ts`: the summary ends with every card
   visible.
 
