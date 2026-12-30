@@ -33,6 +33,7 @@ for (const { path, view, tabName } of [
 	{ path: 'cards', view: 'Cards', tabName: 'Cards' },
 	{ path: 'games', view: 'Play', tabName: 'Play' },
 	{ path: 'match', view: 'Match', tabName: 'Play' },
+	{ path: 'me', view: 'Me', tabName: 'Me' },
 	{ path: 'guide', view: 'Guide', tabName: 'Guide' }
 ]) {
 	test(`/${path} shows the ${view} view with the ${tabName} tab current`, async ({ page }) => {
@@ -159,5 +160,40 @@ test.describe('with reduced motion requested', () => {
 		await expectView(page, { path: 'guide', title: 'Guide' }, 'Guide');
 
 		expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+	});
+});
+
+test.describe('the Me page', () => {
+	test('shows the player, the soon line and a three-shelf cabinet with nothing to type in', async ({
+		page
+	}) => {
+		await page.goto('/me');
+
+		await expect(page.getByRole('img', { name: 'A player in your kit colours' })).toBeVisible();
+		await expect(page.getByText('Your player is coming soon')).toBeVisible();
+		await expect(
+			page.getByRole('img', { name: 'An empty trophy cabinet with three shelves' })
+		).toBeVisible();
+		await expect(page.locator('main input, main textarea, main select')).toHaveCount(0);
+		const stored = await page.evaluate(() => globalThis.localStorage.length);
+		expect(stored).toBe(0);
+	});
+
+	test.describe('with no connection', () => {
+		test.use({ serviceWorkers: 'allow' });
+
+		test('reloads from the saved copy', async ({ page, context }) => {
+			await page.goto('/me');
+			await page.evaluate(async () => {
+				await navigator.serviceWorker.ready;
+			});
+			await page.reload();
+			await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+
+			await context.setOffline(true);
+			await page.reload();
+
+			await expect(page.getByRole('heading', { level: 1 })).toHaveText('Me');
+		});
 	});
 });

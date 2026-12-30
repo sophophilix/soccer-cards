@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { slideDirection } from './view-transition.ts';
 
-const TABS = ['/packs', '/cards', '/games', '/guide'] as const;
+const TABS = ['/packs', '/cards', '/games', '/me', '/guide'] as const;
 
 test.each(
 	TABS.flatMap((from, fromIndex) =>
@@ -13,6 +13,12 @@ test.each(
 	)
 )('goes $expected from $from to $to', ({ from, to, expected }) => {
 	expect(slideDirection(from, to)).toBe(expected);
+});
+
+test('puts Me between Play and Guide', () => {
+	expect(slideDirection('/games', '/me')).toBe('forward');
+	expect(slideDirection('/me', '/guide')).toBe('forward');
+	expect(slideDirection('/me', '/games')).toBe('back');
 });
 
 test('counts a path inside a tab as its tab', () => {
