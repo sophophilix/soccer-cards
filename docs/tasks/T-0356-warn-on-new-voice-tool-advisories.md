@@ -39,9 +39,14 @@ the voice tool, so the 2026-12-01 decision still holds.
   `--config`, so a voice waiver never hides a finding elsewhere.
 - The advisory IDs to list: every advisory OSV-Scanner 2.7.0 reports on
   `data/voice/uv.lock` at origin/main when you build this. Find them by
-  running the scanner with no ignores. The tech lead accepts the IDs not
-  covered by #449 in the main session before this brief merges. The
-  lead's plan PR quotes that decision. Each entry's `reason` names the
+  running the scanner with no ignores. On 2026-12-31 the tech lead
+  accepted, in the main session, the advisories #449 did not cover (four
+  in `orjson` 3.13.0, which has no fixed release, and the extra one each
+  in `transformers` and `pillow`) until 2027-03-01: "yes pls", in reply
+  to the lead's question. So every advisory OSV published on or before
+  2026-12-31 is covered by #449 or by that decision. One published later
+  (OSV's `published` field) is not: leave it out, so it shows as a
+  warning, and report it. Each entry's `reason` names the
   package, says "local voice tool only, waiver #449", and gives
   `ignoreUntil = 2027-03-01`, the waiver's review date.
 - `docs/security/accepted-advisories.md` has no row for the voice
