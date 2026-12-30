@@ -4,7 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&family=Saira+Condensed:ital,wght@0,600;0,800;1,800&display=swap">
 <style>
-/* Layout: five views on a mown-pitch ground (Packs, Battle, Games, Cards, Guide); one card component drawn at every size from its own width. */
+/* Layout: five tabs on a mown-pitch ground (Shop, Cards, Play, Me, Guide); one card component drawn at every size from its own width. */
 @property --mx { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
 @property --my { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
 
@@ -85,6 +85,28 @@ p { margin: 0; max-width: 60ch; }
 @media (max-width: 480px) {
   .tabs { gap: 0; padding: 3px; }
   .tab { flex: 1 1 auto; text-align: center; font-size: 13px; letter-spacing: .02em; padding: 10px 5px 9px; }
+}
+.tab svg { display: none; }
+.tab .count { margin-left: .3em; }
+/* On a phone the bar sits at the bottom, inside the safe area: an icon above a short label, each tab 56px tall.
+   The filled pill and the underline mark the tab you are on, so colour is never the only signal. */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .masthead { display: block; }
+  .tabs {
+    position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; gap: 2px; border-radius: 0; border-width: 2px 0 0;
+    padding: 4px max(6px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
+  }
+  .tab { display: grid; justify-items: center; align-content: center; gap: 3px; flex: 1 1 0; min-width: 0; min-height: 56px; padding: 6px 2px 5px; font-size: 14px; letter-spacing: .04em; border-radius: 16px; }
+  .tab svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .tab[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; }
+  .tab .count { display: none; }
+  .tabpill { border-radius: 16px; }
+  .toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+/* At 320px wide, or with large text, the labels drop to the icon. They stay as the accessible name. */
+@media (max-width: 340px) {
+  .tab .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
@@ -448,6 +470,15 @@ p { margin: 0; max-width: 60ch; }
 }
 .memdone { background: var(--surface); border: 2px solid var(--fg); border-radius: 14px; padding: 16px; display: grid; gap: 10px; justify-items: center; text-align: center; }
 
+/* ---------- Shop shelf and Me ---------- */
+.soon { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2px dashed var(--line); border-radius: 14px; color: var(--muted); max-width: 520px; width: 100%; }
+.soon .ghostpack { flex: none; width: 34px; height: 46px; border: 2px dashed var(--line); border-radius: 6px; }
+.mebox { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.silhouette { width: min(180px, 50vw); height: auto; }
+.cabinet { display: grid; gap: 0; width: min(360px, 100%); border: 3px solid var(--fg); border-radius: 12px; background: var(--surface); }
+.cabinet .cshelf { height: 64px; border-bottom: 6px solid var(--line); }
+.cabinet .cshelf:last-child { border-bottom: 0; }
+
 /* ---------- Games menu and Transfer Trail ---------- */
 .gamelist { display: grid; gap: 12px; max-width: 520px; }
 .gamebtn {
@@ -572,15 +603,15 @@ p { margin: 0; max-width: 60ch; }
     </div>
     <nav class="tabs" aria-label="Sections">
       <span class="tabpill" id="tabpill" aria-hidden="true"><i></i></span>
-      <button class="tab" type="button" data-go="packs">Packs</button>
-      <button class="tab" type="button" data-go="battle">Match</button>
-      <button class="tab" type="button" data-go="games">Games</button>
-      <button class="tab" type="button" data-go="cards" id="tab-cards">Cards</button>
-      <button class="tab" type="button" data-go="guide">Guide</button>
+      <button class="tab" type="button" data-go="packs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="tl">Shop</span></button>
+      <button class="tab" type="button" data-go="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="12" height="16" rx="2"/><path d="M4 7v13a1 1 0 0 0 1 1h10"/></svg><span class="tl">Cards</span><span class="count" id="tab-count"></span></button>
+      <button class="tab" type="button" data-go="games"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg><span class="tl">Play</span></button>
+      <button class="tab" type="button" data-go="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg><span class="tl">Me</span></button>
+      <button class="tab" type="button" data-go="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/></svg><span class="tl">Guide</span></button>
     </nav>
   </header>
 
-  <!-- Packs -->
+  <!-- Shop (the packs) -->
   <section class="view" id="view-packs">
     <div class="packzone" id="packzone">
       <h2>Open a pack</h2>
@@ -604,6 +635,7 @@ p { margin: 0; max-width: 60ch; }
       </div>
       <p class="odds" id="packodds"></p>
       <p class="muted" id="packnote"></p>
+      <div class="soon" id="shopsoon"><span class="ghostpack" aria-hidden="true"></span><span>More packs coming</span></div>
     </div>
     <div class="reveal" id="reveal" hidden>
       <div class="row center" id="revealchips"></div>
@@ -622,6 +654,7 @@ p { margin: 0; max-width: 60ch; }
 
   <!-- Battle -->
   <section class="view" id="view-battle" hidden>
+    <div><button class="btn small" type="button" id="match-back">Back to Play</button></div>
     <div class="row" id="modebar" role="group" aria-label="Match type">
       <button class="btn" type="button" id="mode-card" aria-pressed="true">Card match</button>
       <button class="btn" type="button" id="mode-live" aria-pressed="false">Live match</button>
@@ -734,21 +767,22 @@ p { margin: 0; max-width: 60ch; }
   <!-- Games -->
   <section class="view" id="view-games" hidden>
     <div class="view" id="games-menu">
-      <h2>Games</h2>
-      <p class="muted">Pick a game. You win coins for playing. Nothing is ever taken away.</p>
+      <h2>Play</h2>
+      <p class="muted">Pick something to play. You win coins for playing. Nothing is ever taken away.</p>
       <div class="gamelist">
+        <button class="gamebtn" type="button" id="pick-match"><b>Match</b><span>Pick your team and play a match for coins.</span></button>
+        <button class="gamebtn" type="button" id="pick-train"><b>Training</b><span>Train a favourite card. Its numbers go up.</span></button>
         <button class="gamebtn" type="button" id="pick-pairs"><b>Pairs</b><span>Turn cards over and find the two that match.</span></button>
         <button class="gamebtn" type="button" id="pick-trail"><b>Transfer Trail</b><span>Put a player’s clubs in the order they joined them.</span></button>
         <button class="gamebtn" type="button" id="pick-connect"><b>Connections</b><span>Two players. Name a club they both played for.</span></button>
         <button class="gamebtn" type="button" id="pick-club"><b>Guess the Club</b><span>Read a career with one club hidden. Pick the missing club.</span></button>
-        <button class="gamebtn" type="button" id="pick-train"><b>Training</b><span>Train a favourite card. Its numbers go up.</span></button>
       </div>
     </div>
     <div class="view" id="games-trail" hidden>
       <div class="memstats">
         <span class="chip" id="tt-count"></span>
         <span class="chip legend" id="tt-right"></span>
-        <button class="btn small" type="button" id="tt-quit">Back to games</button>
+        <button class="btn small" type="button" id="tt-quit">Back to Play</button>
       </div>
       <p class="muted" id="tt-status" role="status" aria-live="polite"></p>
       <div class="memdone" id="tt-done" hidden></div>
@@ -768,7 +802,7 @@ p { margin: 0; max-width: 60ch; }
       <div class="memstats">
         <span class="chip" id="cn-count"></span>
         <span class="chip legend" id="cn-right"></span>
-        <button class="btn small" type="button" id="cn-quit">Back to games</button>
+        <button class="btn small" type="button" id="cn-quit">Back to Play</button>
       </div>
       <p class="muted" id="cn-status" role="status" aria-live="polite"></p>
       <div class="memdone" id="cn-done" hidden></div>
@@ -784,7 +818,7 @@ p { margin: 0; max-width: 60ch; }
       <div class="memstats">
         <span class="chip" id="gc-count"></span>
         <span class="chip legend" id="gc-right"></span>
-        <button class="btn small" type="button" id="gc-quit">Back to games</button>
+        <button class="btn small" type="button" id="gc-quit">Back to Play</button>
       </div>
       <p class="muted" id="gc-status" role="status" aria-live="polite"></p>
       <div class="memdone" id="gc-done" hidden></div>
@@ -802,7 +836,7 @@ p { margin: 0; max-width: 60ch; }
     <div class="view" id="games-train" hidden>
       <div class="memstats">
         <span class="chip" id="tr-shots"></span>
-        <button class="btn small" type="button" id="tr-quit">Back to games</button>
+        <button class="btn small" type="button" id="tr-quit">Back to Play</button>
       </div>
       <p class="muted" id="tr-status" role="status" aria-live="polite"></p>
       <div class="trpick" id="tr-list"></div>
@@ -819,7 +853,7 @@ p { margin: 0; max-width: 60ch; }
     </div>
     <div class="view" id="games-pairs" hidden>
     <div class="view" id="mem-pick">
-      <div><button class="btn small" type="button" id="mem-menu">Back to games</button></div>
+      <div><button class="btn small" type="button" id="mem-menu">Back to Play</button></div>
       <h2>Pairs</h2>
       <p>Cards are face down. Turn two cards. If they are the same player, they stay up. If not, they turn back, so remember where they were. Pick how many pairs to find.</p>
       <p class="muted">Use as few turns as you can. A turn is two cards. You win coins for every board.</p>
@@ -839,6 +873,23 @@ p { margin: 0; max-width: 60ch; }
   </section>
 
   <!-- Cards -->
+  <!-- Me -->
+  <section class="view" id="view-me" hidden>
+    <div class="mebox">
+      <h2>Me</h2>
+      <svg class="silhouette" viewBox="0 0 120 200" role="img" aria-label="A player in your kit colours">
+        <circle cx="60" cy="26" r="17" fill="var(--fg)" opacity=".85"/>
+        <path d="M32 54h56l12 40-14 6-6-18v30H40V82l-6 18-14-6z" fill="var(--accent)" stroke="var(--fg)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M40 112h40l3 38H62l-2-14-2 14H37z" fill="var(--booking)" stroke="var(--fg)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M38 150h14v34H38zM68 150h14v34H68z" fill="var(--fg)" opacity=".85"/>
+        <path d="M34 184h20v8H34zM66 184h20v8H66z" fill="var(--fg)"/>
+      </svg>
+      <p><b>Your player is coming soon</b></p>
+      <h3>Trophy cabinet</h3>
+      <div class="cabinet" role="img" aria-label="An empty trophy cabinet with three shelves"><div class="cshelf"></div><div class="cshelf"></div><div class="cshelf"></div></div>
+    </div>
+  </section>
+
   <section class="view" id="view-cards" hidden>
     <h2>My cards</h2>
     <div class="row" id="tools">
@@ -1333,7 +1384,8 @@ p { margin: 0; max-width: 60ch; }
   function buzz(pattern) { if (canBuzz && S.buzz !== false) { try { navigator.vibrate(pattern || MOTION.buzz); } catch (e) {} } }
 
   // ---------- Views ----------
-  var VIEWS = ['packs', 'battle', 'games', 'cards', 'guide'], view = 'packs';
+  var VIEWS = ['packs', 'cards', 'battle', 'games', 'me', 'guide'], view = 'packs';
+  var TAB_OF = { battle: 'games' };
   function go(v) {
     if (battle && !battle.done && v !== 'battle') finishBattle();
     if (v !== 'games') gamesStop();
@@ -1343,7 +1395,7 @@ p { margin: 0; max-width: 60ch; }
     view = VIEWS.indexOf(v) < 0 ? 'packs' : v;
     VIEWS.forEach(function (name) { $('view-' + name).hidden = name !== view; });
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
-      if (t.dataset.go === view) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+      if (t.dataset.go === (TAB_OF[view] || view)) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
     if (location.hash.slice(1) !== view) { try { history.replaceState(null, '', '#' + view); } catch (e) { location.hash = view; } }
     render();
@@ -1355,7 +1407,7 @@ p { margin: 0; max-width: 60ch; }
   var viewShown = false;
   function render() {
     setCoins();
-    $('tab-cards').textContent = 'Cards (' + totalCards() + ')';
+    $('tab-count').textContent = '(' + totalCards() + ')';
     if (view === 'packs') renderPacks();
     if (view === 'battle') renderBattle();
     if (view === 'games') renderGames();
@@ -1892,6 +1944,17 @@ p { margin: 0; max-width: 60ch; }
   $('pick-connect').addEventListener('click', function () { openGame('connect'); });
   $('pick-club').addEventListener('click', function () { openGame('club'); });
   $('pick-train').addEventListener('click', function () { openGame('train'); });
+  $('pick-match').addEventListener('click', function () { go('battle'); });
+  $('match-back').addEventListener('click', function () { go('games'); });
+  // Arrow keys, Home and End move focus between the tabs; Enter or Space opens the one in focus.
+  $('tabpill').parentElement.addEventListener('keydown', function (e) {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab')), i = tabs.indexOf(document.activeElement), n = -1;
+    if (i < 0) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i + tabs.length - 1) % tabs.length;
+    else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = tabs.length - 1;
+    if (n < 0) return; e.preventDefault(); tabs[n].focus();
+  });
   function backToMenu() { gamesStop(); renderGames(); $('games-menu').querySelector('button').focus(); }
   $('mem-menu').addEventListener('click', backToMenu);
   $('tt-quit').addEventListener('click', backToMenu);
@@ -1950,7 +2013,7 @@ p { margin: 0; max-width: 60ch; }
     $('tr-list').hidden = tr.mode !== 'list'; $('tr-card').hidden = tr.mode !== 'card';
     $('tr-shoot').hidden = tr.mode !== 'play'; $('tr-done').hidden = tr.mode !== 'done';
     $('tr-shots').hidden = tr.mode !== 'play';
-    $('tr-quit').textContent = tr.mode === 'list' ? 'Back to games' : tr.mode === 'card' ? 'Back to cards list' : 'Back to training';
+    $('tr-quit').textContent = tr.mode === 'list' ? 'Back to Play' : tr.mode === 'card' ? 'Back to cards list' : 'Back to training';
   }
   function trList() {
     var box = $('tr-list'), ids = trFavs(); box.innerHTML = '';
@@ -2412,7 +2475,7 @@ p { margin: 0; max-width: 60ch; }
     var box = $('tt-done'); box.hidden = false;
     box.innerHTML = '<h2 tabindex="-1" id="tt-win">Round finished!</h2>' +
       '<p>You put ' + plural(n, 'trail') + ' right out of ' + TT_PLAYERS + '. You earned ' + plural(earned, 'coin') + ': ' + plural(n, 'coin') + ' for the trails and ' + TT_FINISH_COINS + ' for finishing.</p>' +
-      '<div class="row center"><button class="btn primary" type="button" id="tt-again">Play again</button><button class="btn" type="button" id="tt-other">Back to games</button></div>';
+      '<div class="row center"><button class="btn primary" type="button" id="tt-again">Play again</button><button class="btn" type="button" id="tt-other">Back to Play</button></div>';
     $('tt-again').addEventListener('click', function () { startTrail(); renderTrail(); $('tt-bank').querySelector('button:not(.gone)').focus(); });
     $('tt-other').addEventListener('click', backToMenu);
     $('tt-win').focus();
@@ -2484,7 +2547,7 @@ p { margin: 0; max-width: 60ch; }
     var box = $('cn-done'); box.hidden = false;
     box.innerHTML = '<h2 tabindex="-1" id="cn-win">Round finished!</h2>' +
       '<p>You found ' + plural(n, 'club') + ' right out of ' + total + '. You earned ' + plural(earned, 'coin') + ': ' + plural(n, 'coin') + ' for the clubs and ' + CN_FINISH_COINS + ' for finishing.</p>' +
-      '<div class="row center"><button class="btn primary" type="button" id="cn-again">Play again</button><button class="btn" type="button" id="cn-other">Back to games</button></div>';
+      '<div class="row center"><button class="btn primary" type="button" id="cn-again">Play again</button><button class="btn" type="button" id="cn-other">Back to Play</button></div>';
     $('cn-again').addEventListener('click', function () { startConnect(); renderConnect(); $('cn-opts').querySelector('button').focus(); });
     $('cn-other').addEventListener('click', backToMenu);
     $('cn-win').focus();
@@ -2563,7 +2626,7 @@ p { margin: 0; max-width: 60ch; }
     var box = $('gc-done'); box.hidden = false;
     box.innerHTML = '<h2 tabindex="-1" id="gc-win">Round finished!</h2>' +
       '<p>You found ' + plural(n, 'club') + ' right out of ' + total + '. You earned ' + plural(earned, 'coin') + ': ' + plural(n, 'coin') + ' for the clubs and ' + GC_FINISH_COINS + ' for finishing.</p>' +
-      '<div class="row center"><button class="btn primary" type="button" id="gc-again">Play again</button><button class="btn" type="button" id="gc-other">Back to games</button></div>';
+      '<div class="row center"><button class="btn primary" type="button" id="gc-again">Play again</button><button class="btn" type="button" id="gc-other">Back to Play</button></div>';
     $('gc-again').addEventListener('click', function () { startClub(); renderClub(); $('gc-opts').querySelector('button').focus(); });
     $('gc-other').addEventListener('click', backToMenu);
     $('gc-win').focus();
