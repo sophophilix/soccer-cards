@@ -10,7 +10,7 @@ test('says what the games are for, with nothing taken away', async () => {
 			screen.getByText('Pick a game. You win coins for playing. Nothing is ever taken away.')
 		)
 		.toBeVisible();
-	await expect.element(screen.getByRole('heading', { name: 'Games' })).toBeVisible();
+	await expect.element(screen.getByRole('heading', { name: 'Play' })).toBeVisible();
 });
 
 test('offers Transfer Trail as a link to its own page', async () => {
@@ -31,16 +31,17 @@ test('links to the page with no rel, so the site treats it as its own', async ()
 		.not.toHaveAttribute('rel');
 });
 
-test('offers Pairs first, as a link to its own page', async () => {
+test('lists Match first, then the other games, each as a link to its own page', async () => {
 	const screen = await render(GamesMenu);
 
 	const links = screen.getByRole('link').elements();
 	expect(links.map((link) => link.getAttribute('href'))).toEqual([
+		'/match',
+		'/games/training',
 		'/games/pairs',
 		'/games/transfer-trail',
 		'/games/connections',
-		'/games/guess-the-club',
-		'/games/training'
+		'/games/guess-the-club'
 	]);
 });
 
@@ -64,4 +65,10 @@ test('offers Training with its line, as a link to its own page', async () => {
 	});
 
 	await expect.element(link).toHaveAttribute('href', '/games/training');
+});
+
+test('offers Match with its line', async () => {
+	const screen = await render(GamesMenu);
+
+	await expect.element(screen.getByRole('link', { name: /^Match/ })).toHaveAttribute('href', '/match');
 });

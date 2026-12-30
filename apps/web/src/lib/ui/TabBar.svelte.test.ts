@@ -9,14 +9,17 @@ async function renderTabs(pathname: string): Promise<Element[]> {
 }
 
 for (const [pathname, current] of [
-	['/', ['Packs']],
-	['/packs', ['Packs']],
-	['/match', ['Match']],
-	['/games', ['Games']],
-	['/games/', ['Games']],
-	['/games/transfer-trail', ['Games']],
+	['/', ['Shop']],
+	['/packs', ['Shop']],
+	['/match', ['Play']],
+	['/match/', ['Play']],
+	['/games', ['Play']],
+	['/games/', ['Play']],
+	['/games/pairs', ['Play']],
+	['/games/transfer-trail', ['Play']],
 	['/gamesx', []],
 	['/cards', ['Cards']],
+	['/me', ['Me']],
 	['/guide/', ['Guide']],
 	['/no-such-page', []]
 ] as const) {
@@ -25,18 +28,18 @@ for (const [pathname, current] of [
 
 		const marked = tabs.filter((tab) => tab.getAttribute('aria-current') === 'page');
 
-		expect(marked.map((tab) => tab.textContent)).toEqual(current);
+		expect(marked.map((tab) => tab.textContent.trim())).toEqual(current);
 	});
 }
 
 test('each of the five tabs links to its own view', async () => {
 	const tabs = await renderTabs('/');
 
-	expect(tabs.map((tab) => [tab.textContent, tab.getAttribute('href')])).toEqual([
-		['Packs', '/packs'],
-		['Match', '/match'],
-		['Games', '/games'],
+	expect(tabs.map((tab) => [tab.textContent.trim(), tab.getAttribute('href')])).toEqual([
+		['Shop', '/packs'],
 		['Cards', '/cards'],
+		['Play', '/games'],
+		['Me', '/me'],
 		['Guide', '/guide']
 	]);
 });
@@ -50,4 +53,14 @@ test('one pill sits under the tabs and is hidden from screen readers', async () 
 	expect(pills).toHaveLength(1);
 	expect(pills[0]?.getAttribute('aria-hidden')).toBe('true');
 	expect(bar.querySelectorAll('a')).toHaveLength(5);
+});
+
+test('each tab has an icon that is hidden from screen readers', async () => {
+	const screen = await render(TabBar, { pathname: '/' });
+
+	const bar = screen.getByRole('navigation', { name: 'Views' }).element();
+	const icons = bar.querySelectorAll('a > svg');
+
+	expect(icons).toHaveLength(5);
+	expect([...icons].every((icon) => icon.getAttribute('aria-hidden') === 'true')).toBe(true);
 });

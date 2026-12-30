@@ -19,7 +19,7 @@ test('every link and button on the home page is at least 44 pixels each way @eng
 	page
 }) => {
 	await page.goto('/');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Packs');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Shop');
 
 	expect(await findSmallTargets(page)).toEqual([]);
 });
@@ -61,4 +61,23 @@ test('the not-found page has no sideways scroll at 320 pixels wide @engines', as
 	);
 
 	expect(overflowPx).toBeLessThanOrEqual(0);
+});
+
+test('on a 360 pixel phone the tab bar sits at the bottom with 48 pixel tabs @engines', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 360, height: 640 });
+	await page.goto('/packs');
+	const nav = page.getByRole('navigation', { name: 'Views' });
+	await expect(nav).toBeVisible();
+
+	const bar = await nav.boundingBox();
+	const tabs = await nav
+		.getByRole('link')
+		.evaluateAll((links) => links.map((link) => link.getBoundingClientRect()));
+
+	expect(bar?.y).toBeGreaterThan(640 / 2);
+	expect((bar?.y ?? 0) + (bar?.height ?? 0)).toBeCloseTo(640, 0);
+	expect(tabs).toHaveLength(5);
+	expect(tabs.filter((tab) => tab.height < 48 || tab.width < 48)).toEqual([]);
 });

@@ -6,8 +6,8 @@ const NARROW_PHONE = { width: 320, height: 568 };
 /** Checks the page shows one view: its address, title, single heading and current tab. */
 async function expectView(
 	page: Page,
-	name: string,
-	shown: { path: string; title: string } = { path: name.toLowerCase(), title: name }
+	shown: { path: string; title: string },
+	tabName: string
 ): Promise<void> {
 	await expect(page).toHaveURL(new RegExp(`/${shown.path}$`));
 	await expect(page).toHaveTitle(`${shown.title} · Ball Mastery`);
@@ -15,7 +15,7 @@ async function expectView(
 	await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
 	const current = page.getByRole('navigation', { name: 'Views' }).locator('[aria-current="page"]');
 	// The Cards tab adds the number of cards held, as in the prototype: "Cards (10)".
-	await expect(current).toHaveText(new RegExp(`^${name}(\\s\\(\\d+\\))?$`));
+	await expect(current).toHaveText(new RegExp(`^${tabName}(\\s\\(\\d+\\))?$`));
 }
 
 /** Finds a tab in the bar by its view's name. */
@@ -28,36 +28,67 @@ function focusNextKey(browserName: string): string {
 	return browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
 }
 
-for (const name of ['Packs', 'Match', 'Games', 'Cards', 'Guide']) {
-	test(`/${name.toLowerCase()} shows the ${name} view as its own page`, async ({ page }) => {
-		await page.goto(`/${name.toLowerCase()}`);
+for (const { path, view, tabName } of [
+	{ path: 'packs', view: 'Shop', tabName: 'Shop' },
+	{ path: 'cards', view: 'Cards', tabName: 'Cards' },
+	{ path: 'games', view: 'Play', tabName: 'Play' },
+	{ path: 'match', view: 'Match', tabName: 'Play' },
+	{ path: 'me', view: 'Me', tabName: 'Me' },
+	{ path: 'guide', view: 'Guide', tabName: 'Guide' }
+]) {
+	test(`/${path} shows the ${view} view with the ${tabName} tab current`, async ({ page }) => {
+		await page.goto(`/${path}`);
 
-		await expectView(page, name);
+		await expectView(page, { path, title: view }, tabName);
 	});
 }
+
+test('/me shows the player, the coming-soon line and an empty cabinet, with no input', async ({
+	page
+}) => {
+	await page.goto('/me');
+
+	await expect(page.getByRole('img', { name: 'A player in your kit colours' })).toBeVisible();
+	await expect(page.getByText('Your player is coming soon')).toBeVisible();
+	await expect(
+		page.getByRole('img', { name: 'An empty trophy cabinet with three shelves' })
+	).toBeVisible();
+	await expect(page.locator('main input, main textarea, main select')).toHaveCount(0);
+});
+
+test('/me works offline after a first visit', async ({ page, context }) => {
+	await page.goto('/me');
+	await page.evaluate(async () => navigator.serviceWorker.ready);
+	await page.reload();
+	await context.setOffline(true);
+
+	await page.reload();
+
+	await expect(page.getByText('Your player is coming soon')).toBeVisible();
+});
 
 test('/games/transfer-trail shows its own page', async ({ page }) => {
 	await page.goto('/games/transfer-trail');
 
-	await expectView(page, 'Games', { path: 'games/transfer-trail', title: 'Transfer Trail' });
+	await expectView(page, { path: 'games/transfer-trail', title: 'Transfer Trail' }, 'Play');
 });
 
 test('/games/connections shows its own page', async ({ page }) => {
 	await page.goto('/games/connections');
 
-	await expectView(page, 'Games', { path: 'games/connections', title: 'Connections' });
+	await expectView(page, { path: 'games/connections', title: 'Connections' }, 'Play');
 });
 
 test('/games/guess-the-club shows its own page', async ({ page }) => {
 	await page.goto('/games/guess-the-club');
 
-	await expectView(page, 'Games', { path: 'games/guess-the-club', title: 'Guess the Club' });
+	await expectView(page, { path: 'games/guess-the-club', title: 'Guess the Club' }, 'Play');
 });
 
 test('/games/pairs shows its own page', async ({ page }) => {
 	await page.goto('/games/pairs');
 
-	await expectView(page, 'Games', { path: 'games/pairs', title: 'Pairs' });
+	await expectView(page, { path: 'games/pairs', title: 'Pairs' }, 'Play');
 });
 
 test('every tab is at least 44 pixels each way at 320 pixels wide @engines', async ({ page }) => {
@@ -80,12 +111,14 @@ test.describe('on a touch screen @engines', () => {
 	test('a tap on each tab moves to its view', async ({ page }) => {
 		await page.goto('/packs');
 
-		await tab(page, 'Match').tap();
-		await expectView(page, 'Match');
+		await tab(page, 'Play').tap();
+		await expectView(page, { path: 'games', title: 'Play' }, 'Play');
+		await tab(page, 'Me').tap();
+		await expectView(page, { path: 'me', title: 'Me' }, 'Me');
 		await tab(page, 'Cards').tap();
-		await expectView(page, 'Cards');
+		await expectView(page, { path: 'cards', title: 'Cards' }, 'Cards');
 		await tab(page, 'Guide').tap();
-		await expectView(page, 'Guide');
+		await expectView(page, { path: 'guide', title: 'Guide' }, 'Guide');
 	});
 });
 
@@ -97,14 +130,13 @@ test('the keyboard alone reaches every tab and moves to its view', async ({
 	const key = focusNextKey(browserName);
 
 	await page.keyboard.press(key);
-	await expect(tab(page, 'Packs')).toBeFocused();
-	await expect(tab(page, 'Packs')).toHaveCSS('outline-style', 'solid');
+	await expect(tab(page, 'Shop')).toBeFocused();
+	await expect(tab(page, 'Shop')).toHaveCSS('outline-style', 'solid');
 	await page.keyboard.press(key);
-	await page.keyboard.press(key);
-	await page.keyboard.press(key);
+	await expect(tab(page, 'Cards')).toBeFocused();
 	await page.keyboard.press('Enter');
 
-	await expectView(page, 'Cards');
+	await expectView(page, { path: 'cards', title: 'Cards' }, 'Cards');
 });
 
 for (const { colorScheme, focus } of [
@@ -117,23 +149,23 @@ for (const { colorScheme, focus } of [
 		test('a focused tab has that theme’s focus ring colour', async ({ page }) => {
 			await page.goto('/packs');
 
-			await tab(page, 'Match').focus();
+			await tab(page, 'Play').focus();
 
-			await expect(tab(page, 'Match')).toHaveCSS('outline-color', focus);
+			await expect(tab(page, 'Play')).toHaveCSS('outline-color', focus);
 		});
 	});
 }
 
-test('back after Packs, Cards and Guide returns to Cards', async ({ page }) => {
+test('back after Shop, Cards and Guide returns to Cards', async ({ page }) => {
 	await page.goto('/packs');
 	await tab(page, 'Cards').press('Enter');
-	await expectView(page, 'Cards');
+	await expectView(page, { path: 'cards', title: 'Cards' }, 'Cards');
 	await tab(page, 'Guide').press('Enter');
-	await expectView(page, 'Guide');
+	await expectView(page, { path: 'guide', title: 'Guide' }, 'Guide');
 
 	await page.goBack();
 
-	await expectView(page, 'Cards');
+	await expectView(page, { path: 'cards', title: 'Cards' }, 'Cards');
 });
 
 test('a reload on Cards stays on Cards', async ({ page }) => {
@@ -141,7 +173,7 @@ test('a reload on Cards stays on Cards', async ({ page }) => {
 
 	await page.reload();
 
-	await expectView(page, 'Cards');
+	await expectView(page, { path: 'cards', title: 'Cards' }, 'Cards');
 });
 
 test.describe('with reduced motion requested', () => {
@@ -151,7 +183,7 @@ test.describe('with reduced motion requested', () => {
 		await page.goto('/packs');
 
 		await tab(page, 'Guide').press('Enter');
-		await expectView(page, 'Guide');
+		await expectView(page, { path: 'guide', title: 'Guide' }, 'Guide');
 
 		expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 	});

@@ -74,9 +74,9 @@ test('the tab pill ends under the tab that was tapped @engines', async ({ page }
 	await page.goto('/packs');
 	const nav = page.getByRole('navigation', { name: 'Views' });
 
-	await nav.getByRole('link', { name: 'Games' }).click();
+	await nav.getByRole('link', { name: 'Play' }).click();
 
-	const tab = nav.getByRole('link', { name: 'Games' });
+	const tab = nav.getByRole('link', { name: 'Play' });
 	await expect(tab).toHaveAttribute('aria-current', 'page');
 	const pill = nav.locator('[data-tab-pill]');
 	await expect
@@ -98,7 +98,7 @@ test('the tab pill passes between the two tabs on its way @engines', async ({
 	// The pill is placed once the page has hydrated, so a tap now is a client-side move.
 	await expect(nav).toHaveAttribute('data-pill');
 	const startX = (await pill.boundingBox())?.x ?? Number.NaN;
-	const endX = (await nav.getByRole('link', { name: 'Games' }).boundingBox())?.x ?? Number.NaN;
+	const endX = (await nav.getByRole('link', { name: 'Play' }).boundingBox())?.x ?? Number.NaN;
 
 	const seen = await page.evaluate(
 		() =>
@@ -121,7 +121,7 @@ test('the tab pill passes between the two tabs on its way @engines', async ({
 				}
 				const bar = document.querySelector('[data-tab-pill]');
 				const games = [...document.querySelectorAll('nav a')].find(
-					(link) => link.textContent.trim() === 'Games'
+					(link) => link.textContent.trim() === 'Play'
 				);
 				const sample = (): void => {
 					xs.push(bar?.getBoundingClientRect().x ?? Number.NaN);
@@ -145,7 +145,7 @@ test('the tab pill passes between the two tabs on its way @engines', async ({
 	}
 	// Once it has landed the label is light again, so it reads on the pill.
 	await expect(nav).not.toHaveAttribute('data-sliding');
-	const colours = await nav.getByRole('link', { name: 'Games' }).evaluate((link) => ({
+	const colours = await nav.getByRole('link', { name: 'Play' }).evaluate((link) => ({
 		text: getComputedStyle(link).color,
 		fill: getComputedStyle(document.querySelector('[data-tab-pill] i') ?? link).backgroundColor
 	}));
