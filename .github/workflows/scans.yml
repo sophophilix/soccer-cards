@@ -166,4 +166,8 @@ jobs:
           fi
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
+          # Waiver for GHSA-p9q2-3w37-w9wr (minimatch below 11.0.25), accepted
+          # by the tech lead until 2027-01-02, as in osv-scanner.toml. The
+          # follow-up that lifts minimatch to 11.0.25 removes this line.
+          allow-ghsas: GHSA-p9q2-3w37-w9wr
           warn-only: ${{ steps.scope.outputs.warn_only }}
