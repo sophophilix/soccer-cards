@@ -2,7 +2,7 @@
 export type SlideDirection = 'forward' | 'back' | 'none';
 
 // Same order as the tabs in TabBar.svelte. The start page shows the Shop, and Play holds Match.
-const TAB_PATHS = [['/packs'], ['/cards'], ['/games', '/match'], ['/guide']] as const;
+const TAB_PATHS = [['/packs'], ['/cards'], ['/games', '/match'], ['/me'], ['/guide']] as const;
 
 function tabIndexOf(path: string): number {
 	const trimmed = path.length > 1 ? path.replace(/\/$/, '') : path;
