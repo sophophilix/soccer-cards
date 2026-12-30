@@ -109,7 +109,7 @@ test('five right trails finish the round and say what was earned', async () => {
 		.toBeVisible();
 	await expect.element(screen.getByRole('button', { name: 'Play again' })).toBeVisible();
 	await expect
-		.element(screen.getByRole('link', { name: 'Back to games' }))
+		.element(screen.getByRole('link', { name: 'Back to Play' }))
 		.toHaveAttribute('href', '/games');
 	const saved = createPlayerStore(browserStorage).load().state;
 	expect(saved.coins).toBe(7);
@@ -121,7 +121,7 @@ test('says the game cannot start when no career loads, with a way back', async (
 
 	await expect.element(screen.getByText("The game can't start right now")).toBeVisible();
 	await expect
-		.element(screen.getByRole('link', { name: 'Back to games' }))
+		.element(screen.getByRole('link', { name: 'Back to Play' }))
 		.toHaveAttribute('href', '/games');
 });
 

@@ -243,3 +243,12 @@ test('a refused save shows the notice, not the result, and keeps the old state',
 	await expect.element(screen.getByRole('heading', { name: '7 points!' })).not.toBeInTheDocument();
 	expect(createPlayerStore(browserStorage).load().state.training).toEqual({});
 });
+
+test('the list has a Back to Play link to the Play menu', async () => {
+	save({ favourites });
+	const screen = await render(TrainingView, { sessions: SESSIONS });
+
+	await expect
+		.element(screen.getByRole('link', { name: 'Back to Play' }))
+		.toHaveAttribute('href', '/games');
+});

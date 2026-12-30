@@ -123,7 +123,7 @@ test('five right answers finish the round, pay 7 coins and save them', async () 
 		)
 		.toBeVisible();
 	await expect.element(screen.getByRole('button', { name: 'Play again' })).toBeVisible();
-	await expect.element(screen.getByRole('link', { name: 'Back to games' })).toBeVisible();
+	await expect.element(screen.getByRole('link', { name: 'Back to Play' })).toBeVisible();
 	expect(createPlayerStore(browserStorage).load().state.coins).toBe(7);
 });
 
@@ -140,7 +140,7 @@ test('says the game cannot start when no career is long enough, with a way back'
 
 	await expect.element(screen.getByText("The game can't start right now")).toBeVisible();
 	await expect
-		.element(screen.getByRole('link', { name: 'Back to games' }))
+		.element(screen.getByRole('link', { name: 'Back to Play' }))
 		.toHaveAttribute('href', '/games');
 });
 

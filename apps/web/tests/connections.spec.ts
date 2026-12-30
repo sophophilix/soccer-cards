@@ -118,7 +118,7 @@ test('a full round with the mouse pays coins and shows them in the masthead', as
 	).toBeVisible();
 	await expect(page.getByText(`${String(START_COINS + ROUND_COINS)} coins`)).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Back to games' })).toHaveAttribute('href', '/games');
+	await expect(page.getByRole('link', { name: 'Back to Play' })).toHaveAttribute('href', '/games');
 });
 
 test('a round plays with the keyboard alone', async ({ page }) => {
@@ -183,7 +183,7 @@ test('with no two players sharing a club the game says it cannot start', async (
 
 	await expect(page.getByRole('heading', { name: "The game can't start right now" })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Back to games' })).toHaveAttribute('href', '/games');
+	await expect(page.getByRole('link', { name: 'Back to Play' })).toHaveAttribute('href', '/games');
 });
 
 /** How many lines a tile's text is set on. */
