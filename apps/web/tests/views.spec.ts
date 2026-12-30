@@ -171,6 +171,7 @@ test.describe('the Me page', () => {
 
 		await expect(page.getByRole('img', { name: 'A player in your kit colours' })).toBeVisible();
 		await expect(page.getByText('Your player is coming soon')).toBeVisible();
+		await expect(page.getByRole('heading', { level: 2, name: 'Trophy cabinet' })).toBeVisible();
 		await expect(
 			page.getByRole('img', { name: 'An empty trophy cabinet with three shelves' })
 		).toBeVisible();

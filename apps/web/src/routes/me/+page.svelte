@@ -30,7 +30,7 @@
 			<path d="M34 184h20v8H34zM66 184h20v8H66z" fill="var(--fg)" />
 		</svg>
 		<p><b>Your player is coming soon</b></p>
-		<h2>Trophy cabinet</h2>
+		<h2 class="label">Trophy cabinet</h2>
 		<div class="cabinet" role="img" aria-label="An empty trophy cabinet with three shelves">
 			<div class="shelf"></div>
 			<div class="shelf"></div>
@@ -50,6 +50,15 @@
 	.silhouette {
 		width: min(180px, 50vw);
 		height: auto;
+	}
+
+	/* The drawing shows this as a small muted label, not a display heading; it stays an h2 for heading order. */
+	.label {
+		margin: 0;
+		color: var(--muted);
+		font: 800 15px/1.2 var(--font-data);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
 	}
 
 	.cabinet {
