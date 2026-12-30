@@ -78,7 +78,7 @@
 			<p>We can't find the players. Check you are online, then try again.</p>
 			<div class="row">
 				<button type="button" class="btn primary" onclick={() => void open()}>Try again</button>
-				<a class="btn" href={resolve('/games')}>Back to games</a>
+				<a class="btn" href={resolve('/games')}>Back to Play</a>
 			</div>
 		</div>
 	{:else if stage === 'playing' && player !== undefined && cardSet !== undefined && store !== undefined && sound !== undefined}
@@ -109,7 +109,7 @@
 		/>
 	{:else}
 		<div class="row">
-			<a class="btn small" href={resolve('/games')}>Back to games</a>
+			<a class="btn small" href={resolve('/games')}>Back to Play</a>
 			{#if sound !== undefined}
 				<div class="switches">
 					<SoundToggle {sound} />
