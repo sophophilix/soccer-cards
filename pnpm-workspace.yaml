@@ -28,13 +28,19 @@ allowBuilds:
 # through globparts amplification. Fixed in 11.0.1. typescript-estree still
 # asks for 10.x, so lift it. Drop this when it asks for 11.0.10 or later.
 overrides:
-  # GHSA-3924-r96c-gp9w: minimatch 11.x below 11.0.10 is affected (low). It
-  # comes from development tools. Drop this when they ask for 11.0.10 or later.
-  minimatch@>=7.0.0 <11.0.10: ^11.0.10
-  # GHSA-37g9-w4hg-h9qr: ws below 8.23.0 has a denial of service (high). Both
-  # copies come from dev tools (wrangler through miniflare, @vitest/browser).
-  # Drop this when both ask for 8.23.0 or later.
-  ws@>=8.0.0 <8.23.0: ^8.23.0
+  # GHSA-3924-r96c-gp9w, GHSA-2mvf-44v5-7m6v and GHSA-49wm-jrhm-7jr8: minimatch
+  # 11.x below 11.0.12 is affected (low). It comes from development tools.
+  # Drop this when they ask for 11.0.12 or later.
+  minimatch@>=7.0.0 <11.0.12: ^11.0.12
+  # GHSA-37g9-w4hg-h9qr, GHSA-rx28-c24h-x234 and GHSA-w7p6-25gg-jppr: ws below
+  # 8.23.2 has a denial of service (high). Both copies come from dev tools
+  # (wrangler through miniflare, @vitest/browser). Drop this when both ask for
+  # 8.23.2 or later.
+  ws@>=8.0.0 <8.23.2: ^8.23.2
+  # GHSA-2xrw-5p2q-h55j: js-yaml 4.x below 4.3.3 is affected (high). It comes
+  # from json-schema-to-typescript, a development tool. Drop this when it asks
+  # for 4.3.3 or later.
+  js-yaml@>=4.0.0 <4.3.3: ^4.3.3
   # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f:
   # cross-spawn below 7.1.1 is affected. It comes from ESLint, a development
   # tool. Drop this when ESLint asks for 7.1.1 or later.
