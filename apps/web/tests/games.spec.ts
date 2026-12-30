@@ -6,10 +6,7 @@ const MIN_TARGET_PX = 44;
 test('Play opens from the tab bar and lists Transfer Trail', async ({ page }) => {
 	await page.goto('/packs');
 
-	await page
-		.getByRole('navigation', { name: 'Views' })
-		.getByRole('link', { name: 'Play' })
-		.click();
+	await page.getByRole('navigation', { name: 'Views' }).getByRole('link', { name: 'Play' }).click();
 
 	await expect(page).toHaveURL(/\/games$/);
 	await expect(page.getByText('Pick a game. You win coins for playing.')).toBeVisible();

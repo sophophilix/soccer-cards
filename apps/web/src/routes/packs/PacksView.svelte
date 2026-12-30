@@ -1,4 +1,4 @@
-<!-- The Packs view. The start page shows it too, so a first visit lands here with no redirect. -->
+<!-- The Shop view. The start page shows it too, so a first visit lands here with no redirect. -->
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -199,11 +199,11 @@
 </script>
 
 <svelte:head>
-	<title>Packs · Ball Mastery</title>
+	<title>Shop · Ball Mastery</title>
 </svelte:head>
 
 <main class="view">
-	<h1 class="sr-only">Packs</h1>
+	<h1 class="sr-only">Shop</h1>
 	{#if notice}<p class="banner">{notice}</p>{/if}
 	<p role="status" class="sr-only">{announcement}</p>
 	{#if data.status === 'failed'}

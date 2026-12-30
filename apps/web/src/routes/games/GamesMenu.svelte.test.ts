@@ -70,5 +70,7 @@ test('offers Training with its line, as a link to its own page', async () => {
 test('offers Match with its line', async () => {
 	const screen = await render(GamesMenu);
 
-	await expect.element(screen.getByRole('link', { name: /^Match/ })).toHaveAttribute('href', '/match');
+	await expect
+		.element(screen.getByRole('link', { name: /^Match/ }))
+		.toHaveAttribute('href', '/match');
 });
