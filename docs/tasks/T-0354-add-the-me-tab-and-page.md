@@ -13,6 +13,7 @@ paths:
   - apps/web/tests/views.spec.ts
   - apps/web/tests/a11y/home.spec.ts
   - apps/web/tests/a11y/tap-targets.spec.ts
+  - apps/web/tests/games.spec.ts
 dependencies: []
 max_changed_lines: 300
 status: ready
@@ -57,6 +58,8 @@ placeholder page, as drawn in T-0351 (approved by the tech lead on
   reload.
 - e2e: `a11y/home.spec.ts` runs the axe scan on `/me`.
   `a11y/tap-targets.spec.ts` checks five 48px tabs at 360px.
+- e2e: `games.spec.ts` line 53 (`four tabs fit`, @engines) expects five
+  tabs, Shop, Cards, Play, Me and Guide, with no sideways scroll.
 
 ## Out of scope
 
