@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { waitForPopIn } from './wait-for-pop-in.ts';
 
 const STATE_KEY = 'soccer-cards:player-state';
 const RATINGS = { pace: 80, shooting: 70, passing: 60, dribbling: 75, defending: 40, physical: 65 };
@@ -60,6 +61,7 @@ test.describe('the Packs screen guards', () => {
 		await page.getByRole('button', { name: 'Skip to all cards' }).click();
 
 		// As in the prototype, a card turns over in the large view from the summary.
+		await waitForPopIn(page);
 		await page
 			.getByRole('button', { name: /^Look at / })
 			.first()
