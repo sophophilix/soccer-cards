@@ -99,7 +99,7 @@ const VIEWS = [
 
 for (const size of [PHONE, NARROW_PHONE]) {
 	for (const { path, ready } of VIEWS) {
-		test(`the last control on ${path} clears the tab bar at ${String(size.width)} pixels wide`, async ({
+		test(`the last control on ${path} clears the tab bar at ${String(size.width)} pixels wide @engines`, async ({
 			page
 		}) => {
 			await page.setViewportSize(size);
@@ -113,7 +113,7 @@ for (const size of [PHONE, NARROW_PHONE]) {
 }
 
 for (const size of [PHONE, LANDSCAPE_PHONE]) {
-	test(`the match controls clear the tab bar at ${String(size.width)} by ${String(size.height)}`, async ({
+	test(`the match controls clear the tab bar at ${String(size.width)} by ${String(size.height)} @engines`, async ({
 		page
 	}) => {
 		await page.setViewportSize(size);
@@ -126,20 +126,32 @@ for (const size of [PHONE, LANDSCAPE_PHONE]) {
 	});
 }
 
-test('a toast sits fully above the tab bar at 360 pixels wide', async ({ page }) => {
+test('a toast sits fully above the tab bar at 360 pixels wide @engines', async ({ page }) => {
 	await page.setViewportSize(PHONE);
 	await ownCards(page);
 	await page.goto('/guide');
-	const reset = page.getByRole('button', { name: 'Start again' });
-	await reset.click();
+	await expect(page.getByRole('button', { name: 'Start again' })).toBeVisible();
+	// The toast is measured the moment it is shown, so a slow run can't miss its short life.
+	await page.evaluate(() => {
+		const toast = document.querySelector<HTMLElement>('.toast');
+		const bar = document.querySelector('nav[aria-label="Views"]');
+		const target = window as unknown as { toastGap: Promise<number> };
+		target.toastGap = new Promise((resolve) => {
+			new MutationObserver((_records, observer) => {
+				if (!toast || toast.hidden) return;
+				observer.disconnect();
+				resolve(
+					(bar?.getBoundingClientRect().top ?? Number.NaN) - toast.getBoundingClientRect().bottom
+				);
+			}).observe(toast ?? document.body, { attributes: true, attributeFilter: ['hidden'] });
+		});
+	});
+
+	await page.getByRole('button', { name: 'Start again' }).click();
 	await page.getByRole('button', { name: 'Tap again to delete all cards' }).click();
-	const toast = page.getByRole('status').filter({ hasText: 'Collection cleared' });
-	await expect(toast).toBeVisible();
-
-	const bar = await page.getByRole('navigation', { name: 'Views' }).boundingBox();
-	const box = await toast.boundingBox();
-
-	expect((box?.y ?? Number.NaN) + (box?.height ?? Number.NaN)).toBeLessThanOrEqual(
-		bar?.y ?? Number.NaN
+	const gap = await page.evaluate(
+		() => (window as unknown as { toastGap: Promise<number> }).toastGap
 	);
+
+	expect(gap).toBeGreaterThanOrEqual(0);
 });
