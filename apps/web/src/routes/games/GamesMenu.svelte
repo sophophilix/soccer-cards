@@ -3,7 +3,7 @@
 	import { popChildrenIn } from '../../lib/ui/stagger.ts';
 
 	const GAMES = [
-		{ name: 'Match', blurb: 'Pick your team and play a match against a rival.', path: '/match' },
+		{ name: 'Match', blurb: 'Pick your team and play a match for coins.', path: '/match' },
 		{
 			name: 'Training',
 			blurb: 'Train your favourite cards with short sessions.',

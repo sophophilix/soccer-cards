@@ -103,25 +103,9 @@
 	</span>
 	{#each VIEWS as view (view.path)}
 		{@const href = resolve(view.path)}
-		<a {href} aria-current={isCurrent(view) ? 'page' : undefined}>
-			<svg viewBox="0 0 24 24" aria-hidden="true">
-				{#if view.icon === 'bag'}
-					<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" />
-				{:else if view.icon === 'cards'}
-					<rect x="7" y="3" width="12" height="16" rx="2" />
-					<path d="M4 7v13a1 1 0 0 0 1 1h10" />
-				{:else if view.icon === 'play'}
-					<circle cx="12" cy="12" r="9" />
-					<path d="M10 8.5v7l5.5-3.5z" />
-				{:else}
-					<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7" />
-				{/if}
-			</svg>
-			<span class="tl">{view.name}</span>
-			{#if view.name === 'Cards' && cardCount !== undefined}
-				<span class="count">({cardCount})</span>
-			{/if}
-		</a>
+		<!-- Kept on one line: Prettier would add spaces between the parts, which show up in the link text. -->
+		<!-- prettier-ignore -->
+		<a {href} aria-current={isCurrent(view) ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true">{#if view.icon === 'bag'}<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" />{:else if view.icon === 'cards'}<rect x="7" y="3" width="12" height="16" rx="2" /><path d="M4 7v13a1 1 0 0 0 1 1h10" />{:else if view.icon === 'play'}<circle cx="12" cy="12" r="9" /><path d="M10 8.5v7l5.5-3.5z" />{:else}<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7" />{/if}</svg><span class="tl">{view.name}</span>{#if view.name === 'Cards' && cardCount !== undefined}<span class="count">&nbsp;({cardCount})</span>{/if}</a>
 	{/each}
 </nav>
 
@@ -245,8 +229,14 @@
 			stroke-linecap: round;
 			stroke-linejoin: round;
 		}
+		/* The count stays in the link's name, but is not drawn: there is no room beside the icon. */
 		.count {
-			display: none;
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 	}
 
