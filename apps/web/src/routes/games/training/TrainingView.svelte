@@ -167,11 +167,11 @@
 			<p>We can't find the players. Check you are online, then try again.</p>
 			<div class="row">
 				<button type="button" class="btn primary" onclick={() => void open()}>Try again</button>
-				<a class="btn" href={resolve('/games')}>Back to games</a>
+				<a class="btn" href={resolve('/games')}>Back to Play</a>
 			</div>
 		</div>
 	{:else if stage === 'list'}
-		<div class="row"><a class="btn small" href={resolve('/games')}>Back to games</a></div>
+		<div class="row"><a class="btn small" href={resolve('/games')}>Back to Play</a></div>
 		<h2 tabindex="-1" {@attach focusHeading}>Training</h2>
 		{#if favourites.length === 0}
 			<p>Make a card a favourite to train it.</p>

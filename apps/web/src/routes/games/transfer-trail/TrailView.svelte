@@ -165,7 +165,7 @@
 			<p>We can't get the players' careers. Check you are online, then try again.</p>
 			<div class="row">
 				<button type="button" class="btn primary" onclick={() => void begin()}>Try again</button>
-				<a class="btn" href={resolve('/games')}>Back to games</a>
+				<a class="btn" href={resolve('/games')}>Back to Play</a>
 			</div>
 		</div>
 	{:else if stage.status === 'finished'}
@@ -174,7 +174,7 @@
 			<p>{finishText(rightCount, paid.round.steps.length)}</p>
 			<div class="row center">
 				<button type="button" class="btn primary" onclick={() => void begin()}>Play again</button>
-				<a class="btn" href={resolve('/games')}>Back to games</a>
+				<a class="btn" href={resolve('/games')}>Back to Play</a>
 			</div>
 		</div>
 	{:else}
@@ -184,7 +184,7 @@
 			<div class="row">
 				<span class="chip">Player {index + 1} of {paid.round.steps.length}</span>
 				<span class="chip legend">Right: {rightCount}</span>
-				<a class="btn small" href={resolve('/games')}>Back to games</a>
+				<a class="btn small" href={resolve('/games')}>Back to Play</a>
 				{#if sound !== undefined}
 					<div class="switches">
 						<SoundToggle {sound} />

@@ -113,7 +113,7 @@ test('five right answers finish the round, pay 7 coins and save them', async () 
 			)
 		)
 		.toBeVisible();
-	await expect.element(screen.getByRole('link', { name: 'Back to games' })).toBeVisible();
+	await expect.element(screen.getByRole('link', { name: 'Back to Play' })).toBeVisible();
 	expect(createPlayerStore(browserStorage).load().state.coins).toBe(7);
 	expect(requested.every((path) => path.startsWith('/'))).toBe(true);
 });
@@ -131,7 +131,7 @@ test('says the game cannot start when no two players share a club, with a way ba
 
 	await expect.element(screen.getByText("The game can't start right now")).toBeVisible();
 	await expect
-		.element(screen.getByRole('link', { name: 'Back to games' }))
+		.element(screen.getByRole('link', { name: 'Back to Play' }))
 		.toHaveAttribute('href', '/games');
 });
 

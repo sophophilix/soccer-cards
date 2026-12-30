@@ -192,3 +192,12 @@ test('the screen listens once, and the calm tune plays on a board and stops on t
 		...['startMusic:calm', 'stopMusic']
 	]);
 });
+
+test('the size picker has a Back to Play link to the Play menu', async () => {
+	own(8);
+	const screen = await render(PairsView);
+
+	await expect
+		.element(screen.getByRole('link', { name: 'Back to Play' }))
+		.toHaveAttribute('href', '/games');
+});

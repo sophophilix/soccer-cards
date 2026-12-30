@@ -235,3 +235,15 @@ test('a team with trained cards plays a match with a stronger home side than the
 
 	expect(trained).toBeGreaterThan(plain);
 });
+
+test('the pick screen has a Back to Play link, and a match in play has none', async () => {
+	const screen = await render(MatchView);
+	await expect
+		.element(screen.getByRole('link', { name: 'Back to Play' }))
+		.toHaveAttribute('href', '/games');
+
+	await screen.getByRole('button', { name: 'Kick off' }).click();
+
+	await expect.element(screen.getByRole('heading', { name: 'The match' })).toBeVisible();
+	await expect.element(screen.getByRole('link', { name: 'Back to Play' })).not.toBeInTheDocument();
+});

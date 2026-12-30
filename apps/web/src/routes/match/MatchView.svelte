@@ -188,6 +188,7 @@
 			onAgain={playAgain}
 		/>
 	{:else}
+		<div class="row"><a class="btn small" href={resolve('/games')}>Back to Play</a></div>
 		{@render heading('Pick your team')}
 		<div class="row">
 			<span class="chip legend">

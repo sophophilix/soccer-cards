@@ -122,6 +122,13 @@ test.describe('with 11 different cards', () => {
 		await expect(page.getByText('The AI opens 6 packs · win 5 coins')).toBeVisible();
 		await expect(page.getByText('Wins 5 · Losses 1')).toBeVisible();
 	});
+
+	test('has a Back to Play link to the Play menu', async ({ page }) => {
+		await expect(page.getByRole('link', { name: 'Back to Play' })).toHaveAttribute(
+			'href',
+			'/games'
+		);
+	});
 });
 
 test('says so when the cards cannot be loaded, and loads them on a retry', async ({ page }) => {

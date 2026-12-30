@@ -101,7 +101,7 @@ test('a full round with the mouse pays coins and shows them in the masthead', as
 	).toBeVisible();
 	await expect(page.getByText(`${String(START_COINS + ROUND_COINS)} coins`)).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Back to games' })).toHaveAttribute('href', '/games');
+	await expect(page.getByRole('link', { name: 'Back to Play' })).toHaveAttribute('href', '/games');
 });
 
 test('a round plays with the keyboard alone', async ({ page }) => {
