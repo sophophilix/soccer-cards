@@ -1,6 +1,6 @@
 ---
 id: T-0352
-title: Show the Shop, Cards, Play, Me and Guide tabs on the site
+title: Show the Shop, Cards, Play and Guide tabs on the site
 component: web
 kind: feature
 agent: web-implementer
@@ -17,7 +17,6 @@ paths:
   - apps/web/src/routes/games/+page.svelte
   - apps/web/src/routes/games/GamesMenu.svelte
   - apps/web/src/routes/games/GamesMenu.svelte.test.ts
-  - apps/web/src/routes/me/**
   - apps/web/tests/views.spec.ts
   - apps/web/tests/games.spec.ts
   - apps/web/tests/tap-motion.spec.ts
@@ -26,7 +25,7 @@ paths:
   - apps/web/tests/screen-transitions.spec.ts
   - apps/web/tests/privacy/headers.spec.ts
   - apps/web/tests/a11y/tap-targets.spec.ts
-  - apps/web/tests/a11y/home.spec.ts
+  - apps/web/tests/privacy/requests.spec.ts
 dependencies: []
 max_changed_lines: 400
 status: ready
@@ -36,12 +35,13 @@ status: ready
 
 ADR 0010 D7 gives the site five tabs: **Shop**, **Cards**, **Play**,
 **Me** and **Guide**. The tech lead approved the drawing in T-0351
-(#616, 2026-12-30). This task builds the tab bar, the Play menu and the Me
-placeholder from that drawing.
+(#616, 2026-12-30). This task builds the tab bar and the Play menu from that
+drawing. The Me tab and its page come next, in T-0354, to keep each change
+under 400 lines.
 
 The web addresses stay as they are, so installed copies and the offline
-cache keep working: Shop is `/packs`, Play is `/games` and holds `/match`,
-and Me is a new `/me`.
+cache keep working: Shop is `/packs` and Play is `/games`, which also
+holds `/match`.
 
 ## Context
 
@@ -59,21 +59,20 @@ and Me is a new `/me`.
 - Callers of the tab names, every one in this brief's paths: the specs
   listed, `TabBar.svelte.test.ts`, `GamesMenu.svelte.test.ts`,
   `PacksView.svelte.test.ts` and `page.svelte.test.ts`.
-- `child-safety-privacy`: the Me page has no name field and no input.
+- `privacy/requests.spec.ts` line 43 expects the announcer to read
+  "Packs · Ball Mastery". It becomes "Shop · Ball Mastery".
 
 ## Acceptance criteria
 
-- The tab bar reads Shop, Cards, Play, Me and Guide, in that order, linking
-  to `/packs`, `/cards`, `/games`, `/me` and `/guide`. `TAB_PATHS` follows
+- The tab bar reads Shop, Cards, Play and Guide, in that order, linking to
+  `/packs`, `/cards`, `/games` and `/guide`. The bar leaves room for a fifth
+  tab (Me, T-0354) between Play and Guide. `TAB_PATHS` follows
   that order.
 - Play is the current tab on `/games`, anything under it, and on `/match`.
   Shop is the current tab on `/` and on `/packs`.
 - The Shop view's `<h1>` and `<title>` say "Shop". The Play view's say
   "Play". The Play menu lists Match first, then Training, Pairs, Transfer
   Trail, Connections and Guess the Club, in the `gamebtn` style.
-- `/me` shows the drawn player silhouette from the prototype, the line
-  "Your player is coming soon" and an empty trophy cabinet of three
-  shelves. It is prerendered like the other views and works offline.
 - Up to 767px wide the bar is fixed to the bottom of the screen inside the
   safe area (`env(safe-area-inset-bottom)`), each tab at least 48px tall,
   with an icon above its label. The page content and the toast clear the
@@ -89,22 +88,22 @@ and Me is a new `/me`.
   to the icon, with the label kept as the accessible name.
 - Both themes, and reduced motion (no pill slide, no view slide).
 - The live match's touch controls are not covered by the bottom bar.
-- The on-screen keyboard is never shown, because there is no input.
 
 ## Tests
 
 - unit: `TabBar.svelte.test.ts` checks the five names, the links, the
   current tab on `/`, `/match` and `/games/pairs`, and `aria-current`.
-- unit: `view-transition.test.ts` checks the new order and `/me`.
+- unit: `view-transition.test.ts` checks the new order.
 - unit: `GamesMenu.svelte.test.ts` checks that Match comes first.
-- e2e: `views.spec.ts` visits each tab by name, including Me. The other
-  specs listed take the new names and headings.
-- e2e: `a11y/home.spec.ts` runs the axe scan on `/me`.
-  `a11y/tap-targets.spec.ts` checks the bottom bar's 48px tabs at 360px.
+- e2e: `views.spec.ts` visits each tab by name. The other specs listed take
+  the new names and headings.
+- e2e: `a11y/tap-targets.spec.ts` checks the bottom bar's 48px tabs at
+  360px.
 
 ## Out of scope
 
 - The game views' "Back to games" links (T-0353).
+- The Me tab and the `/me` page (T-0354).
 - The character, the trophies, the shop's odds and team packs.
 - The animal mascot and nickname (feature list P10, not decided).
 - Changing any web address.
