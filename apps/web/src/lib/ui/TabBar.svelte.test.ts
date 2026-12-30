@@ -52,7 +52,7 @@ test('one pill sits under the tabs and is hidden from screen readers', async () 
 
 	expect(pills).toHaveLength(1);
 	expect(pills[0]?.getAttribute('aria-hidden')).toBe('true');
-	expect(bar.querySelectorAll('a')).toHaveLength(4);
+	expect(bar.querySelectorAll('a')).toHaveLength(5);
 });
 
 test('the Cards tab keeps the card count in its name, and no tab text has spare spaces', async () => {
