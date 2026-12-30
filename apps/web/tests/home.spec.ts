@@ -30,7 +30,7 @@ test('a path that does not exist shows the not-found page', async ({ page }) => 
 
 	expect(response?.status()).toBe(NOT_FOUND_STATUS);
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
-	await expect(page.getByRole('link', { name: 'Go to Packs' })).toHaveAttribute('href', '/packs');
+	await expect(page.getByRole('link', { name: 'Go to Shop' })).toHaveAttribute('href', '/packs');
 });
 
 test.describe('with JavaScript turned off', () => {

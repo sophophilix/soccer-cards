@@ -12,5 +12,5 @@
 
 <main>
 	<h1>{heading}</h1>
-	<p><a href={resolve('/packs')}>Go to Packs</a></p>
+	<p><a href={resolve('/packs')}>Go to Shop</a></p>
 </main>

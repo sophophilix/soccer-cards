@@ -28,7 +28,7 @@ test('every link and button on the not-found page is at least 44 pixels each way
 	page
 }) => {
 	await page.goto('/no-such-page');
-	await expect(page.getByRole('link', { name: 'Go to Packs' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Go to Shop' })).toBeVisible();
 
 	expect(await findSmallTargets(page)).toEqual([]);
 });
@@ -54,7 +54,7 @@ test('a short link inside a sentence is at least 44 pixels each way @engines', a
 test('the not-found page has no sideways scroll at 320 pixels wide @engines', async ({ page }) => {
 	await page.setViewportSize(NARROW_PHONE);
 	await page.goto('/no-such-page');
-	await expect(page.getByRole('link', { name: 'Go to Packs' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Go to Shop' })).toBeVisible();
 
 	const overflowPx = await page.evaluate(
 		() => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -78,7 +78,7 @@ test('on a 360 pixel phone the tab bar sits at the bottom with 48 pixel tabs @en
 
 	expect(bar?.y).toBeGreaterThan(640 / 2);
 	expect((bar?.y ?? 0) + (bar?.height ?? 0)).toBeCloseTo(640, 0);
-	expect(tabs).toHaveLength(4);
+	expect(tabs).toHaveLength(5);
 	expect(tabs.filter((tab) => tab.height < 48 || tab.width < 48)).toEqual([]);
 });
 

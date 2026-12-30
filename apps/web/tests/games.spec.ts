@@ -50,14 +50,14 @@ test('every game name and blurb starts at the same left edge inside its button',
 });
 
 for (const width of [320, 360, 390]) {
-	test(`four tabs fit at ${String(width)} pixels with no sideways scroll @engines`, async ({
+	test(`five tabs fit at ${String(width)} pixels with no sideways scroll @engines`, async ({
 		page
 	}) => {
 		await page.setViewportSize({ width, height: 700 });
 		await page.goto('/games');
 
 		const tabs = page.getByRole('navigation', { name: 'Views' }).getByRole('link');
-		await expect(tabs).toHaveText([/^Shop/, /^Cards/, /^Play/, /^Guide/]);
+		await expect(tabs).toHaveText([/^Shop/, /^Cards/, /^Play/, /^Me/, /^Guide/]);
 		const boxes = await tabs.evaluateAll((links) =>
 			links.map((link) => link.getBoundingClientRect())
 		);

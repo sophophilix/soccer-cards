@@ -19,6 +19,7 @@ for (const [pathname, current] of [
 	['/games/transfer-trail', ['Play']],
 	['/gamesx', []],
 	['/cards', ['Cards']],
+	['/me', ['Me']],
 	['/guide/', ['Guide']],
 	['/no-such-page', []]
 ] as const) {
@@ -31,13 +32,14 @@ for (const [pathname, current] of [
 	});
 }
 
-test('each of the four tabs links to its own view', async () => {
+test('each of the five tabs links to its own view', async () => {
 	const tabs = await renderTabs('/');
 
 	expect(tabs.map((tab) => [tab.textContent.trim(), tab.getAttribute('href')])).toEqual([
 		['Shop', '/packs'],
 		['Cards', '/cards'],
 		['Play', '/games'],
+		['Me', '/me'],
 		['Guide', '/guide']
 	]);
 });
@@ -50,7 +52,7 @@ test('one pill sits under the tabs and is hidden from screen readers', async () 
 
 	expect(pills).toHaveLength(1);
 	expect(pills[0]?.getAttribute('aria-hidden')).toBe('true');
-	expect(bar.querySelectorAll('a')).toHaveLength(4);
+	expect(bar.querySelectorAll('a')).toHaveLength(5);
 });
 
 test('the Cards tab keeps the card count in its name, and no tab text has spare spaces', async () => {
@@ -58,6 +60,12 @@ test('the Cards tab keeps the card count in its name, and no tab text has spare 
 
 	const tabs = screen.getByRole('navigation', { name: 'Views' }).getByRole('link').elements();
 
-	expect(tabs.map((tab) => tab.textContent)).toEqual(['Shop', 'Cards\u00a0(10)', 'Play', 'Guide']);
+	expect(tabs.map((tab) => tab.textContent)).toEqual([
+		'Shop',
+		'Cards\u00a0(10)',
+		'Play',
+		'Me',
+		'Guide'
+	]);
 	await expect.element(screen.getByRole('link', { name: 'Cards (10)' })).toBeVisible();
 });
