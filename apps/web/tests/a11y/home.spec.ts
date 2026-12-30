@@ -6,7 +6,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 	test.describe(`with the system in ${colorScheme} mode`, () => {
 		test.use({ colorScheme });
 
-		for (const path of ['/', '/packs', '/match', '/games', '/cards', '/me', '/guide', '/credits']) {
+		for (const path of ['/', '/packs', '/match', '/games', '/cards', '/guide', '/credits']) {
 			test(`${path} has no accessibility violation`, async ({ page }) => {
 				await page.goto(path);
 				await page.evaluate(async () => document.fonts.ready);

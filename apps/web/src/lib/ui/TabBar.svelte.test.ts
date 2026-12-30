@@ -19,7 +19,6 @@ for (const [pathname, current] of [
 	['/games/transfer-trail', ['Play']],
 	['/gamesx', []],
 	['/cards', ['Cards']],
-	['/me', ['Me']],
 	['/guide/', ['Guide']],
 	['/no-such-page', []]
 ] as const) {
@@ -32,14 +31,13 @@ for (const [pathname, current] of [
 	});
 }
 
-test('each of the five tabs links to its own view', async () => {
+test('each of the four tabs links to its own view', async () => {
 	const tabs = await renderTabs('/');
 
 	expect(tabs.map((tab) => [tab.textContent.trim(), tab.getAttribute('href')])).toEqual([
 		['Shop', '/packs'],
 		['Cards', '/cards'],
 		['Play', '/games'],
-		['Me', '/me'],
 		['Guide', '/guide']
 	]);
 });
@@ -52,7 +50,7 @@ test('one pill sits under the tabs and is hidden from screen readers', async () 
 
 	expect(pills).toHaveLength(1);
 	expect(pills[0]?.getAttribute('aria-hidden')).toBe('true');
-	expect(bar.querySelectorAll('a')).toHaveLength(5);
+	expect(bar.querySelectorAll('a')).toHaveLength(4);
 });
 
 test('each tab has an icon that is hidden from screen readers', async () => {
@@ -61,6 +59,6 @@ test('each tab has an icon that is hidden from screen readers', async () => {
 	const bar = screen.getByRole('navigation', { name: 'Views' }).element();
 	const icons = bar.querySelectorAll('a > svg');
 
-	expect(icons).toHaveLength(5);
+	expect(icons).toHaveLength(4);
 	expect([...icons].every((icon) => icon.getAttribute('aria-hidden') === 'true')).toBe(true);
 });

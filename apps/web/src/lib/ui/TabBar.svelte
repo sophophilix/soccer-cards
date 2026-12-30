@@ -16,7 +16,6 @@
 		{ name: 'Shop', path: '/packs', icon: 'bag', also: [] },
 		{ name: 'Cards', path: '/cards', icon: 'cards', also: [] },
 		{ name: 'Play', path: '/games', icon: 'play', also: ['/match'] },
-		{ name: 'Me', path: '/me', icon: 'me', also: [] },
 		{ name: 'Guide', path: '/guide', icon: 'book', also: [] }
 	] as const;
 
@@ -114,9 +113,6 @@
 				{:else if view.icon === 'play'}
 					<circle cx="12" cy="12" r="9" />
 					<path d="M10 8.5v7l5.5-3.5z" />
-				{:else if view.icon === 'me'}
-					<circle cx="12" cy="8" r="4" />
-					<path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7" />
 				{:else}
 					<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7" />
 				{/if}

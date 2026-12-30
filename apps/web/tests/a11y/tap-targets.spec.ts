@@ -78,6 +78,6 @@ test('on a 360 pixel phone the tab bar sits at the bottom with 48 pixel tabs @en
 
 	expect(bar?.y).toBeGreaterThan(640 / 2);
 	expect((bar?.y ?? 0) + (bar?.height ?? 0)).toBeCloseTo(640, 0);
-	expect(tabs).toHaveLength(5);
+	expect(tabs).toHaveLength(4);
 	expect(tabs.filter((tab) => tab.height < 48 || tab.width < 48)).toEqual([]);
 });

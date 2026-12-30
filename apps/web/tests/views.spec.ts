@@ -33,7 +33,6 @@ for (const { path, view, tabName } of [
 	{ path: 'cards', view: 'Cards', tabName: 'Cards' },
 	{ path: 'games', view: 'Play', tabName: 'Play' },
 	{ path: 'match', view: 'Match', tabName: 'Play' },
-	{ path: 'me', view: 'Me', tabName: 'Me' },
 	{ path: 'guide', view: 'Guide', tabName: 'Guide' }
 ]) {
 	test(`/${path} shows the ${view} view with the ${tabName} tab current`, async ({ page }) => {
@@ -42,30 +41,6 @@ for (const { path, view, tabName } of [
 		await expectView(page, { path, title: view }, tabName);
 	});
 }
-
-test('/me shows the player, the coming-soon line and an empty cabinet, with no input', async ({
-	page
-}) => {
-	await page.goto('/me');
-
-	await expect(page.getByRole('img', { name: 'A player in your kit colours' })).toBeVisible();
-	await expect(page.getByText('Your player is coming soon')).toBeVisible();
-	await expect(
-		page.getByRole('img', { name: 'An empty trophy cabinet with three shelves' })
-	).toBeVisible();
-	await expect(page.locator('main input, main textarea, main select')).toHaveCount(0);
-});
-
-test('/me works offline after a first visit', async ({ page, context }) => {
-	await page.goto('/me');
-	await page.evaluate(async () => navigator.serviceWorker.ready);
-	await page.reload();
-	await context.setOffline(true);
-
-	await page.reload();
-
-	await expect(page.getByText('Your player is coming soon')).toBeVisible();
-});
 
 test('/games/transfer-trail shows its own page', async ({ page }) => {
 	await page.goto('/games/transfer-trail');
@@ -113,8 +88,6 @@ test.describe('on a touch screen @engines', () => {
 
 		await tab(page, 'Play').tap();
 		await expectView(page, { path: 'games', title: 'Play' }, 'Play');
-		await tab(page, 'Me').tap();
-		await expectView(page, { path: 'me', title: 'Me' }, 'Me');
 		await tab(page, 'Cards').tap();
 		await expectView(page, { path: 'cards', title: 'Cards' }, 'Cards');
 		await tab(page, 'Guide').tap();
