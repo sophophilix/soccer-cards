@@ -232,6 +232,49 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(self.repo.command("git reset --hard HEAD~1")[0], "ask")
         self.assertEqual(self.repo.command("git clean -fd")[0], "ask")
 
+    def test_every_refspec_that_writes_main_is_refused(self) -> None:
+        for text in (
+            "git push origin HEAD:refs/heads/main",
+            "git push origin feat/x:refs/heads/master",
+            "git push origin refs/heads/main",
+            "git push origin x:main",
+        ):
+            with self.subTest(text=text):
+                self.assert_denied(text)
+        self.assert_denied("git push origin HEAD", branch="main")
+        self.assert_allowed("git push origin HEAD")
+        self.assert_allowed("git push origin feat/x:refs/heads/feat/x")
+        self.assert_allowed("git push origin feat/main-menu")
+
+    def test_an_unreadable_branch_fails_closed(self) -> None:
+        for text in ("git commit -m 'feat: x'", "git push"):
+            with self.subTest(text=text):
+                decision = self.repo.command(text, branch="")
+                self.assertEqual(decision[0], "deny")
+                self.assertIn("could not be read", decision[1])
+
+    def test_shell_code_inside_sh_c_and_eval_gets_the_same_checks(self) -> None:
+        for text in (
+            "bash -c 'git push --force origin x'",
+            "sh -c \"git commit --no-verify -m x\"",
+            "zsh -lc 'npm install left-pad'",
+            "bash -c \"bash -c 'git push origin main'\"",
+            "eval git push -f origin x",
+            "bash -c 'echo x > AGENTS.md'",
+        ):
+            with self.subTest(text=text):
+                self.assert_denied(text)
+        self.assert_allowed("bash -c 'pnpm test'")
+        self.assert_allowed("sh -c 'git status'")
+
+    def test_rm_skips_the_path_check_only_for_this_repository_build_output(self) -> None:
+        self.assert_allowed("rm -rf apps/web/build")
+        self.assert_allowed("rm -rf node_modules")
+        elsewhere = "/opt/elsewhere"  # outside the repository and every temp root
+        for text in (f"rm -rf {elsewhere}/build", f"rm -rf {elsewhere}/node_modules"):
+            with self.subTest(text=text):
+                self.assert_denied(text)
+
     def test_only_the_tech_lead_merges_approves_and_deploys(self) -> None:
         for text in ("gh pr merge 12 --squash", "gh pr review 12 --approve", "gh secret set X", "gh api -X POST repos/o/r/merges", "gh api repos/o/r -f name=x", "wrangler deploy", "wrangler secret put X", "tofu apply", "terraform destroy", "gh workflow run deploy.yml"):
             self.assert_denied(text)
@@ -440,6 +483,19 @@ class AuditTest(unittest.TestCase):
         rejected["review"].update(reviewer="security-reviewer", verdict="changes_requested")
         (reviews / "T-0007.security-reviewer.json").write_text(json.dumps(rejected))
         self.assertTrue(any("changes_requested" in e for e in sdlc.merge_errors(self.repo.root, "T-0007")))
+
+    def test_a_bad_audit_line_blocks_the_merge(self) -> None:
+        reviews = self.repo.root / ".sdlc" / "reviews"
+        reviews.mkdir()
+        (reviews / "T-0007.reviewer.json").write_text(json.dumps(self.REVIEW))
+        sdlc.audit(self.repo.root, event="verify", verdict="pass", reason="")
+        log = self.repo.root / ".sdlc" / sdlc.AUDIT_LOG
+        with log.open("a", encoding="utf-8") as f:
+            f.write("{not json\n")
+        sdlc.audit(self.repo.root, event="verify", verdict="fail", reason="gate failed")
+        errors = sdlc.merge_errors(self.repo.root, "T-0007")
+        self.assertTrue(any("is not valid JSON" in e for e in errors), errors)
+        self.assertTrue(any("did not pass" in e for e in errors), errors)
 
     def test_evidence_for_a_task_with_no_records_says_so(self) -> None:
         text = sdlc.evidence(self.repo.root, "T-0042")
