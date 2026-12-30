@@ -3,6 +3,7 @@
 	import type { CardId } from '@soccer-cards/game';
 	import CardSlot from '../../lib/cards/CardSlot.svelte';
 	import PackCardDialog from './PackCardDialog.svelte';
+	import { dealChildrenIn } from '../../lib/ui/stagger.ts';
 	import type { CardProps } from './card-props.ts';
 
 	interface Props {
@@ -12,8 +13,10 @@
 		readonly onadd: () => void;
 		/** The summary's main control, so the parent can move focus to it. */
 		addButton?: HTMLButtonElement | undefined;
+		/** Deal the cards in. Off for a summary that was already there, such as after a reload. */
+		readonly deal?: boolean;
 	}
-	let { pack, isBusy, onadd, addButton = $bindable() }: Props = $props();
+	let { pack, isBusy, onadd, addButton = $bindable(), deal = true }: Props = $props();
 
 	// The summary card shown large, if any.
 	let detail = $state<CardProps>();
@@ -21,7 +24,7 @@
 
 <div class="reveal">
 	<h2>Your {pack.length} cards</h2>
-	<div class="grid summary">
+	<div class="grid summary" {@attach deal ? dealChildrenIn(':scope > *') : undefined}>
 		{#each pack as card, index (index)}
 			<CardSlot
 				front={card.props.front}

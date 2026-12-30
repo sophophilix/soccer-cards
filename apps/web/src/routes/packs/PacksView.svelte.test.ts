@@ -289,3 +289,18 @@ test('Skip during the Legend shake leaves no transform on the stack', async () =
 	await expect.element(screen.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
 	expect(stack.style.transform).toBe('');
 });
+
+test('a reload on the summary shows the grid at once, with no deal', async () => {
+	const first = await render(PacksView);
+	await expect.element(first.getByRole('button', OPEN_FREE)).toBeEnabled();
+	await first.getByRole('button', OPEN_FREE).click();
+	await first.getByRole('button', { name: 'Skip to all cards' }).click();
+	await expect.element(first.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
+	await expect.poll(() => document.querySelectorAll('[data-popping]').length).toBe(0);
+	await first.unmount();
+
+	const reloaded = await render(PacksView);
+
+	await expect.element(reloaded.getByRole('heading', { name: 'Your 10 cards' })).toBeVisible();
+	expect(document.querySelectorAll('[data-popping]')).toHaveLength(0);
+});

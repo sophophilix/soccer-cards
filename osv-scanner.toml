@@ -7,3 +7,8 @@
 id = "GHSA-rr9w-vmjp-9cg9"
 ignoreUntil = 2027-01-05
 reason = "pillow 13.0.0 in the data pipeline. The flaw is in ImageMath integer divide and modulo, which the pipeline never imports (photos.py uses Image, ImageCms and ImageOps). The worst case is a crash of an offline build. No fixed release existed on 2026-12-22. Accepted by the tech lead on 2026-12-22 until 2027-01-05."
+
+[[IgnoredVulns]]
+id = "GHSA-p9q2-3w37-w9wr"
+ignoreUntil = 2027-01-02
+reason = "minimatch 11.0.10 through ESLint and typescript-eslint. Development tool only, and the globs come from this repository. The fixed release 11.0.25 was published 2026-12-25T21:29:13Z and clears the seven-day minimumReleaseAge at 2027-01-01T21:29:13Z. Accepted by the tech lead on 2026-12-30 until 2027-01-02. The follow-up raises the minimatch override to ^11.0.25 and removes this entry."
