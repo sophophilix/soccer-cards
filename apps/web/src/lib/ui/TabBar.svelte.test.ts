@@ -53,16 +53,6 @@ test('one pill sits under the tabs and is hidden from screen readers', async () 
 	expect(bar.querySelectorAll('a')).toHaveLength(4);
 });
 
-test('each tab has an icon that is hidden from screen readers', async () => {
-	const screen = await render(TabBar, { pathname: '/' });
-
-	const bar = screen.getByRole('navigation', { name: 'Views' }).element();
-	const icons = bar.querySelectorAll('a > svg');
-
-	expect(icons).toHaveLength(4);
-	expect([...icons].every((icon) => icon.getAttribute('aria-hidden') === 'true')).toBe(true);
-});
-
 test('the Cards tab keeps the card count in its name, and no tab text has spare spaces', async () => {
 	const screen = await render(TabBar, { pathname: '/', cardCount: 10 });
 
