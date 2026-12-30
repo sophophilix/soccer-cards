@@ -9,12 +9,14 @@ async function renderTabs(pathname: string): Promise<Element[]> {
 }
 
 for (const [pathname, current] of [
-	['/', ['Packs']],
-	['/packs', ['Packs']],
-	['/match', ['Match']],
-	['/games', ['Games']],
-	['/games/', ['Games']],
-	['/games/transfer-trail', ['Games']],
+	['/', ['Shop']],
+	['/packs', ['Shop']],
+	['/match', ['Play']],
+	['/match/', ['Play']],
+	['/games', ['Play']],
+	['/games/', ['Play']],
+	['/games/pairs', ['Play']],
+	['/games/transfer-trail', ['Play']],
 	['/gamesx', []],
 	['/cards', ['Cards']],
 	['/guide/', ['Guide']],
@@ -25,18 +27,17 @@ for (const [pathname, current] of [
 
 		const marked = tabs.filter((tab) => tab.getAttribute('aria-current') === 'page');
 
-		expect(marked.map((tab) => tab.textContent)).toEqual(current);
+		expect(marked.map((tab) => tab.textContent.trim())).toEqual(current);
 	});
 }
 
-test('each of the five tabs links to its own view', async () => {
+test('each of the four tabs links to its own view', async () => {
 	const tabs = await renderTabs('/');
 
-	expect(tabs.map((tab) => [tab.textContent, tab.getAttribute('href')])).toEqual([
-		['Packs', '/packs'],
-		['Match', '/match'],
-		['Games', '/games'],
+	expect(tabs.map((tab) => [tab.textContent.trim(), tab.getAttribute('href')])).toEqual([
+		['Shop', '/packs'],
 		['Cards', '/cards'],
+		['Play', '/games'],
 		['Guide', '/guide']
 	]);
 });
@@ -49,5 +50,14 @@ test('one pill sits under the tabs and is hidden from screen readers', async () 
 
 	expect(pills).toHaveLength(1);
 	expect(pills[0]?.getAttribute('aria-hidden')).toBe('true');
-	expect(bar.querySelectorAll('a')).toHaveLength(5);
+	expect(bar.querySelectorAll('a')).toHaveLength(4);
+});
+
+test('the Cards tab keeps the card count in its name, and no tab text has spare spaces', async () => {
+	const screen = await render(TabBar, { pathname: '/', cardCount: 10 });
+
+	const tabs = screen.getByRole('navigation', { name: 'Views' }).getByRole('link').elements();
+
+	expect(tabs.map((tab) => tab.textContent)).toEqual(['Shop', 'Cards\u00a0(10)', 'Play', 'Guide']);
+	await expect.element(screen.getByRole('link', { name: 'Cards (10)' })).toBeVisible();
 });

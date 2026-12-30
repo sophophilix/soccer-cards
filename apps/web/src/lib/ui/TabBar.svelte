@@ -11,26 +11,32 @@
 
 	const { pathname, cardCount }: Props = $props();
 
+	// Play also holds Match, so its tab stays current there.
 	const VIEWS = [
-		{ name: 'Packs', path: '/packs' },
-		{ name: 'Match', path: '/match' },
-		{ name: 'Games', path: '/games' },
-		{ name: 'Cards', path: '/cards' },
-		{ name: 'Guide', path: '/guide' }
+		{ name: 'Shop', path: '/packs', icon: 'bag', also: [] },
+		{ name: 'Cards', path: '/cards', icon: 'cards', also: [] },
+		{ name: 'Play', path: '/games', icon: 'play', also: ['/match'] },
+		{ name: 'Guide', path: '/guide', icon: 'book', also: [] }
 	] as const;
 
-	// The start page shows the Packs view, so its tab is current there too.
+	// The start page shows the Shop view, so its tab is current there too.
 	const currentPath = $derived.by(() => {
 		const trimmed = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
 		return trimmed === resolve('/') ? resolve('/packs') : trimmed;
 	});
 
 	// A tab is current on its own address and on any page under it.
-	function isCurrent(href: string): boolean {
-		return currentPath === href || currentPath.startsWith(`${href}/`);
+	function isCurrent(view: (typeof VIEWS)[number]): boolean {
+		return [view.path, ...view.also].some((path) => {
+			const href = resolve(path);
+			return currentPath === href || currentPath.startsWith(`${href}/`);
+		});
 	}
 
-	const currentHref = $derived(VIEWS.map((view) => resolve(view.path)).find(isCurrent));
+	const currentHref = $derived.by(() => {
+		const current = VIEWS.find(isCurrent);
+		return current && resolve(current.path);
+	});
 
 	let bar: HTMLElement | undefined;
 	let pill: HTMLElement | undefined;
@@ -97,9 +103,9 @@
 	</span>
 	{#each VIEWS as view (view.path)}
 		{@const href = resolve(view.path)}
-		<a {href} aria-current={isCurrent(href) ? 'page' : undefined}>
-			{view.name}{#if view.name === 'Cards' && cardCount !== undefined}&nbsp;({cardCount}){/if}
-		</a>
+		<!-- Kept on one line: Prettier would add spaces between the parts, which show up in the link text. -->
+		<!-- prettier-ignore -->
+		<a {href} aria-current={isCurrent(view) ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true">{#if view.icon === 'bag'}<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" />{:else if view.icon === 'cards'}<rect x="7" y="3" width="12" height="16" rx="2" /><path d="M4 7v13a1 1 0 0 0 1 1h10" />{:else if view.icon === 'play'}<circle cx="12" cy="12" r="9" /><path d="M10 8.5v7l5.5-3.5z" />{:else}<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7" />{/if}</svg><span class="tl">{view.name}</span>{#if view.name === 'Cards' && cardCount !== undefined}<span class="count">&nbsp;({cardCount})</span>{/if}</a>
 	{/each}
 </nav>
 
@@ -160,6 +166,10 @@
 		background: var(--fg);
 	}
 
+	svg {
+		display: none;
+	}
+
 	/* On phones the tabs tighten, and their text shrinks with the screen so the bar
 	   fits at 320 pixels even in a wide fallback font, with "Cards (N)" on the Cards tab. */
 	@media (max-width: 520px) {
@@ -170,6 +180,75 @@
 			padding-inline: 4px;
 			font-size: clamp(11px, 3.6vw, 16px);
 			letter-spacing: 0.02em;
+		}
+	}
+
+	/* Up to 767px the bar is fixed to the bottom, inside the safe area: an icon above a short label,
+	   each tab 56px tall. The filled pill and the underline mark the current tab, so colour is never
+	   the only signal. */
+	@media (max-width: 767px) {
+		nav {
+			position: fixed;
+			z-index: 15;
+			inset: auto 0 0;
+			max-width: none;
+			gap: 2px;
+			padding: 4px max(6px, env(safe-area-inset-right, 0px))
+				calc(4px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
+			border-width: 2px 0 0;
+			border-radius: 0;
+		}
+		a {
+			display: grid;
+			flex: 1 1 0;
+			align-content: center;
+			justify-items: center;
+			gap: 3px;
+			min-width: 0;
+			min-height: 56px;
+			padding: 6px 2px 5px;
+			border-radius: 16px;
+			font-size: 14px;
+			letter-spacing: 0.04em;
+		}
+		a[aria-current='page'] {
+			text-decoration: underline;
+			text-decoration-thickness: 3px;
+			text-underline-offset: 3px;
+		}
+		.pill {
+			border-radius: 16px;
+		}
+		svg {
+			display: block;
+			width: 24px;
+			height: 24px;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2.2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+		/* The count stays in the link's name, but is not drawn: there is no room beside the icon. */
+		.count {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
+
+	/* At 340px wide, or with large text, the labels drop to the icon and stay as the name. */
+	@media (max-width: 340px) {
+		.tl {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 	}
 </style>

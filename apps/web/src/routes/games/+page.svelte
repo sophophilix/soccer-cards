@@ -3,10 +3,10 @@
 </script>
 
 <svelte:head>
-	<title>Games · Ball Mastery</title>
+	<title>Play · Ball Mastery</title>
 </svelte:head>
 
 <main>
-	<h1 class="sr-only">Games</h1>
+	<h1 class="sr-only">Play</h1>
 	<GamesMenu />
 </main>

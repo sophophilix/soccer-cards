@@ -24,7 +24,7 @@ beforeEach(() => {
 test('the start page shows the Packs view as its heading', async () => {
 	const screen = await render(HomePage);
 
-	await expect.element(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Packs');
+	await expect.element(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Shop');
 });
 
 test.each(['can-prompt', 'ios-steps'] as const)(

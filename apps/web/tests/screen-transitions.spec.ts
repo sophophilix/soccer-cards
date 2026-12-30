@@ -36,8 +36,8 @@ test.describe('sliding between screens', () => {
 
 		await page.getByRole('link', { name: 'Cards' }).click();
 		await expect(page).toHaveURL(/\/cards\/?$/);
-		await page.getByRole('link', { name: 'Match' }).click();
-		await expect(page).toHaveURL(/\/match\/?$/);
+		await page.getByRole('link', { name: 'Shop' }).click();
+		await expect(page).toHaveURL(/\/packs\/?$/);
 
 		expect(await calls(page)).toEqual(['forward', 'back']);
 	});
@@ -58,7 +58,7 @@ test.describe('sliding between screens', () => {
 				(link as HTMLAnchorElement).click();
 			};
 			const started = (window as unknown as { transitionCalls: string[] }).transitionCalls;
-			tap('Games');
+			tap('Play');
 			while (started.length === 0) await new Promise((next) => setTimeout(next, 0));
 			tap('Guide');
 		});

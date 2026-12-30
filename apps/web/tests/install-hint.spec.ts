@@ -67,7 +67,7 @@ test('the home screen points to the install steps, and the link lands on them', 
 test('the packs screen shows no install line', async ({ page }) => {
 	await fireInstallEvent(page, false);
 	await page.goto('/packs');
-	await expect(page.getByRole('heading', { level: 1, name: 'Packs' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Shop' })).toBeVisible();
 
 	await expect(page.getByText('Play it like an app:')).toHaveCount(0);
 });

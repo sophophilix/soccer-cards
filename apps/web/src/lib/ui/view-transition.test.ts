@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { slideDirection } from './view-transition.ts';
 
-const TABS = ['/packs', '/match', '/games', '/cards', '/guide'] as const;
+const TABS = ['/packs', '/cards', '/games', '/guide'] as const;
 
 test.each(
 	TABS.flatMap((from, fromIndex) =>
@@ -16,7 +16,7 @@ test.each(
 });
 
 test('counts a path inside a tab as its tab', () => {
-	expect(slideDirection('/games/training', '/cards')).toBe('forward');
+	expect(slideDirection('/games/training', '/guide')).toBe('forward');
 	expect(slideDirection('/guide', '/games/training')).toBe('back');
 });
 
@@ -25,12 +25,19 @@ test('does not slide between two pages of one tab', () => {
 });
 
 test('counts the start page as Packs and ignores a trailing slash', () => {
-	expect(slideDirection('/', '/match/')).toBe('forward');
-	expect(slideDirection('/match/', '/')).toBe('back');
+	expect(slideDirection('/', '/games/')).toBe('forward');
+	expect(slideDirection('/games/', '/')).toBe('back');
 });
 
 test('does not slide to or from a path outside the tabs', () => {
 	expect(slideDirection('/packs', '/credits')).toBe('none');
 	expect(slideDirection('/credits', '/guide')).toBe('none');
 	expect(slideDirection('/packsy', '/guide')).toBe('none');
+});
+
+test('counts Match as part of Play', () => {
+	expect(slideDirection('/match', '/games')).toBe('none');
+	expect(slideDirection('/match', '/cards')).toBe('back');
+	expect(slideDirection('/guide', '/match/')).toBe('back');
+	expect(slideDirection('/match', '/guide')).toBe('forward');
 });

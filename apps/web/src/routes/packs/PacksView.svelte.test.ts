@@ -46,6 +46,12 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
+test('the view is named Shop', async () => {
+	const screen = await render(PacksView);
+
+	await expect.element(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Shop');
+});
+
 test('a double tap on Open opens one pack', async () => {
 	const screen = await render(PacksView);
 	await expect.element(screen.getByRole('button', OPEN_FREE)).toBeEnabled();
