@@ -81,3 +81,28 @@ test('on a 360 pixel phone the tab bar sits at the bottom with 48 pixel tabs @en
 	expect(tabs).toHaveLength(4);
 	expect(tabs.filter((tab) => tab.height < 48 || tab.width < 48)).toEqual([]);
 });
+
+test('on a 360 pixel phone each tab takes the tap, even over the Shop content @engines', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 360, height: 640 });
+	await page.goto('/packs');
+	const nav = page.getByRole('navigation', { name: 'Views' });
+	await expect(nav).toBeVisible();
+	// Scroll so the packs pass under the bar, as they do when a child scrolls.
+	await page.evaluate(() => {
+		window.scrollTo(0, document.body.scrollHeight / 2);
+	});
+
+	const covered = await nav.getByRole('link').evaluateAll((links) =>
+		links
+			.filter((link) => {
+				const box = link.getBoundingClientRect();
+				const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+				return !link.contains(top);
+			})
+			.map((link) => link.textContent)
+	);
+
+	expect(covered).toEqual([]);
+});

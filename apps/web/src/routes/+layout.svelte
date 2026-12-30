@@ -113,6 +113,14 @@
 
 	/* Up to 767px the tab bar is fixed to the bottom, so the page and the toast clear it. */
 	@media (max-width: 767px) {
+		/* The masthead's view-transition name makes it a stacking context, so the fixed bar inside
+		   it ranks as the masthead does. Without a z-index of its own the masthead sits below
+		   the page content in WebKit, which then takes the taps meant for the bar. */
+		.masthead {
+			position: relative;
+			z-index: 15;
+		}
+
 		:global(body) {
 			padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 		}
