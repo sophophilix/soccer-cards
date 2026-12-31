@@ -45,8 +45,10 @@ pull request. This follows T-0262, which did the same in November.
   `.github/workflows/checks.yml` (line 178) and
   `.github/workflows/preview.yml` (line 83).
 - The digest of `mcr.microsoft.com/playwright:v1.66.0-noble`: the sandbox
-  blocks `mcr.microsoft.com`, so the lead gives you the digest the tech
-  lead read from the registry. Use only that value.
+  blocks `mcr.microsoft.com`, so the tech lead read it from the registry
+  on 2026-12-31:
+  `sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe`.
+  Use only that value.
 - The T-0357 overrides in `pnpm-workspace.yaml` (js-yaml, ws, minimatch)
   stay. `minimumReleaseAge: 10080` stays.
 - `svelte`, `@sveltejs/kit` and `vite` ship in the site. Their changes
