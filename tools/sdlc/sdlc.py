@@ -382,6 +382,17 @@ def check_command(command: str, agent: str | None, event: dict[str, object], bra
     return next((d for d in asks if d[0] == "ask"), asks[0] if asks else None)
 
 
+def _inner_script(prog: str, args: list[str]) -> str | None:
+    """The shell code that `sh -c CODE` or `eval WORDS` runs, or None."""
+    if prog == "eval":
+        return " ".join(args)
+    if prog in SHELLS:
+        for i, arg in enumerate(args):
+            if re.fullmatch(r"-[a-zA-Z]*c[a-zA-Z]*", arg):
+                return args[i + 1] if i + 1 < len(args) else ""
+    return None
+
+
 def _check_segment(operator: str, tokens: list[str], agent: str | None, event: dict[str, object], cwd: str, branch: str | None) -> Decision | None:
     prog, args = os.path.basename(tokens[0]), tokens[1:]
     lowered = [a.lower() for a in args]
@@ -390,6 +401,11 @@ def _check_segment(operator: str, tokens: list[str], agent: str | None, event: d
         return ("deny", "sudo is not allowed.")
     if prog in SHELLS and operator == "|":
         return ("deny", "Piping output into a shell runs code nobody has read.")
+    # `bash -c '...'` and `eval ...` run their argument as shell code, so it gets
+    # the same checks as the line itself.
+    inner = _inner_script(prog, args)
+    if inner is not None:
+        return check_command(inner, agent, {**event, "cwd": cwd}, branch)
     if prog in {"npm", "npx", "yarn", "bun", "bunx"}:
         return ("deny", f"{prog} is not this repository's package manager. Use pnpm (ts-standards).")
     if prog in {"pip", "pip3", "pipx"}:
@@ -433,12 +449,19 @@ def _check_segment(operator: str, tokens: list[str], agent: str | None, event: d
                 return ("deny", f"rm -r {arg} could destroy the repository or files outside it.")
 
     for target in _write_targets(prog, tokens):
-        if prog == "rm" and matches(target.rstrip("/"), BUILD_OUTPUT):
-            continue  # deleting build output is always fine
-        decision = check_write(Path(cwd) / os.path.expanduser(target), agent, event)
+        path = Path(os.path.normpath(os.path.join(cwd, os.path.expanduser(target))))
+        if prog == "rm" and _is_build_output(path):
+            continue  # deleting this repository's build output is always fine
+        decision = check_write(path, agent, event)
         if decision:
             return decision
     return None
+
+
+def _is_build_output(path: Path) -> bool:
+    """True for a build-output folder inside a repository, never one elsewhere on disk."""
+    root = find_root(path)
+    return root is not None and path != root and matches(path.relative_to(root).as_posix(), BUILD_OUTPUT)
 
 
 def _write_targets(prog: str, tokens: list[str]) -> list[str]:
@@ -471,21 +494,35 @@ def _git_subcommand(args: list[str]) -> tuple[str, list[str]]:
     return "", []
 
 
+PROTECTED_BRANCHES = {"main", "master"}
+
+
+def _push_destination(refspec: str, here: str) -> str:
+    """The branch a push refspec writes: `a:refs/heads/main` and `HEAD` on main give `main`."""
+    dest = refspec.lstrip("+").rsplit(":", 1)[-1]
+    dest = dest.removeprefix("refs/heads/")
+    return here if dest in {"HEAD", "@"} else dest
+
+
 def _check_git(args: list[str], cwd: str, branch: str | None) -> Decision | None:
     sub, rest = _git_subcommand(args)
     if sub in {"commit", "push", "merge"} and "--no-verify" in rest:
         return ("deny", "--no-verify skips the git hooks. Fix what the hook reports.")
+    if sub in {"commit", "push"}:
+        here = branch if branch is not None else current_branch(cwd)
+        if not here:
+            # Fail closed: an unknown branch may be main.
+            return ("deny", f"git {sub}: the current branch could not be read, so the kit can't tell it isn't main. Check `git status` and retry.")
     if sub == "commit":
         if any(re.fullmatch(r"-[a-zA-Z]*n[a-zA-Z]*", a) for a in rest):
             return ("deny", "git commit -n skips the git hooks. Fix what the hook reports.")
-        if (branch if branch is not None else current_branch(cwd)) in {"main", "master"}:
+        if here in PROTECTED_BRANCHES:
             return ("deny", "Commits don't go straight to main. Create a branch for the task first (AGENTS.md rule 3).")
     if sub == "push":
         if any(a == "-f" or a.startswith("--force") or a.startswith("+") for a in rest):
             return ("deny", "A force push rewrites history that others may hold.")
         refs = [a for a in rest if not a.startswith("-")][1:]
-        to_main = any(r in {"main", "master"} or r.endswith((":main", ":master")) for r in refs)
-        if to_main or (not refs and (branch if branch is not None else current_branch(cwd)) in {"main", "master"}):
+        if any(_push_destination(r, here) in PROTECTED_BRANCHES for r in refs) or (not refs and here in PROTECTED_BRANCHES):
             return ("deny", "Nothing is pushed to main. Open a pull request (AGENTS.md rule 3).")
     if sub == "reset" and "--hard" in rest:
         return ("ask", "git reset --hard discards uncommitted work.")
@@ -1292,12 +1329,18 @@ def merge_errors(root: Path, task_id: str) -> list[str]:
             errors.append(f"{path.name}: {review['summary']['must_fix']} must_fix finding(s) are open")
     checks: list[dict[str, object]] = []
     try:
-        for line in (shared / AUDIT_LOG).read_text(encoding="utf-8").splitlines():
+        lines = (shared / AUDIT_LOG).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        lines = []
+    for number, line in enumerate(lines, start=1):
+        try:
             record = json.loads(line)
-            if record.get("task") == task_id and record.get("event") == "verify":
-                checks.append(record)
-    except (OSError, ValueError):
-        pass
+        except ValueError:
+            # Fail closed: a later verify record may sit past the bad line.
+            errors.append(f"{AUDIT_LOG} line {number} is not valid JSON, so the verify record can't be trusted")
+            continue
+        if isinstance(record, dict) and record.get("task") == task_id and record.get("event") == "verify":
+            checks.append(record)
     if not checks:
         errors.append("no sdlc verify run is recorded for this task")
     elif checks[-1].get("verdict") != "pass" or checks[-1].get("reason"):
