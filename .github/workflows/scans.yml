@@ -116,6 +116,46 @@ jobs:
             exit 1
           fi
           exit "$status"
+      # The commentary voice tool's lock, which only the tech lead's computer
+      # uses (waiver #449). `data/voice/osv-scanner.toml` lists the accepted
+      # advisories, so those pass silently. Any other shows as a warning
+      # and never fails the job. A missing package count still fails it, and
+      # so does any exit other than 0 and 1.
+      - name: Scan data/voice/uv.lock (warn only)
+        if: ${{ !cancelled() }}
+        run: |
+          if [ ! -f data/voice/uv.lock ]; then
+            echo "data/voice/uv.lock is absent, so there is nothing to scan"
+            exit 0
+          fi
+          status=0
+          "$RUNNER_TEMP/osv-scanner" scan source --config=data/voice/osv-scanner.toml \
+            --lockfile=data/voice/uv.lock --format=json \
+            >"$RUNNER_TEMP/osv-voice.json" 2>"$RUNNER_TEMP/osv-voice.log" || status=$?
+          cat "$RUNNER_TEMP/osv-voice.log"
+          if [ "$status" -gt 1 ]; then
+            echo "::error::OSV-Scanner failed with exit $status on data/voice/uv.lock"
+            exit 1
+          fi
+          # The scanner skips the project itself when its source is `virtual`.
+          total="$(grep --count '^\[\[package\]\]$' data/voice/uv.lock || true)"
+          virtual="$(grep --count '^source = { virtual = ' data/voice/uv.lock || true)"
+          expected=$((total - virtual))
+          found="$(sed -nE 's/.*found ([0-9]+) packages.*/\1/p' "$RUNNER_TEMP/osv-voice.log" | head -n 1)"
+          if [ "${found:-0}" -lt "${expected:-0}" ]; then
+            echo "::error::OSV-Scanner found ${found:-0} packages, and uv.lock holds ${expected:-0}"
+            exit 1
+          fi
+          python3 -I - "$RUNNER_TEMP/osv-voice.json" <<'PY'
+          import json, sys
+          for result in json.load(open(sys.argv[1])).get("results") or []:
+              for pkg in result.get("packages") or []:
+                  name, version = pkg["package"]["name"], pkg["package"]["version"]
+                  ids = sorted(v["id"] for v in pkg.get("vulnerabilities") or [])
+                  if ids:
+                      print(f"::warning::data/voice/uv.lock: {name} {version} has advisories not accepted: {', '.join(ids)}")
+          PY
+          exit 0
 
   # Compares the pull request's dependencies with its base, so it has
   # nothing to do on a push or on the weekly run and is skipped there.
